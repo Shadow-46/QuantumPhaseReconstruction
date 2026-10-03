@@ -168,6 +168,12 @@ The r3.1 D3 null rule (A1 ≥ 0.95 **and** lower 95% CI ≥ 0.90 → BL-3 is dec
 
 ### D3 sample-size derivation (2026-10-03): NOT uniquely determined by r3.1; N not frozen
 
+> **Resolved by D-038 (2026-10-03, user decision; BLAO_DESIGN §10).**
+> - D3 uses the **entire** Track-B dev pool, 6,515 clusters × 3 replicates per cell, evaluated per mechanism × cell with no pooling. A mechanism is null only if both cells pass.
+> - There is no separate minimum-N or power calculation; the sample is frozen by the pool.
+> - The CI is a phase-cluster bootstrap with all replicates kept, **percentile two-sided 95%**. This is an implementation specification of a detail r3.1 left unspecified, not a claim about what r3.1 mandated.
+> - The analysis below is kept as the record of why a decision was needed. Its candidate minima play no role.
+
 **The r3.1 criterion** (§8): A1 ≥ 0.95 **and** the "lower 95% CI bound ≥ 0.90", with A1 carrying "a phase-cluster bootstrap CI". r3.1 does not specify:
 1. **The CI type:** percentile, BCa, or a parametric approximation. It also does not say whether "lower 95% CI bound" means the lower end of a two-sided 95% interval or a one-sided 95% lower bound.
 2. **The unit of independence.**
@@ -194,9 +200,9 @@ The r3.1 D3 null rule (A1 ≥ 0.95 **and** lower 95% CI ≥ 0.90 → BL-3 is dec
 - The candidate N therefore ranges from **52 to 114+ decisions per unit of analysis**, depending on choices r3.1 does not make. **No N is frozen. This requires a decision before dev (D-037).**
 
 **Further open issues:**
-- (i) Superseded by the derivation above. The N is not frozen.
+- (i) Resolved by D-038: the D3 sample is the full dev pool.
 - (ii) Resolved 2026-10-03 (D-037): D3 reuses the Track-B dev pool.
-- (iii) Still open. If bridge **fails** the null (BL-3 is novel), the full Track-A dev comparison is retained as a possibility (D-037), but it cannot be sized from the pilot, because the cluster SD of D_t was 0.
+- (iii) Resolved by D-038. If bridge fails D3 in either cell, the full Track-A bridge comparison runs on the same dev pool as a dev diagnostic, with no pilot-variance sizing.
 
 ## Protocol clarifications after the pilot (2026-10-03; not result-driven)
 

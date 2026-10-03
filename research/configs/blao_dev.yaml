@@ -1,0 +1,50 @@
+experiment_id: blao_dev
+status: DEV (BLAO design r3.1 + §10 / D-037 / D-038 locks). Dev results are preliminary; C-A / C-B are reserved for the test pool.
+description: >
+  BLAO dev run. Track B (primary): B1, awqpe_bl vs awqpe_ext on identical F-ext trajectories, both eps.
+  D3 (Track-A novelty check) on the same pool, per mechanism and per cell. Track A full comparison (BL-3 vs F,
+  equal-U primary + sensitivity brackets) is computed on the same pool but evaluated only as the pre-specified
+  fallback when D3's null criterion fails (bridge: either cell). Frozen P6 paths: replica-only in the main run;
+  one pre-selected shard is fully verified against the frozen P6 run_arm before the pool is launched.
+design: docs/BLAO_DESIGN.md r3.1 §10
+base_commit: 3372b19
+master_seed: 20261011
+split: dev
+strata: [S1_final_half, S2_boundary, S4_uniform]
+stratum_allocation: {S1_final_half: 2172, S2_boundary: 2172, S4_uniform: 2171}  # 6,515 clusters per cell exactly
+partitions: [[4, 4, 4], [4, 4, 4, 4]]
+replicates: 3
+phases_per_shard: 12
+S0: 4
+r: 2
+A: 2
+dS: S0
+stream_multiplier: 6
+continuation_cap_factor: 6
+likelihood_refine: {"12": 3, "16": 2}
+trackB:
+  family: B1
+  eps: ["0.9", "eps_safe"]
+  delta_B: 0.01
+  sizing: "equal-cell-weight; 6,515 clusters/cell; 90% CI half-width <= delta_B/2 (pilot SDs 0.2643 / 0.4134)"
+d3:
+  a1_min: 0.95
+  lower_ci_min: 0.90
+  ci: percentile, two-sided 95%, phase-cluster bootstrap (all replicates of a resampled cluster kept), 5000 resamples
+  estimator: agreeing first decisions / first decisions within the cell (the same ratio is recomputed on every resample)
+  aggregation: per mechanism x cell; a mechanism satisfies the null only if both cells pass
+  ci_status: implementation specification of an r3.1 detail that r3.1 leaves unspecified (D-038)
+verification:
+  main_run: replica-only
+  full_verify_draw: blao_dev_fullverify  # generator(master_seed, stable_int(draw)).integers(0, n_shards)
+variants:
+- label: ext_v1_eig_A2
+  mechanism: ext
+  v: 1
+  A_max: 2
+  trigger: eig
+- label: bridge_s1_A2
+  mechanism: bridge
+  shift: '1'
+  A_max: 2
+  trigger: eig

@@ -454,3 +454,31 @@ Labels: [SPEC] protocol specification, [PILOT-INPUT] pilot-derived sizing input,
 - **[OPEN] Stratum allocation.** 6,515 is not divisible by 3 strata.
 - **[OPEN] Sizing and pool of a possible bridge full Track-A dev comparison.** It cannot be sized from the pilot.
 - No dev or confirmatory run has been started. P6-P10 are untouched.
+
+
+### D-038 (2026-10-03): BLAO dev protocol finalised (user decisions); dev runner built, dry-run only
+Labels as in D-037. The dev pool has NOT been run.
+- **[SPEC] D3 sample.** The entire Track-B dev pool: per cell (n=12, n=16), all 6,515 phase clusters × 3 replicates. There is no separate minimum-N or power calculation, and D-037's open D3-N item is closed by this.
+- **[SPEC] D3 aggregation.**
+  - Evaluated independently for ext/n12, ext/n16, bridge/n12 and bridge/n16, with no pooling over cells.
+  - A cell passes iff A1 >= 0.95 and the lower 95% bound >= 0.90. A mechanism is null only if both cells pass.
+- **[IMPL] D3 CI**, an implementation specification of an underspecified r3.1 detail.
+  - r3.1 specifies a phase-cluster bootstrap CI but not its construction.
+  - Frozen here: resample clusters with all 3 replicates kept, recompute A1 = agreeing first decisions / first decisions, percentile two-sided 95%, 5,000 resamples, seed 20261011.
+  - This is not a claim about what r3.1 mandated.
+- **[SPEC] Track A.**
+  - ext: D3 only.
+  - bridge: D3 first. If either cell fails, the full Track-A bridge comparison runs on the same pool: primary bracket, with the sensitivity bracket reported.
+  - It is a dev diagnostic with no pilot-variance sizing. Any later confirmatory bridge experiment is sized from the frozen dev result.
+- **[OPEN]** An ext D3 failure has no pre-specified consequence. The analysis withholds the ext Track-A result until a decision is recorded.
+- **[SPEC] Stratum allocation.** S1 2,172 / S2 2,172 / S4 2,171 = 6,515 per cell. Deterministic, with each stratum drawn from its own seed domain with its own count; recorded in the manifest.
+- **[SPEC] Track B.** Unchanged from D-037: delta_B = 1 pp, 6,515 clusters/cell, 2 cells, 3 replicates, 39,090 trials, equal-cell-weight sizing; the pilot effect is not used.
+- **[SPEC] Dev scope.** Arms F-ext, F-bridge, BL3-ext and BL3-bridge. T, BL-1, BL-2, G-ext, REF, B2 and B2m are not run.
+- **[IMPL] Verification.**
+  - Replica-only main run.
+  - Pre-selected shard w4-4-4_c0271 (index 271 of 1,086; generator(20261011, stable_int("blao_dev_fullverify"))). It is re-run through the actual frozen P6 run_arm and compared bit-for-bit before any shard is scheduled. A mismatch aborts the launch.
+  - The shard ID, seed and result go in the manifest.
+- **[IMPL] Implementation.**
+  - `research/awqpe/run_blao_dev.py`, `research/configs/blao_dev.yaml` and `research/analysis/scripts/summarize_blao_dev.py`.
+  - The dry-run audit is `research/tests/test_blao_dev.py` (20 tests, executed only on spent pilot-pool phases).
+  - Frozen P6 and pilot code are unchanged.
