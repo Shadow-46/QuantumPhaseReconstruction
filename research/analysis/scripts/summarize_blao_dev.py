@@ -2,16 +2,18 @@
 
 1. D3 (Track-A novelty check), per mechanism x cell, never pooled over cells.
    A1 = agreeing first overlap decisions / first overlap decisions in the cell (one first decision per trial that
-   reaches an overlap decision). CI: phase-cluster bootstrap, all replicates of a resampled cluster kept, the same
-   ratio recomputed per resample, percentile two-sided 95%, 5,000 resamples. Cell passes iff A1 >= 0.95 and the
+   reaches an overlap decision). CI: phase-cluster bootstrap, whole clusters resampled with all 3 replicates kept;
+   per resample A1* = total agreeing first decisions / total first decisions over the resampled clusters (NOT an
+   equal-weight mean of cluster-level A1); percentile two-sided 95%, 5,000 resamples. This keeps the per-decision
+   A1 estimand while respecting the phase-cluster bootstrap unit (D-039). Cell passes iff A1 >= 0.95 and the
    lower 95% bound >= 0.90. A mechanism satisfies the null rule only if BOTH cells pass.
    (r3.1 specifies a phase-cluster bootstrap CI but not the interval construction; the percentile two-sided 95%
    interval is an implementation specification frozen for this dev run, D-038.)
 2. Track B, B1 (primary, dev = preliminary): Delta_B1 = R - H, equal cell weight over phase-cluster means;
    95% / 90% percentile cluster bootstrap; one-sided sign-flip; Holm over eps in {0.9, eps_safe}; §4.4 rule with delta_B.
 3. Track A full comparison (BL-3 vs F at equal U; primary bracket + sensitivity bracket), evaluated ONLY as the
-   pre-specified fallback: bridge if either bridge D3 cell fails. Dev diagnostic; never confirmatory.
-   ext: not evaluated if its D3 null holds; if it fails, the result is withheld pending a decision (not pre-specified).
+   pre-specified fallback, symmetrically per mechanism (D-039): ext or bridge is opened iff either of its D3 cells
+   fails. Same dev pool; dev diagnostic; never confirmatory.
 
     python -m research.analysis.scripts.summarize_blao_dev --run research/results/blao_dev/<run_id>
 """
@@ -133,14 +135,11 @@ def analyse(d: pd.DataFrame) -> dict:
            "trackB": trackb_table(d[d.row_type == "trackB"])}
     m = d[d.row_type == "match"]
     ta = {}
-    if dec["bridge"]["null_satisfied"]:
-        ta["bridge"] = "not evaluated: D3 null rule satisfied in both cells (Track A records a null result for bridge)"
-    else:
-        ta["bridge"] = tracka_table(m, "bridge")
-    if dec["ext"]["null_satisfied"]:
-        ta["ext"] = "not evaluated: D3 null rule satisfied in both cells (Track A records a null result for ext)"
-    else:
-        ta["ext"] = "WITHHELD: ext D3 null not satisfied; an ext full Track-A dev comparison was not pre-specified (decision required)"
+    for mech in ("ext", "bridge"):  # symmetric fallback (D-039)
+        if dec[mech]["null_satisfied"]:
+            ta[mech] = f"not evaluated: D3 null rule satisfied in both cells (Track A records a null result for {mech})"
+        else:
+            ta[mech] = tracka_table(m, mech)
     res["trackA"] = ta
     return res
 

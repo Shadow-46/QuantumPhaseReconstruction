@@ -482,3 +482,22 @@ Labels as in D-037. The dev pool has NOT been run.
   - `research/awqpe/run_blao_dev.py`, `research/configs/blao_dev.yaml` and `research/analysis/scripts/summarize_blao_dev.py`.
   - The dry-run audit is `research/tests/test_blao_dev.py` (20 tests, executed only on spent pilot-pool phases).
   - Frozen P6 and pilot code are unchanged.
+
+
+### D-039 (2026-10-03): BLAO dev protocol, final clarifications before launch (user decisions); dev NOT run
+- **[SPEC] Symmetric D3 fallback.**
+  - If either ext cell (n=12 or n=16) fails the D3 null criterion, the full Track-A ext comparison is opened on the SAME dev pool. This mirrors bridge (D-038).
+  - Primary bracket, with the sensitivity bracket reported. It is a dev diagnostic only.
+  - This closes D-038's open ext-failure branch.
+- **[SPEC] A1 estimator, frozen as implemented.**
+  - On each bootstrap replicate: A1* = total agreeing first decisions / total first decisions across the resampled clusters.
+  - Whole phase clusters are resampled, with all 3 replicates of each selected cluster retained.
+  - Cluster-level A1 values are NOT averaged with equal cluster weights.
+  - This preserves the per-decision A1 estimand while respecting the phase-cluster bootstrap unit. Percentile two-sided 95%, 5,000 resamples, seed 20261011 (D-038).
+- **[IMPL] Full verification: one pre-selected shard per cell**, drawn by generator(20261011, stable_int("blao_dev_fullverify"), stable_int(cell)) over the cell's 543 shards before any dev outcome is observed.
+  - n=12: w4-4-4_c0073.
+  - n=16: w4-4-4-4_c0094.
+  - Each runs the actual frozen P6 run_arm and is compared bit-for-bit with the replica before any shard is scheduled. A mismatch aborts. The shard ID, seed and result go in the manifest.
+  - The main pool remains replica-only. This replaces D-038's single shard (w4-4-4_c0271); no dev shard had been run.
+- **[IMPL] Launch with 4 workers** (the runner's default; `launch_max_workers: 4` in the config). It is an execution parameter only: measured n=16 peak about 1.6 GB per worker against current free memory. Shards are independent and deterministic, so the worker count cannot alter results.
+- Trajectories and outcomes are unchanged by these clarifications. Frozen P6 and pilot code are unchanged.

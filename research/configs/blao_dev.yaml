@@ -1,11 +1,11 @@
 experiment_id: blao_dev
-status: DEV (BLAO design r3.1 + §10 / D-037 / D-038 locks). Dev results are preliminary; C-A / C-B are reserved for the test pool.
+status: DEV (BLAO design r3.1 + §10 / D-037 / D-038 / D-039 locks). Dev results are preliminary; C-A / C-B are reserved for the test pool.
 description: >
   BLAO dev run. Track B (primary): B1, awqpe_bl vs awqpe_ext on identical F-ext trajectories, both eps.
   D3 (Track-A novelty check) on the same pool, per mechanism and per cell. Track A full comparison (BL-3 vs F,
   equal-U primary + sensitivity brackets) is computed on the same pool but evaluated only as the pre-specified
-  fallback when D3's null criterion fails (bridge: either cell). Frozen P6 paths: replica-only in the main run;
-  one pre-selected shard is fully verified against the frozen P6 run_arm before the pool is launched.
+  fallback when D3's null criterion fails (ext or bridge: either cell). Frozen P6 paths: replica-only in the main run;
+  one pre-selected shard per cell is fully verified against the frozen P6 run_arm before the pool is launched.
 design: docs/BLAO_DESIGN.md r3.1 §10
 base_commit: 3372b19
 master_seed: 20261011
@@ -31,12 +31,15 @@ d3:
   a1_min: 0.95
   lower_ci_min: 0.90
   ci: percentile, two-sided 95%, phase-cluster bootstrap (all replicates of a resampled cluster kept), 5000 resamples
-  estimator: agreeing first decisions / first decisions within the cell (the same ratio is recomputed on every resample)
+  estimator: per resample, total agreeing first decisions / total first decisions over the resampled clusters (not an equal-weight mean of cluster-level A1; D-039)
   aggregation: per mechanism x cell; a mechanism satisfies the null only if both cells pass
+  fallback: symmetric (D-039); ext or bridge opens its full Track-A comparison on the same pool iff either of its cells fails (dev diagnostic)
   ci_status: implementation specification of an r3.1 detail that r3.1 leaves unspecified (D-038)
 verification:
   main_run: replica-only
-  full_verify_draw: blao_dev_fullverify  # generator(master_seed, stable_int(draw)).integers(0, n_shards)
+  full_verify_draw: blao_dev_fullverify  # one shard per cell: generator(master_seed, stable_int(draw), stable_int(cell)).integers(0, n_cell_shards)
+  full_verify_shards_per_cell: 1
+launch_max_workers: 4  # execution parameter only (D-039); never affects results
 variants:
 - label: ext_v1_eig_A2
   mechanism: ext

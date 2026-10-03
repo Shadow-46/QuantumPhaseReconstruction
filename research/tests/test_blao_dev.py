@@ -93,9 +93,23 @@ def test_three_replicates_and_cluster_pairing(dry12):
 
 # --- verification ------------------------------------------------------------------------------------------------
 
-def test_verification_shard_preselected_deterministic(specs):
-    a, b = D.select_verification_shard(CFG, specs), D.select_verification_shard(CFG, specs)
-    assert a == b and 0 <= a[1] < len(specs) and specs[a[1]]["shard_id"] == a[0]
+def test_verification_shards_preselected_one_per_cell(specs):
+    a, b = D.select_verification_shards(CFG, specs), D.select_verification_shards(CFG, specs)
+    assert a == b and [v["cell"] for v in a] == ["4-4-4", "4-4-4-4"]
+    for v in a:
+        cell = [s for s in specs if "-".join(map(str, s["widths"])) == v["cell"]]
+        assert cell[v["index_in_cell"]]["shard_id"] == v["shard_id"] and v["shard_id"].startswith(f"w{v['cell']}_c")
+
+
+def test_launch_verifies_both_cells_then_uses_4_workers(monkeypatch, tmp_path):
+    verified, launched = [], []
+    monkeypatch.setattr(D, "run_full_verification", lambda cfg, spec: verified.append(spec["shard_id"]) or {"status": "PASS"})
+    monkeypatch.setattr(D, "run_sharded", lambda args, cfg, specs, fn, extra_manifest: launched.append((args.max_workers, extra_manifest)))
+    monkeypatch.setattr("sys.argv", ["run_blao_dev", "--output", str(tmp_path)])
+    D.main()
+    want = [v["shard_id"] for v in D.select_verification_shards(CFG, D.shards(CFG))]
+    assert verified == want and len(launched) == 1 and launched[0][0] == 4
+    assert [v["status"] for v in launched[0][1]["preflight"]["verification_shards"]] == ["PASS", "PASS"]
 
 
 def test_full_verification_runs_actual_frozen_path():
@@ -232,6 +246,16 @@ def test_percentile_cluster_bootstrap():
     assert np.isclose(lo, np.quantile(ref, 0.025)) and np.isclose(hi, np.quantile(ref, 0.975))
 
 
+def test_a1_is_pooled_ratio_not_mean_of_cluster_a1():
+    a, m = np.array([0, 3, 3, 3]), np.array([1, 3, 3, 3])  # cluster A1s 0,1,1,1: equal-weight mean 0.75; per-decision 0.9
+    A1, lo, hi, _ = S.cluster_ratio_bootstrap(a, m, B=2000, seed=3)
+    assert A1 == 0.9
+    r = np.random.default_rng(3)
+    ref = np.concatenate([[a[i].sum() / m[i].sum() for i in r.integers(0, 4, (min(250, 2000 - s), 4))] for s in range(0, 2000, 250)])
+    assert np.isclose(lo, np.quantile(ref, 0.025)) and np.isclose(hi, np.quantile(ref, 0.975))
+    assert not np.isclose(A1, np.mean(a / m))
+
+
 def _fake(cells_pass):
     """Synthetic frame: D3 agreement controlled per (mechanism, cell); failing cells have A1 = 0.8."""
     rows = []
@@ -266,8 +290,10 @@ def test_d3_per_cell_aggregation_and_fallback_gating():
     assert not r["D3"]["decisions"]["bridge"]["null_satisfied"]  # no pooling: one failing cell fails the mechanism
     assert {x["bracket"] for x in r["trackA"]["bridge"]} == {"primary_conservative", "sensitivity_cheaper_upper"}
     assert r["trackA"]["ext"].startswith("not evaluated")
-    r = S.analyse(_fake({**allpass, ("ext", "4-4-4"): False}))
-    assert r["trackA"]["ext"].startswith("WITHHELD") and r["trackA"]["bridge"].startswith("not evaluated")
+    r = S.analyse(_fake({**allpass, ("ext", "4-4-4"): False}))  # symmetric fallback (D-039)
+    assert not r["D3"]["decisions"]["ext"]["null_satisfied"]
+    assert {x["bracket"] for x in r["trackA"]["ext"]} == {"primary_conservative", "sensitivity_cheaper_upper"}
+    assert r["trackA"]["bridge"].startswith("not evaluated")
     tb = {x["eps"]: x for x in r["trackB"]}
     assert set(tb) == {"0.9", "eps_safe"} and tb["0.9"]["rescue"] == 60 and tb["0.9"]["harm"] == 0
 

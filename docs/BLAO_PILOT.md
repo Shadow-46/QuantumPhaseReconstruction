@@ -173,6 +173,9 @@ The r3.1 D3 null rule (A1 ≥ 0.95 **and** lower 95% CI ≥ 0.90 → BL-3 is dec
 > - There is no separate minimum-N or power calculation; the sample is frozen by the pool.
 > - The CI is a phase-cluster bootstrap with all replicates kept, **percentile two-sided 95%**. This is an implementation specification of a detail r3.1 left unspecified, not a claim about what r3.1 mandated.
 > - The analysis below is kept as the record of why a decision was needed. Its candidate minima play no role.
+> - **D-039:** A1 is frozen as the per-decision ratio. On every bootstrap replicate, total agreeing first decisions ÷ total first decisions over the resampled whole clusters; it is not an equal-weight mean of cluster-level A1.
+>   - The pilot table above paired the per-decision point estimate with a cluster-mean bootstrap CI. Those pilot CIs are therefore not the dev construction; they stay as non-inferential pilot diagnostics.
+> - **D-039:** the D3 fallback is symmetric. Either mechanism opens its full Track-A comparison on the same dev pool if either of its cells fails.
 
 **The r3.1 criterion** (§8): A1 ≥ 0.95 **and** the "lower 95% CI bound ≥ 0.90", with A1 carrying "a phase-cluster bootstrap CI". r3.1 does not specify:
 1. **The CI type:** percentile, BCa, or a parametric approximation. It also does not say whether "lower 95% CI bound" means the lower end of a two-sided 95% interval or a one-sided 95% lower bound.

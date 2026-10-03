@@ -530,7 +530,7 @@ This single phase was **constructed** to sit at r_0 ≈ 1/2. It illustrates a *m
 
 ---
 
-## 10. Dev protocol (locked 2026-10-03, after the pilot; D-037, D-038)
+## 10. Dev protocol (locked 2026-10-03, after the pilot; D-037, D-038, D-039)
 
 Every item is labelled by its status:
 - **[SPEC]** protocol specification;
@@ -557,28 +557,34 @@ No pilot diagnostic is used as evidence. The non-inferential pilot diagnostics s
 - [SPEC] D3 is a separate diagnostic and does not alter the Track-B sizing.
 - [SPEC] **D3 sample (D-038).** The entire Track-B dev pool: all 6,515 phase clusters per cell, 3 replicates each. There is no separate minimum-N or power calculation; the sample is frozen by the pool itself.
 - [SPEC] **D3 aggregation (D-038).** D3 is evaluated independently for ext n=12, ext n=16, bridge n=12 and bridge n=16; n=12 and n=16 are never pooled. A cell passes iff A1 ≥ 0.95 **and** the lower 95% bound ≥ 0.90. A mechanism satisfies the null rule only if **both** of its cells pass.
-- [IMPL] **D3 estimator.** A1 = (first overlap decisions on which BL-3 and the frozen rule agree) / (first overlap decisions) in the cell. There is one first decision per trial that reaches an overlap decision; later decisions are D3b, descriptive only.
+- [SPEC] **D3 estimator (frozen, D-039).** A1 = (first overlap decisions on which BL-3 and the frozen rule agree) / (first overlap decisions) in the cell. There is one first decision per trial that reaches an overlap decision; later decisions are D3b, descriptive only.
+  - **On every bootstrap replicate:** A1* = total agreeing first decisions ÷ total first decisions, summed across the resampled clusters.
+  - Whole phase clusters are resampled with all 3 replicates kept. Cluster-level A1 values are **not** averaged with equal cluster weights.
+  - This preserves the per-decision A1 estimand while respecting the phase-cluster bootstrap unit.
 - [IMPL] **D3 CI (D-038), an implementation specification of an underspecified r3.1 detail.**
   - r3.1 specifies a phase-cluster bootstrap CI but not the interval construction.
   - Frozen for this dev run: phase clusters are resampled with replacement, every resampled cluster keeps all 3 replicates, and the same ratio is recomputed on each resample. The interval is the **percentile two-sided 95%** interval from 5,000 resamples (bootstrap seed 20261011). Its lower bound is used for the criterion.
   - This is **not** a claim about what r3.1 originally mandated.
 
 **Track A.**
-- [SPEC] **ext:** only the formal minimal D3 confirmation. If both cells pass, no full Track-A dev comparison is run.
-- [SPEC] **bridge:** D3 is evaluated first. If **either** cell fails, the pre-specified full Track-A bridge comparison (§4.3: BL-3 vs F, D_t on the primary conservative bracket, with the sensitivity bracket reported) is evaluated on the **same** dev pool.
+- [SPEC] **Symmetric D3 fallback (D-039).** For each mechanism (ext, bridge), D3 is evaluated first.
+  - If both of its cells pass, no full Track-A dev comparison is run for it.
+  - If **either** cell (n=12 or n=16) fails, the pre-specified full Track-A comparison for that mechanism (§4.3: BL-3 vs F, D_t on the primary conservative bracket, with the sensitivity bracket reported) is evaluated on the **same** dev pool.
   - No separate pool is created for it, and no sample-size calculation is derived from the pilot's D_t variance, which was effectively zero.
-  - It is a **dev diagnostic**. A later confirmatory bridge claim would need a separately powered experiment, sized from the frozen dev result. This dev pool is never retroactively treated as confirmatory.
+  - It is a **dev diagnostic**. A later confirmatory claim for either mechanism would need a separately powered experiment, sized from the frozen dev result. This dev pool is never retroactively treated as confirmatory.
 - [IMPL] The BL-3 and F trajectories and both equal-U brackets are computed for every trial of both mechanisms in the single dev run. The analysis evaluates D3 first and opens the Track-A comparison only through this gate (`summarize_blao_dev.py`).
-- [OPEN] **The ext fail branch.** If ext fails D3 in either cell, an ext full Track-A dev comparison was not pre-specified. The analysis withholds that result until a decision is recorded.
 - [SPEC] No claim is made from the pilot.
 
 **Verification of the frozen P6 path.**
 - [IMPL] The main dev run uses replica-only frozen-P6 trajectories. The frozen P6 code stays byte-unchanged (asserted against 3372b19).
-- [IMPL] **One** dev shard is selected for full verification before the run, by a seeded draw independent of outcomes (`SeedSequence(20261011, "blao_dev_fullverify")` over the shard list). That shard additionally runs the actual frozen P6 `run_arm` path and is compared bit-for-bit with the replica.
+- [IMPL] **One dev shard per cell** (n=12 and n=16; D-039) is selected for full verification before the run, by a seeded draw over that cell's shards that is independent of outcomes: `generator(20261011, stable_int("blao_dev_fullverify"), stable_int(cell))`. Each selected shard additionally runs the actual frozen P6 `run_arm` path and is compared bit-for-bit with the replica.
 - [IMPL] **Any mismatch aborts the run.** The shard ID, its seed and the verification result are recorded in the manifest.
 - [SPEC] The verification strategy cannot change any trajectory or outcome. Replica trajectories are computed identically in every shard; the full-verification shard only adds a comparison.
-- [IMPL] **Pre-selected full-verification shard:** `w4-4-4_c0271`, index 271 of 1,086, drawn by `generator(20261011, stable_int('blao_dev_fullverify')).integers(0, 1086)`. Its seed is recorded in the manifest at launch.
-  - It is an n=12 shard, so the n=16 frozen path is fully verified only in the dry run, on pilot phases.
+- [IMPL] **Pre-selected full-verification shards (D-039).** Drawn before any dev outcome; each shard's seed is recorded in the manifest at launch.
+  - n=12: `w4-4-4_c0073`, index 73 of 543.
+  - n=16: `w4-4-4-4_c0094`, index 94 of 543.
+  - These replace the single shard `w4-4-4_c0271` of D-038. No dev shard had been run.
+- [IMPL] **Workers: 4 for the launch (D-039).** This is an execution parameter only: n=16 workers peak at about 1.6 GB, and shards are independent and deterministic. It never affects results.
 
 **Dev scope (D-038).**
 - [SPEC] Arms: F-ext, F-bridge (frozen replicas), BL3-ext and BL3-bridge.

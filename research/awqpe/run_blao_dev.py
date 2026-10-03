@@ -9,13 +9,14 @@ bridge_s1_A2, computed by the replica loop) and BL3-ext, BL3-bridge. Rows writte
   action  overlap batches.
 The frozen P6 code is imported unchanged; the pilot's replica loop (run_blao_pilot, commit 7ab902c) is reused.
 
-Verification (D-037): the main run is replica-only. Before the pool is launched, ONE shard pre-selected by
-generator(master_seed, stable_int("blao_dev_fullverify")) is re-run through the actual frozen P6 run_arm and
-compared bit for bit with the replica; any mismatch aborts before any shard is scheduled. The check only compares;
+Verification (D-037, D-039): the main run is replica-only. Before the pool is launched, ONE shard PER CELL
+(n=12 and n=16), pre-selected by generator(master_seed, stable_int("blao_dev_fullverify"), stable_int(cell))
+over that cell's shards, is re-run through the actual frozen P6 run_arm and compared bit for bit with the
+replica; any mismatch aborts before any shard is scheduled. The check only compares;
 it cannot change a trajectory (the replica computation is identical in every shard).
 
     python -m research.awqpe.run_blao_dev --config research/configs/blao_dev.yaml --dry-run
-    python -m research.awqpe.run_blao_dev --config research/configs/blao_dev.yaml --max-workers N   # the dev run
+    python -m research.awqpe.run_blao_dev --config research/configs/blao_dev.yaml --max-workers 4   # the dev run (D-039)
 """
 
 from __future__ import annotations
@@ -195,10 +196,17 @@ def shards(cfg):
     return out
 
 
-def select_verification_shard(cfg, specs):
+def select_verification_shards(cfg, specs):
+    """One pre-selected full-verification shard per cell (D-039); depends only on the seed and the shard list."""
     draw = cfg["verification"]["full_verify_draw"]
-    i = int(generator(int(cfg["master_seed"]), stable_int(draw)).integers(0, len(specs)))
-    return specs[i]["shard_id"], i
+    out = []
+    for widths in cfg["partitions"]:
+        w = "-".join(map(str, widths))
+        cell = [s for s in specs if s["widths"] == widths]
+        i = int(generator(int(cfg["master_seed"]), stable_int(draw), stable_int(w)).integers(0, len(cell)))
+        out.append({"cell": w, "shard_id": cell[i]["shard_id"], "index_in_cell": i, "n_shards_in_cell": len(cell),
+                    "draw": f"generator({cfg['master_seed']}, stable_int('{draw}'), stable_int('{w}')).integers(0, {len(cell)})"})
+    return out
 
 
 def fresh_pool_check(specs):
@@ -244,9 +252,7 @@ def preflight(cfg, specs):
     guard = fresh_pool_check(specs)
     if not guard["pass"]:
         raise SystemExit(f"fresh-pool guard failed: {guard['min_distance']}")
-    vid, vidx = select_verification_shard(cfg, specs)
-    return {"pool": pool, "fresh_pool_guard": guard, "verification_shard": {"shard_id": vid, "index": vidx, "n_shards": len(specs),
-                                                                          "draw": f"generator({cfg['master_seed']}, stable_int('{cfg['verification']['full_verify_draw']}')).integers(0, {len(specs)})"}}
+    return {"pool": pool, "fresh_pool_guard": guard, "verification_shards": select_verification_shards(cfg, specs)}
 
 
 def run_full_verification(cfg, spec):
@@ -259,6 +265,7 @@ def run_full_verification(cfg, spec):
 def main() -> None:
     ap = common_arguments(__doc__, "blao_dev.yaml")
     ap.add_argument("--dry-run", action="store_true", help="pre-flight checks only; no dev trajectory is computed")
+    ap.set_defaults(max_workers=4)  # D-039: execution parameter only (n=16 workers peak at ~1.6 GB); never affects results
     args = ap.parse_args()
     cfg = resolve_config(args)
     specs = shards(cfg)
@@ -268,15 +275,15 @@ def main() -> None:
                          indent=1, default=str))
         print("DRY RUN: no dev trajectory computed, no shard scheduled.")
         return
-    vspec = next(s for s in specs if s["shard_id"] == pf["verification_shard"]["shard_id"])
-    try:
-        ver = run_full_verification(cfg, vspec)
-    except AssertionError as e:
-        raise SystemExit(f"ABORT: full frozen-P6 verification failed on {vspec['shard_id']}: {e}")
-    pf["verification_shard"].update(ver)
+    for v in pf["verification_shards"]:
+        vspec = next(s for s in specs if s["shard_id"] == v["shard_id"])
+        try:
+            v.update(run_full_verification(cfg, vspec))
+        except AssertionError as e:
+            raise SystemExit(f"ABORT: full frozen-P6 verification failed on {vspec['shard_id']}: {e}")
     run_sharded(args, cfg, specs, blao_dev_shard, extra_manifest={"status": cfg["status"], "preflight": pf, "file_sha256_16": file_hashes(),
                                                                 "design": "docs/BLAO_DESIGN.md r3.1 §10", "base_commit": "3372b19",
-                                                                "verification": "replica-only main run; full frozen-P6 verification of the pre-selected shard passed before launch"})
+                                                                "verification": "replica-only main run; full frozen-P6 verification of the pre-selected n=12 and n=16 shards passed before launch"})
 
 
 if __name__ == "__main__":
