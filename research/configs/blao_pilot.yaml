@@ -1,0 +1,45 @@
+experiment_id: blao_pilot
+status: PILOT / INSTRUMENTATION ONLY (BLAO design r3.1 §7; no selection, tuning or claim)
+description: >
+  BLAO minimal stochastic pilot, exactly as docs/BLAO_DESIGN.md r3.1 §7. Fresh phase pool (master seed
+  20261010, reserved for BLAO). 12 trajectory arms; frozen P6 comparators called unchanged; Track A (D2,
+  exact numerator) and Track B (awqpe_bl vs awqpe_ext on identical trajectories) kept separate.
+  All paired statistics are non-inferential pilot diagnostics; not a confirmatory gate.
+design: docs/BLAO_DESIGN.md r3.1
+base_commit: 3372b19
+master_seed: 20261010
+split: dev
+strata: [S1_final_half, S2_boundary, S4_uniform]
+partitions: [[4, 4, 4], [4, 4, 4, 4]]
+phases_per_stratum: 4
+replicates: 3
+S0: 4
+r: 2
+A: 2
+dS: S0
+stream_multiplier: 6
+continuation_cap_factor: 6
+likelihood_refine: {"12": 3, "16": 2}
+tau1: 0.5
+tau2: 0.25
+bl12_timing_interpretation: >
+  r3.1 implementation interpretation for BL-1/BL-2 timing; the design specifies tau-triggered arms but does
+  not explicitly define their timing rule. Decision (user, 2026-10-03): at each eligible overlap decision
+  (overlap budget left and >= 1 eligible candidate) the arm fires at the highest-scoring eligible boundary
+  with s_j > tau (tau1 = 0.5 for BL-1, tau2 = 0.25 for BL-2); otherwise it takes the frozen chunk-shot action.
+variants:
+- label: ext_v1_eig_A2
+  mechanism: ext
+  v: 1
+  A_max: 2
+  trigger: eig
+- label: bridge_s1_A2
+  mechanism: bridge
+  shift: '1'
+  A_max: 2
+  trigger: eig
+- label: ext_v1_gated_A2
+  mechanism: ext
+  v: 1
+  A_max: 2
+  trigger: lowerhalf_gated
