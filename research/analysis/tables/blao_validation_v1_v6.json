@@ -1,0 +1,290 @@
+{
+ "design": "docs/BLAO_DESIGN.md r3.1",
+ "status": "DETERMINISTIC VALIDATION (not the stochastic pilot)",
+ "V0_harness": {
+  "checked": 478320,
+  "violations": 0,
+  "pass": true
+ },
+ "V1": {
+  "checked": 320000,
+  "violations": 0,
+  "pass": true
+ },
+ "V2": {
+  "checked_ext_substitutions": 334080,
+  "violations": 0,
+  "examples": [],
+  "pass": true,
+  "finite_shot_discrepancy_set": {
+   "ext_substitutes_bl_does_not": [
+    {
+     "t1": 11,
+     "t2": 8,
+     "flagged": true
+    },
+    {
+     "t1": 12,
+     "t2": 8,
+     "flagged": true
+    },
+    {
+     "t1": 13,
+     "t2": 8,
+     "flagged": true
+    },
+    {
+     "t1": 14,
+     "t2": 8,
+     "flagged": true
+    },
+    {
+     "t1": 15,
+     "t2": 8,
+     "flagged": true
+    }
+   ],
+   "both": 24,
+   "bl_only_configs": 186,
+   "note": "final chunk j+1 has no min rule (b_ml = t1), so there ext substitutes only at t1 = 8 in Y_safe: no discrepancy"
+  }
+ },
+ "V3": {
+  "failure_phases": 43520,
+  "ext_right_bl_wrong": 0,
+  "bl_right_ext_wrong": 0,
+  "examples": [],
+  "pass": true
+ },
+ "V4": {
+  "4-4-4|generic|eps=0.9|jitter=low": {
+   "phases": 65536,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 57344,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|generic|eps=0.9|jitter=high": {
+   "phases": 65536,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 57344,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|generic|eps=0.75|jitter=low": {
+   "phases": 65536,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 57344,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|generic|eps=0.75|jitter=high": {
+   "phases": 65536,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 57344,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|dyadic|eps=0.9|jitter=low": {
+   "phases": 4096,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 3584,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|dyadic|eps=0.9|jitter=high": {
+   "phases": 4096,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 3584,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|dyadic|eps=0.75|jitter=low": {
+   "phases": 4096,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 3584,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|dyadic|eps=0.75|jitter=high": {
+   "phases": 4096,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 3584,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|tie|eps=0.9|jitter=low": {
+   "phases": 816,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 880,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|tie|eps=0.9|jitter=high": {
+   "phases": 816,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 880,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|tie|eps=0.75|jitter=low": {
+   "phases": 816,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 880,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4|tie|eps=0.75|jitter=high": {
+   "phases": 816,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 880,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|generic|eps=0.9|jitter=low": {
+   "phases": 1048576,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 1376256,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|generic|eps=0.9|jitter=high": {
+   "phases": 1048576,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 1376256,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|generic|eps=0.75|jitter=low": {
+   "phases": 1048576,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 1376256,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|generic|eps=0.75|jitter=high": {
+   "phases": 1048576,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 1376256,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|dyadic|eps=0.9|jitter=low": {
+   "phases": 65536,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 86016,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|dyadic|eps=0.9|jitter=high": {
+   "phases": 65536,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 86016,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|dyadic|eps=0.75|jitter=low": {
+   "phases": 65536,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 86016,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|dyadic|eps=0.75|jitter=high": {
+   "phases": 65536,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 86016,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|tie|eps=0.9|jitter=low": {
+   "phases": 13104,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 19824,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|tie|eps=0.9|jitter=high": {
+   "phases": 13104,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 19824,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|tie|eps=0.75|jitter=low": {
+   "phases": 13104,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 19824,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "4-4-4-4|tie|eps=0.75|jitter=high": {
+   "phases": 13104,
+   "ext_right_bl_wrong": 0,
+   "bl_right_ext_wrong": 0,
+   "both_wrong": 0,
+   "bl_substitutions": 19824,
+   "subst_at_r_three_quarters": 0,
+   "examples": []
+  },
+  "pass": true
+ },
+ "V6": {
+  "phases": 281792,
+  "special_and_substitution": 19584,
+  "ext_right_bl_wrong": 0,
+  "examples": [],
+  "pass": true
+ },
+ "V5": {
+  "checked": 252000,
+  "violations": 0,
+  "pass": true
+ }
+}
