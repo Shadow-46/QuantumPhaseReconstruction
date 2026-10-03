@@ -527,3 +527,48 @@ This single phase was **constructed** to sit at r_0 ≈ 1/2. It illustrates a *m
 **What the stochastic pilot will test:** feasibility and instrumentation only (§7). No hypothesis is tested by the pilot.
 
 **No BLAO performance result exists.**
+
+---
+
+## 10. Dev protocol (locked 2026-10-03, after the pilot; D-037)
+
+Every item is labelled by its status:
+- **[SPEC]** protocol specification;
+- **[PILOT-INPUT]** a pilot-derived sizing input;
+- **[IMPL]** an implementation interpretation;
+- **[OPEN]** not yet determined; it must be resolved before dev.
+
+No pilot diagnostic is used as evidence. The non-inferential pilot diagnostics stay in docs/BLAO_PILOT.md.
+
+**Track B (B1, awqpe_bl vs awqpe_ext on identical F-ext trajectories).**
+- [SPEC] δ_B = 1 pp, unchanged. Rule (§4.4 applied to B1): the 90% CI half-width of Δ_B1 must be ≤ δ_B/2, with z = 1.645.
+- [SPEC] Estimator: equal cell weight over the two cells n = 12 ([4,4,4]) and n = 16 ([4,4,4,4]), matching the analysis.
+- [PILOT-INPUT] SDs of the cluster means: s₁₂ = 0.2643 and s₁₆ = 0.4134, each from 12 pilot clusters.
+  - n = z²(s₁₂² + s₁₆²)/(4(δ_B/2)²) = 6,514.5.
+  - **6,515 phase clusters per cell, 13,030 in total, 3 replicates per cluster (39,090 trials).**
+  - The pooled-SD figure of 12,550 is **not** used.
+  - The observed pilot effect is **not** used.
+  - The variance estimate rests on only 12 clusters per cell, so it is substantially uncertain: roughly ×0.56 to ×2.4 on n at 90%. **That uncertainty does not modify the target.**
+- [SPEC] The dev pool uses master seed 20261011 (reserved in §7), the same strata as the pilot (S1_final_half, S2_boundary, S4_uniform), and a fresh-pool guard against every prior phase table, including the BLAO pilot.
+- [OPEN] **Stratum allocation.** 6,515 is not divisible by the 3 strata (6,515 / 3 = 2,171.67), and `make_phase_table` draws an equal number per stratum. The candidate allocations are:
+  - (a) 2,172 per stratum, i.e. 6,516 per cell, rounding up so the target is met;
+  - (b) 2,172 / 2,172 / 2,171, which needs a per-stratum count;
+  - (c) another rule.
+  - It is not resolved here.
+
+**D3 (Track-A novelty check).**
+- [SPEC] D3 reuses the Track-B dev pool. No separate phase pool is created.
+- [SPEC] D3 is a separate diagnostic and does not alter the Track-B sizing.
+- [OPEN] The D3 minimum sample size N and the exact CI construction. r3.1 does not determine them uniquely; see docs/BLAO_PILOT.md, "D3 sample-size derivation". **N must be frozen before any dev outcome is inspected.**
+
+**Track A.**
+- [SPEC] **ext:** only the formal minimal D3 confirmation (A1 at the first overlap decision). If the null criterion is satisfied, there is no full Track-A dev comparison.
+- [SPEC] **bridge:** the minimal D3 confirmation runs first. If the null criterion is **not** satisfied, the full Track-A dev comparison (§4, primary and sensitivity equal-U brackets) remains possible.
+- [OPEN] The size, and the pool, of any bridge full Track-A dev comparison. It cannot be sized from the pilot, because the cluster SD of D_t was 0.
+- [SPEC] No claim is made from the pilot.
+
+**Verification of the frozen P6 path.**
+- [IMPL] The main dev run uses replica-only frozen-P6 trajectories. The frozen P6 code stays byte-unchanged (asserted against 3372b19).
+- [IMPL] **One** dev shard is selected for full verification before the run, by a seeded draw independent of outcomes (`SeedSequence(20261011, "blao_dev_fullverify")` over the shard list). That shard additionally runs the actual frozen P6 `run_arm` path and is compared bit-for-bit with the replica.
+- [IMPL] **Any mismatch aborts the run.** The shard ID, its seed and the verification result are recorded in the manifest.
+- [SPEC] The verification strategy cannot change any trajectory or outcome. Replica trajectories are computed identically in every shard; the full-verification shard only adds a comparison.

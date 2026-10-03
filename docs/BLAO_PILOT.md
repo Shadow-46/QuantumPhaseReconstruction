@@ -107,7 +107,9 @@ Per-boundary overlap U (means per trial) is in `research/analysis/tables/blao_pi
 - **Track A, BL-3 vs F.** The cluster SD of D_t is 0 for both mechanisms, because no discordant trials occurred, so the pool cannot be sized from the pilot. The exploratory arms would need 16,700-33,500 clusters.
 - **Track B, B1.** Corrected and expanded below (2026-10-03). The previous line read "Cluster SD 0.27 implies about 12,550 clusters".
 
-### Track-B sizing derivation (2026-10-03; documentation only, no pool adopted)
+### Track-B sizing derivation (2026-10-03; pilot-derived sizing input)
+
+**Locked 2026-10-03 (D-037; BLAO_DESIGN §10).** The equal-cell-weight figure is adopted: **6,515 clusters per cell, 13,030 in total, 3 replicates each**, with δ_B = 1 pp. The pooled figure of 12,550 is not used. The text below records the derivation.
 
 **Erratum.** The pooled SD of the 24 B1 cluster means is **0.3405**, not 0.27. The figure of about 12,550 clusters was already computed from 0.3405 by `summarize_blao_pilot.py`; only the SD quoted in the text was wrong.
 
@@ -159,10 +161,42 @@ The r3.1 D3 null rule (A1 ≥ 0.95 **and** lower 95% CI ≥ 0.90 → BL-3 is dec
 - For bridge, it additionally needs F-bridge trajectories.
 - No confirmatory claim is made from D3.
 
-**Open issues, not resolved here:**
-- (i) r3.1 does not specify a D3 sample size. If A1 is about 0.93-0.95, the lower 95% bound needs roughly 150+ first decisions to clear 0.90, or to fall clearly below it.
-- (ii) It is not specified whether D3 dev uses the Track-B dev pool or its own pool. The Track-B pool would give thousands of decisions.
-- (iii) If bridge **fails** the null (BL-3 is novel), r3.1 would call for a Track-A dev comparison. That comparison cannot be sized from the pilot, because the cluster SD of D_t was 0.
+**Locked 2026-10-03 (D-037; BLAO_DESIGN §10):**
+- D3 reuses the Track-B dev pool.
+- ext: D3 only.
+- bridge: D3 first; the full Track-A comparison remains possible if D3 fails.
+
+### D3 sample-size derivation (2026-10-03): NOT uniquely determined by r3.1; N not frozen
+
+**The r3.1 criterion** (§8): A1 ≥ 0.95 **and** the "lower 95% CI bound ≥ 0.90", with A1 carrying "a phase-cluster bootstrap CI". r3.1 does not specify:
+1. **The CI type:** percentile, BCa, or a parametric approximation. It also does not say whether "lower 95% CI bound" means the lower end of a two-sided 95% interval or a one-sided 95% lower bound.
+2. **The unit of independence.**
+   - A phase-cluster bootstrap treats **clusters** (3 replicates of one phase) as the independent units, so first decisions are *not* independent Bernoulli observations.
+   - A minimum N in decisions therefore depends on an unknown intra-cluster correlation. A percentile bootstrap has no closed-form minimum.
+   - The pilot implementation mixes a decision-weighted point estimate with a cluster-mean bootstrap CI.
+3. **Aggregation.** The rule is "per mechanism", but the pilot reports per cell (n = 12, n = 16). It is unspecified whether A1 pools both cells (and with what weights) or whether both cells must pass separately.
+4. **What "minimum N" means.**
+   - *Feasibility:* the smallest N at which an observed A1 at the boundary 0.95 can give a lower bound ≥ 0.90.
+   - *Power:* N such that P(declare null | true A1 = a) ≥ 1 − β.
+   - r3.1 declares no power and no design alternative. At a true A1 of exactly 0.95, the probability of declaring the null is about 50% at any N.
+5. **Use of the pool.** With the Track-B pool, the number of first decisions is about 0.6-1.0 × 19,545 trials per cell per mechanism (pilot first-decision rates 23/36-36/36). That far exceeds any of the minima below. r3.1 does not say whether D3 uses every first decision in the pool or a frozen subsample of size N.
+
+**Illustration under independent Bernoulli decisions.** This is the boundary/feasibility construction: the smallest N such that an observed Â1 ≥ 0.95, i.e. k = ⌈0.95N⌉, gives a lower bound ≥ 0.90.
+
+| CI construction | two-sided 95% (lower = 2.5%) | one-sided 95% (lower = 5%) |
+|---|---|---|
+| Wald at Â1 = 0.95 exactly: N ≥ z²·0.95·0.05/0.05² | 73 | 52 |
+| Wilson score | 99 (k = 95) | 58 (k = 56) |
+| Clopper-Pearson exact | 114 (k = 109) | 76 (k = 73) |
+
+- Wald degenerates when every decision agrees (a zero-width interval at Â1 = 1); the other constructions do not.
+- Under clustering, a design-effect inflation of 1 + 2ρ applies (3 replicates; ρ unknown).
+- The candidate N therefore ranges from **52 to 114+ decisions per unit of analysis**, depending on choices r3.1 does not make. **No N is frozen. This requires a decision before dev (D-037).**
+
+**Further open issues:**
+- (i) Superseded by the derivation above. The N is not frozen.
+- (ii) Resolved 2026-10-03 (D-037): D3 reuses the Track-B dev pool.
+- (iii) Still open. If bridge **fails** the null (BL-3 is novel), the full Track-A dev comparison is retained as a possibility (D-037), but it cannot be sized from the pilot, because the cluster SD of D_t was 0.
 
 ## Protocol clarifications after the pilot (2026-10-03; not result-driven)
 

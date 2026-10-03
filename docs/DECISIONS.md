@@ -425,3 +425,32 @@ Entries are append-only. A decision that changes later gets a new entry that ref
 - **BL-2.** The tau2=0.25 trigger is effectively non-selective at S0=4 in this pilot (fires 100%, median P_up 0.485, 64% within 0.1 of 0.5). It is not tuned, and BL-2 stays exploratory.
 - **Track A.** No full dev comparison. Only the minimal D3 null-rule confirmation is prepared (not run). Its sample size is unspecified and is open.
 - **No dev or confirmatory run has been started.** P6-P10 are untouched.
+
+
+### D-037 (2026-10-03): BLAO dev protocol locks (user decisions; dev NOT run)
+Labels: [SPEC] protocol specification, [PILOT-INPUT] pilot-derived sizing input, [IMPL] implementation interpretation, [OPEN] unresolved. Details are in BLAO_DESIGN §10 and BLAO_PILOT.md.
+- **[SPEC] Track-B pool.**
+  - Equal-cell-weight estimator; delta_B = 1 pp.
+  - **6,515 phase clusters per cell (n=12 and n=16), 13,030 in total, 3 replicates each.** The pooled 12,550 is not used, and the +16.7 pp pilot effect is not used.
+  - [PILOT-INPUT] s12 = 0.2643 and s16 = 0.4134, from 12 pilot clusters per cell. This variance estimate is substantially uncertain, and that uncertainty does **not** modify the target.
+- **[SPEC] D3 pool.** D3 reuses the Track-B dev pool (master seed 20261011); there is no separate pool. D3 is a separate diagnostic and does not affect Track-B sizing.
+- **[SPEC] Track A.**
+  - ext: the minimal D3 confirmation only. There is no full dev comparison if the null criterion holds.
+  - bridge: D3 first; the full Track-A dev comparison is retained if D3 fails.
+  - No claim is made from the pilot.
+- **[IMPL] Verification.**
+  - The main run uses replica-only frozen-P6 trajectories, with the frozen P6 code unchanged.
+  - One shard is pre-selected for full verification by a seeded draw, SeedSequence(20261011, "blao_dev_fullverify"). It runs the actual frozen P6 run_arm path and is compared bit-for-bit with the replica.
+  - Any mismatch aborts the run. The shard ID, seed and result go in the manifest.
+  - Verification cannot alter any trajectory or outcome.
+- **[OPEN] D3 minimum N and CI construction.** r3.1 does not determine them uniquely:
+  - CI type, and two-sided vs one-sided;
+  - cluster vs Bernoulli independence;
+  - per-cell vs pooled aggregation;
+  - feasibility vs power definition;
+  - full pool vs subsample.
+  - Under independent Bernoulli decisions, the candidate minima range from 52 to 114 depending on the construction.
+  - Not frozen; it needs a decision before dev.
+- **[OPEN] Stratum allocation.** 6,515 is not divisible by 3 strata.
+- **[OPEN] Sizing and pool of a possible bridge full Track-A dev comparison.** It cannot be sized from the pilot.
+- No dev or confirmatory run has been started. P6-P10 are untouched.
