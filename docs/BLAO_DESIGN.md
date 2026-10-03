@@ -197,7 +197,11 @@ For a trial with BL-arm cost U_L and frozen-arm cost U_F, the cheaper arm is con
   - If U_F ≤ U_L: F is continued to the **first** batch with U ≥ U_L (upper bracket), and L is used as is.
   - If U_L < U_F: L is continued only to the **last** batch with U ≤ U_F (lower bracket), and F is used as is.
   - So the comparator never has less U than the BL arm, and the BL arm never has more.
-- **Sensitivity: the opposite bracket.** The cheaper arm, whichever it is, gets the upper bracket. This is always reported and never used for claims.
+- **Sensitivity bracket (cheaper-arm upper allowance).** Whichever arm is cheaper receives the upper-U allowance:
+  - If U_F ≤ U_L, F is continued to the first batch with U ≥ U_L, and L is used as is. This is identical to the primary bracket in this case.
+  - If U_L < U_F, L is continued to the **first** batch with U ≥ U_F (upper bracket), and F is used as is.
+  - It is always reported, never used for claims, and invalid matches are counted as for the primary.
+  - *Protocol clarification (2026-10-03), not result-driven.* r3.1's "the opposite bracket" did not say which arm receives the upper allowance and contradicted "the cheaper arm, whichever it is, gets the upper bracket". The sensitivity bracket was not computed in the pilot. The primary bracket is unchanged.
 - **Invalid matches.** If a continuation reaches the per-block stream cap before the target, the trial is excluded from that comparison, and the exclusions are counted and reported per arm (as in D-022).
 - Separate shots-only (B2m) brackets, as in P6, are still computed and reported for context. They are **not** the BL-vs-frozen estimand.
 
@@ -296,6 +300,7 @@ Algorithm 2 runs LSB to MSB unchanged, except at an eligible boundary j (upper c
 - **Secondary B2: against the frozen best.** The best awqpe_bl configuration vs awqpe_ext + lowerhalf_gated (ext_v1_gated_A2), with the §4.2 equal-U procedure. Continuations are decoded by each arm's own decoder.
 - **Shots-only context brackets (B2m).** Decoded by faithful AWQPE at the same ε (awqpe_vectorised). This equals both awqpe_ext and awqpe_bl without overlap blocks (V1).
 - **Primary family (Holm).** B1 at ε ∈ {0.9, ε_safe}: 2 comparisons.
+- **Pool sizing (clarification, 2026-10-03).** The §4.4 sizing rule is applied to B1 with δ_B: the 90% CI half-width of Δ_B1 must be ≤ δ_B/2. The pilot's derived requirement and its cost are recorded in docs/BLAO_PILOT.md. δ_B is unchanged, and the observed pilot effect is not used to reduce the sample size. The required pool has **not** been adopted; that decision is pending.
 - **Minimum effect.** δ_B = 1.0 percentage point. Like δ_A, this is a **pragmatic design threshold**, not statistically derived.
   - It is roughly half the smallest frozen P6 extended-decoder primary effect (+2.47 pts, measured under `tol`).
   - It is fixed now and may not be changed after seeing any BLAO data.

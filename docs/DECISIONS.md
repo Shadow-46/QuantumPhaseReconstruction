@@ -406,3 +406,22 @@ Entries are append-only. A decision that changes later gets a new entry that ref
 - **Criterion.**
   - Primary: the paired Aer-minus-kernel difference for AWQPE@0.9 (the flagged decoder), phase-cluster sign-flip test, two-sided.
   - The pattern counts as replicated if p < 0.05 with the same sign. Otherwise it is recorded as a chance finding.
+
+
+### D-036 (2026-10-03): BLAO pilot protocol record and post-pilot clarifications (not result-driven)
+- **Pilot as run.** Commit 7ab902c. Run `research/results/blao_pilot/20261003T142606Z`, config_hash 27d8af860ae26a1d, base checkpoint 3372b19. The per-file SHA-256 prefixes are in the manifest and in `docs/BLAO_PILOT.md`. All statistics are non-inferential pilot diagnostics; none is a confirmatory gate.
+- **Pilot implementation interpretations** (user decisions recorded at run time):
+  - BL-1/BL-2 use threshold timing: they fire at the best eligible boundary with s_j > tau; otherwise they take the frozen chunk-shot action.
+  - D1 uses an in-house depth-3 Gini tree with balanced weights and 5-fold CV grouped by phase cluster, scored by balanced accuracy.
+  - BL-3 "firing" is defined as a placement at each overlap decision.
+- **Sensitivity bracket (BLAO_DESIGN §4.2), clarified.**
+  - Primary = the conservative upper-U bracket (unchanged).
+  - Sensitivity = the cheaper arm receives the upper-U allowance; it is continued to the first batch with U >= the other arm's U. The two brackets coincide when F is the cheaper arm.
+  - This clarifies inconsistent r3.1 wording. It was not computed in the pilot.
+- **Track-B precision.**
+  - delta_B = 1 pp is preserved, and the pilot effect (+16.7 pp) is not used for sizing.
+  - The derived requirement is 6,515 clusters per cell (13,030 in total, 3 replicates) with the equal-cell-weight estimator; the pooled-SD shortcut gives 12,550. The derivation and cost are in BLAO_PILOT.md.
+  - The pool is **not adopted**. The choice among retaining delta_B, amending it before dev, or revising the precision framework is pending.
+- **BL-2.** The tau2=0.25 trigger is effectively non-selective at S0=4 in this pilot (fires 100%, median P_up 0.485, 64% within 0.1 of 0.5). It is not tuned, and BL-2 stays exploratory.
+- **Track A.** No full dev comparison. Only the minimal D3 null-rule confirmation is prepared (not run). Its sample size is unspecified and is open.
+- **No dev or confirmatory run has been started.** P6-P10 are untouched.

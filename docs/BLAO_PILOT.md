@@ -98,17 +98,81 @@ Per-boundary overlap U (means per trial) is in `research/analysis/tables/blao_pi
 - **§7 score non-degeneracy gate.** BL-1 PASS (440 decision steps; ranking differs in 51%). BL-2 PASS (288; 58%). BL-3 PASS (191; 61%). Some boundary has an IQR > 10⁻⁶ for every signal.
 - **Firing rates at the provisional thresholds** (reported; not a gate). BL-1 33%, BL-2 100%, BL-3 100% (BL-3 fires at an overlap decision by construction).
 - **D5 (BL-2's P_up).** Median 0.485, IQR [0.485, 0.523]; 64% within 0.1 of ½. This confirms the design's caveat that the upper window's sub-bin information is weak at S0 = 4.
+- **BL-2 diagnostic record (2026-10-03).** BL-2 fired at 100% of eligible decisions, with median P_up ≈ 0.485 and 64% of values within 0.1 of 0.5. Interpretation: **the τ2=0.25 trigger is effectively non-selective at S0=4 in this pilot.** τ2 and BL-2 are not tuned or altered. BL-2 remains exploratory.
 - **D1 (redundancy with exact chunk values;** depth-3 Gini tree, balanced weights, 5-fold CV grouped by phase cluster). Balanced accuracy is 0.44-0.59 for every signal and partition. None is flagged as reconstructible (threshold 0.95).
 - **Replayed-timing T.** 0 schedule deviations.
 
 ## Pool sizing (the only permitted use of pilot variance; §4.4 rule: 90% CI half-width ≤ δ/2)
 
 - **Track A, BL-3 vs F.** The cluster SD of D_t is 0 for both mechanisms, because no discordant trials occurred, so the pool cannot be sized from the pilot. The exploratory arms would need 16,700-33,500 clusters.
-- **Track B, B1.** Cluster SD 0.27 implies about 12,550 clusters for a half-width of δ_B/2 = 0.5 pts. That rule is very demanding relative to the observed effect size (+16.7 pts).
+- **Track B, B1.** Corrected and expanded below (2026-10-03). The previous line read "Cluster SD 0.27 implies about 12,550 clusters".
+
+### Track-B sizing derivation (2026-10-03; documentation only, no pool adopted)
+
+**Erratum.** The pooled SD of the 24 B1 cluster means is **0.3405**, not 0.27. The figure of about 12,550 clusters was already computed from 0.3405 by `summarize_blao_pilot.py`; only the SD quoted in the text was wrong.
+
+**Inputs** (F-ext, ε = 0.9; identical for ε_safe). For each trial, d = 1[rescue] − 1[harm]:
+- 72 trials, with R = 14 and H = 2. The trial-level variance of d is 0.1972.
+- Each cluster mean averages one phase's 3 replicates.
+- The SD of the cluster means within each cell:
+  - s₁₂ = 0.2643 for n = 12 (12 clusters);
+  - s₁₆ = 0.4134 for n = 16 (12 clusters).
+- The SD pooled across both cells is 0.3405.
+
+**Rule** (r3.1 §4.4 applied to B1). The 90% CI half-width of Δ_B1 must be ≤ δ_B/2 = 0.005, with z = 1.645 and δ_B = 1 pp **retained**. The observed +16.7 pp effect is **not** used.
+
+1. **As implemented** (pooled SD, treating the clusters as one sample): half-width = z·s/√n ≤ δ/2, so n = ⌈(2·z·s/δ)²⌉ = ⌈(2·1.645·0.3405/0.01)²⌉ = ⌈12,549.7⌉ = **12,550 clusters in total**.
+2. **Consistent with the analysis estimator.** The analysis estimator gives the two cells equal weight: Δ = ½(Δ₁₂ + Δ₁₆). With n clusters per cell, Var = (s₁₂² + s₁₆²)/(4n). Then n = z²(s₁₂² + s₁₆²)/(4(δ/2)²) = 1.645²·(0.06986 + 0.17088)/(4·0.005²) = 6,514.5, which rounds up to **6,515 clusters per cell, or 13,030 in total**.
+   - With the exact z = 1.64485, this is 6,514 per cell.
+   - Calculation 2 matches the estimator that will actually be reported, so it is the one that applies. Calculation 1 sits about 4% below it because it uses the pooled SD.
+3. Both assume 3 replicates per phase cluster, as in the pilot. They are pilot-variance estimates from only 12 clusters per cell, so their own uncertainty is large. For example, a χ² 90% interval on s₁₆ alone spans roughly ×0.75 to ×1.55 (11 df), which is about ×0.56 to ×2.4 on n.
+
+**Cost** (single core, measured on the pilot phases; B1 needs only the F-ext trajectory plus the awqpe_bl/awqpe_ext decodes):
+
+| Item | n = 12 | n = 16 |
+|---|---|---|
+| Trials per cell (6,515 × 3) | 19,545 | 19,545 |
+| Seconds per trial, with full per-shard frozen-P6 verification | 0.038 | 2.36 |
+| CPU time, with full verification | about 12 min | **about 12.8 CPU-h** |
+| Seconds per trial, replica-only (bit-identity spot-checked per shard) | 0.038 | 0.40 |
+| CPU time, replica-only | about 12 min | about 2.2 CPU-h |
+| Wall time on 8 workers (full / replica-only) | under 2 min | about 1.6 h / about 0.3 h |
+
+- Storage: the pilot used about 1.5 KB per trial across all 12 arms. That is **about 60 MB** for a full 12-arm matrix at 39,090 trials, and a few MB for B1-only output (shards are git-ignored).
+- Peak memory was not instrumented. The pilot ran within normal per-worker limits.
+- **Conclusion:** the pool is computationally practical. Whether to adopt it is a protocol decision that remains open; see the options below.
+
+**Options for Track-B dev, presented without choosing:**
+- (a) Retain δ_B = 1 pp and accept a pool of about 6,515 clusters per cell (13,030 in total, 3 replicates each).
+- (b) Formally amend δ_B **before** any dev run, on stated grounds that are not result-driven, then re-derive the pool.
+- (c) Revise the precision framework, for example a fixed-n design, sequential or group-sequential monitoring, or a different precision target. This would have to be predeclared before dev.
+
+### Track-A minimal D3 dev confirmation (preparation only; not run)
+
+The r3.1 D3 null rule (A1 ≥ 0.95 **and** lower 95% CI ≥ 0.90 → BL-3 is declared not novel) is evaluated **on dev**, per mechanism. The pilot is instrumentation only, so the formal D3 decision is still outstanding:
+- **ext.** In the pilot, A1 = 1.00 [1.00, 1.00] at both n.
+- **bridge.** In the pilot, A1 = 0.96 [0.70, 1.00] at n = 12 and 0.92 [0.83, 1.00] at n = 16. This is not decisive either way.
+
+**Proposed minimum,** with no full Track-A dev comparison unless the null rule fails:
+- Compute only D3's A1 at the first overlap decision on the dev pool (seed 20261011).
+- For ext, this needs the BL-3 scoring on F-ext trajectories, which Track B generates anyway.
+- For bridge, it additionally needs F-bridge trajectories.
+- No confirmatory claim is made from D3.
+
+**Open issues, not resolved here:**
+- (i) r3.1 does not specify a D3 sample size. If A1 is about 0.93-0.95, the lower 95% bound needs roughly 150+ first decisions to clear 0.90, or to fall clearly below it.
+- (ii) It is not specified whether D3 dev uses the Track-B dev pool or its own pool. The Track-B pool would give thousands of decisions.
+- (iii) If bridge **fails** the null (BL-3 is novel), r3.1 would call for a Track-A dev comparison. That comparison cannot be sized from the pilot, because the cluster SD of D_t was 0.
+
+## Protocol clarifications after the pilot (2026-10-03; not result-driven)
+
+- **§4.2 sensitivity bracket.** It is defined operationally as the cheaper arm receiving the upper-U allowance (see BLAO_DESIGN §4.2). Primary = conservative upper-U bracket (unchanged).
+- **δ_B = 1 pp is preserved.** The sizing above is recorded, not adopted.
+- **BL-2 τ2 is unchanged.** It is recorded as non-selective; BL-2 stays exploratory.
 
 ## Protocol deviations and open issues (none resolved silently)
 
 1. **BL-1/BL-2 timing** follows the user-approved interpretation (threshold timing), recorded in the config and the manifest.
-2. **The §4.2 sensitivity bracket was not computed.** Its r3.1 wording is internally inconsistent ("the opposite bracket" vs "the cheaper arm, whichever it is, gets the upper bracket"), and §7 does not list it as a pilot output. **It needs a decision before dev.**
+2. **The §4.2 sensitivity bracket was not computed.** Its r3.1 wording is internally inconsistent ("the opposite bracket" vs "the cheaper arm, whichever it is, gets the upper bracket"), and §7 does not list it as a pilot output. *Resolved 2026-10-03 by a protocol clarification:* the cheaper arm receives the upper-U allowance (BLAO_DESIGN §4.2).
 3. **Peak memory was not instrumented.** Only runtime was (100 s for both shards).
 4. **The pilot code was uncommitted at run time.** Provenance is by commit 3372b19 plus the per-file SHA-256 recorded in the manifest.
