@@ -1,0 +1,11 @@
+eps,cell,boundary,trials,ext_substitutes_bl_does_not,rate_ext_not_bl,bl_substitutes_ext_does_not,rate_bl_not_ext,run,status
+0.9,4-4-4,0,19545,0,0.0,8814,0.4509593246354566,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4,1,19545,0,0.0,6338,0.3242773087746227,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,0,19545,0,0.0,8132,0.4160654898951138,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,1,19545,0,0.0,7931,0.4057815298030187,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,2,19545,0,0.0,5720,0.29265796878997186,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4,0,19545,0,0.0,8814,0.4509593246354566,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4,1,19545,0,0.0,6338,0.3242773087746227,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,0,19545,0,0.0,8132,0.4160654898951138,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,1,19545,0,0.0,7931,0.4057815298030187,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,2,19545,0,0.0,5720,0.29265796878997186,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence

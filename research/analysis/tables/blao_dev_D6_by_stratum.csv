@@ -1,0 +1,13 @@
+eps,cell,stratum,trials,rescue,harm,delta_pts_trial_level,run,status
+0.9,4-4-4,S1_final_half,6516,525,28,7.627378759975445,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4,S2_boundary,6516,1782,21,27.025782688766114,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4,S4_uniform,6513,883,48,12.82051282051282,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,S1_final_half,6516,806,38,11.786372007366483,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,S2_boundary,6516,2396,28,36.34131368937999,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,S4_uniform,6513,1289,76,18.62428988177491,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4,S1_final_half,6516,525,28,7.627378759975445,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4,S2_boundary,6516,1782,21,27.025782688766114,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4,S4_uniform,6513,883,48,12.82051282051282,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,S1_final_half,6516,806,38,11.786372007366483,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,S2_boundary,6516,2400,28,36.402701043585026,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,S4_uniform,6513,1289,76,18.62428988177491,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence

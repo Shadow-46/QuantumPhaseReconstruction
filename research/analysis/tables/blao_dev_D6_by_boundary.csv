@@ -1,0 +1,11 @@
+eps,cell,boundary,trials,rescue_trials_attributed,harm_trials_attributed,bl_substitutes,ext_substitutes,run,status
+0.9,4-4-4,0,19545,2557,72,8996,182,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4,1,19545,1788,60,9453,3115,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,0,19545,2637,77,8135,3,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,1,19545,2597,76,8118,187,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+0.9,4-4-4-4,2,19545,1783,57,7978,2258,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4,0,19545,2557,72,8996,182,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4,1,19545,1788,60,9453,3115,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,0,19545,2640,77,8135,3,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,1,19545,2601,76,8118,187,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
+eps_safe,4-4-4-4,2,19545,1783,57,7978,2258,research/results/blao_dev/20261004T104509Z,DEV / descriptive diagnostic (r3.1 §8 C); not evidence
