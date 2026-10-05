@@ -1,0 +1,297 @@
+{
+ "label": "BLAO dev (preliminary; C-A / C-B are evaluated only on the BLAO test pool)",
+ "D3": {
+  "rows": [
+   {
+    "cell": "4-4-4",
+    "mechanism": "bridge",
+    "clusters": 6515,
+    "first_decisions": 16653,
+    "agreements": 15800,
+    "A1": 0.9487779979583258,
+    "ci95_percentile": [
+     0.9451298545990194,
+     0.9522311255872823
+    ],
+    "degenerate_resamples": 0,
+    "cell_passes_null": false
+   },
+   {
+    "cell": "4-4-4",
+    "mechanism": "ext",
+    "clusters": 6515,
+    "first_decisions": 15081,
+    "agreements": 15030,
+    "A1": 0.9966182613885021,
+    "ci95_percentile": [
+     0.995662175484719,
+     0.9975139410691886
+    ],
+    "degenerate_resamples": 0,
+    "cell_passes_null": true
+   },
+   {
+    "cell": "4-4-4-4",
+    "mechanism": "bridge",
+    "clusters": 6515,
+    "first_decisions": 18749,
+    "agreements": 17095,
+    "A1": 0.9117819617046242,
+    "ci95_percentile": [
+     0.9074683964715472,
+     0.9160952422295501
+    ],
+    "degenerate_resamples": 0,
+    "cell_passes_null": false
+   },
+   {
+    "cell": "4-4-4-4",
+    "mechanism": "ext",
+    "clusters": 6515,
+    "first_decisions": 17283,
+    "agreements": 17190,
+    "A1": 0.9946189897587224,
+    "ci95_percentile": [
+     0.9935113558466606,
+     0.995667763682003
+    ],
+    "degenerate_resamples": 0,
+    "cell_passes_null": true
+   }
+  ],
+  "decisions": {
+   "ext": {
+    "cells": {
+     "4-4-4": true,
+     "4-4-4-4": true
+    },
+    "missing_cells": [],
+    "null_satisfied": true
+   },
+   "bridge": {
+    "cells": {
+     "4-4-4": false,
+     "4-4-4-4": false
+    },
+    "missing_cells": [],
+    "null_satisfied": false
+   }
+  },
+  "ci_spec": "phase-cluster bootstrap, all replicates kept, percentile two-sided 95%, 5000 resamples (implementation specification, D-038)"
+ },
+ "trackB": [
+  {
+   "family": "B1",
+   "eps": "0.9",
+   "trials": 39090,
+   "rescue": 7681,
+   "harm": 239,
+   "p_ext_exact": 0.618981836786902,
+   "p_bl_exact": 0.8093630084420568,
+   "p_diff_pts": 19.038117165515477,
+   "band_localisation": {
+    "definition": "lo_band r_j in [0.19, 0.28]; hi_band r_j >= 0.66; precedence lo > hi > other (pilot, frozen)",
+    "rescue": {
+     "lo_band": 163,
+     "hi_band": 32,
+     "other": 7486
+    },
+    "harm": {
+     "lo_band": 34,
+     "hi_band": 6,
+     "other": 199
+    }
+   },
+   "delta_pts": 19.038117165515477,
+   "ci95_pts": [
+    18.57252494244052,
+    19.506267587618314
+   ],
+   "ci90_pts": [
+    18.651829112304934,
+    19.429521616781788
+   ],
+   "ci90_halfwidth_pts": 0.3888462522384256,
+   "p_one_sided": 0.0,
+   "cells": {
+    "4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 3190,
+     "harm": 97,
+     "cluster_sd": 0.2568807637234604,
+     "p_ext_exact": 0.6526477359938603,
+     "p_bl_exact": 0.8108979278587874,
+     "p_diff_pts": 15.825019186492717
+    },
+    "4-4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 4491,
+     "harm": 142,
+     "cluster_sd": 0.2916258055823639,
+     "p_ext_exact": 0.5853159375799437,
+     "p_bl_exact": 0.8078280890253262,
+     "p_diff_pts": 22.25121514453825
+    }
+   },
+   "p_holm": 0.0,
+   "rule_4_4_deltaB": "pass_criterion_met (dev; preliminary)"
+  },
+  {
+   "family": "B1",
+   "eps": "eps_safe",
+   "trials": 39090,
+   "rescue": 7685,
+   "harm": 239,
+   "p_ext_exact": 0.618981836786902,
+   "p_bl_exact": 0.8094653364031722,
+   "p_diff_pts": 19.04834996162702,
+   "band_localisation": {
+    "definition": "lo_band r_j in [0.19, 0.28]; hi_band r_j >= 0.66; precedence lo > hi > other (pilot, frozen)",
+    "rescue": {
+     "lo_band": 163,
+     "hi_band": 32,
+     "other": 7490
+    },
+    "harm": {
+     "lo_band": 34,
+     "hi_band": 6,
+     "other": 199
+    }
+   },
+   "delta_pts": 19.048349961627014,
+   "ci95_pts": [
+    18.582757738552058,
+    19.516500383729852
+   ],
+   "ci90_pts": [
+    18.662061908416472,
+    19.442312611921203
+   ],
+   "ci90_halfwidth_pts": 0.3901253517523656,
+   "p_one_sided": 0.0,
+   "cells": {
+    "4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 3190,
+     "harm": 97,
+     "cluster_sd": 0.2568807637234604,
+     "p_ext_exact": 0.6526477359938603,
+     "p_bl_exact": 0.8108979278587874,
+     "p_diff_pts": 15.825019186492717
+    },
+    "4-4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 4495,
+     "harm": 142,
+     "cluster_sd": 0.2918204329555097,
+     "p_ext_exact": 0.5853159375799437,
+     "p_bl_exact": 0.808032744947557,
+     "p_diff_pts": 22.271680736761322
+    }
+   },
+   "p_holm": 0.0,
+   "rule_4_4_deltaB": "pass_criterion_met (dev; preliminary)"
+  }
+ ],
+ "trackA": {
+  "ext": "not evaluated: D3 null rule satisfied in both cells (Track A records a null result for ext)",
+  "bridge": [
+   {
+    "mechanism": "bridge",
+    "bracket": "primary_conservative",
+    "role": "primary",
+    "valid": 39090,
+    "invalid": 0,
+    "discordant": 107,
+    "delta_pts": -0.012790995139421845,
+    "ci95_pts": [
+     -0.06395497569710924,
+     0.04093118444614991
+    ],
+    "ci90_pts": [
+     -0.056280378613456125,
+     0.0332565873624968
+    ],
+    "p_one_sided": 0.7225,
+    "status": "dev diagnostic (not confirmatory)"
+   },
+   {
+    "mechanism": "bridge",
+    "bracket": "sensitivity_cheaper_upper",
+    "role": "sensitivity (no claims)",
+    "valid": 39090,
+    "invalid": 0,
+    "discordant": 75,
+    "delta_pts": 0.03325658736249681,
+    "ci95_pts": [
+     -0.010232796111537474,
+     0.07680992581222727
+    ],
+    "ci90_pts": [
+     -0.0025581990278843694,
+     0.06907137375287797
+    ],
+    "p_one_sided": 0.08495,
+    "status": "dev diagnostic (not confirmatory)"
+   }
+  ]
+ },
+ "trackA_holm": {
+  "primary_conservative": {
+   "family": "{BL-3 vs F} x {ext, bridge}, m = 2 (r3.1 \u00a74.3); unopened comparison enters as p = 1",
+   "p_raw": {
+    "ext": 1.0,
+    "bridge": 0.7225
+   },
+   "p_holm": {
+    "bridge": 1.0,
+    "ext": 1.0
+   },
+   "opened": {
+    "ext": false,
+    "bridge": true
+   }
+  },
+  "sensitivity_cheaper_upper": {
+   "family": "{BL-3 vs F} x {ext, bridge}, m = 2 (r3.1 \u00a74.3); unopened comparison enters as p = 1",
+   "p_raw": {
+    "ext": 1.0,
+    "bridge": 0.08495
+   },
+   "p_holm": {
+    "bridge": 0.1699,
+    "ext": 1.0
+   },
+   "opened": {
+    "ext": false,
+    "bridge": true
+   }
+  }
+ },
+ "trial_key_invariant": {
+  "trial_key": [
+   "widths",
+   "shard_id",
+   "trial",
+   "phase_id",
+   "replicate_id"
+  ],
+  "unique_trials": 39090,
+  "final_rows_per_arm": {
+   "BL3-bridge": 39090,
+   "BL3-ext": 39090,
+   "F-bridge": 39090,
+   "F-ext": 39090
+  }
+ },
+ "supersedes_invalid": {
+  "file": "blao_dev_summary_v1_INVALID_D040.json",
+  "sha256": "eaa4870753b44ef3bf2ca0b56d461d2f1d016904843f4b08d36ec553e2f4fc6b",
+  "reason": "D-040: D3 first decisions keyed by the shard-local trial index (restarts in every shard); D3 and its Track-A gating invalid"
+ },
+ "run": "research/results/blao_dev/20261004T104509Z"
+}

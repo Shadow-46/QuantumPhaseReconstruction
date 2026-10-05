@@ -501,3 +501,23 @@ Labels as in D-037. The dev pool has NOT been run.
   - The main pool remains replica-only. This replaces D-038's single shard (w4-4-4_c0271); no dev shard had been run.
 - **[IMPL] Launch with 4 workers** (the runner's default; `launch_max_workers: 4` in the config). It is an execution parameter only: measured n=16 peak about 1.6 GB per worker against current free memory. Shards are independent and deterministic, so the worker count cannot alter results.
 - Trajectories and outcomes are unchanged by these clarifications. Frozen P6 and pilot code are unchanged.
+
+
+### D-040 (2026-10-05): BLAO dev analysis bug: D3 trial-key collision (analysis-only fix)
+- **Bug.** `summarize_blao_dev.py` (as of 65ef9bc) took each trial's first BL-3 overlap decision by deduplicating on (cell, arm, trial). `trial` is the shard-local index (0-35), which restarts in every shard. Across 543 shards per cell, only 36 first decisions per cell survived, chosen as the earliest step among colliding trial indices.
+  - The test fixture used globally unique trial indices, so the dry-run audit did not catch it.
+- **Quarantine.** The first output, `blao_dev_summary.json` (sha256 eaa48707...fc6b), was renamed byte-for-byte to `research/analysis/tables/blao_dev_summary_v1_INVALID_D040.json`. Its D3 section and Track-A gating are INVALID and were not used for any implementation choice.
+- **Fix (analysis only).** The trial key is now (widths, shard_id, trial, phase_id, replicate_id).
+  - Invariant, asserted on every run (`check_trial_key_invariant`): on the final rows, every arm has exactly one row per key, and (cell, shard, local trial) <-> (cell, phase, replicate) is a bijection. Every D3 row maps to an existing trial.
+  - On the frozen dev run: 39,090 unique trials, 39,090 final rows per arm, no phase split across shards, no nulls.
+- **Unchanged:** the A1 estimator, the cluster bootstrap (5,000 resamples, percentile two-sided 95%, seed 20261011), per-cell evaluation, the D3 pass rule, the Track-B B1 estimator, both brackets and the symmetric fallback.
+- **Regression tests** (`test_d040_*`): data with colliding local trial ids across 4 shards and 2 cells, where odd shards have earlier first steps. They fail on the 65ef9bc implementation (24 of 96 first decisions kept; no invariant check) and pass on the fix (all 96 kept, exact A1).
+- **Added reports**, computed from the same rows, with no change to the underlying comparisons:
+  - (A) Track-A Holm over the r3.1 §4.3 family {BL-3 vs F} x {ext, bridge}, m = 2. A comparison not opened by D3 enters as not rejected (p = 1). The sensitivity bracket gets the same Holm, descriptively.
+  - (B) Track-B exact-success rates per eps and per cell.
+  - (C) V7 harm-band localisation, using the pilot's frozen attribution rule: lo [0.19, 0.28], hi >= 0.66, precedence lo > hi > other.
+- **Re-run** on the unchanged frozen shards `research/results/blao_dev/20261004T104509Z`. The run-directory fingerprint is identical before and after (30514d30...599a).
+  - Corrected D3 first-decision counts match the independent count: ext n12 15,081; bridge n12 16,653; ext n16 17,283; bridge n16 18,749.
+  - The Track-B and Track-A counts are unchanged.
+  - Output: `research/analysis/tables/blao_dev_summary_v2_D040.json`.
+- `test_dry_run_cli_launches_nothing` now checks that a dry run adds no run directory; it previously asserted that no `blao_dev` directory existed, which stopped holding once the real run existed.

@@ -156,11 +156,13 @@ def test_main_run_is_replica_only_and_verification_cannot_alter_outcomes(monkeyp
 
 def test_dry_run_cli_launches_nothing():
     never = REPO_ROOT / "research" / "results" / "_never"
+    dev = REPO_ROOT / "research" / "results" / "blao_dev"
+    before = sorted(p.name for p in dev.iterdir()) if dev.exists() else []
     out = subprocess.run([str(REPO_ROOT / ".venv-awqpe" / "Scripts" / "python.exe"), "-m", "research.awqpe.run_blao_dev", "--dry-run",
                           "--output", str(never)], cwd=REPO_ROOT, capture_output=True, text=True)
     assert out.returncode == 0 and "DRY RUN" in out.stdout
     assert not never.exists()
-    assert not (REPO_ROOT / "research" / "results" / "blao_dev").exists()
+    assert (sorted(p.name for p in dev.iterdir()) if dev.exists() else []) == before  # a dry run adds no run directory
 
 
 # --- outcome definitions ----------------------------------------------------------------------------------------
@@ -265,15 +267,17 @@ def _fake(cells_pass):
                 t = c * 3 + rep
                 for mech in ("ext", "bridge"):
                     agree = cells_pass[(mech, w)] or (c % 5 != 0)
-                    base = {"widths": w, "trial": t, "phase_id": f"p{c}"}
+                    base = {"widths": w, "trial": t, "phase_id": f"p{c}", "shard_id": f"w{w}_c0000", "replicate_id": rep}
                     rows.append({**base, "row_type": "d3", "arm": f"BL3-{mech}", "step": 2, "frozen_boundary": 1, "bl3_boundary": 1 if agree else 0})
                     rows.append({**base, "row_type": "d3", "arm": f"BL3-{mech}", "step": 5, "frozen_boundary": 1, "bl3_boundary": 0})  # later: not A1
                     rows.append({**base, "row_type": "final", "arm": f"F-{mech}"})
                     for br in ("primary_conservative", "sensitivity_cheaper_upper"):
                         rows.append({**base, "row_type": "match", "mechanism": mech, "bracket": br, "match_valid": True, "d": 0})
                 for eps in ("0.9", "eps_safe"):
-                    rows.append({"widths": w, "trial": t, "phase_id": f"p{c}", "row_type": "trackB", "arm": "F-ext", "eps": eps,
-                                 "rescue": rep == 0 and c % 10 == 0, "harm": False})
+                    resc = rep == 0 and c % 10 == 0
+                    rows.append({"widths": w, "trial": t, "phase_id": f"p{c}", "shard_id": f"w{w}_c0000", "replicate_id": rep, "row_type": "trackB",
+                                 "arm": "F-ext", "eps": eps, "rescue": resc, "harm": False, "ext_exact": not resc, "bl_exact": True,
+                                 "bl_subst_b0": resc, "ext_subst_b0": False, "r_b0": 0.5})
     return pd.DataFrame(rows)
 
 
@@ -296,6 +300,47 @@ def test_d3_per_cell_aggregation_and_fallback_gating():
     assert r["trackA"]["bridge"].startswith("not evaluated")
     tb = {x["eps"]: x for x in r["trackB"]}
     assert set(tb) == {"0.9", "eps_safe"} and tb["0.9"]["rescue"] == 60 and tb["0.9"]["harm"] == 0
+
+
+def _colliding_d3(n_shards=4, per_shard=6):
+    """D-040 regression data: every shard reuses local trial ids 0..per_shard-1 (as the runner writes them).
+    Shards with even index agree on every first decision, odd shards disagree; later decisions always disagree."""
+    rows, final = [], []
+    for w in ("4-4-4", "4-4-4-4"):
+        for k in range(n_shards):
+            sid = f"w{w}_c{k:04d}"
+            for t in range(per_shard):
+                c, rep = k * (per_shard // 3) + t // 3, t % 3
+                key = {"widths": w, "shard_id": sid, "trial": t, "phase_id": f"dev:S4_uniform:{c}", "replicate_id": rep}
+                for mech in ("ext", "bridge"):
+                    first_step = 3 - (k % 2)  # odd shards have an EARLIER first step: the old key picks them first
+                    rows.append({**key, "row_type": "d3", "arm": f"BL3-{mech}", "step": first_step, "frozen_boundary": 1,
+                                 "bl3_boundary": 1 if k % 2 == 0 else 0})
+                    rows.append({**key, "row_type": "d3", "arm": f"BL3-{mech}", "step": 9, "frozen_boundary": 1, "bl3_boundary": 0})
+                    final.append({**key, "row_type": "final", "arm": f"F-{mech}"})
+    return pd.DataFrame(rows), pd.DataFrame(rows + final)
+
+
+def test_d040_colliding_local_trial_ids_keep_every_first_decision():
+    d3, full = _colliding_d3()
+    first = S.d3_first_decisions(d3)
+    assert len(first) == 2 * 2 * 4 * 6  # cells x BL-3 arms x shards x trials: nothing dropped by the collision
+    assert (first.step < 9).all()  # only first decisions, never a later one
+    clusters = full[full.row_type == "final"][["widths", "phase_id"]].drop_duplicates()
+    rows = S.d3_table(d3, clusters)
+    assert {(r["cell"], r["mechanism"]) for r in rows} == {(w, m) for w in ("4-4-4", "4-4-4-4") for m in ("ext", "bridge")}
+    for r in rows:
+        assert r["first_decisions"] == 24 and r["agreements"] == 12 and r["A1"] == 0.5 and r["clusters"] == 8
+
+
+def test_d040_trial_key_invariant():
+    _, full = _colliding_d3()
+    inv = S.check_trial_key_invariant(full)
+    assert inv["unique_trials"] == 48 and inv["trial_key"] == ["widths", "shard_id", "trial", "phase_id", "replicate_id"]
+    bad = full.copy()
+    bad.loc[(bad.row_type == "final") & (bad.shard_id == "w4-4-4_c0001"), "phase_id"] = "dev:S4_uniform:0"  # two keys -> one cluster/rep
+    with pytest.raises(AssertionError):
+        S.check_trial_key_invariant(bad)
 
 
 def test_analysis_runs_on_dry_shards(dry12, dry16):

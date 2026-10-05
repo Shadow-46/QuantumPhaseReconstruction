@@ -1,0 +1,200 @@
+{
+ "label": "BLAO dev (preliminary; C-A / C-B are evaluated only on the BLAO test pool)",
+ "D3": {
+  "rows": [
+   {
+    "cell": "4-4-4",
+    "mechanism": "bridge",
+    "clusters": 6515,
+    "first_decisions": 36,
+    "agreements": 36,
+    "A1": 1.0,
+    "ci95_percentile": [
+     1.0,
+     1.0
+    ],
+    "degenerate_resamples": 0,
+    "cell_passes_null": true
+   },
+   {
+    "cell": "4-4-4",
+    "mechanism": "ext",
+    "clusters": 6515,
+    "first_decisions": 36,
+    "agreements": 36,
+    "A1": 1.0,
+    "ci95_percentile": [
+     1.0,
+     1.0
+    ],
+    "degenerate_resamples": 0,
+    "cell_passes_null": true
+   },
+   {
+    "cell": "4-4-4-4",
+    "mechanism": "bridge",
+    "clusters": 6515,
+    "first_decisions": 36,
+    "agreements": 34,
+    "A1": 0.9444444444444444,
+    "ci95_percentile": [
+     0.84,
+     1.0
+    ],
+    "degenerate_resamples": 0,
+    "cell_passes_null": false
+   },
+   {
+    "cell": "4-4-4-4",
+    "mechanism": "ext",
+    "clusters": 6515,
+    "first_decisions": 36,
+    "agreements": 36,
+    "A1": 1.0,
+    "ci95_percentile": [
+     1.0,
+     1.0
+    ],
+    "degenerate_resamples": 0,
+    "cell_passes_null": true
+   }
+  ],
+  "decisions": {
+   "ext": {
+    "cells": {
+     "4-4-4": true,
+     "4-4-4-4": true
+    },
+    "missing_cells": [],
+    "null_satisfied": true
+   },
+   "bridge": {
+    "cells": {
+     "4-4-4": true,
+     "4-4-4-4": false
+    },
+    "missing_cells": [],
+    "null_satisfied": false
+   }
+  },
+  "ci_spec": "phase-cluster bootstrap, all replicates kept, percentile two-sided 95%, 5000 resamples (implementation specification, D-038)"
+ },
+ "trackB": [
+  {
+   "family": "B1",
+   "eps": "0.9",
+   "trials": 39090,
+   "rescue": 7681,
+   "harm": 239,
+   "delta_pts": 19.038117165515477,
+   "ci95_pts": [
+    18.57252494244052,
+    19.506267587618314
+   ],
+   "ci90_pts": [
+    18.651829112304934,
+    19.429521616781788
+   ],
+   "ci90_halfwidth_pts": 0.3888462522384256,
+   "p_one_sided": 0.0,
+   "cells": {
+    "4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 3190,
+     "harm": 97,
+     "cluster_sd": 0.2568807637234604
+    },
+    "4-4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 4491,
+     "harm": 142,
+     "cluster_sd": 0.2916258055823639
+    }
+   },
+   "p_holm": 0.0,
+   "rule_4_4_deltaB": "pass_criterion_met (dev; preliminary)"
+  },
+  {
+   "family": "B1",
+   "eps": "eps_safe",
+   "trials": 39090,
+   "rescue": 7685,
+   "harm": 239,
+   "delta_pts": 19.048349961627014,
+   "ci95_pts": [
+    18.582757738552058,
+    19.516500383729852
+   ],
+   "ci90_pts": [
+    18.662061908416472,
+    19.442312611921203
+   ],
+   "ci90_halfwidth_pts": 0.3901253517523656,
+   "p_one_sided": 0.0,
+   "cells": {
+    "4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 3190,
+     "harm": 97,
+     "cluster_sd": 0.2568807637234604
+    },
+    "4-4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 4495,
+     "harm": 142,
+     "cluster_sd": 0.2918204329555097
+    }
+   },
+   "p_holm": 0.0,
+   "rule_4_4_deltaB": "pass_criterion_met (dev; preliminary)"
+  }
+ ],
+ "trackA": {
+  "ext": "not evaluated: D3 null rule satisfied in both cells (Track A records a null result for ext)",
+  "bridge": [
+   {
+    "mechanism": "bridge",
+    "bracket": "primary_conservative",
+    "role": "primary",
+    "valid": 39090,
+    "invalid": 0,
+    "discordant": 107,
+    "delta_pts": -0.012790995139421845,
+    "ci95_pts": [
+     -0.06395497569710924,
+     0.04093118444614991
+    ],
+    "ci90_pts": [
+     -0.056280378613456125,
+     0.0332565873624968
+    ],
+    "p_one_sided": 0.7225,
+    "status": "dev diagnostic (not confirmatory)"
+   },
+   {
+    "mechanism": "bridge",
+    "bracket": "sensitivity_cheaper_upper",
+    "role": "sensitivity (no claims)",
+    "valid": 39090,
+    "invalid": 0,
+    "discordant": 75,
+    "delta_pts": 0.03325658736249681,
+    "ci95_pts": [
+     -0.010232796111537474,
+     0.07680992581222727
+    ],
+    "ci90_pts": [
+     -0.0025581990278843694,
+     0.06907137375287797
+    ],
+    "p_one_sided": 0.08495,
+    "status": "dev diagnostic (not confirmatory)"
+   }
+  ]
+ },
+ "run": "research/results/blao_dev/20261004T104509Z"
+}

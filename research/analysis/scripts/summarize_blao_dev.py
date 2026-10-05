@@ -13,7 +13,10 @@
    95% / 90% percentile cluster bootstrap; one-sided sign-flip; Holm over eps in {0.9, eps_safe}; §4.4 rule with delta_B.
 3. Track A full comparison (BL-3 vs F at equal U; primary bracket + sensitivity bracket), evaluated ONLY as the
    pre-specified fallback, symmetrically per mechanism (D-039): ext or bridge is opened iff either of its D3 cells
-   fails. Same dev pool; dev diagnostic; never confirmatory.
+   fails. Same dev pool; dev diagnostic; never confirmatory. Holm over the r3.1 §4.3 family {ext, bridge} (m = 2).
+D-040 (analysis bug fix): trials are keyed globally by (cell, shard, local trial, phase, replicate); the shard-local
+trial index alone restarts in every shard. Also reported: Track-B exact-success rates and the frozen V7 band
+localisation. Output: research/analysis/tables/blao_dev_summary_v2_D040.json (v1 quarantined as INVALID).
 
     python -m research.analysis.scripts.summarize_blao_dev --run research/results/blao_dev/<run_id>
 """
@@ -27,18 +30,45 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from research.analysis.scripts.summarize_blao_pilot import cluster_means, holm, pooled_effect, signflip_one_sided
+from research.analysis.scripts.summarize_blao_pilot import BAND_HI, BAND_LO, cluster_means, holm, pooled_effect, signflip_one_sided
 from research.awqpe.runner.core import REPO_ROOT
 
 D3_A1_MIN, D3_LOWER_MIN, D3_B, D3_SEED = 0.95, 0.90, 5000, 20261011
 DELTA_A, DELTA_B = 0.0025, 0.01
 LABEL = "BLAO dev (preliminary; C-A / C-B are evaluated only on the BLAO test pool)"
+OUTPUT = "blao_dev_summary_v2_D040.json"
+INVALID_V1 = {"file": "blao_dev_summary_v1_INVALID_D040.json",
+              "sha256": "eaa4870753b44ef3bf2ca0b56d461d2f1d016904843f4b08d36ec553e2f4fc6b",
+              "reason": "D-040: D3 first decisions keyed by the shard-local trial index (restarts in every shard); D3 and its Track-A gating invalid"}
+# D-040: the per-shard `trial` index restarts at 0 in every shard, so a trial is identified globally by
+# (cell, shard, local trial), which the runner pairs one-to-one with (cell, phase cluster, replicate).
+TRIAL_KEY = ["widths", "shard_id", "trial", "phase_id", "replicate_id"]
+
+
+def check_trial_key_invariant(d: pd.DataFrame) -> dict:
+    """Every actual trial has exactly one analysis key per arm, and (cell, shard, local trial) <-> (cell, phase,
+    replicate) is a bijection. Raises on any violation."""
+    f = d[d.row_type == "final"]
+    if f[TRIAL_KEY].isna().any().any():
+        raise AssertionError("missing trial-key columns in final rows")
+    per_arm = {a: int(len(g)) for a, g in f.groupby("arm")}
+    for a, g in f.groupby("arm"):
+        if g.duplicated(TRIAL_KEY).any():
+            raise AssertionError(f"duplicate trial key in arm {a}")
+    m = f[TRIAL_KEY].drop_duplicates()
+    if m.duplicated(["widths", "shard_id", "trial"]).any() or m.duplicated(["widths", "phase_id", "replicate_id"]).any():
+        raise AssertionError("(cell, shard, local trial) and (cell, phase, replicate) are not one-to-one")
+    keys = set(map(tuple, m.to_numpy()))
+    d3 = d[d.row_type == "d3"]
+    if not set(map(tuple, d3[TRIAL_KEY].drop_duplicates().to_numpy())) <= keys:
+        raise AssertionError("D3 rows reference trials absent from the final rows")
+    return {"trial_key": TRIAL_KEY, "unique_trials": int(len(m)), "final_rows_per_arm": per_arm}
 
 
 def d3_first_decisions(d3: pd.DataFrame) -> pd.DataFrame:
-    """One row per (cell, mechanism, trial): the BL-3 arm's first overlap decision (D3a)."""
-    d = d3.sort_values(["widths", "arm", "trial", "step"], kind="mergesort")
-    d = d[~d.duplicated(["widths", "arm", "trial"])].copy()
+    """One row per (trial, BL-3 arm): the arm's first overlap decision (D3a). Trials keyed globally (D-040)."""
+    d = d3.sort_values(TRIAL_KEY + ["arm", "step"], kind="mergesort")
+    d = d[~d.duplicated(TRIAL_KEY + ["arm"])].copy()
     d["mechanism"] = d.arm.str.split("-").str[1]
     d["agree"] = (d.frozen_boundary == d.bl3_boundary).astype(int)
     return d
@@ -92,6 +122,28 @@ def rule_4_4(est, ci90, p_holm, delta):
     return "inconclusive (dev; preliminary)"
 
 
+def exact_rates(g: pd.DataFrame) -> dict:
+    """Trial-level exact-success rates of the two decoders on the identical trajectories (descriptive)."""
+    pe, pb = float(g.ext_exact.astype(float).mean()), float(g.bl_exact.astype(float).mean())
+    return {"p_ext_exact": pe, "p_bl_exact": pb, "p_diff_pts": 100 * (pb - pe)}
+
+
+def band_localisation(g: pd.DataFrame) -> dict:
+    """V7 harm-band attribution exactly as frozen in the pilot (summarize_blao_pilot, 7ab902c): a rescue/harm trial
+    counts in lo_band if any boundary where the two decoders' substitution differs has r_j in [0.19, 0.28], else in
+    hi_band if any such r_j >= 0.66, else other."""
+    bnds = sorted(int(c.split("_b")[1]) for c in g.columns if c.startswith("bl_subst_b"))
+    band = {k: {"lo_band": 0, "hi_band": 0, "other": 0} for k in ("rescue", "harm")}
+    for kind in ("rescue", "harm"):
+        for _, row in g[g[kind].astype(bool)].iterrows():
+            diff = [j for j in bnds if pd.notna(row[f"bl_subst_b{j}"]) and bool(row[f"bl_subst_b{j}"]) != bool(row[f"ext_subst_b{j}"])]
+            rr = [row[f"r_b{j}"] for j in diff]
+            key = "lo_band" if any(BAND_LO[0] <= x <= BAND_LO[1] for x in rr) else ("hi_band" if any(x >= BAND_HI for x in rr) else "other")
+            band[kind][key] += 1
+    return {"definition": f"lo_band r_j in [{BAND_LO[0]}, {BAND_LO[1]}]; hi_band r_j >= {BAND_HI}; precedence lo > hi > other (pilot, frozen)",
+            **band}
+
+
 def trackb_table(tb: pd.DataFrame) -> list[dict]:
     rows, pv = [], {}
     for eps, g in tb[tb.arm == "F-ext"].groupby("eps"):
@@ -101,8 +153,10 @@ def trackb_table(tb: pd.DataFrame) -> list[dict]:
         p = signflip_one_sided(cm, "dd")
         pv[eps] = p
         cells = {w: {"clusters": int(len(c)), "trials": int((g.widths == w).sum()), "rescue": int(g[g.widths == w].rescue.sum()),
-                     "harm": int(g[g.widths == w].harm.sum()), "cluster_sd": float(c.dd.std(ddof=1))} for w, c in cm.groupby("widths")}
+                     "harm": int(g[g.widths == w].harm.sum()), "cluster_sd": float(c.dd.std(ddof=1)),
+                     **exact_rates(g[g.widths == w])} for w, c in cm.groupby("widths")}
         rows.append({"family": "B1", "eps": eps, "trials": int(len(g)), "rescue": int(g.rescue.sum()), "harm": int(g.harm.sum()),
+                     **exact_rates(g), "band_localisation": band_localisation(g),
                      "delta_pts": 100 * est, "ci95_pts": [100 * ci95[0], 100 * ci95[1]], "ci90_pts": [100 * ci90[0], 100 * ci90[1]],
                      "ci90_halfwidth_pts": 50 * (ci90[1] - ci90[0]), "p_one_sided": p, "cells": cells, "_est": est, "_ci90": ci90})
     adj = holm(pv)
@@ -125,8 +179,26 @@ def tracka_table(match: pd.DataFrame, mech: str) -> list[dict]:
     return rows
 
 
+def tracka_holm(ta: dict) -> dict:
+    """r3.1 §4.3 primary family: {BL-3 vs F} x {ext, bridge} on the primary bracket, Holm, m = 2 fixed by the protocol.
+    A mechanism whose Track-A comparison is not opened (D3 null) has no test; it enters the family as not rejected
+    (p = 1), so m stays 2. The sensitivity bracket gets the same two-member Holm, descriptive only (no claims)."""
+    out = {}
+    for bracket in ("primary_conservative", "sensitivity_cheaper_upper"):
+        p = {}
+        for mech in ("ext", "bridge"):
+            rows = ta[mech] if isinstance(ta[mech], list) else []
+            r = [x for x in rows if x["bracket"] == bracket]
+            p[mech] = r[0]["p_one_sided"] if r else 1.0
+        adj = holm(p)
+        out[bracket] = {"family": "{BL-3 vs F} x {ext, bridge}, m = 2 (r3.1 §4.3); unopened comparison enters as p = 1",
+                        "p_raw": p, "p_holm": adj, "opened": {m: isinstance(ta[m], list) for m in ("ext", "bridge")}}
+    return out
+
+
 def analyse(d: pd.DataFrame) -> dict:
     cells = sorted(d.widths.dropna().unique())
+    inv = check_trial_key_invariant(d)
     clusters = d[d.row_type == "final"][["widths", "phase_id"]].drop_duplicates()
     rows = d3_table(d[d.row_type == "d3"], clusters)
     dec = d3_decisions(rows, cells)
@@ -141,6 +213,9 @@ def analyse(d: pd.DataFrame) -> dict:
         else:
             ta[mech] = tracka_table(m, mech)
     res["trackA"] = ta
+    res["trackA_holm"] = tracka_holm(ta)
+    res["trial_key_invariant"] = inv
+    res["supersedes_invalid"] = INVALID_V1
     return res
 
 
@@ -152,7 +227,7 @@ def main() -> None:
     d = pd.concat([pd.read_parquet(f) for f in sorted((run / "shards").glob("*.parquet"))], ignore_index=True)
     res = analyse(d)
     res["run"] = run.relative_to(REPO_ROOT).as_posix()
-    out = REPO_ROOT / "research" / "analysis" / "tables" / "blao_dev_summary.json"
+    out = REPO_ROOT / "research" / "analysis" / "tables" / OUTPUT
     out.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8")
     print(json.dumps(res, indent=1, default=float))
 
