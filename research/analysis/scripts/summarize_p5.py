@@ -116,8 +116,10 @@ def main() -> None:
 
     # 4. decision analysis on step rows
     dec_rows = []
-    key = ["widths", "S0", "r", "dS", "trial"]
-    step_cols = ["policy", "B", "widths", "S0", "r", "dS", "trial"] + [f"signal_b{b}" for b in range(1, 5)] + [
+    # D-042: `trial` is shard-local (a cell spans several phase-chunk shards), so a trial is identified by its phase
+    # and replicate; the old key (widths, S0, r, dS, trial) merged different trials of the same cell.
+    key = ["widths", "S0", "r", "dS", "phase_id", "replicate_id"]
+    step_cols = ["policy", "B", "widths", "S0", "r", "dS", "trial", "phase_id", "replicate_id"] + [f"signal_b{b}" for b in range(1, 5)] + [
         f"{dec}__{k}" for dec in DECODERS for k in ("gain_tol_chosen", "gain_err_chosen", "gain_tol_best", "gain_err_best", "chose_best", "changed", "gain_err_b1", "gain_err_b2", "gain_err_b3", "gain_err_b4")]
     import pyarrow.parquet as pq
 
