@@ -750,3 +750,50 @@ The follow-up above reports 91-100% rescue "when the controller put overlap at j
 - The "placement, not efficacy" wording should be read with this qualification.
 
 **Consequence.** A boundary-local trigger for D1-type decoding needs a matching boundary-local decoder rule, as set out in docs/BLAO_DESIGN.md. For D2 the caveat does not apply, because the likelihood uses every block.
+
+
+## BLAO V0-V7: deterministic validation of the boundary-local decoder awqpe_bl (2026-09-30 to 2026-10-03) -- VALIDATION
+Record: docs/BLAO_VALIDATION.md; checkpoint commit 3372b19.
+- **V0** (mode "ext" equals the frozen awqpe_ext): 478,320 decodes, 0 differences.
+- **V1** (no O-ext shots equals faithful AWQPE): 320,000 decodes, 0 differences.
+- **V2** (in the limit, every awqpe_ext substitution is an awqpe_bl substitution): 334,080 substitutions, 0 missed. The finite-shot discrepancy set was enumerated exhaustively: a flagged non-final chunk j+1 with t2 = 8 and t1 in {11..15}.
+- **V3/V4** (limit failure set; tie, dyadic and generic grids): 0 violations and 0 new failures. In the limit both decoders are always correct, so any benefit is a finite-shot effect only.
+- **V5** (locality): 252,000 decisions, 0 changes. **V6** (special-chunk interaction): 0 worse than awqpe_ext.
+- **V7** (exact finite-shot rescue/harm map, S in {4, 8, 16}): integrated R >= H in all 18 cells, smallest margin +0.0143. Harm locally exceeds rescue in two r_j bands, [0.19, 0.28] and >= 0.66. These are finite-shot effects, not counterexamples.
+
+## BLAO stochastic pilot (2026-10-03) -- PILOT / INSTRUMENTATION (non-inferential)
+Record: docs/BLAO_PILOT.md; commit 7ab902c; run research/results/blao_pilot/20261003T142606Z (seed 20261010, 24 clusters x 3 replicates, 12 arms).
+- **Purpose:** feasibility, instrumentation, the score non-degeneracy gate, and pool sizing (pilot variance only).
+- **Gate:** BL-1, BL-2 and BL-3 scores are non-degenerate. BL-2 fired at 100% of eligible decisions with median P_up 0.485, so the tau2 = 0.25 trigger is effectively non-selective at S0 = 4. It was not tuned and BL-2 stays exploratory.
+- **Sizing (D-036/D-037):** equal-cell-weight, delta_B = 1 pp, pilot cluster SDs 0.2643 / 0.4134, giving 6,515 clusters per cell. The pilot effect was not used.
+- No pilot statistic is evidence.
+
+## BLAO dev run (2026-10-04) and D-040 analysis correction (2026-10-05) -- PRELIMINARY / DEV
+Run: research/results/blao_dev/20261004T104509Z, from commit 65ef9bc. 1,086/1,086 shards and 39,090 trials (6,515 clusters x 3 replicates per cell, n = 12 [4,4,4] and n = 16 [4,4,4,4]), seed 20261011. Both pre-selected verification shards were bit-identical to the frozen P6 path. Raw-run fingerprint 30514d30...599a.
+- **D-040.** The first analysis keyed D3 first decisions by the shard-local trial index, so only 36 decisions per cell survived. That output is quarantined as research/analysis/tables/blao_dev_summary_v1_INVALID_D040.json. The corrected analysis is research/analysis/tables/blao_dev_summary_v2_D040.json, from the unchanged shards.
+- **D3 (Track-A novelty; A1 with a percentile cluster-bootstrap 95% CI):**
+  - ext n12: 0.99662 [0.99566, 0.99751]; n16: 0.99462 [0.99351, 0.99567]. **Null rule satisfied in both cells**, so ext records a Track-A null and does not proceed.
+  - bridge n12: 0.94878 [0.94513, 0.95223]; n16: 0.91178 [0.90747, 0.91610]. **Fails in both cells**, so the full bridge comparison was opened.
+- **Track A, bridge (BL-3 vs F, D2 exact numerator, equal U; dev diagnostic):**
+  - Primary bracket: Delta = -0.0128 pts, 95% CI [-0.064, +0.041], 90% CI [-0.056, +0.033], 107 discordant of 39,090, Holm p = 1.0 (family {ext, bridge}, m = 2).
+  - Sensitivity bracket: +0.0333 pts [-0.010, +0.077], Holm p = 0.17.
+  - The 90% upper bound is below delta_A = 0.25 pts, so this is a dev-stage stop under r3.1 §8: **boundary-local placement shows no practically meaningful advantage over global-EIG placement.** C-A is not run.
+- **Track B, B1 (awqpe_bl vs awqpe_ext on identical F-ext trajectories; PRELIMINARY):**
+  - eps 0.9: P(ext exact) 0.61898, P(bl exact) 0.80936, Delta +19.038 pts, 95% CI [18.573, 19.506]; 7,681 rescues, 239 harms.
+  - eps_safe: 0.61898 -> 0.80947, +19.048 [18.583, 19.517]; 7,685 rescues, 239 harms.
+  - Per cell: n12 +15.83 pts; n16 +22.25 / +22.27 pts.
+  - **This is a dev result only. The confirmatory test is C-B on the fresh test pool (D-041).**
+- **V7 band localisation (descriptive).** Of the 239 harms, 34 fall in the low band [0.19, 0.28] and 6 in the high band (>= 0.66); 199 fall outside both. The V7 bands do not explain most harms. Rescues: 163 / 32 / 7,486 (eps 0.9).
+- **D4/D6 diagnostics** (research/analysis/tables/blao_dev_D4_*.csv, blao_dev_D6_*.csv; descriptive):
+  - Overlap budget exhaustion for F-ext: 27% at n12, 52% at n16.
+  - B1 gains are largest in S2_boundary (+27.0 / +36.3 pts at n12 / n16) and smallest in S1_final_half (+7.6 / +11.8).
+  - The V2 finite-shot discrepancy set did not occur (0 trial-boundaries).
+- **Scope of the preliminary Track-B result:** it is conditional on the frozen F-ext placement at S0 = 4, r = 2, A = 2, width 4, n in {12, 16}.
+
+## P5 erratum: decision-analysis "error reduction per extra shot" (2026-10-05, D-042) -- ANALYSIS CORRECTION
+- summarize_p5.py grouped the decision analysis by a shard-local trial index, which merged trials across phase-chunk shards. The key is now (widths, S0, r, dS, phase_id, replicate_id).
+- Re-run on the unchanged P5 raw runs: p5_test_primary, final_summary and regimes are byte-identical, so **the P5 primary results are unchanged**.
+- **Test (held-out) figures above are unchanged** (max |change| 1.8e-15): eig_cell 8.5-9.6, uniform 7.0-8.3 LSB per shot.
+- **Dev figures change by at most 0.09 LSB per shot.** Corrected dev values: eig_cell 8.67-9.11 (awqpe, eps_safe, D2: 8.67 / 9.11 / 9.00) and uniform 7.14-8.02.
+  - Note: the dev entry's earlier text ("about 9.0-9.4 ... 7.5-8.2") already differed from the committed dev table (8.73-9.16 / 7.23-7.95) before this fix.
+- A separate, pre-existing observation: re-running summarize_p5 reproduces the committed p5_dev_primary.csv point estimates exactly, but not its bootstrap CI bounds and sign-flip p-values, which differ by up to about 0.0005 in proportion (0.05 pts) and 0.001 in p. The committed dev table was evidently produced with different resampling settings. It is dev-only and not corrected; the held-out p5_test tables reproduce byte-identically.

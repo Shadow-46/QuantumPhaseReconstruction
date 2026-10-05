@@ -521,3 +521,82 @@ Labels as in D-037. The dev pool has NOT been run.
   - The Track-B and Track-A counts are unchanged.
   - Output: `research/analysis/tables/blao_dev_summary_v2_D040.json`.
 - `test_dry_run_cli_launches_nothing` now checks that a dry run adds no run directory; it previously asserted that no `blao_dev` directory existed, which stopped holding once the real run existed.
+
+
+### D-041 (2026-10-05): BLAO confirmatory test C-B, protocol FROZEN before any C-B data (user decisions); NOT yet run
+**Scope.**
+- The only remaining confirmatory experiment is C-B (r3.1 §8): awqpe_bl vs awqpe_ext on identical frozen F-ext (ext_v1_eig_A2) overlap trajectories.
+- **Not run:** C-A (dev-stage stop: ext D3 null; bridge dev 90% UB +0.033 < delta_A = 0.25 pts), B2, BL-1, BL-2, T, new widths/budgets/eps/partitions, V7-band tuning, overlap + awqpe_bl vs shots-only, and P9b.
+
+**Protocol (exact).**
+- **Estimand:** Delta_B1 = P(awqpe_bl exact) - P(awqpe_ext exact) on identical F-ext trajectories. It is computed as the mean over cells (equal weight) of the mean over phase clusters of the per-cluster mean D_t = 1[rescue] - 1[harm].
+- **Metric:** exact-numerator success, N_hat = floor(2^n phi_hat + 1/2) mod 2^n == N*. The true phase is used only for evaluation.
+- **Baseline:** awqpe_ext (frozen P6). **Decoder:** awqpe_bl (3372b19): width-4 boundaries, Y_safe = {4, ..., 10}, v = 1.
+- **eps:** 0.9 and eps_safe, both primary, Holm over the two. Neither is chosen post hoc.
+- **Cells:** n = 12 [4,4,4] and n = 16 [4,4,4,4].
+- **Strata per cell:** S1_final_half 2,172, S2_boundary 2,172, S4_uniform 2,171.
+- **Budget:** S0 = dS = 4, r = 2, A = 2. U is not matched, because both decoders read identical data.
+- **Sample:** 6,515 phase clusters per cell (13,030 in total) x 3 replicates = 39,090 trials.
+  - Sized by r3.1 §4.4 from PILOT variance only (s12 = 0.2643, s16 = 0.4134; equal-cell-weight; 90% CI half-width <= delta_B/2).
+  - The dev variance and the dev effect (+19 pp) are not used.
+- **Pool:** split test, master_seed 20261012 (reserved in r3.1 §7), experiment_id blao_test.
+  - The fresh-pool guard (now including the stratum_allocation dev pool) passes: 13,030 unique phases, min distance 7.9e-10 to the 21,627 prior phase values.
+- **Pairing:** both decoders read the same per-block counts (CRN streams), shot allocation, overlap geometry, eps and jitter.
+- **Hypotheses:** H0: Delta <= 0; H1: Delta > 0.
+- **CI:** phase-cluster percentile bootstrap within cells (equal cell weight), 5,000 resamples (seed 0), 95% and 90%.
+- **Test:** one-sided sign-flip of cluster means within cells, 20,000 permutations (seed 1).
+- **Multiplicity:** Holm over {0.9, eps_safe}.
+- **Decision per eps:**
+  - **PASS** iff Holm p < 0.05 and Delta >= 1 pp;
+  - **FALSIFIED** iff 90% UB < 1 pp;
+  - otherwise **INCONCLUSIVE**.
+  - Track B is rejected if C-B is falsified at both eps (r3.1 §8).
+- **Single look;** no stopping rule, no exclusions, and every trial counts.
+- **Failures:** shards are deterministic. A failed shard is re-run with `--resume <run_dir> --rerun-failed` at the identical seed. The analysis refuses anything but 1,086/1,086 done.
+- **Descriptive only (no claims):** per-cell Delta, exact-success rates, per-stratum R/H, and V7 band localisation. The runner also writes BL-3 arms, D3 rows and Track-A matches; these are not analysed.
+
+**Frozen artefacts (code commit 9cfbe500bfabbbdf91212265466e695d4701e7a7).**
+- Config `research/configs/blao_test.yaml`:
+  - runner config_hash **219b67202defc558**;
+  - file sha256 b3eb1de50f1f25eedfb5fee0c586820bcf87c4ec938fa22d20367be40051eb88.
+- Runner `research/awqpe/run_blao_dev.py`: sha256 4fd8f558fd0d8c060ad61b14622d3ab8e18ef11193f8e10fcfb84b9438c66660.
+- **Analysis** `research/analysis/scripts/summarize_blao_dev.py`: sha256 **5e82042c74e18cb19661ef43c03113ac195be66dbfcd277f42d15e0705714825**.
+  - Command: `python -m research.analysis.scripts.summarize_blao_dev --mode cb_confirmatory --run research/results/blao_test/<run_id> --output blao_test_CB_confirmatory_D041.json`.
+  - It refuses any run whose experiment_id, split, seed or config hash differ, or that is incomplete or unverified.
+- Unchanged frozen dependencies (sha256 prefixes):
+  - run_blao_pilot.py 50bca72e8ab96cf1;
+  - decode/awqpe_bl.py 82fdbdcec7e5a16f;
+  - run_adaptive_overlap.py f0ce2cd39f483833;
+  - overlap/blao_signals.py 5b3490d3d1243e2b.
+- **Launch:** from the commit recording this decision (or a descendant). The manifest's file_sha256_16 must match the prefixes above.
+  - Command: `python -m research.awqpe.run_blao_dev --config research/configs/blao_test.yaml --max-workers 4`.
+
+**Verification.**
+- Replica-only main run.
+- Pre-selected full frozen-P6 bit-identity shards, drawn by generator(20261012, stable_int("blao_dev_fullverify"), stable_int(cell)) and fixed by the dry run:
+  - n = 12: **w4-4-4_c0074**;
+  - n = 16: **w4-4-4-4_c0182**.
+- Both are checked before any shard is scheduled; a mismatch aborts.
+
+**Resources.**
+- 1,086 shards (543 per cell, 12 clusters per shard), 39,090 trials.
+- About 1.6 h on 4 workers, measured on the identical dev design (5,758 s), plus about 20 s of verification.
+- About 1.6 GB peak per n = 16 worker (about 6.4 GB on 4 workers); about 37 MB of output.
+- Atomic per-shard writes, `--resume` / `--rerun-failed`, and a lock file. An out-of-memory pool retries with half the workers, which never changes results.
+
+**Confirmation.** No parameter of this protocol was selected using the +19 pp development result, the dev variance, or any dev outcome:
+- the estimand, eps, delta_B, the rule, the strata and the budget are r3.1;
+- the sample size comes from the pilot (D-037);
+- the seed and split were reserved in r3.1 §7;
+- the verification draw is the D-039 mechanism.
+
+### D-042 (2026-10-05): P5 decision-metric trial-key fix (analysis-only erratum)
+- **Defect.** summarize_p5.py's decision analysis keyed trials by (widths, S0, r, dS, trial). `trial` is shard-local, and P5 cells span several phase-chunk shards, so trials were merged.
+- **Fix.** The key is now (widths, S0, r, dS, phase_id, replicate_id). Commit 8caf38c.
+- **Re-run on the unchanged P5 raw runs:**
+  - the test primary, final_summary and regimes tables are byte-identical;
+  - only `err_reduction_lsb_per_extra_shot` in p5_{dev,test}_decisions.csv changes: test max |change| 1.8e-15, dev max 0.09 LSB per shot;
+  - erratum table: research/analysis/tables/p5_lsb_per_shot_erratum_D042.csv.
+- **The P5 primary results and held-out claims are unchanged.**
+- **Recorded, not corrected:** the committed dev p5_dev_primary.csv bootstrap bounds and p-values are not byte-reproducible by the current script (point estimates identical; differences up to about 0.0005 in proportion). It is dev-only.
+- **Scope check.** P6-P9 analyses pair on phase_id + replicate_id (or cluster + replicate_id), so they are not affected.
