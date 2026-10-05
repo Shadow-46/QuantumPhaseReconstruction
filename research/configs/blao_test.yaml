@@ -1,0 +1,50 @@
+experiment_id: blao_test
+status: CONFIRMATORY C-B (BLAO design r3.1 §8 C-B; frozen by D-041). Single look; no tuning; dev results are not evidence here.
+description: >
+  BLAO confirmatory test of C-B only: awqpe_bl vs awqpe_ext on identical frozen F-ext (ext_v1_eig_A2) overlap
+  trajectories, at eps = 0.9 and eps_safe, Holm over the two. Fresh test pool (split test, master seed 20261012,
+  reserved in r3.1 §7). The frozen dev runner is reused unchanged, so it also writes the BL-3 arms, D3 rows and
+  Track-A matches; these are NOT analysed (no C-A, D-041). Frozen P6 paths: replica-only in the main run; one
+  pre-selected shard per cell is fully verified against the frozen P6 run_arm before the pool is launched.
+design: docs/BLAO_DESIGN.md r3.1 §8 C-B; docs/DECISIONS.md D-041
+base_commit: 3372b19
+master_seed: 20261012
+split: test
+strata: [S1_final_half, S2_boundary, S4_uniform]
+stratum_allocation: {S1_final_half: 2172, S2_boundary: 2172, S4_uniform: 2171}  # 6,515 clusters per cell exactly
+partitions: [[4, 4, 4], [4, 4, 4, 4]]
+replicates: 3
+phases_per_shard: 12
+S0: 4
+r: 2
+A: 2
+dS: S0
+stream_multiplier: 6
+continuation_cap_factor: 6
+likelihood_refine: {"12": 3, "16": 2}
+trackB:
+  family: C-B (B1 on test)
+  eps: ["0.9", "eps_safe"]
+  delta_B: 0.01
+  sizing: "equal-cell-weight from PILOT variance only (r3.1 §4.4); 6,515 clusters/cell, as dev; dev variance and the dev effect are not used"
+decoder:
+  primary: awqpe_bl
+  baseline: awqpe_ext
+  eligible_width: 4
+  y_safe: [4, 10]  # inclusive, M = 16: Y_safe = {4, ..., 10}
+verification:
+  main_run: replica-only
+  full_verify_draw: blao_dev_fullverify  # one shard per cell: generator(master_seed, stable_int(draw), stable_int(cell)).integers(0, n_cell_shards)
+  full_verify_shards_per_cell: 1
+launch_max_workers: 4  # execution parameter only; never affects results
+variants:
+- label: ext_v1_eig_A2
+  mechanism: ext
+  v: 1
+  A_max: 2
+  trigger: eig
+- label: bridge_s1_A2
+  mechanism: bridge
+  shift: '1'
+  A_max: 2
+  trigger: eig

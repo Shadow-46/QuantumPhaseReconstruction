@@ -18,7 +18,13 @@ D-040 (analysis bug fix): trials are keyed globally by (cell, shard, local trial
 trial index alone restarts in every shard. Also reported: Track-B exact-success rates and the frozen V7 band
 localisation. Output: research/analysis/tables/blao_dev_summary_v2_D040.json (v1 quarantined as INVALID).
 
-    python -m research.analysis.scripts.summarize_blao_dev --run research/results/blao_dev/<run_id>
+    python -m research.analysis.scripts.summarize_blao_dev --mode dev --run research/results/blao_dev/<run_id> --output <name>.json
+    python -m research.analysis.scripts.summarize_blao_dev --mode cb_confirmatory --run research/results/blao_test/<run_id> \\
+        --output blao_test_CB_confirmatory_D041.json
+
+C-B confirmatory mode (D-041): only the C-B family (B1 at eps 0.9 and eps_safe, Holm over the two) with the D-040
+trial identity, the locked estimator, bootstrap and sign-flip test, and the D-041 decision rule. It refuses any run
+that is not the complete frozen C-B run (experiment id, split, seed, config hash, 1,086/1,086 shards, verification).
 """
 
 from __future__ import annotations
@@ -219,15 +225,88 @@ def analyse(d: pd.DataFrame) -> dict:
     return res
 
 
+# ---- C-B confirmatory mode (D-041). Only the C-B family; no D3, no Track A; refuses anything but the frozen run. ----
+CB_EXPERIMENT_ID, CB_SPLIT, CB_MASTER_SEED, CB_CONFIG_HASH = "blao_test", "test", 20261012, "219b67202defc558"
+CB_SHARDS, CB_TRIALS, CB_EPS = 1086, 39090, ("0.9", "eps_safe")
+CB_LABEL = "BLAO C-B CONFIRMATORY (D-041): awqpe_bl vs awqpe_ext on identical F-ext trajectories; single look"
+
+
+def cb_decision(est: float, ci90: tuple, p_holm: float, delta: float = DELTA_B) -> str:
+    """D-041 / r3.1 §8 C-B: PASS iff Holm p < 0.05 and Delta >= delta_B; FALSIFIED iff 90% upper bound < delta_B;
+    otherwise INCONCLUSIVE."""
+    if p_holm < 0.05 and est >= delta:
+        return "PASS"
+    if ci90[1] < delta:
+        return "FALSIFIED"
+    return "INCONCLUSIVE"
+
+
+def check_cb_run(manifest: dict, n_shard_files: int) -> None:
+    """Refuse (SystemExit) unless this is the complete, frozen C-B run."""
+    cfg = manifest.get("config", {})
+    problems = []
+    if manifest.get("experiment_id") != CB_EXPERIMENT_ID:
+        problems.append(f"experiment_id {manifest.get('experiment_id')!r} != {CB_EXPERIMENT_ID!r}")
+    if cfg.get("split") != CB_SPLIT or int(cfg.get("master_seed", -1)) != CB_MASTER_SEED:
+        problems.append("split/master_seed differ from the frozen C-B pool")
+    if manifest.get("config_hash") != CB_CONFIG_HASH:
+        problems.append(f"config_hash {manifest.get('config_hash')} != frozen {CB_CONFIG_HASH}")
+    states = list(manifest.get("shards", {}).values())
+    if len(states) != CB_SHARDS or any(s != "done" for s in states) or n_shard_files != CB_SHARDS:
+        problems.append(f"run incomplete: {states.count('done')}/{CB_SHARDS} done, {n_shard_files} shard files")
+    ver = manifest.get("preflight", {}).get("verification_shards", [])
+    if len(ver) != 2 or any(v.get("status") != "PASS" for v in ver):
+        problems.append("pre-launch full frozen-P6 verification not recorded as PASS for both cells")
+    if problems:
+        raise SystemExit("REFUSED (C-B confirmatory mode): " + "; ".join(problems))
+
+
+def analyse_cb(d: pd.DataFrame) -> dict:
+    inv = check_trial_key_invariant(d)
+    if inv["unique_trials"] != CB_TRIALS:
+        raise SystemExit(f"REFUSED: {inv['unique_trials']} unique trials, expected {CB_TRIALS}")
+    tb = d[(d.row_type == "trackB") & (d.arm == "F-ext")]
+    if sorted(tb.eps.unique()) != sorted(CB_EPS) or any((tb.eps == e).sum() != CB_TRIALS for e in CB_EPS):
+        raise SystemExit("REFUSED: Track-B rows are not exactly one per trial and eps")
+    if tb.duplicated(TRIAL_KEY + ["eps"]).any():
+        raise SystemExit("REFUSED: duplicate Track-B trial keys")
+    rows = trackb_table(tb)  # the locked B1 estimator, bootstrap (5,000, seed 0), sign-flip (20,000, seed 1), Holm over eps
+    out = []
+    for r in rows:
+        est, ci90 = r["delta_pts"] / 100, (r["ci90_pts"][0] / 100, r["ci90_pts"][1] / 100)
+        r.pop("rule_4_4_deltaB")
+        r["decision"] = cb_decision(est, ci90, r["p_holm"])
+        r["family"] = "C-B"
+        tbe = tb[tb.eps == r["eps"]]
+        r["by_stratum_descriptive"] = {s: {"trials": int(len(g)), "rescue": int(g.rescue.sum()), "harm": int(g.harm.sum())}
+                                       for s, g in tbe.groupby("stratum")}
+        out.append(r)
+    return {"label": CB_LABEL, "family": "C-B: {eps 0.9, eps_safe}, Holm m = 2", "delta_B": DELTA_B,
+            "decision_rule": "PASS iff Holm p < 0.05 and Delta >= 1 pp; FALSIFIED iff 90% upper bound < 1 pp; else INCONCLUSIVE",
+            "bootstrap": "phase-cluster percentile, equal cell weight, 5,000 resamples (seed 0); 95% and 90%",
+            "test": "one-sided sign-flip on cluster means within cells, 20,000 permutations (seed 1)",
+            "C-B": out, "descriptive_only": ["cells", "p_ext_exact/p_bl_exact", "band_localisation", "by_stratum_descriptive"],
+            "trial_key_invariant": inv}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run", required=True)
+    ap.add_argument("--mode", required=True, choices=["dev", "cb_confirmatory"], help="no default: the mode is never inferred")
+    ap.add_argument("--output", required=True, help="file name under research/analysis/tables/")
     args = ap.parse_args()
     run = Path(args.run).resolve()
-    d = pd.concat([pd.read_parquet(f) for f in sorted((run / "shards").glob("*.parquet"))], ignore_index=True)
-    res = analyse(d)
+    files = sorted((run / "shards").glob("*.parquet"))
+    out = REPO_ROOT / "research" / "analysis" / "tables" / args.output
+    if out.exists():
+        raise SystemExit(f"REFUSED: {out.name} exists; outputs are never overwritten")
+    if args.mode == "cb_confirmatory":
+        check_cb_run(json.loads((run / "manifest.json").read_text(encoding="utf-8")), len(files))
+        res = analyse_cb(pd.concat([pd.read_parquet(f) for f in files], ignore_index=True))
+    else:
+        res = analyse(pd.concat([pd.read_parquet(f) for f in files], ignore_index=True))
     res["run"] = run.relative_to(REPO_ROOT).as_posix()
-    out = REPO_ROOT / "research" / "analysis" / "tables" / OUTPUT
+    res["mode"] = args.mode
     out.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8")
     print(json.dumps(res, indent=1, default=float))
 

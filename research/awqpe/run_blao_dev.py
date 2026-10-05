@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -35,7 +36,7 @@ from research.awqpe.phases import make_phase_table
 from research.awqpe.run_adaptive_overlap import Ctx, run_arm
 from research.awqpe.run_blao_pilot import (_assert_identical, blao_arm, continue_path, d2_numerator, equal_u_match,
                                            prior_phase_values)
-from research.awqpe.runner.core import REPO_ROOT, common_arguments, resolve_config, run_sharded
+from research.awqpe.runner.core import REPO_ROOT, common_arguments, load_config, resolve_config, run_sharded
 from research.awqpe.sim.seeds import generator, stable_int
 from research.awqpe.verification.theory import safe_epsilon
 
@@ -209,14 +210,32 @@ def select_verification_shards(cfg, specs):
     return out
 
 
-def fresh_pool_check(specs):
-    prior, used = prior_phase_values(REPO_ROOT / "research" / "configs", "blao_dev")
+def prior_allocation_pools(config_dir, exclude_experiment_id):
+    """Phases of every BLAO config that defines its pool by `stratum_allocation` (blao_dev, blao_test, ...), except
+    the config being run. The pilot-era `prior_phase_values` only reads `phases_per_stratum` configs (D-041)."""
+    vals, used = [], []
+    for p in sorted(Path(config_dir).glob("*.yaml")):
+        c = load_config(p)
+        if "stratum_allocation" not in c or c.get("experiment_id") == exclude_experiment_id:
+            continue
+        for w in c["partitions"]:
+            vals.append(phase_pool(c, w).phi.to_numpy())
+            used.append(f"{p.name}:{w}")
+    return (np.concatenate(vals) if vals else np.array([])), used
+
+
+def fresh_pool_check(specs, cfg=None):
+    exp = (cfg or {}).get("experiment_id", "blao_dev")
+    config_dir = REPO_ROOT / "research" / "configs"
+    prior, used = prior_phase_values(config_dir, exp)
+    alloc, used_alloc = prior_allocation_pools(config_dir, exp)
+    prior, used = np.concatenate([prior, alloc]), used + used_alloc
     new = np.concatenate([[p["phi"] for p in s["phases"]] for s in specs])
     srt = np.sort(prior)
     idx = np.clip(np.searchsorted(srt, new), 1, len(srt) - 1)
     dmin = float(np.min(np.minimum(np.abs(new - srt[idx - 1]), np.abs(new - srt[idx]))))
-    return {"n_new": int(len(new)), "n_new_unique": int(len(np.unique(new))), "n_prior": int(len(prior)), "min_distance": dmin,
-            "pass": dmin > 2.0**-40 and len(np.unique(new)) == len(new), "tables": used}
+    return {"n_new": int(len(new)), "n_new_unique": int(len(np.unique(new))), "n_prior": int(len(prior)), "n_prior_allocation_pools": int(len(alloc)),
+            "min_distance": dmin, "pass": dmin > 2.0**-40 and len(np.unique(new)) == len(new), "tables": used}
 
 
 def pool_summary(cfg, specs):
@@ -231,9 +250,10 @@ def pool_summary(cfg, specs):
     return out
 
 
-def file_hashes():
+def file_hashes(config_path="research/configs/blao_dev.yaml"):
+    cfg_rel = Path(config_path).resolve().relative_to(REPO_ROOT).as_posix()
     files = ["research/awqpe/run_blao_dev.py", "research/awqpe/run_blao_pilot.py", "research/awqpe/overlap/blao_signals.py",
-             "research/awqpe/decode/awqpe_bl.py", "research/awqpe/run_adaptive_overlap.py", "research/configs/blao_dev.yaml",
+             "research/awqpe/decode/awqpe_bl.py", "research/awqpe/run_adaptive_overlap.py", cfg_rel,
              "research/analysis/scripts/summarize_blao_dev.py", "docs/BLAO_DESIGN.md"]
     return {f: hashlib.sha256((REPO_ROOT / f).read_bytes()).hexdigest()[:16] for f in files}
 
@@ -249,7 +269,7 @@ def preflight(cfg, specs):
             raise SystemExit(f"exact-numerator ties in cell {w}")
     if int(cfg["replicates"]) != 3:
         raise SystemExit("replicates must be 3")
-    guard = fresh_pool_check(specs)
+    guard = fresh_pool_check(specs, cfg)
     if not guard["pass"]:
         raise SystemExit(f"fresh-pool guard failed: {guard['min_distance']}")
     return {"pool": pool, "fresh_pool_guard": guard, "verification_shards": select_verification_shards(cfg, specs)}
@@ -281,7 +301,7 @@ def main() -> None:
             v.update(run_full_verification(cfg, vspec))
         except AssertionError as e:
             raise SystemExit(f"ABORT: full frozen-P6 verification failed on {vspec['shard_id']}: {e}")
-    run_sharded(args, cfg, specs, blao_dev_shard, extra_manifest={"status": cfg["status"], "preflight": pf, "file_sha256_16": file_hashes(),
+    run_sharded(args, cfg, specs, blao_dev_shard, extra_manifest={"status": cfg["status"], "preflight": pf, "file_sha256_16": file_hashes(args.config),
                                                                 "design": "docs/BLAO_DESIGN.md r3.1 §10", "base_commit": "3372b19",
                                                                 "verification": "replica-only main run; full frozen-P6 verification of the pre-selected n=12 and n=16 shards passed before launch"})
 
