@@ -797,3 +797,26 @@ Run: research/results/blao_dev/20261004T104509Z, from commit 65ef9bc. 1,086/1,08
 - **Dev figures change by at most 0.09 LSB per shot.** Corrected dev values: eig_cell 8.67-9.11 (awqpe, eps_safe, D2: 8.67 / 9.11 / 9.00) and uniform 7.14-8.02.
   - Note: the dev entry's earlier text ("about 9.0-9.4 ... 7.5-8.2") already differed from the committed dev table (8.73-9.16 / 7.23-7.95) before this fix.
 - A separate, pre-existing observation: re-running summarize_p5 reproduces the committed p5_dev_primary.csv point estimates exactly, but not its bootstrap CI bounds and sign-flip p-values, which differ by up to about 0.0005 in proportion (0.05 pts) and 0.001 in p. The committed dev table was evidently produced with different resampling settings. It is dev-only and not corrected; the held-out p5_test tables reproduce byte-identically.
+
+
+## BLAO C-B confirmatory test (2026-10-05/06, D-041, D-043) -- CONFIRMATORY (held-out, single look)
+Run research/results/blao_test/20261005T172441Z (split test, seed 20261012, launched from 8f4976f with code frozen at 9cfbe50, config hash 219b67202defc558).
+- 1,086/1,086 shards, 0 failed, 39,090 trials (6,515 clusters x 3 replicates per cell). All trials are valid; there are no exclusions.
+- Pre-launch frozen-P6 bit-identity: w4-4-4_c0074 PASS, w4-4-4-4_c0182 PASS.
+- Raw-run fingerprint 56c78c0c...f7fe (unchanged by the analysis). Output research/analysis/tables/blao_test_CB_confirmatory_D041.json, sha256 7da95f7e...2308. Analysis sha256 5e82042c...4825.
+
+| eps | P(ext exact) | P(bl exact) | Delta (pts) | 95% CI | 90% CI | one-sided p | Holm p | D-041 decision |
+|---|---|---|---|---|---|---|---|---|
+| 0.9 | 0.62118 | 0.80929 | +18.81 | [18.34, 19.27] | [18.41, 19.20] | 1/20001 = 5.0e-5 | 1.0e-4 | **PASS** |
+| eps_safe | 0.62134 | 0.80954 | +18.82 | [18.35, 19.28] | [18.42, 19.21] | 1/20001 = 5.0e-5 | 1.0e-4 | **PASS** |
+
+- **p-value convention (D-043).** No permutation reached the observed statistic (b = 0 of N = 20,000). The frozen output stores b/N = 0. The reported valid Monte Carlo value is (b+1)/(N+1). The decision is unchanged.
+- **Rescues / harms:** eps 0.9: 7,608 / 255; eps_safe: 7,612 / 255.
+- **Per cell (descriptive):**
+  - n12: 0.6592 -> 0.8162, +15.70 pts (3,173 / 105).
+  - n16: 0.5832 -> 0.8024, +21.92 pts (4,435 / 150) at eps 0.9; 0.5835 -> 0.8029, +21.94 pts (4,439 / 150) at eps_safe.
+- **V7 bands (descriptive):** of the 255 harms, 43 are in the low band, 1 in the high band and 211 elsewhere. The bands do not account for most harms.
+- **By stratum (descriptive, eps 0.9):** S1 1,389 / 84, S2 4,080 / 76, S4 2,139 / 95.
+- **Agreement with dev (descriptive):** the dev estimates (+19.04 / +19.05) lie inside the confirmatory 95% CIs. The dev result stays recorded separately as preliminary evidence.
+- **Scope:** awqpe_bl vs awqpe_ext on the identical frozen F-ext (ext_v1_eig_A2) overlap trajectories, at S0 = dS = 4, r = 2, A = 2, width-4 boundaries and n in {12, 16}, in the ideal Dirichlet-kernel model. This is a decoder comparison given that overlap placement. It is not a test of overlap versus no overlap.
+- **Experimental data collection for this research direction is CLOSED (D-043).**

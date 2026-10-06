@@ -142,3 +142,13 @@ Both bands are mechanisms the design anticipated (§5.5 V7). They are finite-sho
 ## Clearance status
 - **V1-V6: PASS. V7: reported, and the integrated gate passes in all 18 cells.** The deterministic prerequisites of design §7 for a Track-B stochastic run are met.
 - **Caveat for the pilot's interpretation.** V7 is boundary-local, with every block at the same S, a single O-ext block, and uniform phases. Local harm bands exist, at the lower edge of Y_safe and above Y_safe. Population-level performance, B1, remains to be measured; it is not implied by V7.
+
+
+## Confirmatory population result: C-B (2026-10-06; D-041, D-043)
+The deterministic validation above (V0-V7) was followed by the pilot (instrumentation), the dev run (preliminary) and one frozen, held-out confirmatory test.
+- **C-B (test pool, seed 20261012, 39,090 trials).** awqpe_bl vs awqpe_ext on identical F-ext trajectories:
+  - eps 0.9: Delta = +18.81 pts [18.34, 19.27];
+  - eps_safe: Delta = +18.82 pts [18.35, 19.28];
+  - one-sided p = 1/20001 at both eps, Holm 1.0e-4: **PASS at both eps**.
+- **Relation to V7.** V7 predicted integrated R >= H at S in {4, 8, 16}. The confirmatory harm rate is 255/39,090 = 0.65%, against a rescue rate of 19.5%. The local V7 harm bands contain only 44 of the 255 harms.
+- Records: docs/RESULTS_LOG.md; research/analysis/tables/blao_test_CB_confirmatory_D041.json; research/analysis/tables/blao_test_CB_provenance_D043.json.

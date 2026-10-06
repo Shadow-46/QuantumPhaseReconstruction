@@ -1,0 +1,184 @@
+{
+ "label": "BLAO C-B CONFIRMATORY (D-041): awqpe_bl vs awqpe_ext on identical F-ext trajectories; single look",
+ "family": "C-B: {eps 0.9, eps_safe}, Holm m = 2",
+ "delta_B": 0.01,
+ "decision_rule": "PASS iff Holm p < 0.05 and Delta >= 1 pp; FALSIFIED iff 90% upper bound < 1 pp; else INCONCLUSIVE",
+ "bootstrap": "phase-cluster percentile, equal cell weight, 5,000 resamples (seed 0); 95% and 90%",
+ "test": "one-sided sign-flip on cluster means within cells, 20,000 permutations (seed 1)",
+ "C-B": [
+  {
+   "family": "C-B",
+   "eps": "0.9",
+   "trials": 39090,
+   "rescue": 7608,
+   "harm": 255,
+   "p_ext_exact": 0.6211818879508826,
+   "p_bl_exact": 0.8092862624712203,
+   "p_diff_pts": 18.810437452033767,
+   "band_localisation": {
+    "definition": "lo_band r_j in [0.19, 0.28]; hi_band r_j >= 0.66; precedence lo > hi > other (pilot, frozen)",
+    "rescue": {
+     "lo_band": 143,
+     "hi_band": 28,
+     "other": 7437
+    },
+    "harm": {
+     "lo_band": 43,
+     "hi_band": 1,
+     "other": 211
+    }
+   },
+   "delta_pts": 18.810437452033767,
+   "ci95_pts": [
+    18.33717063187516,
+    19.26586083397288
+   ],
+   "ci90_pts": [
+    18.413916602711687,
+    19.196725505244306
+   ],
+   "ci90_halfwidth_pts": 0.3914044512663084,
+   "p_one_sided": 0.0,
+   "cells": {
+    "4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 3173,
+     "harm": 105,
+     "cluster_sd": 0.25570414278582176,
+     "p_ext_exact": 0.6591967255052443,
+     "p_bl_exact": 0.8161678178562292,
+     "p_diff_pts": 15.697109235098484
+    },
+    "4-4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 4435,
+     "harm": 150,
+     "cluster_sd": 0.28776373616451983,
+     "p_ext_exact": 0.5831670503965208,
+     "p_bl_exact": 0.8024047070862113,
+     "p_diff_pts": 21.923765668969043
+    }
+   },
+   "p_holm": 0.0,
+   "decision": "PASS",
+   "by_stratum_descriptive": {
+    "S1_final_half": {
+     "trials": 13032,
+     "rescue": 1389,
+     "harm": 84
+    },
+    "S2_boundary": {
+     "trials": 13032,
+     "rescue": 4080,
+     "harm": 76
+    },
+    "S4_uniform": {
+     "trials": 13026,
+     "rescue": 2139,
+     "harm": 95
+    }
+   }
+  },
+  {
+   "family": "C-B",
+   "eps": "eps_safe",
+   "trials": 39090,
+   "rescue": 7612,
+   "harm": 255,
+   "p_ext_exact": 0.6213353798925556,
+   "p_bl_exact": 0.8095420823740087,
+   "p_diff_pts": 18.820670248145312,
+   "band_localisation": {
+    "definition": "lo_band r_j in [0.19, 0.28]; hi_band r_j >= 0.66; precedence lo > hi > other (pilot, frozen)",
+    "rescue": {
+     "lo_band": 143,
+     "hi_band": 28,
+     "other": 7441
+    },
+    "harm": {
+     "lo_band": 43,
+     "hi_band": 1,
+     "other": 211
+    }
+   },
+   "delta_pts": 18.820670248145305,
+   "ci95_pts": [
+    18.349897672038885,
+    19.27609363008442
+   ],
+   "ci90_pts": [
+    18.424149398823225,
+    19.206958301355844
+   ],
+   "ci90_halfwidth_pts": 0.3914044512663098,
+   "p_one_sided": 0.0,
+   "cells": {
+    "4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 3173,
+     "harm": 105,
+     "cluster_sd": 0.25570414278582176,
+     "p_ext_exact": 0.6591967255052443,
+     "p_bl_exact": 0.8161678178562292,
+     "p_diff_pts": 15.697109235098484
+    },
+    "4-4-4-4": {
+     "clusters": 6515,
+     "trials": 19545,
+     "rescue": 4439,
+     "harm": 150,
+     "cluster_sd": 0.28790406110144373,
+     "p_ext_exact": 0.583474034279867,
+     "p_bl_exact": 0.8029163468917881,
+     "p_diff_pts": 21.944231261192115
+    }
+   },
+   "p_holm": 0.0,
+   "decision": "PASS",
+   "by_stratum_descriptive": {
+    "S1_final_half": {
+     "trials": 13032,
+     "rescue": 1389,
+     "harm": 84
+    },
+    "S2_boundary": {
+     "trials": 13032,
+     "rescue": 4084,
+     "harm": 76
+    },
+    "S4_uniform": {
+     "trials": 13026,
+     "rescue": 2139,
+     "harm": 95
+    }
+   }
+  }
+ ],
+ "descriptive_only": [
+  "cells",
+  "p_ext_exact/p_bl_exact",
+  "band_localisation",
+  "by_stratum_descriptive"
+ ],
+ "trial_key_invariant": {
+  "trial_key": [
+   "widths",
+   "shard_id",
+   "trial",
+   "phase_id",
+   "replicate_id"
+  ],
+  "unique_trials": 39090,
+  "final_rows_per_arm": {
+   "BL3-bridge": 39090,
+   "BL3-ext": 39090,
+   "F-bridge": 39090,
+   "F-ext": 39090
+  }
+ },
+ "run": "research/results/blao_test/20261005T172441Z",
+ "mode": "cb_confirmatory"
+}

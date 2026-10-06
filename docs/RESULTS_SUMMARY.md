@@ -1,6 +1,6 @@
-# Unified Information-Guided Adaptive AWQPE: results summary (as of 2026-10-05)
+# Unified Information-Guided Adaptive AWQPE: results summary (as of 2026-10-06; data collection CLOSED, D-043)
 
-This is a one-page index of conclusions. The authoritative record is `docs/RESULTS_LOG.md` (append-only, chronological) and `docs/DECISIONS.md` (D-001 to D-042). Every claim below is labelled with its evidence status.
+This is a one-page index of conclusions. The authoritative record is `docs/RESULTS_LOG.md` (append-only, chronological) and `docs/DECISIONS.md` (D-001 to D-043). Every claim below is labelled with its evidence status.
 
 ## Scope and conventions
 
@@ -29,7 +29,8 @@ This is a one-page index of conclusions. The authoritative record is `docs/RESUL
 | P10a | Aer vs kernel, ideal | Distributions match (480 blocks, KS p 0.72; 200k-shot recheck, TV 0.001). End-to-end is equivalent. A post hoc sign pattern did not replicate. | validation |
 | BLAO V0-V7 | Boundary-local decoder awqpe_bl: correctness | V0-V6 pass; V7 integrated R >= H in all 18 cells. No limit advantage (finite-shot effect only) | verified (deterministic) |
 | BLAO dev, Track A (placement) | Does boundary-local placement (BL-3) beat global EIG? | ext: D3 null (A1 >= 0.995). bridge: D3 fails, but Delta = -0.013 pts, 90% UB +0.033 < delta_A = 0.25. No practically meaningful advantage; dev-stage stop, C-A not run | DEV (dev-stage stop) |
-| BLAO dev, Track B (B1) | awqpe_bl vs awqpe_ext on identical F-ext trajectories | +19.04 pts (eps 0.9) / +19.05 (eps_safe), CI about +/-0.47. Most harms (199/239) lie outside the V7 bands | **PRELIMINARY / DEV**; confirmatory C-B frozen (D-041), not yet run |
+| BLAO dev, Track B (B1) | awqpe_bl vs awqpe_ext on identical F-ext trajectories | +19.04 pts (eps 0.9) / +19.05 (eps_safe), CI about +/-0.47. Most harms (199/239) lie outside the V7 bands | PRELIMINARY / DEV (superseded as evidence by C-B) |
+| **BLAO C-B** | Same comparison, fresh held-out pool, frozen protocol (D-041) | eps 0.9: 0.621 -> 0.809, **+18.81 pts [18.34, 19.27]**; eps_safe: **+18.82 [18.35, 19.28]**; p = 1/20001, Holm 1.0e-4; **PASS at both eps**. n12 +15.7, n16 +21.9 | **HELD-OUT TEST (confirmatory)** |
 | P10b | Aer noise vs analytic laws | Readout and jitter match exactly. Gate-level depolarisation is only approximately global: 43-46% of the deviation is outside the global form, and lambda tracks the block's largest power better than total q. | validation |
 
 ## What the evidence supports (short form)
@@ -48,5 +49,5 @@ This is a one-page index of conclusions. The authoritative record is `docs/RESUL
 
 - **Published noise models.** Needs the published PDF placed in `docs/refs/`. The plan is to diff it against v3 and run a P9b if its noise models differ.
 - **GPU Aer benchmark.** Needs installing qiskit-aer-gpu in WSL, which was deferred rather than done unattended. The circuits used are 3-7 qubits, where CPU is adequate.
-- **BLAO confirmatory C-B** (awqpe_bl vs awqpe_ext, fresh test pool, seed 20261012). Frozen by D-041 and **not yet run**. Until it runs, the +19 pp Track-B result is preliminary.
+- **Data collection is closed (D-043).** C-B passed (D-041 rule). Reported p-values use (b+1)/(N+1); an earlier stored "p = 0" means p <= 1/(N+1).
 - **P5 erratum (D-042).** The secondary "error reduction per extra shot" metric used a shard-local trial key. The held-out values are unchanged; dev values move by <= 0.09 LSB per shot. The P5 primary results are unchanged.

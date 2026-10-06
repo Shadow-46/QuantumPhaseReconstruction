@@ -600,3 +600,24 @@ Labels as in D-037. The dev pool has NOT been run.
 - **The P5 primary results and held-out claims are unchanged.**
 - **Recorded, not corrected:** the committed dev p5_dev_primary.csv bootstrap bounds and p-values are not byte-reproducible by the current script (point estimates identical; differences up to about 0.0005 in proportion). It is dev-only.
 - **Scope check.** P6-P9 analyses pair on phase_id + replicate_id (or cluster + replicate_id), so they are not affected.
+
+
+### D-043 (2026-10-06): C-B confirmatory result recorded; p-value reporting convention; data collection CLOSED
+- **C-B was run exactly as frozen by D-041.**
+  - Run 20261005T172441Z: 1,086/1,086 shards, 0 failures, both verification shards PASS. Raw fingerprint 56c78c0c...f7fe.
+  - Analysed once with the frozen command. Output sha256 7da95f7e...2308.
+  - No code, config, seed, sample size, eps, threshold or analysis setting was changed, and nothing was re-run.
+- **Result:** PASS at eps 0.9 (+18.81 pts [18.34, 19.27]) and at eps_safe (+18.82 pts [18.35, 19.28]).
+- **p-value reporting.**
+  - The frozen sign-flip implementation returns b/N, the fraction of N = 20,000 random sign flips with a statistic >= the observed value, and stores 0.0 here (b = 0).
+  - A Monte Carlo permutation p-value of 0 is not valid. Results are reported as p = (b+1)/(N+1) = 1/20,001 = 5.0e-5 (Phipson & Smyth 2010), with Holm (m = 2) giving 1.0e-4 for both eps.
+  - The frozen output file is kept byte-identical, and the decision is unchanged.
+  - **The same convention applies to every earlier "p = 0" reported in this project.** Those values mean p <= 1/(N+1) for that run's N; no decision depends on the difference.
+- **Evidence classes,** kept separate in all reporting:
+  - (a) confirmatory / held-out: P5-P9 tests and C-B;
+  - (b) development / preliminary: all dev runs, including BLAO dev Track B (+19.04 pts);
+  - (c) dev-stage stop: BLAO Track A (D3 null for ext; bridge 90% UB < delta_A);
+  - (d) validation: V1, BLAO V0-V7, P10a/b;
+  - (e) exploratory / descriptive diagnostics: D4/D6, V7 band localisation, per-stratum and per-cell breakdowns, and the P6 follow-up.
+- **Data collection for this research direction is CLOSED.** No further experiment will run unless Alok Shukla explicitly requests one. Frozen methods, protocols, configs, decoders, eps values, budgets, partitions and analyses are not to be changed.
+- Provenance: research/analysis/tables/blao_test_CB_provenance_D043.json. Run manifests for blao_dev and blao_test are committed; shards are git-ignored.

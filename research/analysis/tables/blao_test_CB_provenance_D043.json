@@ -1,0 +1,41 @@
+{
+ "record": "D-043: BLAO C-B confirmatory result, frozen provenance",
+ "run": "research/results/blao_test/20261005T172441Z",
+ "raw_run_fingerprint_sha256": "56c78c0cb6c3e1d39e2ac4eda6dbd0ef11ae500cdf74ac9bc6ed9e7886c8f7fe",
+ "fingerprint_method": "sha256 of `find <run> -type f | sort | xargs sha256sum`",
+ "launch_commit": "8f4976f7a322a9dd9c92ebc5060f319e23e35c5a",
+ "code_commit_D041": "9cfbe500bfabbbdf91212265466e695d4701e7a7",
+ "config": "research/configs/blao_test.yaml",
+ "config_hash": "219b67202defc558",
+ "config_sha256": "b3eb1de50f1f25eedfb5fee0c586820bcf87c4ec938fa22d20367be40051eb88",
+ "analysis_script_sha256": "5e82042c74e18cb19661ef43c03113ac195be66dbfcd277f42d15e0705714825",
+ "analysis_command": "python -m research.analysis.scripts.summarize_blao_dev --mode cb_confirmatory --run research/results/blao_test/20261005T172441Z --output blao_test_CB_confirmatory_D041.json",
+ "output": "research/analysis/tables/blao_test_CB_confirmatory_D041.json",
+ "output_sha256": "7da95f7e4e6cad9fecd50edcfb376e8c6587145072366be20769298ab7bd2308",
+ "shards": {
+  "done": 1086,
+  "failed": 0,
+  "n12": 543,
+  "n16": 543
+ },
+ "trials": 39090,
+ "valid": 39090,
+ "invalid": 0,
+ "verification_shards": {
+  "w4-4-4_c0074": {
+   "seed": "3199210734254632872",
+   "status": "PASS"
+  },
+  "w4-4-4-4_c0182": {
+   "seed": "3331252571068126356",
+   "status": "PASS"
+  }
+ },
+ "elapsed_s": 4284.0,
+ "workers": 4,
+ "p_value_reporting": {
+  "stored_value": "p_one_sided = 0.0 in the frozen output = b/N with b = 0 exceedances among N = 20,000 random sign flips",
+  "reported_value": "p = (b+1)/(N+1) = 1/20001 = 4.999750e-05 (Phipson & Smyth 2010); Holm (m = 2) = 9.999500e-05 for both eps",
+  "decision_unchanged": "PASS at both eps (Holm p < 0.05 and Delta >= 1 pp under either convention)"
+ }
+}
