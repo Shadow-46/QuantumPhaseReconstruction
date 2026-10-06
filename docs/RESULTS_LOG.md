@@ -820,3 +820,34 @@ Run research/results/blao_test/20261005T172441Z (split test, seed 20261012, laun
 - **Agreement with dev (descriptive):** the dev estimates (+19.04 / +19.05) lie inside the confirmatory 95% CIs. The dev result stays recorded separately as preliminary evidence.
 - **Scope:** awqpe_bl vs awqpe_ext on the identical frozen F-ext (ext_v1_eig_A2) overlap trajectories, at S0 = dS = 4, r = 2, A = 2, width-4 boundaries and n in {12, 16}, in the ideal Dirichlet-kernel model. This is a decoder comparison given that overlap placement. It is not a test of overlap versus no overlap.
 - **Experimental data collection for this research direction is CLOSED (D-043).**
+
+
+## E1: overlap + awqpe_bl vs equal-or-greater-U shots-only faithful AWQPE (2026-10-07, D-044, D-045) -- CONFIRMATORY (held-out, single look)
+Run research/results/blao_e1/20261006T193601Z (split test, seed 20261013, launched from e58779f, config hash 0ae998392538c646).
+- 1,086/1,086 shards, 0 failed, 0 retries, 3,057 s on 4 workers. 39,090 trials; **0 exclusions** (every upper-bracket match was reachable). CRN held in every row.
+- Pre-launch frozen-path bit-identity (F-ext, G-ext, shots-only path vs P6): w4-4-4_c0428 PASS, w4-4-4-4_c0124 PASS.
+- Raw fingerprint bd2eda25...7663. Output research/analysis/tables/blao_e1_confirmatory_D044.json, sha256 99e6d247...cea9. Analysis sha256 c9e939c1...418b.
+
+| eps | P(awqpe_bl, F-ext) | P(faithful AWQPE, shots-only, U >= U(F)) | Delta_E (pts) | 95% CI | 90% CI | p | Holm p | D-044 |
+|---|---|---|---|---|---|---|---|---|
+| 0.9 | 0.8061 | 0.6639 | **+14.22** | [13.72, 14.72] | [13.80, 14.64] | 1/20001 = 5.0e-5 | 1.0e-4 | **PASS** |
+| eps_safe | 0.8064 | 0.7041 | **+10.23** | [9.77, 10.68] | [9.85, 10.60] | 5.0e-5 | 1.0e-4 | **PASS** |
+
+- **Comparator U.** The shots-only comparator had on average 1.199x the U-queries of F-ext. The equal-U bracket favours the comparator.
+- **Per cell (Delta_E):**
+  - eps 0.9: n12 +13.37, n16 +15.07.
+  - eps_safe: n12 +10.12, n16 +10.34.
+- **Rescues / harms vs shots-only:** eps 0.9: 7,044 / 1,486; eps_safe: 5,565 / 1,567.
+- **Descriptive arms (eps 0.9):**
+  - awqpe_ext on F-ext: 0.620.
+  - G-ext (gated) + awqpe_ext: 0.698, against its own shots-only match at 0.650.
+  - D2: on F-ext 0.782; on shots-only (U >= U(F)) 0.780; on G-ext 0.773.
+- **Descriptive strata (eps 0.9, bl vs shots):** S1 0.605 vs 0.560; S2 0.898 vs 0.593; S4 0.915 vs 0.840.
+- **Interpretation (D-044 rule):** PASS at both eps. At equal-or-greater quantum cost, overlap placed by the frozen global-EIG controller and decoded by the boundary-local rule beats spending that cost on extra shots decoded by faithful AWQPE. The effect is +14.2 pts at eps 0.9 and +10.2 at eps_safe; the scope is the same as C-B.
+
+## Exploratory: awqpe_bl vs D2 on the identical C-B F-ext trajectories (2026-10-07) -- DESCRIPTIVE, existing C-B data only
+Script research/analysis/scripts/explore_cb_d2_vs_bl.py; output research/analysis/tables/cb_d2_vs_bl_EXPLORATORY.json (sha256 4a684871...5e79). The C-B fingerprint is unchanged.
+- eps 0.9: P(bl) 0.8093 vs P(D2) 0.7773, Delta +3.20 pts [2.62, 3.77]. bl right / D2 wrong: 4,473; D2 right / bl wrong: 3,222.
+- eps_safe: +3.23 pts [2.65, 3.79].
+- Per cell: n12 0.816 vs 0.804; n16 0.802 vs 0.751.
+- **Caveat.** D2 here is the frozen grid-MAP point decoder: argmax of the posterior on a 2^(n+refine) grid, then rounding. It is not a numerator-MAP rule, which maximises the posterior mass of each n-bit numerator. "awqpe_bl beats the likelihood decoder" holds only for this D2 variant, on the exact metric. It is descriptive, with no confirmatory status.

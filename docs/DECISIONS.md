@@ -682,3 +682,11 @@ Labels as in D-037. The dev pool has NOT been run.
 - Full suite: 191 passed.
 
 **Confirmation.** No E1 trajectory has been computed. No parameter was chosen using the C-B +18.8 pp, dev +19 pp, or any E1 outcome.
+
+
+### D-045 (2026-10-07): E1 result recorded; experimental data collection CLOSED again
+- **E1 ran exactly as frozen by D-044.** Run 20261006T193601Z: 1,086/1,086 shards, 0 failures, 0 exclusions, both verification shards PASS. Raw fingerprint bd2eda25...7663. Analysed once, output sha256 99e6d247...cea9.
+- **Result: PASS at both eps.** Delta_E = +14.22 pts [13.72, 14.72] (eps 0.9) and +10.23 [9.77, 10.68] (eps_safe); p = 1/20001, Holm 1.0e-4.
+- **The combined-method claim survives.** At equal-or-greater U, overlap (frozen global-EIG placement) + awqpe_bl beats extra shots with faithful AWQPE, in the C-B scope (ideal kernel model; n in {12, 16}; width 4; S0 = dS = 4, r = 2, A = 2).
+- **Exploratory, existing C-B data:** awqpe_bl vs frozen grid-MAP D2 on identical trajectories, +3.2 pts (descriptive only; caveat in RESULTS_LOG).
+- **E2 is not authorised.** Per the closure stop rule, experimentation freezes on 2026-10-12. No new experiment without a concrete validity problem in a primary claim.
