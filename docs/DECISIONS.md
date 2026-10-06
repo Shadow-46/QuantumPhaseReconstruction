@@ -621,3 +621,64 @@ Labels as in D-037. The dev pool has NOT been run.
   - (e) exploratory / descriptive diagnostics: D4/D6, V7 band localisation, per-stratum and per-cell breakdowns, and the P6 follow-up.
 - **Data collection for this research direction is CLOSED.** No further experiment will run unless Alok Shukla explicitly requests one. Frozen methods, protocols, configs, decoders, eps values, budgets, partitions and analyses are not to be changed.
 - Provenance: research/analysis/tables/blao_test_CB_provenance_D043.json. Run manifests for blao_dev and blao_test are committed; shards are git-ignored.
+
+
+### D-044 (2026-10-07): E1, the final Class-A experiment, protocol FROZEN before any E1 data (user-approved); NOT yet run
+**Question.** At equal-or-greater quantum cost, does overlap + boundary-local decoding beat spending that cost on extra shots decoded by faithful AWQPE? This addresses the closure-audit finding that C-B's comparator, awqpe_ext on ungated eig-placed overlap, is a pairing P6 dev found null or harmful against equal-U shots.
+
+**Protocol (exact).**
+- **Estimand:** Delta_E = P(awqpe_bl exact on F-ext) - P(faithful AWQPE exact on the shots-only path at U >= U(F-ext)), at the same eps.
+  - Computed as the mean over cells (equal weight) of the mean over phase clusters of per-cluster mean D = bl_exact_F - shots_exact_F.
+  - **Metric:** exact-numerator success. The P5-P9 tolerance metric is not used.
+- **Arms** (one CRN context per variant; chunk streams and jitter identical across arms, asserted per shard):
+  1. ARM 1: frozen F-ext (ext_v1_eig_A2) replica, decoded by awqpe_bl (primary) and awqpe_ext.
+  2. ARM 2: the frozen P6 shots-only path, `baseline_path(ctx_ext, "eig", max(U_F, U_G), seed, "B2")`, matched to U(F-ext) by the frozen P6 `match_to_target` UPPER bracket (comparator U >= U(F-ext); conservative for the comparator), decoded by faithful AWQPE (`awqpe` at 0.9, `awqpe_eps_safe` at eps_safe).
+  3. ARM 3 (descriptive only): frozen G-ext (ext_v1_gated_A2) replica, decoded by awqpe_ext, with its own upper-bracket shots-only match.
+  - D2 on every arm is descriptive only.
+- **Hypotheses:** H0: Delta_E <= 0; H1: Delta_E > 0. **eps:** 0.9 and eps_safe, Holm over the two.
+- **Pool:** split test, master_seed **20261013** (reserved here before any data), experiment_id blao_e1.
+  - n = 12 [4,4,4] and n = 16 [4,4,4,4]; S0 = dS = 4, r = 2, A = 2.
+  - Strata per cell: S1 2,172, S2 2,172, S4 2,171. **6,515 clusters per cell x 3 replicates = 39,090 trials.**
+- **Sizing (pilot variance only).** From the BLAO pilot's paired per-trial values of exactly this estimand (awqpe_bl on F-ext vs faithful AWQPE on the upper-bracket shots-only match; all 72 matches valid):
+  - eps 0.9: cluster SDs 0.3178 (n12) and 0.3333 (n16), giving n = 1.645^2 (s12^2 + s16^2) / (4 (0.005)^2) = 5,741 per cell.
+  - eps_safe: 0.3178 / 0.3001, giving 5,171.
+  - The maximum, 5,741, is <= 6,515, so 6,515 is used for parity with C-B, per the user's rule. No C-B, dev or E1 effect was used.
+- **CI:** phase-cluster percentile bootstrap within cells, 5,000 resamples (seed 0), 95% and 90%.
+- **Test:** one-sided sign-flip within cells, 20,000 random flips (seed 1); **p = (b+1)/(N+1)**, never 0. **Multiplicity:** Holm over {0.9, eps_safe}.
+- **Decision, with delta_E = 1 pp fixed before data:**
+  - **PASS** iff Holm p < 0.05 and Delta_E >= 1 pp;
+  - **FAIL** iff Delta_E <= 0 or 90% UB < 1 pp;
+  - otherwise **INCONCLUSIVE**.
+  - On PASS, the paper may claim that overlap + boundary-local decoding beats spending the same quantum cost on extra shots with faithful AWQPE. On FAIL, the claim narrows to "the boundary-local decoder improves reconstruction when overlap data are already available".
+- **Exclusions:** only trials whose upper-bracket match is unreachable within the frozen cap. They are excluded from the primary and counted. Every other trial counts.
+- **Single look;** no interim analysis, no stopping rule. Failed shards are re-run deterministically with `--resume --rerun-failed`. The analysis refuses anything but 1,086/1,086 done, both verification shards PASS, and the frozen config hash.
+
+**Frozen artefacts (code commit fe11e1f4de4fe2000610b557b608d115711cf5dd; tests made robust in 120d796).**
+- Config `research/configs/blao_e1.yaml`: config_hash **0ae998392538c646**; sha256 c80d9f6f6f6022cfc6950b2660cf448e563ee600cb7b100dc21fc2ce9a727a50.
+- Runner `research/awqpe/run_blao_e1.py`: sha256 f565d32fe15515272c291cc4cc9e18d4e458d271b4d6496a9a42389298c89ed6. It imports only frozen code: P6 baseline_path, match_to_target and run_arm; the pilot blao_arm; dev shards and preflight; the decoders.
+- **Analysis** `research/analysis/scripts/summarize_blao_e1.py`: sha256 **c9e939c17a15ed17720280c753a59dfdda2a4badbcebcb0a9ffb86854af4418b**.
+  - Command: `python -m research.analysis.scripts.summarize_blao_e1 --run research/results/blao_e1/<run_id> --output blao_e1_confirmatory_D044.json`.
+- **Launch:** `python -m research.awqpe.run_blao_e1 --config research/configs/blao_e1.yaml --max-workers 4`, from this decision's commit or a descendant with these files byte-identical.
+
+**Verification.**
+- Replica-only main run.
+- Pre-selected full-verification shards, drawn by generator(20261013, stable_int("blao_dev_fullverify"), stable_int(cell)):
+  - n12: **w4-4-4_c0428**;
+  - n16: **w4-4-4-4_c0124**.
+- Each must be bit-identical before launch:
+  - F-ext and G-ext against P6 run_arm;
+  - the shots-only path at row `steps` against P6 run_arm arm B2;
+  - the path must be target-independent (a prefix of the uncapped path).
+- A mismatch aborts before any shard is scheduled.
+- The fresh-pool guard passes against 34,657 prior phase values, including the BLAO dev and C-B pools: min distance 1.5e-9.
+
+**Pre-launch checks (pilot phases / synthetic data only):**
+- All three frozen paths are bit-identical at n12 and n16.
+- Mismatch injection aborts.
+- The upper bracket is the first path point with U >= target, and an unreachable target is invalid.
+- Swapping the evaluation truth leaves every trajectory and match unchanged (no leakage).
+- The main run is replica-only and deterministic.
+- Sign-flip draws are identical to the frozen C-B implementation, and p is never 0.
+- Full suite: 191 passed.
+
+**Confirmation.** No E1 trajectory has been computed. No parameter was chosen using the C-B +18.8 pp, dev +19 pp, or any E1 outcome.
