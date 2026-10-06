@@ -73,7 +73,8 @@ def test_cb_verification_shards_fixed(test_specs):
 
 def test_guard_sees_dev_pool_and_test_pool_is_distinct(test_specs):
     g = D.fresh_pool_check(test_specs, TEST)
-    assert g["pass"] and g["n_prior_allocation_pools"] == 13030
+    others = [c for c in CONF.glob("*.yaml") if "stratum_allocation" in load_config(c) and load_config(c)["experiment_id"] != "blao_test"]
+    assert g["pass"] and g["n_prior_allocation_pools"] == 13030 * len(others)  # every other allocation pool (dev, E1, ...)
     assert any(t.startswith("blao_dev.yaml") for t in g["tables"]) and not any(t.startswith("blao_test.yaml") for t in g["tables"])
     dev = np.concatenate([D.phase_pool(DEV, w).phi.to_numpy() for w in DEV["partitions"]])
     new = np.concatenate([[p["phi"] for p in s["phases"]] for s in test_specs])
@@ -90,7 +91,9 @@ def test_guard_dev_behaviour_unchanged():
     specs = D.shards(DEV)
     pf = D.preflight(DEV, specs)
     assert [(v["cell"], v["shard_id"]) for v in pf["verification_shards"]] == [("4-4-4", "w4-4-4_c0073"), ("4-4-4-4", "w4-4-4-4_c0094")]
-    assert pf["fresh_pool_guard"]["pass"] and pf["fresh_pool_guard"]["n_prior_allocation_pools"] == 13030  # now also sees the test pool
+    others = [c for c in CONF.glob("*.yaml") if "stratum_allocation" in load_config(c) and load_config(c)["experiment_id"] != "blao_dev"]
+    assert pf["fresh_pool_guard"]["pass"] and pf["fresh_pool_guard"]["n_prior_allocation_pools"] == 13030 * len(others)  # sees test (and later) pools
+    assert any(t.startswith("blao_test.yaml") for t in pf["fresh_pool_guard"]["tables"])
     man = json.loads((DEV_RUN / "manifest.json").read_text(encoding="utf-8"))
     assert pf["pool"] == man["preflight"]["pool"]  # the dev pool is exactly the one that was run
 
