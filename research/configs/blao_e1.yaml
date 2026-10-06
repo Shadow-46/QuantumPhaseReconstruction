@@ -1,0 +1,52 @@
+experiment_id: blao_e1
+status: CONFIRMATORY E1 (final Class-A experiment; frozen by D-044). Single look; no tuning; no interim analysis.
+description: >
+  E1: at equal-or-greater quantum cost, does overlap + boundary-local decoding beat spending that cost on extra
+  shots decoded by faithful AWQPE? Per trial (common random numbers): ARM 1 frozen F-ext (ext_v1_eig_A2) decoded by
+  awqpe_bl (primary) and awqpe_ext; ARM 2 the frozen P6 shots-only path (baseline_path, P5 eig, arm B2) matched to
+  U(F-ext) with the frozen P6 match_to_target UPPER bracket (comparator gets U >= U(F-ext)), decoded by faithful
+  AWQPE at the same eps; ARM 3 frozen G-ext (ext_v1_gated_A2) decoded by awqpe_ext (descriptive only). D2 on every
+  arm is descriptive only. Primary metric: exact-numerator success.
+design: docs/DECISIONS.md D-044 (BLAO r3.1 framework; protocol of D-041 reused)
+base_commit: 3372b19
+master_seed: 20261013
+split: test
+strata: [S1_final_half, S2_boundary, S4_uniform]
+stratum_allocation: {S1_final_half: 2172, S2_boundary: 2172, S4_uniform: 2171}  # 6,515 clusters per cell exactly
+partitions: [[4, 4, 4], [4, 4, 4, 4]]
+replicates: 3
+phases_per_shard: 12
+S0: 4
+r: 2
+A: 2
+dS: S0
+stream_multiplier: 6
+continuation_cap_factor: 6
+likelihood_refine: {"12": 3, "16": 2}
+e1:
+  primary: "Delta_E = P(awqpe_bl exact on F-ext) - P(faithful AWQPE exact on the shots-only path at U >= U(F-ext))"
+  eps: ["0.9", "eps_safe"]
+  delta_E: 0.01
+  sizing: "pilot variance only (D-044): cluster SDs 0.3178/0.3333 (eps 0.9), 0.3178/0.3001 (eps_safe) -> 5,741 per cell <= 6,515, so 6,515 for parity with C-B"
+  invalid_match_rule: "upper bracket unreachable within the frozen cap: trial excluded from the primary comparison and counted"
+decoder:
+  primary: awqpe_bl
+  comparator: faithful AWQPE (awqpe_vectorised) on the shots-only path, same eps
+  eligible_width: 4
+  y_safe: [4, 10]
+verification:
+  main_run: replica-only
+  full_verify_draw: blao_dev_fullverify  # one shard per cell: generator(master_seed, stable_int(draw), stable_int(cell)).integers(0, n_cell_shards)
+  full_verify_shards_per_cell: 1
+launch_max_workers: 4  # execution parameter only; never affects results
+variants:
+- label: ext_v1_eig_A2
+  mechanism: ext
+  v: 1
+  A_max: 2
+  trigger: eig
+- label: ext_v1_gated_A2
+  mechanism: ext
+  v: 1
+  A_max: 2
+  trigger: lowerhalf_gated
