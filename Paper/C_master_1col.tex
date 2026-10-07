@@ -1,0 +1,9 @@
+%% =====================================================================
+%%  Paper C, SINGLE-COLUMN CHECK BUILD (secondary validation target).
+%%  The primary submission build is the two-column C_master.tex; both input
+%%  the same body, C/main_body.tex.
+%%  Build: latexmk -r C/latexmkrc C_master_1col.tex
+%% =====================================================================
+\documentclass[preprint,11pt]{elsarticle}
+\newcommand{\JournalProfile}{neutral}
+\input{C/main_body}

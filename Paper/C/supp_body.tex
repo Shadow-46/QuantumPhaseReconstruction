@@ -1,0 +1,182 @@
+%% Shared body of the Paper C Supplementary Information. Input by C_supplementary.tex
+%% (two-column, PRIMARY) and C_supplementary_1col.tex (single-column check).
+\input{C/config/\JournalProfile}
+\input{C/preamble}
+\InputIfFileExists{C/generated/numbers}{}{}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary Information: Where does adaptivity pay in windowed quantum phase estimation?}
+\author[inst1]{Sanjay Lakshmanan R}
+\address[inst1]{Department of Computer Science and Engineering,
+Amrita Vishwa Vidyapeetham, Chennai, India}
+\begin{abstract}
+This supplement documents the implementation choices for faithful \awqpe{}, the development-stage and validation
+phases, the cell-level unified-controller results, the BLAO pilot, development run and V7 map, the P10 provenance
+status, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labelled as in
+the main text.
+\end{abstract}
+\end{frontmatter}
+
+\section{Implementation of faithful AWQPE}\label{si:impl}
+
+Faithful \awqpe{} follows Algorithms~1 and~2 of \AWQPEarxiv. Five points where the pseudocode admits more than
+one reading were fixed before any experiment:
+\begin{enumerate}
+  \item exact count ties are broken uniformly at random by seeded jitter;
+  \item the modular minimum for non-wrapping pairs at the ends of the range uses the ordinary minimum;
+  \item the flag of chunk $j$ is read at the 0-indexed position $j-1$;
+  \item the borrow reads chunk $j+1$'s most significant bit after that chunk's own correction;
+  \item an ambiguous final block sets its flag and keeps $t_1$.
+\end{enumerate}
+An independent string-based implementation with switchable readings of every ambiguity reproduces the primary decoder
+on every infinite-shot decode \VALID{}. Exactly the readings that take the borrow from the already corrected lower
+chunk reproduce all of the paper's worked examples, and our default is one of them. The $\varepsilon=0.9$ failure floor
+(main text, Section~2.3) persists under all 216 combinations of readings.
+
+\awqpeext{} and \awqpebl{} are new decoders. Each reduces exactly to faithful \awqpe{} when no overlap block is present,
+and neither is called \awqpe{}.
+
+\section{Baselines and characterisation (P1--P4)}\label{si:p2p4}
+
+These phases ran on the development split only. They are validation \VALID{} or development \DEVONLY{} evidence and
+carry no claims.
+\begin{itemize}
+  \item \emph{P1, model validation} \VALID{}. The cosine-sum kernel agrees with the ratio form and with Qiskit
+  statevector simulation to machine precision, and analytic Fisher information agrees with finite differences. This
+  phase established the phase independence of the ideal Fisher information (main text, Section~2.4).
+  \item \emph{P2, infinite-shot and finite-shot baselines} \VALID{}/\DEVONLY{}. Faithful \awqpe{} has a non-zero failure
+  floor at $\varepsilon=0.9$ that no number of shots removes, whereas the likelihood decoder \Dtwo{} nearly eliminates
+  decoder-induced errors on the same counts.
+  \item \emph{P3, initial state} \DEVONLY{}. A non-eigenstate input on a modular-multiplication unitary is a mixture
+  of eigenphases. Faithful \awqpe{} collapses on exact ties for such inputs, so all experiments use eigenstate inputs.
+  \item \emph{P4, signal screening} \DEVONLY{}. Window-level signals were screened for their ability to predict the
+  marginal value of a further batch of shots. The expected information gain was carried forward as the primary signal,
+  with entropy, the legacy $C_w$ score and Fisher information as comparators.
+\end{itemize}
+
+\section{Unified controller: cell-level results (P7)}\label{si:p7}
+
+Table~\ref{tab:SP7} gives the 12 primary cells of the unified-controller test \CONF{}. Cells significant at $0.05$ but
+not at $0.01$ after Holm correction are borderline. They are reported as such in the main text.
+
+\PCwide{C/generated/tab_S_Pseven}
+
+\section{BLAO pilot}\label{si:pilot}
+
+The stochastic pilot (24 phase clusters with 3 replicates each) was used only for feasibility, instrumentation, a check
+that the placement scores were non-degenerate, and sizing of the development and confirmatory pools from its variance
+\DEVONLY{}. No pilot effect was used for any decision. One adjacent-window heuristic proved effectively non-selective
+at $S_0=4$; it was not tuned, and it remained exploratory.
+
+\section{BLAO development run and Track A}\label{si:blaodev}
+
+The development run used the C-B design on a development pool of the same size \DEVONLY{}.
+
+\paragraph{Track B, preliminary}
+On identical F-ext trajectories, \awqpebl{} exceeded \awqpeext{} by $+$\DevBDeltaNine{} pts at $\varepsilon=0.9$ and
+$+$\DevBDeltaSafe{} pts at $\epssafe$ \DEVONLY{}. This is superseded as evidence by the confirmatory C-B result.
+
+\paragraph{Track A}
+The D3 agreement statistics and the bridge comparison are given in Table~\ref{tab:STrackA} \DEVONLY{}. The bridge
+comparison's 90\% upper bound lies below the pre-declared practical threshold $\delta_A=0.25$ pts, so the track was
+stopped at the development stage and no confirmatory placement test was run.
+
+\paragraph{Diagnostics}
+Overlap-budget usage is given in Table~\ref{tab:SD4} \EXPLOR{}.
+
+\PCwide{C/generated/tab_S_TrackA}
+\input{C/generated/tab_S_Dfour}
+
+\section{V7 exact finite-shot rescue and harm}\label{si:v7}
+
+Table~\ref{tab:SV7} lists integrated rescue $R$ and harm $H$ per V7 cell \VALID{}. The pre-declared gate, integrated
+$R\ge H$, holds in \VsevenCellsRgeH{} of \VsevenCells{} cells, with smallest margin \VsevenMinMargin{}.
+
+The two $r_j$ bands in which harm locally exceeds rescue are a boundary-level diagnostic. They do not account for most
+observed harms. In C-B at $\varepsilon=0.9$, \CBHarmLoBandNine{} harms fall in the lower band, \CBHarmHiBandNine{} in
+the upper band and \CBHarmOutsideNine{} outside both, of \CBHarmNine{} \EXPLOR{}.
+
+\input{C/generated/tab_S_Vseven}
+
+\section{P6 follow-up: overlap placement at $n=16$}\label{si:p6follow}
+
+A post hoc, descriptive analysis of the held-out P6 data examined why the extended decoder's overlap benefit declines
+with $n$ \EXPLOR{}. Two findings hold.
+\begin{itemize}
+  \item The gated trigger almost never places overlap at the upper boundaries of $[4,4,4,4]$, because it requires the
+  entire corrected lower part to equal $10\cdots0$.
+  \item The shot-fixable failures there are mostly higher-order errors.
+\end{itemize}
+An earlier rescue rate computed for overlap ``placed at the responsible boundary'' was conditional on the same predicate
+that selects where \awqpeext{} can substitute. It is therefore not evidence about placement by any other rule and is
+not used. The analysis motivated the boundary-local decoder, which was then tested under its own pre-declared protocol.
+
+\section{Circuit-level validation and P10 provenance}\label{si:p10}
+
+All P10 numbers in the main text come from committed frozen summaries. Table~\ref{tab:SP10} records the reproducibility
+status of every P10 quantity noted during the project. Only reproducible quantities are cited. The pooled
+replication analysis is reported on the 144 clusters the frozen runs contain.
+
+\PCwide{C/generated/tab_S_Pten}
+
+\section{Errata and analysis corrections}\label{si:errata}
+
+\begin{itemize}
+  \item \emph{BLAO development analysis (trial key).} The first analysis of the BLAO development run keyed first
+  overlap decisions by a shard-local trial index, keeping only a few dozen decisions per cell. The output was
+  quarantined. The analysis was corrected to a global trial key with an asserted bijection and re-run on the unchanged
+  raw data. Track-B and Track-A counts were unchanged, and the D3 statistics reported here are the corrected ones.
+  \item \emph{P5 secondary metric (trial key).} A secondary decision metric of the P5 analysis merged trials across
+  shards. After the fix, the held-out primary, summary and regime tables are byte-identical, and only that secondary
+  metric changed, negligibly on the test split.
+  \item \emph{P5 development table.} The committed development bootstrap bounds are not byte-reproducible by the
+  current script (point estimates are identical). This affects development values only.
+  \item \emph{P10 provenance.} Recomputation from the frozen runs corrected or excluded four logged P10 quantities
+  (Table~\ref{tab:SP10}). No conclusion changes.
+  \item \emph{p-values.} Earlier records stored Monte Carlo p-values as $b/N$, including zeros. All p-values here use
+  $(b+1)/(N+1)$, and Holm decisions are unchanged.
+\end{itemize}
+
+\section{Provenance and reproducibility}\label{si:provenance}
+
+The experimental record was frozen under tag \FreezeTag. Table~\ref{tab:Sfreeze} lists every run used, by its
+directory under \texttt{research/\allowbreak results/}, with:
+\begin{itemize}
+  \item the launch commit;
+  \item the resolved configuration hash;
+  \item the first 16 hex digits of the raw-data fingerprint, computed over every file of the run as
+  \par\smallskip\centerline{\small\texttt{find <run> -type f | sort | xargs sha256sum | sha256sum}}
+\end{itemize}
+The fingerprints were recomputed after this manuscript's assets were generated and found unchanged. Output-file hashes
+of every summary used are listed in the repository's freeze manifest, and every macro, table and figure records the
+sha256 of its source.
+
+\begin{widetable}
+\centering\small
+\caption{Frozen runs used in this paper.}\label{tab:Sfreeze}
+\begin{tabular}{llllll}
+\toprule
+Run & Directory & Commit & Config hash & Fingerprint (prefix) & Evidence \\
+\midrule
+P5 test & \texttt{p5\_adaptive\_shots\_test/20260927T084715Z} & 1c29d1d & 55b4a056e37c1ac1 & 7897e5070b04aaab & \CONF{} \\
+P6 test & \texttt{p6\_adaptive\_overlap\_test/20260927T205612Z} & aabb27a & a5ffa3c9e917e95f & 8b51282b3b7ef348 & \CONF{} \\
+P7 test & \texttt{p7\_unified\_test/20260927T222810Z} & 9f87f2f & c861cebca3de3036 & 70bdb0ac14a91926 & \CONF{} \\
+P8 test & \texttt{p8\_tolerance\_test/20260927T221029Z} & 697b37a & 248abb85674d7dd9 & 39707d665d9ba62a & \CONF{} \\
+P9 test & \texttt{p9\_noise\_test/20260927T222137Z} & 481501a & bc00d4a31d44329d & 6eb5e8625274f4be & \CONF{} \\
+P10a & \texttt{p10a\_qiskit\_sampling\_validation/20260927T205818Z} & aabb27a & 85404b11530f7864 & 34c014774d579b47 & \VALID{} \\
+P10a repl. & \texttt{p10a\_replication/20260927T223846Z} & 3311b55 & f2c38175cd1fb11c & 7f5420e50ab06707 & \VALID{} \\
+P10b & \texttt{p10b\_aer\_noise/20260927T222838Z} & 9f87f2f & 44f4822109141b31 & 1a07222570e9f54a & \VALID{} \\
+BLAO dev & \texttt{blao\_dev/20261004T104509Z} & 65ef9bc & b2cc2fa3873544ea & 30514d3092485166 & \DEVONLY{} \\
+C-B & \texttt{blao\_test/20261005T172441Z} & 8f4976f & 219b67202defc558 & 56c78c0cb6c3e1d3 & \CONF{} \\
+E1 & \texttt{blao\_e1/20261006T193601Z} & e58779f & 0ae998392538c646 & bd2eda25fbf0178e & \CONF{} \\
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+\nocite{*}
+\bibliographystyle{\BibStyle}
+\bibliography{refs_C}
+\end{document}

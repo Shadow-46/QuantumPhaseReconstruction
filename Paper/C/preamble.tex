@@ -7,12 +7,37 @@
 \usepackage{array}
 \usepackage[hidelinks]{hyperref}
 \usepackage{etoolbox}
+% Compact lists: the text uses many short itemised lists; default spacing wastes
+% two-column space. Font size is unchanged.
+\usepackage{enumitem}
+\setlist{itemsep=1pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\setlist[itemize]{leftmargin=1.3em}
+\setlist[enumerate]{leftmargin=1.6em}
 % Generated tables are never edited by hand: shrink any tabular wider than the line
 % to the line width (layout only; the cells and their numbers are untouched).
 \newsavebox{\PCtabbox}
 \BeforeBeginEnvironment{tabular}{\begin{lrbox}{\PCtabbox}}
 \AfterEndEnvironment{tabular}{\end{lrbox}%
-  \ifdim\wd\PCtabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\PCtabbox}}\else\usebox{\PCtabbox}\fi}
+  \ifdim\wd\PCtabbox>\linewidth
+    \typeout{[PC-TABLE-SCALED] natural \the\wd\PCtabbox\space -> line \the\linewidth}%
+    \resizebox{\linewidth}{!}{\usebox{\PCtabbox}}%
+  \else\usebox{\PCtabbox}\fi}
+
+% Two-column presentation of a generated float: \PCwide{file} inputs a generated
+% figure/table snippet as a page-wide float (figure*/table*) in the two-column build
+% and unchanged in the single-column build. The generated file is not modified.
+\makeatletter
+\newcommand{\PCwide}[1]{%
+  \if@twocolumn
+    \begingroup
+    \renewenvironment{figure}[1][tbp]{\begin{figure*}[##1]}{\end{figure*}}%
+    \renewenvironment{table}[1][tbp]{\begin{table*}[##1]}{\end{table*}}%
+    \input{#1}%
+    \endgroup
+  \else
+    \input{#1}%
+  \fi}
+\makeatother
 
 % ---- draft markers: every open item greppable and visible -----------
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
@@ -53,6 +78,10 @@
 
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
+
+% Long identifiers with explicit break points (two-column line widths)
+\newcommand{\FreezeTag}{\texttt{experiments-\allowbreak frozen-\allowbreak 2026-10-07}}
+\newcommand{\AWQPEarxiv}{arXiv:\allowbreak 2507.22460v3}
 
 % Supplementary pointers (separate document; literal, not \ref)
 \newcommand{\SI}{Supplementary Information}

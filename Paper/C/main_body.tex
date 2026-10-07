@@ -1,0 +1,32 @@
+%% Shared body of the Paper C main text. Input by C_master.tex (two-column,
+%% PRIMARY submission target) and C_master_1col.tex (single-column check).
+%% Provenance rule: every quantitative result traces frozen run -> committed
+%% analysis output -> C/generated/ asset -> macro/table/figure here.
+
+\input{C/config/\JournalProfile}
+\input{C/preamble}
+% Generated, frozen-data-derived numbers (research/analysis/scripts/make_paper_c_assets.py).
+\InputIfFileExists{C/generated/numbers}{}{}
+
+\begin{document}
+
+\input{C/frontmatter}
+
+\input{C/sections/01_introduction}
+\input{C/sections/02_background_model}
+\input{C/sections/03_methods_protocol}
+\input{C/sections/04_shot_allocation}
+\input{C/sections/05_overlap_vs_shots}
+\input{C/sections/06_boundary_local_decoding}
+\input{C/sections/07_stopping_unified}
+\input{C/sections/08_noise_circuit_validation}
+\input{C/sections/09_discussion}
+\input{C/sections/10_limitations}
+\input{C/sections/11_conclusion}
+
+\input{C/backmatter}
+
+\bibliographystyle{\BibStyle}
+\bibliography{refs_C}
+
+\end{document}

@@ -37,7 +37,7 @@ shot-equal comparison and a U-equal comparison can disagree.
 \subsection{Faithful AWQPE}\label{sec:awqpe}
 
 The adaptive windowed QPE algorithm (\awqpe{}) of Shukla and Vedula \cite{wqpe2025} reconstructs $N^\ast$ from the
-block counts in two steps. We implement it from arXiv:2507.22460v3 and call this implementation \emph{faithful}
+block counts in two steps. We implement it from \AWQPEarxiv{} and call this implementation \emph{faithful}
 \awqpe{}.
 \begin{enumerate}
   \item \emph{Per block (Algorithm~1).} Let $t_1$ and $t_2$ be the most and second-most frequent outcomes, with counts
@@ -93,7 +93,7 @@ gives no infinite-shot failures on any of the 13 swept partitions \VALID{}, and 
 used in the main experiments. At finite shots, $\epssafe$ flags more blocks through sampling noise alone. That cost is
 measured, not assumed.
 
-\input{C/figures/F1_model}
+\PCwide{C/figures/F1_model}
 \input{C/figures/F2_failure_floor}
 
 \subsection{Fisher information is the wrong signal in the ideal model}\label{sec:fisher}
