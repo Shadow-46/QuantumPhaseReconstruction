@@ -1,0 +1,7 @@
+# Paper C generated layer: byte-identical regeneration and provenance hashes require LF on every platform
+Paper/C/generated/* text eol=lf
+Paper/C/figures/*.tex text eol=lf
+Paper/C/figures/*.json text eol=lf
+Paper/C/figures/*.pdf binary
+research/analysis/scripts/make_paper_c_assets.py text eol=lf
+research/analysis/scripts/make_paper_c_figures.py text eol=lf
