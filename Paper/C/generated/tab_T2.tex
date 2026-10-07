@@ -1,0 +1,14 @@
+%% GENERATED (tab_T2); sources: p5_test_primary.csv; evidence: CONF
+\begin{table}
+\centering\small
+\caption{Information-guided shot allocation, held-out test \CONF{} (240 phase clusters). Metric: \tolmetric{}. Differences in percentage points against budget-matched uniform allocation; 95\% phase-cluster bootstrap CIs; Holm over the three decoders, $p=(b+1)/(N+1)$. Fisher-information allocation is a pre-declared negative control.}\label{tab:T2}
+\begin{tabular}{lllll}
+\toprule
+Decoder & EIG $-$ uniform & 95\% CI & Holm $p$ & Fisher $-$ uniform [95\% CI] \\
+\midrule
+\awqpe{} ($\varepsilon=0.9$) & 3.06 & [2.47, 3.67] & $1.5\times10^{-4}$ & $-$8.78 [$-$9.79, $-$7.65] \\
+\awqpe{} ($\epssafe$) & 4.91 & [4.22, 5.60] & $1.5\times10^{-4}$ & $-$13.67 [$-$14.85, $-$12.52] \\
+\Dtwo{} & 2.85 & [2.46, 3.26] & $1.5\times10^{-4}$ & $-$13.78 [$-$14.85, $-$12.74] \\
+\bottomrule
+\end{tabular}
+\end{table}

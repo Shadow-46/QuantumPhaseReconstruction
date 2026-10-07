@@ -1,0 +1,93 @@
+{
+ "generator": "research/analysis/scripts/make_paper_c_figures.py",
+ "generator_sha256": "dface024566b169f53f633a320a823a5e79489a5ac433c1a4af1aef7049b6aee",
+ "matplotlib": "3.11.0",
+ "figures": {
+  "F1_model": {
+   "sources": [],
+   "sources_sha256": {},
+   "analytic": true,
+   "pdf_sha256": "a5dc84d7a71ed2210abe5a315cd4944d5d9671c6e9aceca39efab3c5cf4de515"
+  },
+  "F2_failure_floor": {
+   "sources": [
+    "verify_epsilon_sweep.csv",
+    "verify_safe_epsilon.csv"
+   ],
+   "sources_sha256": {
+    "verify_epsilon_sweep.csv": "b8b975848546574a2dd4411ad669350877de6924227448adcf5d17eb4e3dbc80",
+    "verify_safe_epsilon.csv": "fe3023ea476a3a4e140d28aaae35f61c0a8ae84142b01bc8aac845d40084c78a"
+   },
+   "analytic": false,
+   "pdf_sha256": "0aea412c9deee9ad629960d0d6233533e9fe5df085029bf82eb10b8601047811"
+  },
+  "F3_allocation": {
+   "sources": [
+    "p5_test_primary.csv"
+   ],
+   "sources_sha256": {
+    "p5_test_primary.csv": "1ed54e2d2544b00f4aa828fc277bec830c1a25e231298fbc427aa9992a67bfb4"
+   },
+   "analytic": false,
+   "pdf_sha256": "9fa1c5adba310591fe47a5907cd7067232fc2df7ac0e78e94accf7bb9fa35f47"
+  },
+  "F4_overlap_vs_shots": {
+   "sources": [
+    "p6_test_primary_family.csv",
+    "p6_test_rescue.csv"
+   ],
+   "sources_sha256": {
+    "p6_test_primary_family.csv": "756f80a45de4bca205bc306c7b846a2c2da588bd06758d81c4d34f5654886523",
+    "p6_test_rescue.csv": "06b08214b3ec24ac3e6f6b8b492b271a2a30356eedaedcb7bf01771f509c9cba"
+   },
+   "analytic": false,
+   "pdf_sha256": "0eb59344be7d551ef0ad2d69b430e338d2f049c53f7491fae169f8caf432f160"
+  },
+  "F5_v7": {
+   "sources": [
+    "blao_validation_v7_curves.csv"
+   ],
+   "sources_sha256": {
+    "blao_validation_v7_curves.csv": "739d2f2d7add814a1f3f5ee1ebe0b778bdb1eb4e367c28f5624cb803803cbaee"
+   },
+   "analytic": false,
+   "pdf_sha256": "8b942ddf4cd37cda2ebdc282b72bf2495cb0029f5e30b453bf0530b7e2724fed"
+  },
+  "F6_ladder": {
+   "sources": [
+    "blao_e1_confirmatory_D044.json",
+    "blao_test_CB_confirmatory_D041.json"
+   ],
+   "sources_sha256": {
+    "blao_e1_confirmatory_D044.json": "99e6d24745dc55620d99e15aa6a59a132b61ce0474957643daab10ce3162cea9",
+    "blao_test_CB_confirmatory_D041.json": "7da95f7e4e6cad9fecd50edcfb376e8c6587145072366be20769298ab7bd2308"
+   },
+   "analytic": false,
+   "pdf_sha256": "3a453361680928ee7fba66bb382665b0b5f39c54335b62089278831590d62e46"
+  },
+  "F7_stopping": {
+   "sources": [
+    "p8_test_comparisons.csv"
+   ],
+   "sources_sha256": {
+    "p8_test_comparisons.csv": "4f359b53c1fb0106813ec2d8dba42652f17062c14aec8da070d14252db637a12"
+   },
+   "analytic": false,
+   "pdf_sha256": "7d8c8b8c6aa38fb5f20baa84d2783d4cf40b029d92c69e7090375c53c5170914"
+  },
+  "F8_noise_validation": {
+   "sources": [
+    "p9_test_primary.csv",
+    "p9_test_coverage.csv",
+    "p10a_distribution.csv"
+   ],
+   "sources_sha256": {
+    "p9_test_primary.csv": "392e0a6d7b22d7b6380ad9f5ca953b93606e16eace40a87a71ee4d030fd04937",
+    "p9_test_coverage.csv": "971b5781dcb87537b4786f5a4ce8ad52b6ace227b2dbbb01708633d013716e10",
+    "p10a_distribution.csv": "c4e14352aaefb8188e3054a345b0066d1598e1c7a2c88f08298c284946931f61"
+   },
+   "analytic": false,
+   "pdf_sha256": "55e93125e3b1df16ffdffa71cef720dd22ba20db395ae40a7b78221ae29e7a65"
+  }
+ }
+}

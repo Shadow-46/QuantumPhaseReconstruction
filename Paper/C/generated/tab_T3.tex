@@ -1,0 +1,15 @@
+%% GENERATED (tab_T3); sources: p6_test_primary_family.csv; evidence: CONF
+\begin{table}
+\centering\small
+\caption{Adaptive overlap versus additional shots at equal U-queries, held-out test \CONF{}. Metric: \tolmetric{}. Overlap arm minus a shots-only arm continued to the first point with at least the overlap arm's U-queries (upper bracket, favouring the comparator). Holm over the four comparisons, $p=(b+1)/(N+1)$.}\label{tab:T3}
+\begin{tabular}{llrll}
+\toprule
+Claim & Mechanism and decoder & $\Delta$ (pts) & 95\% CI & Holm $p$ \\
+\midrule
+A & O-bridge + \Dtwo{} & 0.60 & [0.33, 0.86] & $2.0\times10^{-4}$ \\
+A & O-ext + \Dtwo{} & 0.56 & [0.35, 0.79] & $2.0\times10^{-4}$ \\
+B & O-ext (gated) + \awqpeext{}, $\varepsilon=0.9$ & 6.60 & [4.87, 8.53] & $2.0\times10^{-4}$ \\
+B & O-ext (gated) + \awqpeext{}, $\epssafe$ & 2.47 & [1.51, 3.56] & $2.0\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

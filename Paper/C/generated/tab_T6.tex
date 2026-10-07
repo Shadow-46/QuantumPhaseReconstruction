@@ -1,0 +1,26 @@
+%% GENERATED (tab_T6); sources: p9_test_primary.csv, p9_test_coverage.csv, p10a_distribution.csv, p10a_replication_summary_FROZEN.json, p10b_summary_FROZEN.json; evidence: mixed
+\begin{widetable}
+\centering\small
+\caption{Noise (analytic channels) \CONF{} and circuit-level validation \VALID{}. Upper block: noise-aware \Dtwo{} vs faithful \awqpe{} ($\epssafe$) success at fixed shots (\tolmetric{}), and stopping coverage noise-aware / ideal-model posterior at $\tau=2^{-n}$. Holm within each family, $p=(b+1)/(N+1)$. Lower block: Aer validation from frozen summaries only.}\label{tab:T6}
+\begin{tabular}{llllll}
+\toprule
+Noise & Partition & Success aware / \awqpe{} (\%) & $\Delta$ & Holm $p$ & Coverage aware / ideal \\
+\midrule
+comb & 4-4 & 99.6 / 87.1 & 12.5 & $0.002$ & 0.983 / 0.979 \\
+comb & 4-4-4 & 99.2 / 89.2 & 10.0 & $0.002$ & 0.958 / 0.896 \\
+comb & 4-4-4-4 & 97.9 / 77.5 & 20.4 & $0.002$ & 0.983 / 0.762 \\
+dp5 & 4-4 & 99.6 / 92.5 & 7.1 & $0.008$ & 1.000 / 1.000 \\
+dp5 & 4-4-4 & 100.0 / 92.1 & 7.9 & $0.002$ & 0.975 / 0.975 \\
+dp5 & 4-4-4-4 & 99.2 / 88.8 & 10.4 & $0.002$ & 0.975 / 0.921 \\
+jt02 & 4-4 & 100.0 / 92.5 & 7.5 & $0.008$ & 0.992 / 0.971 \\
+jt02 & 4-4-4 & 99.6 / 85.4 & 14.2 & $0.002$ & 0.979 / 0.912 \\
+jt02 & 4-4-4-4 & 100.0 / 87.1 & 12.9 & $0.002$ & 0.983 / 0.912 \\
+ro03 & 4-4 & 100.0 / 93.3 & 6.7 & $0.017$ & 0.996 / 0.975 \\
+ro03 & 4-4-4 & 99.2 / 90.4 & 8.8 & $0.004$ & 0.983 / 0.950 \\
+ro03 & 4-4-4-4 & 97.1 / 89.6 & 7.5 & $0.002$ & 0.950 / 0.929 \\
+\midrule
+\multicolumn{6}{p{0.9\linewidth}}{P10a \VALID{}: 552 Aer-sampled blocks, mean TV 0.0077, max TV 0.0317. A post hoc Aer$-$kernel end-to-end pattern did not replicate ($-$1.90 pts, $p=0.064$).} \\
+\multicolumn{6}{p{0.9\linewidth}}{P10b \VALID{}: readout 1 of 24 GOF tests with $p<0.05$; jitter max $|z|=2.92$; global depolarisation leaves 42.5--45.9\% of the circuit deviation unexplained.} \\
+\bottomrule
+\end{tabular}
+\end{widetable}

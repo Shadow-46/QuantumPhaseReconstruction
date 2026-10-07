@@ -1,0 +1,24 @@
+%% GENERATED (tab_S_Pten); sources: p10a_replication_summary_FROZEN.json, p10b_summary_FROZEN.json; evidence: VALID
+\begin{table}
+\centering\small
+\caption{P10 reproducibility from frozen artefacts (provenance addendum, 2026-10-07). Only reproducible quantities are cited.}\label{tab:SP10}
+\begin{tabular}{p{0.4\linewidth}p{0.5\linewidth}}
+\toprule
+Quantity & Status \\
+\midrule
+P10a original\_awqpe & REPRODUCED \\
+P10a replication\_awqpe & REPRODUCED \\
+P10a pooled & NOT\_REPRODUCED as stated: the frozen runs contain 72 + 72 = 144 clusters, not 132; pooled values recomputed on 144 \\
+P10a high\_power\_check & UNAVAILABLE: no frozen artefact contains 200k-shot distribution data (both frozen runs use 4,096 shots) \\
+P10b readout & REPRODUCED \\
+P10b jitter & NOT\_REPRODUCED \\
+P10b depol\_unexplained\_share & REPRODUCED \\
+P10b depol\_fits\_R2\_c & RECOMPUTED (original fitting method not committed) \\
+P10b depol\_same\_largest\_power\_pair & see same\_largest\_power\_pair (the log does not state which p\_g it quotes) \\
+P10b depolarisation fit R\^{}2 0.94-0.975 (RESULTS\_LOG) & excluded: not reproducible from the frozen run (recomputed 0.82-0.86; method unrecorded) \\
+P10a pooled 132 clusters (RESULTS\_LOG) & excluded: frozen runs contain 144 clusters; only the 144-cluster recomputation is generated, labelled \\
+200k-shot / 180-block high-power check & excluded: UNAVAILABLE: no frozen artefact contains it \\
+P10a KS p 0.72 / 480 blocks (RESULTS\_LOG) & excluded: not in any committed P10a table \\
+\bottomrule
+\end{tabular}
+\end{table}

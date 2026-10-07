@@ -1,0 +1,22 @@
+%% GENERATED (tab_T1); sources: static text; evidence: mixed
+\begin{table}
+\centering\small
+\caption{Decoders, arms and evidence classes used in this paper. \Dtwo{}, \awqpeext{} and \awqpebl{} are not \awqpe{}.}\label{tab:T1}
+\begin{tabular}{p{0.22\linewidth}p{0.48\linewidth}p{0.2\linewidth}}
+\toprule
+Name & Definition & Role \\
+\midrule
+Faithful \awqpe{} & Algorithms 1+2 of Shukla \& Vedula (arXiv v3), at $\varepsilon=0.9$ and $\epssafe$ & baseline decoder \\
+\Dtwo{} & grid maximum-a-posteriori likelihood decoder over all blocks & reference decoder \\
+\awqpeext{} & \awqpe{} extended with overlap blocks (whole-lower-part rule) & P6 extended decoder \\
+\awqpebl{} & boundary-local certified substitution using one overlap block & BLAO decoder \\
+F-ext / G-ext & frozen global-EIG overlap trajectory, ungated / gated trigger & overlap arms \\
+Shots-only & frozen P5 information-gain allocation without overlap & equal-U comparator \\
+\midrule
+\CONF{} & held-out confirmatory test, frozen before a single run & P5, P6, P8, P9, C-B, E1 \\
+\VALID{} & validation of the model or implementation & P1--P3, P10, V0--V7 \\
+\DEVONLY{} & development or dev-stage stop & BLAO Track A, dev runs \\
+\EXPLOR{} & exploratory or descriptive & \Dtwo{} vs \awqpebl{}, D4/D6, V7 bands \\
+\bottomrule
+\end{tabular}
+\end{table}

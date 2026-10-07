@@ -1,0 +1,18 @@
+%% GENERATED (tab_T4); sources: blao_test_CB_confirmatory_D041.json, blao_e1_confirmatory_D044.json; evidence: CONF
+\begin{widetable}
+\centering\small
+\caption{Boundary-local decoding: two different estimands \CONF{}, each a single frozen held-out test (39{,}090 and 39{,}090 trials). Metric: \exactmetric{}. Panel A (C-B) compares two decoders on \emph{identical} overlap data and isolates the decoder. Panel B (E1) compares overlap plus the boundary-local decoder against spending at least the same U-queries on additional shots decoded by faithful \awqpe{}; it is the practical equal-cost comparison. The two differences answer different questions and are not interchangeable. Success rates in parentheses. Adjusted $p$: Holm over $\varepsilon$ within each test, one-sided sign-flip, $p=(b+1)/(N+1)$.}\label{tab:T4}
+\begin{tabular}{llp{0.22\linewidth}p{0.2\linewidth}rlll}
+\toprule
+Comparison & $\varepsilon$ & Baseline & Proposed & $\Delta$ (pts) & 95\% CI & Adjusted $p$ & Evidence class \\
+\midrule
+\multicolumn{8}{l}{\textit{A. C-B: decoder comparison on identical overlap data}} \\
+C-B & $0.9$ & \awqpeext{} on F-ext (0.621) & \awqpebl{} on F-ext (0.809) & 18.81 & [18.34, 19.27] & $1.0\times10^{-4}$ & \CONF{} \\
+C-B & $\epssafe$ & \awqpeext{} on F-ext (0.621) & \awqpebl{} on F-ext (0.810) & 18.82 & [18.35, 19.28] & $1.0\times10^{-4}$ & \CONF{} \\
+\midrule
+\multicolumn{8}{l}{\textit{B. E1: equal-or-greater-U comparison against additional shots}} \\
+E1 & $0.9$ & faithful \awqpe{}, shots-only, $U\ge U(\mathrm{F})$ (0.664) & F-ext overlap + \awqpebl{} (0.806) & 14.22 & [13.72, 14.72] & $1.0\times10^{-4}$ & \CONF{} \\
+E1 & $\epssafe$ & faithful \awqpe{}, shots-only, $U\ge U(\mathrm{F})$ (0.704) & F-ext overlap + \awqpebl{} (0.806) & 10.23 & [9.77, 10.68] & $1.0\times10^{-4}$ & \CONF{} \\
+\bottomrule
+\end{tabular}
+\end{widetable}
