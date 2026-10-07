@@ -1,5 +1,5 @@
 \section*{Author contributions}
-\TODO{CRediT statement once authorship is agreed.}
+\TODO{CRediT statement and author list/order to be agreed (meeting, 17 Oct).}
 
 \section*{Funding}
 \TODO{Confirm funding statement.}
@@ -8,14 +8,17 @@
 \TODO{Confirm.}
 
 \section*{Reproducibility and provenance}
-\PLACE{Every quantitative claim is generated from frozen, committed analysis
-outputs (C/generated/); the experiment freeze, run fingerprints, config
-hashes and output hashes are listed in docs/FREEZE\_MANIFEST.md (tag
-\texttt{experiments-frozen-2026-10-07}). Each confirmatory test was frozen
-(decision record) before its single run on a fresh held-out pool.
-p-values from Monte Carlo sign-flip tests are reported as $(b+1)/(N+1)$.}
+Every quantitative statement in this paper is generated from frozen, committed analysis outputs by a script that reads
+only those summaries, never raw data. Each number is typeset from a generated macro whose source file and field are
+recorded alongside it. The experimental record was frozen before writing (tag
+\texttt{experiments-frozen-2026-10-07}). The freeze manifest lists, for every run used here, its launch commit,
+configuration hash, raw-data fingerprint, output hashes and evidence class.
+
+Each confirmatory test was frozen in a decision record before its single run on a fresh held-out pool. Monte Carlo
+sign-flip p-values are reported as $(b+1)/(N+1)$. Quantities recorded during the project that cannot be reproduced from
+the frozen artefacts are excluded and listed in the \SI{}.
 
 \section*{Code and data availability}
-\PLACE{Code: repository URL and archived snapshot (DOI at submission).
-Raw run directories (git-ignored shards) archived with the freeze manifest
-(Zenodo or equivalent) at submission.}
+The code, configurations, decision records, frozen analysis outputs and the generators of every table and figure are in
+the project repository.
+\TODO{Repository URL and archived snapshot DOI at submission; raw run directories (git-ignored shards) to be archived with the freeze manifest.}

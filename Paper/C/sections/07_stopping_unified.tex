@@ -1,4 +1,55 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
+%% Paper C, Section 7 (P8, P7). Numbers only via generated macros.
 \section{Credible stopping and unified adaptive control}\label{sec:stopping}
 
-\PLACE{P8 held-out \CONF{}: posterior-credible stopping, coverage and shot savings (T5, F7); Mode A secondary. P7 held-out \CONF{}: unified controller, small savings, three borderline cells stated as such.}
+The last adaptive decision is when to stop. A fixed budget must be chosen in advance for the hardest phases. A
+stopping rule can spend less on easy phases, provided that its posterior is calibrated.
+
+\subsection{Posterior-credible stopping}\label{sec:p8}
+
+\paragraph{Shots saved}
+On the held-out test, credible stopping with information-gain allocation saved shots against the development-tuned
+fixed budget in \PeightPositive{} of the \PeightPrimaryCells{} primary cells (Table~\ref{tab:T5}, Fig.~\ref{fig:F7})
+\CONF{}. All four positive cells are at fine tolerance, and the savings there are \PeightSavingMin--\PeightSavingMax\%
+of the fixed budget.
+
+At the coarsest tolerance the fixed baseline already runs at the minimum of four shots per block. Stopping cannot go
+lower, and it cost \PeightCoarseCostMin--\PeightCoarseCostMax{} extra shots per trial in the cells with
+$\tau\ge2^{-4}$ (descriptive).
+
+\paragraph{Coverage}
+Coverage was the more important result. Every one of the \PeightStopCells{} stopping cells reached held-out coverage of
+at least $0.95$; the minimum was \PeightMinCoverage{} and \PeightCellsBelow{} cells fell below \CONF{}. The
+development-tuned fixed budgets were not equally robust. In one primary cell ($[4,4,4,4]$, $\tau=2^{-8}$;
+Table~\ref{tab:T5}) the fixed baseline under-covered on held-out data. That is exactly the cell in which it appears to
+use fewer shots than the stopping rule.
+
+A rule that adapts its budget to each phase keeps its nominal coverage out of sample. A budget tuned on development
+phases can be marginal out of sample.
+
+\input{C/generated/tab_T5}
+\input{C/figures/F7_stopping}
+
+\subsection{The unified controller}\label{sec:p7}
+
+The unified controller chooses, at each step, among stopping, a chunk shot batch and an overlap batch (P6 \Dtwo{}
+mechanisms, frozen). It is compared with the identical controller without overlap, so overlap is the only difference.
+
+\paragraph{Result}
+Overlap saved shots, with coverage of at least $0.95$, in \PsevenPositive{} of \PsevenCells{} primary cells
+\CONF{} (cell-level table in the \SI{}). The savings are small, \PsevenSavingMin--\PsevenSavingMax\% of shots, and
+largest at the finest tolerance.
+
+\PsevenBorderline{} of the positive cells are borderline: significant at $0.05$ but not at $0.01$ after Holm
+correction. We report them as such. The replication study of Section~\ref{sec:p10} shows that single-run
+phase-cluster intervals for small effects can be optimistic.
+
+\paragraph{Cost and decomposition}
+In U-queries, the two mechanisms behave differently (descriptive). O-ext was roughly cost-neutral. O-bridge used more
+U-queries than the shots it replaced.
+
+Most of the gain of the full adaptive stack over uniform allocation with stopping comes from allocation. Overlap adds a
+smaller, consistent increment on top.
+
+\paragraph{Reading}
+Composed with allocation and stopping, and decoded by \Dtwo{}, overlap remains positive but secondary in magnitude.
+That matches the small \Dtwo{} effect of Section~\ref{sec:overlap}.

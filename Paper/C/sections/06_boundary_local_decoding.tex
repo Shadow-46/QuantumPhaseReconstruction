@@ -1,4 +1,160 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
+%% Paper C, Section 6 (BLAO: validation, Track A, C-B, E1). Numbers only via generated macros.
+%% Framing fixed: C-B = decoder comparison; E1 = practical equal-cost headline; never merged.
 \section{Boundary-local decoding of overlap}\label{sec:blao}
 
-\PLACE{Order and framing are fixed: (1) rule and lemmas; V0--V7 \VALID{} (F5). (2) Track A placement: dev-stage stop \DEVONLY{} -- global EIG already places overlap where the local surrogate would; NOT a superior-placement result. (3) \CBname{} \CONF{}: what the decoder extracts from overlap already collected. (4) \Eonename{} \CONF{}: the practical equal-cost headline. C-B and E1 are separate estimands, never merged. (5) \Dtwo{} vs \awqpebl{} on C-B data \EXPLOR{} with the grid-MAP caveat. Table T4 (panels A = C-B, B = E1), Figure F6 (ladder, each rung labelled confirmatory/descriptive/exploratory). Scope: ideal model, $S_0=4$, width 4, $n\in\{12,16\}$.}
+Section~\ref{sec:overlap} left a specific gap. Overlap carries boundary information, but the \awqpe{}-type extended
+decoder can use it only when a predicate spanning every lower chunk holds. This section asks three questions in order:
+\begin{enumerate}
+  \item Does it help to \emph{place} overlap by a boundary-local criterion (Track A)?
+  \item How much more does a boundary-local \emph{decoder} extract from the same overlap data (\CBname{})?
+  \item Is collecting overlap and decoding it this way a better use of quantum cost than buying more shots
+  (\Eonename{})?
+\end{enumerate}
+All results in this section use \exactmetric{}. The scope throughout is the ideal kernel model, partitions $[4,4,4]$
+($n=12$) and $[4,4,4,4]$ ($n=16$), 4-bit boundaries, and $S_0=\Delta S=4$, $r=2$, $A=2$.
+
+\subsection{Finite-shot behaviour of the boundary-local rule}\label{sec:v7}
+
+The deterministic validation (Section~\ref{sec:blmethod}) establishes three things \VALID{}:
+\begin{itemize}
+  \item \awqpebl{} coincides with faithful \awqpe{} when there is no overlap;
+  \item it substitutes wherever \awqpeext{} would in the infinite-shot limit;
+  \item it never introduces a limit failure.
+\end{itemize}
+Its value is therefore entirely a finite-shot effect, and V7 maps that effect exactly (Fig.~\ref{fig:F5}). Rescue
+dominates harm when integrated over the boundary remainder $r_j$ in every cell \VALID{}. Harm locally exceeds rescue in
+two narrow bands of $r_j$, near the lower edge of the certificate and above its upper edge, and these bands shrink
+quickly as shots per block increase.
+
+The bands are a boundary-level diagnostic, not an account of observed harms. In C-B at $\varepsilon=0.9$,
+\CBHarmOutsideNine{} of the \CBHarmNine{} observed harms fall outside both bands \EXPLOR{}.
+
+\input{C/figures/F5_v7}
+
+\subsection{Placement: a development-stage stop}\label{sec:tracka}
+
+Track A tested whether a boundary-local placement objective improves on the frozen global information-gain placement
+when the decision to spend an overlap batch is left to the frozen global rule. The test was run on the BLAO development
+pool and is \DEVONLY{} evidence.
+
+\paragraph{The novelty check (D3)}
+At the first overlap decision, where both rules see an identical posterior, the local and global rules chose the same
+O-ext boundary in a fraction $A_1=\DthreeAoneExtNtwelve$ of decisions at $n=12$ (95\% lower bound
+\DthreeAoneExtNtwelveLo) and $A_1=\DthreeAoneExtNsixteen$ at $n=16$ (lower bound \DthreeAoneExtNsixteenLo). This
+satisfies the pre-declared null rule. For O-ext, global information gain already places overlap where the local
+surrogate would.
+
+\paragraph{The bridge comparison}
+For O-bridge the rules disagreed more often ($A_1=\DthreeAoneBridgeNtwelve$ and \DthreeAoneBridgeNsixteen), so the full
+equal-U comparison was opened. The disagreements changed almost nothing:
+\begin{itemize}
+  \item only \TrackABridgeDiscordant{} trials were discordant;
+  \item the effect was $\Delta=\TrackABridgeDelta$ pts;
+  \item the 90\% upper bound was $+$\TrackABridgeNinetyHi{} pts, below the pre-declared practical threshold
+  $\delta_A=0.25$ pts.
+\end{itemize}
+Under the frozen rule this is a development-stage stop, and no confirmatory placement test was run.
+
+\paragraph{Reading}
+We read this as \emph{no measurable advantage} of boundary-local placement over global information-gain placement in
+this scope. We do not claim the two are equivalent in general, and we make no claim that either placement rule is
+superior.
+
+\subsection{\CBname{}}\label{sec:cb}
+
+C-B fixes the overlap data, namely the frozen global-placement F-ext trajectories, and changes only the decoder.
+
+\paragraph{Result}
+Both pre-declared comparisons passed (Table~\ref{tab:T4}, panel A) \CONF{}.
+\begin{itemize}
+  \item At $\varepsilon=0.9$, exact success rose from \CBPextNine{} with \awqpeext{} to \CBPblNine{} with \awqpebl{}:
+  $\Delta_{\mathrm{B}}=+$\CBDeltaNine{} pts, 95\% CI [\CBCILoNine, \CBCIHiNine], one-sided $p=\CBPNine$ and Holm
+  $p=\CBHolmNine$. The decision was \CBDecisionNine{}.
+  \item At $\epssafe$, $\Delta_{\mathrm{B}}=+$\CBDeltaSafe{} pts [\CBCILoSafe, \CBCIHiSafe] with Holm
+  $p=\CBHolmSafe$. The decision was \CBDecisionSafe{}.
+\end{itemize}
+The development estimate ($+$\DevBDeltaNine{} pts \DEVONLY{}) lies inside the confirmatory interval. The effect is
+larger at $n=16$ ($+$\CBDeltaNineNsixteen{} pts) than at $n=12$ ($+$\CBDeltaNineNtwelve{} pts) \EXPLOR{}, as expected
+for a rule that removes a coupling growing with the number of chunks below a boundary. Across \CBTrials{} trials,
+\awqpebl{} rescued \CBRescueNine{} decodes that \awqpeext{} got wrong and harmed \CBHarmNine{}.
+
+\paragraph{Interpretation}
+C-B is a decoder comparison. It measures how much more the boundary-local rule extracts from overlap data that have
+\emph{already been collected} under the global placement. It is not a comparison of overlap against no overlap. It is
+not an improvement of \awqpe{}, since neither decoder is \awqpe{}.
+
+The comparator is also weak in a specific sense. \awqpeext{} on ungated, information-gain-placed overlap is the pairing
+that the overlap experiments had found unhelpful (Section~\ref{sec:overlap}). In the E1 run below, it scores
+\emph{below} the shots-only comparator (Fig.~\ref{fig:F6}). The size of $\Delta_{\mathrm{B}}$ therefore partly
+reflects how poorly \awqpeext{} uses this overlap, and C-B alone cannot establish that the combination is worth its
+cost. That is what E1 tests.
+
+\input{C/generated/tab_T4}
+
+\subsection{\Eonename{}}\label{sec:e1}
+
+E1 compares two ways of spending quantum work, at equal or greater cost for the comparator:
+\begin{itemize}
+  \item collecting overlap under the frozen global placement and decoding it with \awqpebl{};
+  \item spending at least the same U-queries on additional shots of the existing windows, decoded by faithful
+  \awqpe{}.
+\end{itemize}
+
+\paragraph{Result}
+Both pre-declared comparisons passed, with no exclusions (\EoneExclusions{} trials excluded among \EoneTrials{})
+(Table~\ref{tab:T4}, panel B) \CONF{}.
+\begin{itemize}
+  \item At $\varepsilon=0.9$, exact success was \EonePshotsNine{} for the shots-only comparator and \EonePblNine{} for
+  overlap with \awqpebl{}: $\Delta_{\mathrm{E}}=+$\EoneDeltaNine{} pts, 95\% CI [\EoneCILoNine, \EoneCIHiNine], 90\% CI
+  [\EoneNinetyLoNine, \EoneNinetyHiNine], one-sided $p=\EonePNine$ and Holm $p=\EoneHolmNine$. The decision was
+  \EoneDecisionNine{}.
+  \item At $\epssafe$, the comparator is stronger (\EonePshotsSafe{}), because the safe threshold removes the infinite-shot
+  floor. The effect is $\Delta_{\mathrm{E}}=+$\EoneDeltaSafe{} pts [\EoneCILoSafe, \EoneCIHiSafe] with Holm
+  $p=\EoneHolmSafe$. The decision was \EoneDecisionSafe{}.
+\end{itemize}
+The bracket favours the comparator: on average the shots-only arm used \EoneUratio{} times the U-queries of the overlap
+arm (descriptive). The effect is similar in both cells \EXPLOR{}:
+\begin{itemize}
+  \item at $\varepsilon=0.9$, $+$\EoneDeltaNineNtwelve{} pts at $n=12$ and $+$\EoneDeltaNineNsixteen{} pts at $n=16$;
+  \item at $\epssafe$, $+$\EoneDeltaSafeNtwelve{} and $+$\EoneDeltaSafeNsixteen{} pts.
+\end{itemize}
+Relative to the shots-only comparator at $\varepsilon=0.9$, overlap with \awqpebl{} rescued \EoneRescueNine{} trials
+and harmed \EoneHarmNine{} \EXPLOR{}.
+
+\paragraph{Interpretation}
+E1 is the paper's practical result. Within the stated scope, overlap collected by the frozen global controller and
+decoded by the boundary-local rule beats spending equal or greater quantum cost on additional shots decoded by faithful
+\awqpe{}, at both thresholds.
+
+The E1 effect is smaller than the C-B effect, and that is expected. The two estimands have different comparators: a
+weak extended decoder on the same data in C-B, and a budget-matched shots-only faithful decoder in E1. The two numbers
+answer different questions and are not to be combined or substituted for one another.
+
+\input{C/figures/F6_ladder}
+
+\subsection{Where the E1 gain comes from}\label{sec:ladder}
+
+Figure~\ref{fig:F6} places the arms recorded in the E1 run on one exact-success scale. Only the E1 arrow is a
+confirmatory comparison. The other rungs are descriptive or exploratory, and the C-B annotation refers to the separate
+C-B run. Three patterns stand out \EXPLOR{}.
+\begin{itemize}
+  \item The same overlap data decoded by \awqpeext{} scored \EonePextNine{} at $\varepsilon=0.9$. That is below the
+  shots-only comparator, so the F-ext overlap pays only when it is decoded by a rule that can certify a substitution
+  locally.
+  \item The gated trajectories decoded by \awqpeext{} scored \EonePgextGNine{}, against \EonePshotsGNine{} for their own
+  shots-only match. This is a smaller margin than \awqpebl{} achieves on ungated overlap.
+  \item With \Dtwo{} decoding, the F-ext overlap and the shots-only comparator gave nearly equal exact success
+  (\EonePdtwoFNine{} and \EonePdtwoShotsNine{}).
+\end{itemize}
+The last point fits the small \Dtwo{} overlap effect of Section~\ref{sec:overlap}. A likelihood decoder already extracts
+most of the available information from either resource.
+
+The E1 gain is therefore an interaction between the overlap measurement and the decoder that reads it. Neither
+overlap alone nor the decoder alone produces it.
+
+\paragraph{\awqpebl{} against \Dtwo{} (exploratory)}
+On the identical C-B trajectories, \awqpebl{} exceeded the frozen \Dtwo{} decoder by $+$\CBDtwoDeltaNine{} pts
+[\CBDtwoCILoNine, \CBDtwoCIHiNine] at $\varepsilon=0.9$ (\CBPblNine{} against \CBPdtwoNine{}) \EXPLOR{}. This is
+descriptive only and has a caveat. \Dtwo{} is a grid point-MAP decoder, rounded to $n$ bits. It is not a rule that
+maximises the posterior mass of each $n$-bit numerator, and a numerator-MAP decoder could behave differently on this
+metric. We make no claim that \awqpebl{} outperforms likelihood decoding in general.

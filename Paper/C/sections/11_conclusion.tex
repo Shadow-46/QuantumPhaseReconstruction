@@ -1,4 +1,24 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
+%% Paper C, Section 11. Claims at their evidence class; numbers only via generated macros.
 \section{Conclusion}\label{sec:conclusion}
 
-\PLACE{Restate claims at their evidence class; E1 sentence for the equal-cost claim; C-B as decoder comparison.}
+In windowed quantum phase estimation, adaptivity pays where it targets the decisions the decoder actually makes, and
+only through a decoder able to use what it gathers. Each conclusion below holds within the scope of its own test.
+\begin{itemize}
+  \item \emph{Allocation.} Allocating shots by expected information about the answer cell beats uniform allocation
+  under every decoder tested, and Fisher-information allocation is harmful \CONF{}.
+  \item \emph{Overlap.} Overlap blocks are a complementary resource that beats additional shots at equal or greater
+  quantum cost \CONF{}. The size of the benefit is set by the decoder.
+  \item \emph{Decoding.} A boundary-local decoding rule extracts substantially more than the earlier extended rule
+  from identical overlap data. C-B, a decoder comparison, gives $+$\CBDeltaNine{} pts at $\varepsilon=0.9$ \CONF{}.
+  \item \emph{The combination.} Collecting overlap and decoding it with this rule beats spending equal or greater
+  quantum cost on additional shots decoded by faithful \awqpe{}. E1 gives $+$\EoneDeltaNine{} pts at
+  $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at $\epssafe$ \CONF{}.
+  \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
+  information-gain placement \DEVONLY{}.
+  \item \emph{Stopping.} Posterior-credible stopping holds its nominal coverage out of sample, saves most at fine
+  tolerance, and stays calibrated under noise only if its likelihood models the noise \CONF{}.
+\end{itemize}
+These results are obtained in an ideal kernel model validated against circuit simulation, with stylised noise and no
+hardware. The boundary-local results cover 4-bit windows at a single shot budget. Within that scope, they identify where
+an adaptive windowed estimator should spend its effort: on allocation, on calibrated stopping, and on overlap together
+with a decoder that can certify its use.

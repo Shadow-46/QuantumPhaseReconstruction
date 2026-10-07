@@ -1,4 +1,78 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
+%% Paper C, Section 1. Written last, from the stable Results/Discussion wording. Numbers only via generated macros.
 \section{Introduction}\label{sec:intro}
 
-\PLACE{Motivation: windowed/adaptive QPE (AWQPE, \cite{wqpe2025}); resource accounting (shots vs U-queries). Contributions list = claim hierarchy 1--8 (allocation; Fisher; overlap vs shots; decoding matters; C-B decoder comparison; E1 equal-cost; credible stopping; placement adds nothing measurable). Related work: \cite{kitaev1995,dobsicek2007,higgins2007,svore2014,kimmel2015,wiebe2016,paesani2017,granade2012}. No universality claims.}
+\paragraph{Windowed phase estimation}
+Quantum phase estimation \cite{kitaev1995,cleve1998,nielsenchuang} underlies quantum algorithms from factoring
+\cite{shor1997} to the estimation of energies and system parameters. On devices with few qubits and limited coherence,
+it is attractive to measure the phase not with one large register but in \emph{windows}: short blocks of controlled
+powers of $U$, each resolving a few bits, whose readings are stitched into the full answer. The adaptive windowed QPE
+algorithm (\awqpe{}) of Shukla and Vedula \cite{wqpe2025} is a recent example, and its modular structure has also been
+used for factoring \cite{modularshor2025}.
+
+\paragraph{Where adaptivity could enter}
+A windowed estimator exposes several decisions a classical controller could make adaptively:
+\begin{itemize}
+  \item how to distribute shots among the windows;
+  \item whether to add a window that straddles a boundary between two chunks of bits;
+  \item how to decode the resulting counts;
+  \item when to stop.
+\end{itemize}
+Adaptive and Bayesian phase estimation has a rich literature
+\cite{dobsicek2007,higgins2007,svore2014,kimmel2015,granade2012,wiebe2016,paesani2017}, yet for windowed estimators it is
+not obvious which of these decisions repay their complexity. The resources also differ. A shot of a low-order window
+costs exponentially more applications of controlled-$U$ than a shot of a high-order one, so a gain measured in shots
+can vanish when measured in quantum work.
+
+\paragraph{The question and how we answer it}
+This paper asks where adaptivity actually pays in windowed quantum phase estimation, and which form of it gives a
+measurable benefit at controlled cost. We answer with a sequence of pre-declared, held-out experiments in an
+analytically exact simulation model, validated against circuit-level simulation. Each confirmatory comparison:
+\begin{itemize}
+  \item was frozen before a single run on a fresh pool of phases;
+  \item is paired by common random numbers;
+  \item is analysed with phase-cluster bootstrap intervals, sign-flip tests and Holm correction;
+  \item where two different resources are compared, is matched in quantum cost so as to favour the comparator.
+\end{itemize}
+Every result is labelled as confirmatory, validation, development-stage or exploratory, and only confirmatory results
+carry claims.
+
+\paragraph{Contributions}
+\begin{enumerate}
+  \item \emph{A failure floor and a safe threshold.} We show that faithful \awqpe{}, as implemented from the arXiv
+  text, has an exactly characterised infinite-shot failure floor at the suggested ambiguity threshold
+  $\varepsilon=0.9$. We derive an a priori safe threshold $\epssafe$ that removes it \VALID{}
+  (Section~\ref{sec:background}).
+  \item \emph{Information-guided allocation.} Allocating shots by the expected information they carry about the final
+  answer cell beats uniform allocation under every decoder ($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} pts).
+  Fisher-information allocation is harmful (\PfiveFisherDeltaNine{} to \PfiveFisherDeltaDtwo{} pts), as the phase
+  independence of the ideal Fisher information predicts \CONF{} (Section~\ref{sec:allocation}).
+  \item \emph{Overlap as a complementary resource.} Windows that straddle a boundary beat additional shots at equal or
+  greater quantum cost. The size of the benefit is set by the decoder: small for a likelihood decoder, larger for a
+  stitching decoder that can read overlap \CONF{} (Section~\ref{sec:overlap}).
+  \item \emph{Boundary-local decoding.} We derive a stitching rule that uses an overlap block only when a locally
+  available certificate guarantees the substitution, and verify it exhaustively in the infinite-shot limit \VALID{}.
+  On identical overlap data it extracts substantially more than the earlier extended rule. This is a decoder
+  comparison: $+$\CBDeltaNine{} pts \CONF{}, labelled C-B (Section~\ref{sec:cb}).
+  \item \emph{The equal-cost test.} In a separate held-out experiment, E1, collecting overlap and decoding it with the
+  boundary-local rule beats spending equal or greater quantum cost on additional shots decoded by faithful \awqpe{}:
+  $+$\EoneDeltaNine{} pts at $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at $\epssafe$ \CONF{}
+  (Section~\ref{sec:e1}). This is the paper's practical result. The gain comes from the pairing of the overlap
+  measurement with a decoder that can certify its use, not from either alone.
+  \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
+  information-gain placement. This is a development-stage stop \DEVONLY{} (Section~\ref{sec:tracka}).
+  \item \emph{Credible stopping.} A posterior-credible stopping rule saves \PeightSavingMin--\PeightSavingMax\% of
+  shots at fine tolerance, and it holds its coverage out of sample where a development-tuned fixed budget may not
+  \CONF{}. Under noise it stays calibrated only if its likelihood models the noise \CONF{}
+  (Sections~\ref{sec:stopping}--\ref{sec:noise}).
+\end{enumerate}
+
+\paragraph{Scope}
+All of this is established in an ideal kernel model, validated against circuit simulation, with stylised noise and
+without hardware. The boundary-local results cover 4-bit windows at a single shot budget. We make no claim of
+universality beyond the tested scope (Section~\ref{sec:limitations}).
+
+\paragraph{Outline}
+Section~\ref{sec:background} sets out the model and faithful \awqpe{}, and Section~\ref{sec:methods} the adaptive
+actions, decoders and protocol. Sections~\ref{sec:allocation}--\ref{sec:noise} report the results in the order
+allocation, overlap, boundary-local decoding, stopping, and noise and circuit validation.
+Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss, qualify and summarise them.

@@ -6,6 +6,13 @@
 \usepackage{xcolor}
 \usepackage{array}
 \usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+% Generated tables are never edited by hand: shrink any tabular wider than the line
+% to the line width (layout only; the cells and their numbers are untouched).
+\newsavebox{\PCtabbox}
+\BeforeBeginEnvironment{tabular}{\begin{lrbox}{\PCtabbox}}
+\AfterEndEnvironment{tabular}{\end{lrbox}%
+  \ifdim\wd\PCtabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\PCtabbox}}\else\usebox{\PCtabbox}\fi}
 
 % ---- draft markers: every open item greppable and visible -----------
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}

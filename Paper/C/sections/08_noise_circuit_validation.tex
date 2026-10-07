@@ -1,4 +1,77 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
-\section{Noise and circuit validation}\label{sec:noise}
+%% Paper C, Section 8 (P9, P10). Numbers only via generated macros. P10: frozen summaries only;
+%% the 200k-shot check, the R^2 range and the 132-cluster pooled analysis are NOT cited (see SI provenance table).
+\section{Noise and circuit-level validation}\label{sec:noise}
 
-\PLACE{P9 held-out \CONF{} (stylised analytic channels): noise-aware \Dtwo{} vs faithful \awqpe{}; stopping coverage. P10a/P10b \VALID{} from committed frozen summaries only (incl. the 2026-10-07 P10 provenance addendum: cite recomputed values; the 200k-shot check is unavailable and is not cited). Table T6, Figure F8.}
+\subsection{Analytic noise channels}\label{sec:p9}
+
+The four primary noise settings (Section~\ref{sec:noisemethod}) are stylised analytic channels. The results below
+concern decoders and stopping under those channels.
+
+\paragraph{F1: noise-aware decoding against faithful AWQPE}
+At a fixed 16 shots per block, noise-aware \Dtwo{} beat faithful \awqpe{} at $\epssafe$ in \PnineFoneSig{} of
+\PnineCells{} cells (Table~\ref{tab:T6}, Fig.~\ref{fig:F8}) \CONF{}. The gains ranged from \PnineFoneMin{} to
+\PnineFoneMax{} pts. The largest was under combined noise at $n=16$, with \PnineCombSixteenAware\% against
+\PnineCombSixteenSafe\%.
+
+\paragraph{F2: the value of modelling the noise}
+Modelling the noise in the likelihood mattered for point accuracy in only \PnineFtwoSig{} of 12 cells (F2) \CONF{}.
+Under a single weak or moderate channel, a likelihood decoder that ignores the noise loses little.
+
+\paragraph{F3: stopping coverage}
+Modelling the noise mattered most for stopping.
+\begin{itemize}
+  \item The ideal-model posterior under-covered (coverage below $0.95$) in \PnineIdealBelow{} of
+  \PninePrimaryStopCells{} primary cells.
+  \item The noise-aware posterior under-covered in \PnineAwareBelow{}, with minimum coverage \PnineAwareMinCoverage{}.
+  \item The difference was significant in \PnineFthreeSig{} cells (F3) \CONF{}.
+\end{itemize}
+The failure is sharpest under strong jitter (a secondary setting, $\sigma=0.04$, $n=16$), where the ideal posterior
+covered only \PnineStrongJitterIdeal{} against \PnineStrongJitterAware{} for the noise-aware one \EXPLOR{}.
+
+\paragraph{Reading}
+A misspecified posterior becomes overconfident and stops early. A calibrated stopping rule therefore needs a likelihood
+that models the noise, even where point accuracy hardly depends on it.
+
+\input{C/generated/tab_T6}
+\input{C/figures/F8_noise_validation}
+
+\subsection{Circuit-level validation}\label{sec:p10}
+
+\paragraph{Ideal sampling (P10a)}
+The kernel model of Eq.~\eqref{eq:kernel} reproduces circuit-level sampling \VALID{}.
+\begin{itemize}
+  \item Over \PtenaBlocks{} Aer-sampled blocks, the mean total-variation distance from the kernel distribution was
+  \PtenaMeanTV{} (maximum \PtenaMaxTV{}), consistent with sampling noise.
+  \item A fraction \PtenaFracPfive{} of the goodness-of-fit tests had $p<0.05$, close to the nominal rate.
+  \item Decoding Aer counts end to end agreed with decoding kernel-sampled counts within sampling error in every decoder
+  and shot cell (maximum $|z|=\PtenaEtoEMaxAbsZ$).
+\end{itemize}
+
+\paragraph{Replication of a post hoc pattern}
+A post hoc paired analysis of the first run suggested that Aer counts decoded slightly better: $+$\PtenaOriginalDelta{}
+pts over \PtenaOriginalClusters{} clusters, $p=\PtenaOriginalP$ \EXPLOR{}. A replication with fresh phases and shots,
+declared before it was run, did not reproduce this: \PtenaReplicationDelta{} pts, $p=\PtenaReplicationP$ \VALID{}.
+Recomputed from the frozen runs on all \PtenaPooledClusters{} clusters, the pooled difference is $+$\PtenaPooledDelta{}
+pts ($p=\PtenaPooledP$).
+
+We record the original pattern as a chance finding. The episode is also a caution: single-run phase-cluster intervals
+for small effects can be optimistic.
+
+\paragraph{Circuit-level noise (P10b)}
+Two of the analytic channels transfer directly to circuit-level noise \VALID{}.
+\begin{itemize}
+  \item Readout error: \PtenbReadoutSig{} of \PtenbReadoutTests{} goodness-of-fit tests had $p<0.05$, with maximum
+  total-variation distance \PtenbReadoutMaxTV{}.
+  \item Control-phase jitter: the maximum bin-wise $|z|$ was \PtenbJitterMaxZ{} and the maximum total-variation distance
+  \PtenbJitterMaxTV{}.
+\end{itemize}
+Gate-level depolarisation is a different matter, because it is only approximately global. The best-fitting global
+white-noise form leaves \PtenbDepolUnexplainedMin--\PtenbDepolUnexplainedMax\% of the circuit's deviation from the ideal
+distribution unexplained. The fitted depolarising weight also tracks a block's largest controlled power better than its
+total U-cost. For example, the blocks $(k,m)=(3,2)$ and $(1,4)$ share the largest power $2^4$ but differ in total cost,
+and they have nearly equal weights (\PtenbLambdaThreeTwo{} and \PtenbLambdaOneFour{}) \VALID{}.
+
+\paragraph{Consequence}
+The qualitative depolarisation conclusions of Section~\ref{sec:p9} rest on features that circuit noise shares:
+low-order blocks become exponentially noisier, and a misspecified posterior under-covers. The exact depolarisation
+numbers should not be read as circuit-level predictions.

@@ -1,4 +1,93 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
+%% Paper C, Section 9. No new claims; numbers only via generated macros.
 \section{Discussion}\label{sec:discussion}
 
-\PLACE{Allocation is the largest lever; overlap pays through the decoder; boundary-local placement adds nothing measurable; relation to Bayesian/robust phase estimation. No new claims.}
+\subsection{Where adaptivity pays}
+
+We asked which forms of adaptivity in windowed phase estimation give a measurable benefit at controlled cost. The
+held-out evidence gives a graded answer.
+
+\paragraph{Allocation is the most robust lever}
+Directing shots by the expected information they carry about the final answer cell improved success under every
+decoder, including faithful \awqpe{} at either threshold and the likelihood decoder (Section~\ref{sec:allocation}). The
+gains are moderate, a few points at the tolerance metric. They are largest where shots are scarce, and they come for
+free in the sense that the total budget is unchanged. The negative control is equally instructive. Fisher information
+is the textbook measure of how informative a measurement is about a continuous parameter, yet as an allocation signal
+it was strongly harmful. In a windowed estimator, the quantity that matters is the reliability of discrete bit
+decisions at chunk boundaries. Fisher information measures local sensitivity, and in the ideal model it does not
+depend on the phase at all (Eq.~\ref{eq:fisher}).
+
+\paragraph{Overlap pays through its decoder}
+An overlap block resolves which side of a boundary the phase lies on, something no number of shots on the existing
+windows can do. It is a complementary resource rather than a cheaper version of the same one
+(Section~\ref{sec:overlap}). How much of that information is realised depends on the decoder. A likelihood decoder
+extracts a small, consistent gain at equal quantum cost. A stitching decoder can extract a large gain, but only if its
+rule for using the overlap block is certified by information that is actually available at that boundary.
+
+The boundary-local rule supplies such a certificate. The confirmatory comparisons separate what it does:
+\begin{itemize}
+  \item C-B shows that, on identical overlap data, it extracts much more than the earlier extended rule
+  ($+$\CBDeltaNine{} pts at $\varepsilon=0.9$) \CONF{}. That is a statement about decoders.
+  \item E1 shows that collecting overlap and decoding it this way beats spending equal or greater quantum cost on more
+  shots decoded by faithful \awqpe{}, by $+$\EoneDeltaNine{} pts at $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at
+  $\epssafe$ \CONF{}. That is a statement about the use of resources.
+\end{itemize}
+The descriptive ladder (Fig.~\ref{fig:F6}) shows why the two must not be conflated. The same overlap data decoded by
+the earlier extended rule are \emph{worse} than buying shots, and the boundary-local rule without overlap is faithful
+\awqpe{}. The practical gain therefore belongs to the pairing of the measurement with the decoder, not to the decoder or
+the overlap alone.
+
+\paragraph{Placement adds nothing measurable in this scope}
+Whether overlap should be placed by a boundary-local criterion was answered at the development stage. For O-ext, the
+global information-gain rule already chooses the boundary the local criterion would choose in nearly every first
+decision. For O-bridge, the remaining disagreements changed the outcome of almost no trial (Section~\ref{sec:tracka})
+\DEVONLY{}. The boundary-local idea pays in decoding, not in placement.
+
+\paragraph{Stopping is valuable mainly for calibration}
+Credible stopping saves a large fraction of shots at fine tolerance. Its more important property is that it holds its
+nominal coverage out of sample, where development-tuned fixed budgets can fail (Section~\ref{sec:p8}). Under noise, that
+calibration depends on the likelihood modelling the noise. A misspecified posterior stops too early, even when point
+accuracy is barely affected (Section~\ref{sec:p9}).
+
+\subsection{Relation to Bayesian and adaptive phase estimation}
+
+Adaptive and Bayesian phase estimation has a long history:
+\begin{itemize}
+  \item iterative single-ancilla schemes \cite{kitaev1995,dobsicek2007};
+  \item adaptive protocols that reach the Heisenberg limit \cite{higgins2007};
+  \item speed-ups by better classical processing \cite{svore2014};
+  \item robust phase estimation for calibration \cite{kimmel2015};
+  \item Bayesian and sequential Monte Carlo approaches \cite{granade2012,wiebe2016}, demonstrated experimentally
+  \cite{paesani2017}.
+\end{itemize}
+Those works typically adapt continuous experiment settings to a posterior over the phase. The windowed setting
+studied here differs in two ways:
+\begin{itemize}
+  \item the adaptive actions are discrete and structural: which window receives the next shots, whether and where to
+  add a window straddling a boundary, and when to stop;
+  \item the decoder is part of the design, with failure modes that sit at chunk boundaries.
+\end{itemize}
+Our results connect the two lines. The allocation and stopping rules that worked are Bayesian experimental-design rules
+evaluated on the posterior of a likelihood decoder. The decoder-level results show that a cheap, local stitching rule
+can make good use of information that only a global likelihood would otherwise exploit.
+
+Faithful \awqpe{} remains attractive because it is simple, local and inexpensive to run classically. Where we compared
+it with likelihood decoding on identical counts, likelihood decoding scored higher. This held in every cell of the
+analytic-noise family (Section~\ref{sec:p9}) and on the descriptive rungs of Fig.~\ref{fig:F6}. The boundary-local rule
+is one way to keep a stitching decoder's simplicity while closing part of that gap. Its comparison with the grid
+point-MAP decoder on the exact metric (Section~\ref{sec:ladder}) is exploratory and carries an explicit caveat about the
+form of the MAP rule.
+
+\subsection{Method}
+
+Several design choices proved important for keeping the claims honest. Each confirmatory test was frozen before a
+single run on a fresh pool. Every comparison was paired by common random numbers. Overlap and shots were compared at
+the conservative upper bracket of quantum cost. Monte Carlo p-values were never reported as zero. The project's own
+history shows why these choices matter:
+\begin{itemize}
+  \item a post hoc sign pattern in the circuit-level comparison did not replicate (Section~\ref{sec:p10});
+  \item an early rescue rate for overlap placement turned out to be conditional on the same predicate that selected the
+  cases, and was withdrawn as evidence;
+  \item two analysis defects keyed by shard-local trial indices were found and corrected without changing any held-out
+  result (\SI{}).
+\end{itemize}
+We report development-stage stops, such as Track A, as stops rather than as equivalence results.

@@ -1,4 +1,113 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
-\section{AWQPE background and analytical model}\label{sec:background}
+%% Paper C, Section 2. Numbers only via generated macros (C/generated/numbers.tex).
+\section{Windowed phase estimation and its analytical model}\label{sec:background}
 
-\PLACE{Phase model; block/window geometry; Dirichlet (Fej\'er) kernel; faithful \awqpe{} (Algorithms 1+2, arXiv v3 reference); the $\varepsilon=0.9$ failure floor (V1) \VALID{}; kernel vs statevector (P1) \VALID{}. Figures F1, F2.}
+\subsection{Phase model, windows and cost}\label{sec:model}
+
+We consider a unitary $U$ with eigenstate $|u\rangle$, $U|u\rangle=e^{2\pi i\varphi}|u\rangle$, and the task of estimating
+the $n$-bit numerator $N^\ast=\lfloor 2^n\varphi+\tfrac12\rfloor \bmod 2^n$ of the phase $\varphi\in[0,1)$. Windowed
+phase estimation partitions the $n$ bits, most significant first, into $B$ chunks of widths $m_0,\dots,m_{B-1}$
+($\sum_i m_i=n$) with offsets $k_i=\sum_{l<i}m_l$ and $M_i=2^{m_i}$ (Fig.~\ref{fig:F1}). Chunk $i$ is measured by an
+$m_i$-qubit block: controlled powers $U^{2^{k_i+p}}$, $p=0,\dots,m_i-1$, followed by an inverse quantum Fourier
+transform on the controls \cite{kitaev1995,cleve1998,nielsenchuang}. For an eigenstate input, one shot of the block
+returns $y\in\{0,\dots,M_i-1\}$ with probability
+\begin{equation}
+  \begin{gathered}
+  P_i(y\mid\varphi)=K_{M_i}\!\Bigl(\delta_i-\frac{y}{M_i}\Bigr),\\
+  K_M(\theta)=\frac{\sin^2(M\pi\theta)}{M^2\sin^2(\pi\theta)}
+            =\frac{1}{M^2}\sum_{|d|<M}(M-|d|)\cos(2\pi d\theta),
+  \end{gathered}
+  \label{eq:kernel}
+\end{equation}
+where $\delta_i=\mathrm{frac}(2^{k_i}\varphi)$. $K_M$ is the squared Dirichlet (Fej\'er) kernel. We evaluate it in the
+cosine-sum form, which is algebraically identical to the ratio, has no removable singularity and gives exact
+derivatives. Eq.~\eqref{eq:kernel} is the measurement model throughout. All experiments sample from it directly, and its
+agreement with circuit-level simulation is checked separately (Section~\ref{sec:p10}) \VALID{}.
+
+Two resources are accounted separately. A \emph{shot} is one execution of one block. A \emph{U-query} is one
+application of controlled-$U$, so one shot of a block at offset $k$ and width $m$ costs
+\begin{equation}
+  q(k,m)=2^{k}\,(2^{m}-1)
+  \label{eq:ucost}
+\end{equation}
+U-queries. The total shot count is the primary budget in the allocation and stopping experiments. U-queries are always
+co-reported, and they are the matching currency whenever two arms use different blocks (overlap against shots,
+Section~\ref{sec:overlapmech}). Low-order blocks (large $k$) are exponentially more expensive in U-queries, so a
+shot-equal comparison and a U-equal comparison can disagree.
+
+\subsection{Faithful AWQPE}\label{sec:awqpe}
+
+The adaptive windowed QPE algorithm (\awqpe{}) of Shukla and Vedula \cite{wqpe2025} reconstructs $N^\ast$ from the
+block counts in two steps. We implement it from arXiv:2507.22460v3 and call this implementation \emph{faithful}
+\awqpe{}.
+\begin{enumerate}
+  \item \emph{Per block (Algorithm~1).} Let $t_1$ and $t_2$ be the most and second-most frequent outcomes, with counts
+  $C(t_1)\ge C(t_2)$. The block is flagged ambiguous if $C(t_2)/C(t_1)>\varepsilon$. A flagged non-final block reports
+  $\min(t_1,t_2)$ under a modular rule, and an unflagged block reports $t_1$.
+  \item \emph{Stitching (Algorithm~2).} Chunks are corrected from least to most significant. A borrow from the next
+  chunk's most significant bit is applied, suppressed when that chunk is ambiguous or is the ``special'' chunk (the
+  rightmost non-zero chunk equal to $10\cdots0$).
+\end{enumerate}
+Points where the pseudocode admits more than one reading (tie-breaking, the modular minimum at the ends of the range,
+the flag index, the borrow source and the final block) were fixed before any experiment. They are listed in the \SI{},
+together with an independent string-based reimplementation used for verification. The paper's worked examples are
+reproduced exactly.
+
+Faithful \awqpe{} is evaluated at two thresholds. The first is the suggested $\varepsilon=0.9$. The second is a
+geometry-dependent $\epssafe$, fixed a priori by a rule derived below and never tuned on data. Every result that
+involves faithful \awqpe{} is reported at both.
+
+\subsection{An infinite-shot failure floor at $\varepsilon=0.9$}\label{sec:floor}
+
+In the infinite-shot limit the counts equal the probabilities in Eq.~\eqref{eq:kernel}, so any remaining error is a
+property of the decoder. Consider a boundary between chunk $j$ and chunk $j+1$, with $k$ bits below it, and let the
+lower bits round, or tie, to exactly $10\cdots0$. The two leading outcomes of the upper block then have the
+probability ratio
+\begin{equation}
+  \varepsilon^\ast(k,m)=\frac{K_M\!\bigl((\tfrac12+2^{-(k+1)})/M\bigr)}{K_M\!\bigl((\tfrac12-2^{-(k+1)})/M\bigr)} .
+  \label{eq:epsstar}
+\end{equation}
+If $\varepsilon\ge\varepsilon^\ast$ the upper block is not flagged, and the borrow logic resolves the half-way case
+with the wrong carry. This is the case $\hat\delta=\tfrac12$ that the error analysis of the original algorithm
+excludes. The resulting failures are chunk-level errors, not last-bit rounding errors.
+
+We verified this mechanism exhaustively in the limit \VALID{} (Fig.~\ref{fig:F2}):
+\begin{itemize}
+  \item an independent implementation agrees with the primary decoder on every decode;
+  \item on a generic phase grid the per-phase predicate ``some boundary has lower part $10\cdots0$ and an unflagged
+  upper block'' predicts every failure, with no false positives and no false negatives, over 13 partitions and a dense
+  $\varepsilon$ sweep;
+  \item the failure onset lies within $0.01$ above $\min_j\varepsilon^\ast$ for every partition;
+  \item the floor persists under all 216 combinations of plausible readings of the ambiguous pseudocode steps.
+\end{itemize}
+For partitions with 4-bit chunks the floor is non-zero at $\varepsilon=0.9$, and it vanishes only once every
+boundary has at least about six bits below it (Fig.~\ref{fig:F2}).
+
+We describe this as a potential decoder limitation of our arXiv-v3 implementation, not as a flaw of the published
+algorithm, whose final version we have not been able to compare. The threshold is therefore treated as
+correctness-critical. The conservative condition
+\begin{equation}
+  \epssafe=\mathrm{floor}_{0.01}\Bigl(\min_j \varepsilon^\ast(k_j,m_j)\Bigr)-0.02
+  \label{eq:epssafe}
+\end{equation}
+gives no infinite-shot failures on any of the 13 swept partitions \VALID{}, and equals $0.75$ for the 4-bit partitions
+used in the main experiments. At finite shots, $\epssafe$ flags more blocks through sampling noise alone. That cost is
+measured, not assumed.
+
+\input{C/figures/F1_model}
+\input{C/figures/F2_failure_floor}
+
+\subsection{Fisher information is the wrong signal in the ideal model}\label{sec:fisher}
+
+A natural adaptive signal is the classical Fisher information (CFI) of a block about $\varphi$. Differentiating
+Eq.~\eqref{eq:kernel} shows that, for the ideal kernel, the per-shot CFI of a block equals the quantum Fisher information
+of its control register for every $\varphi$, including grid points through the double-zero limit:
+\begin{equation}
+  I_{k,m}(\varphi)=4^{k}\,\frac{4\pi^2}{3}\,(M^2-1).
+  \label{eq:fisher}
+\end{equation}
+It does not depend on $\varphi$. A Fisher-driven allocator therefore cannot tell an ambiguous block from an unambiguous
+one. It reduces to a fixed schedule that favours the least-significant block, the one with the largest $k$. Under
+noise, the CFI becomes strongly phase dependent: it vanishes at grid-aligned phases under readout error or
+depolarisation and peaks near half-way points. In other words, it measures local sensitivity, not the reliability of
+the discrete bit decisions the decoder makes. We therefore carried Fisher-information allocation into the held-out
+allocation test as a pre-declared negative control (Section~\ref{sec:allocation}).

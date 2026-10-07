@@ -1,8 +1,7 @@
 \begin{frontmatter}
 
-\title{\PLACE{Working title: Where adaptivity pays in windowed quantum phase
-estimation: information-guided allocation, credible stopping, and
-boundary-local decoding of overlap}}
+\title{Where does adaptivity pay in windowed quantum phase estimation?\\
+Held-out tests of information-guided allocation, overlap, boundary-local decoding and credible stopping}
 
 \author[inst1]{Sanjay Lakshmanan R}
 \ead{rajasanjay21@gmail.com}
@@ -11,15 +10,34 @@ boundary-local decoding of overlap}}
 \address[inst1]{Department of Computer Science and Engineering,
 Amrita Vishwa Vidyapeetham, Chennai, India}
 
+%% Abstract written last, from the stable Results/Discussion wording; every number is a generated macro.
 \begin{abstract}
-\TODO{Author list and order to be agreed (meeting, 17 Oct).}
-\PLACE{Abstract to be written last (13 Oct), from generated macros only.
-Must state: (i) information-gain allocation vs uniform \CONF{};
-(ii) Fisher allocation harmful \CONF{}; (iii) overlap vs shots at equal
-U-queries \CONF{}; (iv) the E1 equal-cost headline \CONF{} and, separately,
-C-B as a decoder comparison on identical overlap data \CONF{};
-(v) credible stopping \CONF{}; (vi) boundary-local placement adds no
-measurable benefit (dev-stage stop) \DEVONLY{}; scope: ideal kernel model.}
+Windowed quantum phase estimation measures a phase in short blocks of controlled powers and stitches their readings
+together. It exposes several decisions a classical controller could adapt: where to spend shots, whether to add
+windows that straddle chunk boundaries, how to decode the counts, and when to stop. We ask which of these pay at
+controlled cost. Each confirmatory test was pre-declared and run once on held-out phases. The tests are paired by common
+random numbers and matched in quantum cost (U-queries) so as to favour the comparator. They use an analytically exact
+Dirichlet-kernel model validated against circuit simulation.
+
+The adaptive windowed algorithm \awqpe{} has an exactly characterised infinite-shot failure floor at its suggested
+threshold $\varepsilon=0.9$. A geometry-dependent safe threshold removes it.
+
+Allocating shots by expected information gain about the answer cell beats uniform allocation under every decoder
+($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} points). Fisher-information allocation is harmful.
+
+Windows straddling a boundary beat additional shots at equal or greater quantum cost, by an amount set by the decoder.
+We derive a boundary-local decoding rule that uses such a window only when a local certificate guarantees the
+substitution. Collecting overlap and decoding it with this rule beats spending equal or greater quantum cost on
+additional shots decoded by faithful \awqpe{}: $+$\EoneDeltaNine{} points [\EoneCILoNine, \EoneCIHiNine] at
+$\varepsilon=0.9$ and $+$\EoneDeltaSafe{} [\EoneCILoSafe, \EoneCIHiSafe] at the safe threshold. Separately, as a
+decoder comparison on identical overlap data, the rule exceeds an earlier extended decoder by $+$\CBDeltaNine{} points.
+Placing overlap by a boundary-local criterion adds nothing measurable beyond global information-gain placement.
+
+Posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots at fine tolerance and keeps its
+coverage out of sample. Under noise it stays calibrated only if its likelihood models the noise.
+
+The scope is an ideal model with stylised noise and no hardware. The boundary-local results cover 4-bit windows at one
+shot budget.
 \end{abstract}
 
 \begin{keyword}

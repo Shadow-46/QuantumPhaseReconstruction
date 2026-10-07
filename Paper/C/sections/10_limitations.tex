@@ -1,4 +1,53 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
+%% Paper C, Section 10. Limitations stated as limitations, not as experiments required for validity.
 \section{Limitations}\label{sec:limitations}
 
-\PLACE{Ideal Dirichlet-kernel primary model; no hardware; eigenstate input; BLAO/\awqpebl{} only at $S_0=4$, width 4, $n\in\{12,16\}$, ideal model; stylised noise; depolarisation only approximately global; P7 borderline cells; arXiv v3 as the AWQPE reference pending the published version; E2 intentionally not run; P5--P10 code provenance by launch commit only (FREEZE\_MANIFEST). Stated as limitations, not as experiments required for validity.}
+\paragraph{Model and inputs}
+The primary experiments sample from the ideal Dirichlet-kernel model with an exact eigenstate input. Circuit simulation
+reproduces that model (Section~\ref{sec:p10}), but no experiment was run on quantum hardware. Mixed or approximate
+eigenstate inputs, which change the decoding problem, are outside the scope.
+
+\paragraph{Noise}
+The noise results use stylised analytic channels. Readout error and control-phase jitter transfer to circuit-level noise
+of those types. The global depolarisation channel is only an approximation of gate-level depolarisation, so its exact
+numbers are not circuit-level predictions. The noise models of the published version of the reference algorithm were
+not compared.
+
+\paragraph{Reference algorithm}
+Faithful \awqpe{} is implemented from arXiv:2507.22460v3. Where that text was ambiguous, documented readings were fixed
+in advance. The $\varepsilon=0.9$ floor holds under every reading we could construct, but it should be read as a
+property of this implementation until it is checked against the published version.
+
+\paragraph{Scope of the boundary-local results}
+\awqpebl{}, C-B and E1 cover:
+\begin{itemize}
+  \item 4-bit boundaries only;
+  \item $n\in\{12,16\}$ with partitions $[4,4,4]$ and $[4,4,4,4]$;
+  \item one shot budget ($S_0=\Delta S=4$, $r=2$, $A=2$);
+  \item overlap placed by the frozen global controller;
+  \item the ideal model.
+\end{itemize}
+Width-3 boundaries would need a separate certificate. Other budgets, widths, partitions and noise were not tested, and
+a second equal-cost experiment over them (``E2'') was deliberately not run. These results therefore do not establish
+that the boundary-local rule helps universally, under noise or on hardware.
+
+\paragraph{Comparators and metrics}
+\begin{itemize}
+  \item The E1 comparator is faithful \awqpe{} on a shots-only path that is itself information-guided, matched at the
+  upper bracket. It is not matched at exactly equal cost, and it is not a likelihood decoder.
+  \item The comparison of \awqpebl{} with \Dtwo{} is exploratory, and it uses a grid point-MAP rule.
+  \item The tolerance metric (P5--P9) and the exact-numerator metric (C-B, E1) are not comparable.
+\end{itemize}
+
+\paragraph{Small effects}
+\PsevenBorderline{} of the \PsevenPositive{} positive unified-controller cells are borderline. The non-replication in
+Section~\ref{sec:p10} shows that single-run phase-cluster intervals for small effects can be optimistic.
+
+\paragraph{Classical cost}
+Classical processing cost is not accounted. The information-gain signal and the likelihood decoder evaluate a grid
+posterior whose cost grows with $2^n$. The stitching decoders are much cheaper. Comparisons here count shots and
+U-queries only.
+
+\paragraph{Provenance}
+The allocation-to-circuit experiments (P5--P10) record their code provenance by launch commit. The boundary-local
+experiments additionally carry per-file hashes of the frozen code. All runs, configuration hashes and raw-data
+fingerprints are listed in the \SI{}.

@@ -1,4 +1,64 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
+%% Paper C, Section 5 (P6). Numbers only via generated macros.
 \section{Adaptive overlap versus additional shots}\label{sec:overlap}
 
-\PLACE{P6 held-out \CONF{}: overlap vs extra shots at equal U-queries (upper bracket); claims A (D2 information), B (extended decoder, gated trigger), C (allocation). Rescue counts descriptive. Table T3, Figure F4.}
+\paragraph{The question}
+If information-guided allocation has already been applied, is the remaining quantum budget better spent on overlap
+blocks or on additional shots of the existing windows? Overlap blocks are cheaper than the low-order chunks they partly
+duplicate, but they are a different measurement. We therefore compare them at equal U-queries, where the shots-only
+comparator has at least the overlap arm's quantum work (the upper bracket), and keep three claims apart:
+\begin{itemize}
+  \item (A) whether overlap carries information that a likelihood decoder can use;
+  \item (B) whether an \awqpe{}-type stitcher extended to read overlap can exploit it;
+  \item (C) which resource is preferable at equal cost.
+\end{itemize}
+
+\paragraph{Primary results}
+All four frozen comparisons favoured overlap on the held-out test (Table~\ref{tab:T3}, Fig.~\ref{fig:F4};
+\tolmetric{}) \CONF{}.
+\begin{itemize}
+  \item \emph{Claim A, information.} With \Dtwo{} decoding, O-bridge gave $+$\PsixDtwoBridgeDelta{} pts
+  [\PsixDtwoBridgeCILo, \PsixDtwoBridgeCIHi] and O-ext gave $+$\PsixDtwoExtDelta{} pts
+  [\PsixDtwoExtCILo, \PsixDtwoExtCIHi], both at Holm $p=\PsixDtwoBridgeHolm$. Overlap therefore adds information
+  that extra shots on the existing windows do not. At equal or greater comparator cost, the gain is small.
+  \item \emph{Claim B, extended decoder.} With the gated trigger and \awqpeext{}, the gain was $+$\PsixExtNineDelta{} pts
+  [\PsixExtNineCILo, \PsixExtNineCIHi] at $\varepsilon=0.9$ and $+$\PsixExtSafeDelta{} pts
+  [\PsixExtSafeCILo, \PsixExtSafeCIHi] at $\epssafe$, both at Holm $p=\PsixExtNineHolm$. These are effects of a new
+  decoder fed with overlap. They are not an improvement of \awqpe{} itself, which cannot read overlap blocks.
+  \item \emph{Claim C, resource allocation.} In every frozen configuration overlap is the better use of U-queries than
+  more shots on the same windows. The margin is small for \Dtwo{} and substantial for the extended decoder.
+\end{itemize}
+
+\input{C/generated/tab_T3}
+\input{C/figures/F4_overlap_vs_shots}
+
+\paragraph{What overlap rescues}
+A descriptive count makes the mechanism visible (Fig.~\ref{fig:F4}, right) \EXPLOR{}. It considers the
+\PsixRescueExtDecLimFailures{} failures of the P5 policy that faithful \awqpe{} at $\varepsilon=0.9$ cannot fix even
+with infinitely many shots, and asks which resource rescues each one:
+\begin{itemize}
+  \item \PsixRescueExtDecLimOverlapOnly{} were rescued only by an overlap batch decoded by \awqpeext{};
+  \item \PsixRescueExtDecLimShotsOnly{} were rescued only by an extra shot batch;
+  \item \PsixRescueExtDecLimBoth{} were rescued by either;
+  \item \PsixRescueExtDecLimNeither{} were rescued by neither.
+\end{itemize}
+The same pattern holds with \Dtwo{}, at smaller counts:
+\begin{itemize}
+  \item O-ext: \PsixRescueDtwoExtOverlapOnly{} of \PsixRescueDtwoExtFailures{} failures were rescued only by overlap,
+  against \PsixRescueDtwoExtShotsOnly{} only by shots;
+  \item O-bridge: \PsixRescueDtwoBridgeOverlapOnly{} against \PsixRescueDtwoBridgeShotsOnly{}.
+\end{itemize}
+Overlap and shots are therefore complementary resources. Shots reduce sampling noise within a window, and overlap
+resolves which side of a boundary the phase lies on.
+
+\paragraph{The decoder determines the benefit}
+How much of this benefit is realised depends on the decoder. Two observations show it.
+\begin{itemize}
+  \item With \awqpeext{}, the trigger matters. Ungated (information-gain) placement combined with \awqpeext{} was null
+  or harmful against equal-U shots on the development split \DEVONLY{}, so it was not taken to the test. Only the gated
+  trigger, which places overlap exactly where \awqpeext{}'s substitution rule can use it, carried a benefit.
+  \item That shared predicate, a corrected lower part equal to $10\cdots0$, couples a boundary to every chunk below
+  it. It rarely holds at upper boundaries of long registers. A post hoc analysis of the held-out data (\SI{}) found
+  the gated trigger almost never placing overlap at the upper boundaries of $[4,4,4,4]$ \EXPLOR{}.
+\end{itemize}
+The obstacle is therefore not the information in overlap, since \Dtwo{} uses it at every $n$. It is a decoding rule
+whose certificate is not local. Section~\ref{sec:blao} removes that coupling.

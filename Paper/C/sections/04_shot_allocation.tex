@@ -1,4 +1,58 @@
-%% Section skeleton (Paper C). Prose not yet written; numbers only via generated macros.
+%% Paper C, Section 4 (P5). Numbers only via generated macros.
 \section{Information-guided shot allocation}\label{sec:allocation}
 
-\PLACE{P5 held-out \CONF{}: information-gain (eig\_cell) vs budget-matched uniform, all three decoders; regimes (strongest at low $S_0$); Fisher as negative control \CONF{}. Table T2, Figure F3. Numbers via generated macros only.}
+The first question is the simplest form of adaptivity. If the total number of shots is fixed, does it help to decide
+\emph{where} the shots go?
+
+\paragraph{Primary result}
+On the held-out test (\PfiveClusters{} phase clusters, \tolmetric{}), allocation by expected information gain
+beat budget-matched uniform allocation under every decoder (Table~\ref{tab:T2}, Fig.~\ref{fig:F3}) \CONF{}:
+\begin{itemize}
+  \item $+$\PfiveEigDeltaNine{} percentage points (pts) [\PfiveEigCILoNine, \PfiveEigCIHiNine] for faithful \awqpe{}
+  at $\varepsilon=0.9$;
+  \item $+$\PfiveEigDeltaSafe{} pts [\PfiveEigCILoSafe, \PfiveEigCIHiSafe] for faithful \awqpe{} at $\epssafe$;
+  \item $+$\PfiveEigDeltaDtwo{} pts [\PfiveEigCILoDtwo, \PfiveEigCIHiDtwo] for \Dtwo{}.
+\end{itemize}
+In each case the Holm-adjusted $p=\PfiveEigHolmNine$, the smallest value the test can report for a family of three.
+No comparison met the pre-declared $\pm1$-point equivalence margin. All three primary hypotheses are therefore
+supported, and they hold within each decoder. The effect is an allocation effect, not a decoding effect.
+
+\paragraph{Fisher information}
+The pre-declared negative control, Fisher-information allocation, was strongly harmful under every decoder
+\CONF{}:
+\begin{itemize}
+  \item \PfiveFisherDeltaNine{} pts [\PfiveFisherCILoNine, \PfiveFisherCIHiNine] for faithful \awqpe{} at
+  $\varepsilon=0.9$;
+  \item \PfiveFisherDeltaSafe{} pts [\PfiveFisherCILoSafe, \PfiveFisherCIHiSafe] for faithful \awqpe{} at $\epssafe$;
+  \item \PfiveFisherDeltaDtwo{} pts [\PfiveFisherCILoDtwo, \PfiveFisherCIHiDtwo] for \Dtwo{};
+\end{itemize}
+each with unadjusted $p=\PfiveFisherPNine$ in this secondary comparison. This is the behaviour predicted by
+Eq.~\eqref{eq:fisher}. In the ideal model the Fisher information of a block does not depend on the phase, so the
+allocator repeatedly feeds the least-significant block and starves the boundaries where the discrete decisions are
+made.
+
+\paragraph{Other signals}
+Simple count-based signals (ratio, entropy, $C_w$) helped under faithful \awqpe{} but were neutral or harmful under
+\Dtwo{}, and random allocation was slightly harmful throughout (Fig.~\ref{fig:F3}; secondary comparisons). Only the
+information-gain signal improved on uniform allocation under all three decoders.
+
+\input{C/generated/tab_T2}
+\input{C/figures/F3_allocation}
+
+\paragraph{Where the gain is concentrated}
+The gain is concentrated where shots are scarce (descriptive breakdown) \EXPLOR{}:
+\begin{itemize}
+  \item With two initial shots per block ($S_0=2$), the gain is $+$\PfiveRegimeSzeroTwoNine{} pts at $\varepsilon=0.9$,
+  $+$\PfiveRegimeSzeroTwoSafe{} pts at $\epssafe$ and $+$\PfiveRegimeSzeroTwoDtwo{} pts for \Dtwo{}.
+  \item At $S_0=8$ it falls to $+$\PfiveRegimeSzeroEightNine{}, $+$\PfiveRegimeSzeroEightSafe{} and
+  $+$\PfiveRegimeSzeroEightDtwo{} pts.
+\end{itemize}
+Once every block already has about eight shots, little uncertainty remains for allocation to resolve.
+
+\paragraph{Comparison with the oracle}
+Measured against the headroom of the myopic oracle, adaptive allocation recovers a fraction
+\PfiveEigEffNine{} of it at $\varepsilon=0.9$, \PfiveEigEffSafe{} at $\epssafe$ and \PfiveEigEffDtwo{} for \Dtwo{}
+(descriptive; values above one are possible because the oracle is myopic) \EXPLOR{}. The low fraction at
+$\varepsilon=0.9$ is the informative part. Much of what an oracle could still recover under faithful \awqpe{} lies in
+failures that no number of shots on the existing windows can fix (Section~\ref{sec:floor}). That observation motivates
+the next adaptive action, which adds a new kind of measurement rather than more of the same one.
