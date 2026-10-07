@@ -1,0 +1,61 @@
+# Experiment freeze manifest (D-046, 2026-10-07; tag `experiments-frozen-2026-10-07`)
+
+These are the frozen runs whose outputs Paper C may use. Paper C reads committed summaries only. Nothing listed here may be re-run, modified or regenerated as an experiment. Fingerprints were recomputed twice on 2026-10-07 and were identical.
+
+## Runs
+
+| Run | Path (`research/results/...`) | Launch commit | Config hash | Shards | Raw fingerprint (sha256) | Evidence class |
+|---|---|---|---|---|---|---|
+| P5 adaptive shots, test | `p5_adaptive_shots_test/20260927T084715Z` | 1c29d1d | 55b4a056e37c1ac1 | 360/360 | `7897e5070b04aaab42e58b9419846e7befdf624d85ab0474496184e8949242a7` | confirmatory (held-out) |
+| P6 adaptive overlap, test | `p6_adaptive_overlap_test/20260927T205612Z` | aabb27a | a5ffa3c9e917e95f | 180/180 | `8b51282b3b7ef348b27e75eed3839a034657893366ede067fc64d501572e5ab4` | confirmatory (held-out) |
+| P7 unified controller, test | `p7_unified_test/20260927T222810Z` | 9f87f2f | c861cebca3de3036 | 30/30 | `70bdb0ac14a91926ca58f71e9d28be27563ea6637c111f2ace9e7fa8b8deb89a` | confirmatory (held-out; small effects, 3 borderline cells) |
+| P8 tolerance stopping, test | `p8_tolerance_test/20260927T221029Z` | 697b37a | 248abb85674d7dd9 | 40/40 | `39707d665d9ba62a19516fafc82714915fe242c931911d64560ac10dabea0f5e` | confirmatory (held-out) |
+| P9 analytic noise, test | `p9_noise_test/20260927T222137Z` | 481501a | bc00d4a31d44329d | 198/198 | `6eb5e8625274f4be9e6c32e8343c9e644f2ae727d07484f4b9f439e91c371544` | confirmatory (held-out; stylised channels) |
+| P10a Aer sampling | `p10a_qiskit_sampling_validation/20260927T205818Z` | aabb27a | 85404b11530f7864 | 29/29 | `34c014774d579b47d39c268cd5b6477b8012b6a38d5501f009b485f9ebf1aa14` | validation |
+| P10a replication | `p10a_replication/20260927T223846Z` | 3311b55 | f2c38175cd1fb11c | 26/26 | `7f5420e50ab06707fb60aa29be14dd47426e90c676fa14be077bc22227a3d6b1` | validation (pre-declared replication, D-035) |
+| P10b Aer noise | `p10b_aer_noise/20260927T222838Z` | 9f87f2f | 44f4822109141b31 | 9/9 | `1a07222570e9f54ab82bebfb4f9dd1c47cbd0e7794e175efef9228df1250abc7` | validation |
+| BLAO dev | `blao_dev/20261004T104509Z` | 65ef9bc | b2cc2fa3873544ea | 1086/1086 | `30514d3092485166b9c920b08c21f0175428e9cfb9e10e9e711cfa89292e599a` | dev-only (Track B preliminary; Track A dev-stage stop) |
+| BLAO C-B | `blao_test/20261005T172441Z` | 8f4976f | 219b67202defc558 | 1086/1086 | `56c78c0cb6c3e1d39e2ac4eda6dbd0ef11ae500cdf74ac9bc6ed9e7886c8f7fe` | confirmatory (decoder comparison on identical overlap data) |
+| BLAO E1 | `blao_e1/20261006T193601Z` | e58779f | 0ae998392538c646 | 1086/1086 | `bd2eda25fbf0178ecb06430456a3789694fc7b07e8e0bca4f584a41c41167663` | confirmatory (practical equal-cost comparison) |
+
+Deterministic validations without a sharded run are recorded with their committed outputs below: P1/P2/P3, V1 (`verify_*`) and BLAO V0-V7.
+
+## Committed summary outputs (sha256)
+
+| Run | File (`research/analysis/tables/`) | sha256 | Class |
+|---|---|---|---|
+| P5 | p5_test_primary.csv | `1ed54e2d2544b00f4aa828fc277bec830c1a25e231298fbc427aa9992a67bfb4` | confirmatory |
+| P5 | p5_test_final_summary.csv | `21cce5d64cd202ffbf89ef4d2393c5682576e69a565054b562878372ffd482de` | confirmatory |
+| P5 | p5_test_regimes.csv | `e8c4ee740960b319907fce573d793f0bd44b03c81bd6e3032746e4924bc951e8` | descriptive |
+| P5 | p5_test_decisions.csv (D-042 corrected) | `6b5d05c5a02355d9af98d5adc4b71df7d578c9b52c74409216101713d29edf0d` | descriptive |
+| P6 | p6_test_primary_family.csv | `756f80a45de4bca205bc306c7b846a2c2da588bd06758d81c4d34f5654886523` | confirmatory |
+| P6 | p6_test_comparisons.csv | `358b67a4a190344a37f5f5b4e4751750b30990f680f2b6ea01b1e6e22cd83b9f` | secondary |
+| P6 | p6_test_rescue.csv | `06b08214b3ec24ac3e6f6b8b492b271a2a30356eedaedcb7bf01771f509c9cba` | descriptive |
+| P6 | p6_test_ext_decline.csv | `8304d6fe0fa190508196a7b7d521774fcdc385c8304287901f08178d74fc0950` | post hoc, descriptive |
+| P7 | p7_test_comparisons.csv | `a293621d6030e94f93669054235b736b47c43b7a2c8280d0ae2448cc19615c3b` | confirmatory |
+| P7 | p7_test_cells.csv | `d8425258b0a808e4c88f222c54fba9536e555f156d1054d1ce6df84bda76bb62` | descriptive |
+| P8 | p8_test_comparisons.csv | `4f359b53c1fb0106813ec2d8dba42652f17062c14aec8da070d14252db637a12` | confirmatory |
+| P8 | p8_test_cells.csv | `28a078ee887c4782bd696a9449b3400f7249f4463b3cfc3849a6ef8fe42ef758` | confirmatory (coverage) |
+| P8 | p8_test_calibration.csv | `6b359e882750963e29c14e529e912781147cd1e71511ac423391a5751d9d2f0a` | descriptive |
+| P8 Mode A | p8_modeA_p5test_tolerance.csv | `1b3bdd99096923eda8d7fc142321ef1dda4f69ad4fc24c5d05823ea8c6d0e237` | secondary re-analysis of P5 test |
+| P9 | p9_test_primary.csv | `392e0a6d7b22d7b6380ad9f5ca953b93606e16eace40a87a71ee4d030fd04937` | confirmatory |
+| P9 | p9_test_cells.csv | `bb49a1f760e933f2f096f8131b6a72b5d80faacae8033b3d98678a9ffef5536c` | descriptive |
+| P9 | p9_test_coverage.csv | `971b5781dcb87537b4786f5a4ce8ad52b6ace227b2dbbb01708633d013716e10` | confirmatory (coverage) |
+| P10a | p10a_distribution.csv | `c4e14352aaefb8188e3054a345b0066d1598e1c7a2c88f08298c284946931f61` | validation |
+| P10a | p10a_end_to_end.csv | `998e69cda7b011629ff3068d60a50c896ba55600feb0918e3bb8821136a3e3bd` | validation |
+| BLAO V1-V6 | blao_validation_v1_v6.json | `a5f068b356db94399364fe7a1c1adec46324b8884339595e51c974c038c3cdfa` | validation |
+| BLAO V7 | blao_validation_v7.json | `723f45142add1538323beffca97eafd6bcbb11564e02cd94a9032edf4ff3ee95` | validation |
+| BLAO dev | blao_dev_summary_v2_D040.json | `bb7d5d8e05f7de19a468aa634b6284c1a926f528fe58d4e17b1451954e9a3727` | dev-only (v1 quarantined as INVALID, D-040) |
+| C-B | blao_test_CB_confirmatory_D041.json | `7da95f7e4e6cad9fecd50edcfb376e8c6587145072366be20769298ab7bd2308` | confirmatory |
+| C-B | blao_test_CB_provenance_D043.json | `963e21703ce213db79547e954033d6eb837861a257bdb72fd2f3956b1cec1f5f` | provenance |
+| E1 | blao_e1_confirmatory_D044.json | `99e6d24745dc55620d99e15aa6a59a132b61ce0474957643daab10ce3162cea9` | confirmatory |
+| C-B data | cb_d2_vs_bl_EXPLORATORY.json | `4a6848718851c32e43022ae59d1b76fa65d745f3a85dc3c06c35add2f1915e79` | exploratory (descriptive) |
+
+## Conventions and caveats
+- **Raw fingerprint** = `find <run> -type f | sort | xargs sha256sum | sha256sum`. It is run from the repository root on the run directory under `research/results/` and covers every file in it: manifest.json, progress.json and all shards.
+- **Hashing convention.** File hashes are of LF (git-blob) content. On Windows with `core.autocrlf=true`, a fresh checkout writes CRLF working copies, whose sha256 differ. Verify against `git show <commit>:<path> | sha256sum`, or check out with `-c core.autocrlf=false`. Parquet shards are binary and unaffected.
+- **Raw shards are git-ignored** (`research/results/**/shards/`). Manifests and progress records are committed. At submission the raw run directories will be archived (Zenodo or an equivalent DOI-issuing archive) with this manifest, so the fingerprints above can be re-verified.
+- **Code provenance.**
+  - Every run records its launch commit. All manifests here carry `dirty: true`; the runner's flag reflects `git status --porcelain -- research`, which includes untracked files. For BLAO dev, C-B and E1 the manifests also record per-file sha256 prefixes of the code actually run, and these match the commits.
+  - For P5-P10 runs no per-file code hashes were recorded. Their code provenance is the launch commit, and uncommitted working-tree differences at launch cannot be excluded retrospectively. This is a documented limitation; the held-out results were each produced by a single frozen run.
+- **Known gap.** P10b and the P10a replication have no committed summary table; their numbers exist in docs/RESULTS_LOG.md and in the raw shards. Before Paper C cites them, an analysis-only summary must be produced from these frozen raw runs and committed with its hash. This is not an experiment.

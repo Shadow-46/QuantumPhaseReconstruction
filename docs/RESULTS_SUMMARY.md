@@ -1,6 +1,6 @@
-# Unified Information-Guided Adaptive AWQPE: results summary (as of 2026-10-06; data collection CLOSED, D-043)
+# Unified Information-Guided Adaptive AWQPE: results summary (as of 2026-10-07; experiments FROZEN, D-046)
 
-This is a one-page index of conclusions. The authoritative record is `docs/RESULTS_LOG.md` (append-only, chronological) and `docs/DECISIONS.md` (D-001 to D-043). Every claim below is labelled with its evidence status.
+This is a one-page index of conclusions. The authoritative record is `docs/RESULTS_LOG.md` (append-only, chronological) and `docs/DECISIONS.md` (D-001 to D-046). Every claim below is labelled with its evidence status.
 
 ## Scope and conventions
 
@@ -30,7 +30,8 @@ This is a one-page index of conclusions. The authoritative record is `docs/RESUL
 | BLAO V0-V7 | Boundary-local decoder awqpe_bl: correctness | V0-V6 pass; V7 integrated R >= H in all 18 cells. No limit advantage (finite-shot effect only) | verified (deterministic) |
 | BLAO dev, Track A (placement) | Does boundary-local placement (BL-3) beat global EIG? | ext: D3 null (A1 >= 0.995). bridge: D3 fails, but Delta = -0.013 pts, 90% UB +0.033 < delta_A = 0.25. No practically meaningful advantage; dev-stage stop, C-A not run | DEV (dev-stage stop) |
 | BLAO dev, Track B (B1) | awqpe_bl vs awqpe_ext on identical F-ext trajectories | +19.04 pts (eps 0.9) / +19.05 (eps_safe), CI about +/-0.47. Most harms (199/239) lie outside the V7 bands | PRELIMINARY / DEV (superseded as evidence by C-B) |
-| **BLAO C-B** | Same comparison, fresh held-out pool, frozen protocol (D-041) | eps 0.9: 0.621 -> 0.809, **+18.81 pts [18.34, 19.27]**; eps_safe: **+18.82 [18.35, 19.28]**; p = 1/20001, Holm 1.0e-4; **PASS at both eps**. n12 +15.7, n16 +21.9 | **HELD-OUT TEST (confirmatory)** |
+| **BLAO C-B** (decoder comparison on identical overlap data) | Same comparison, fresh held-out pool, frozen protocol (D-041) | eps 0.9: 0.621 -> 0.809, **+18.81 pts [18.34, 19.27]**; eps_safe: **+18.82 [18.35, 19.28]**; p = 1/20001, Holm 1.0e-4; **PASS at both eps**. n12 +15.7, n16 +21.9 | **HELD-OUT TEST (confirmatory)** |
+| **BLAO E1** (practical equal-cost comparison; a different estimand from C-B) | Overlap (frozen global-EIG placement) + awqpe_bl vs spending equal-or-greater U on extra shots decoded by faithful AWQPE (D-044) | eps 0.9: 0.664 -> 0.806, **+14.22 pts [13.72, 14.72]**; eps_safe: 0.704 -> 0.806, **+10.23 [9.77, 10.68]**; p = 1/20001, Holm 1.0e-4; **PASS at both eps**; 0 exclusions; the comparator had 1.20x the U | **HELD-OUT TEST (confirmatory)** |
 | P10b | Aer noise vs analytic laws | Readout and jitter match exactly. Gate-level depolarisation is only approximately global: 43-46% of the deviation is outside the global form, and lambda tracks the block's largest power better than total q. | validation |
 
 ## What the evidence supports (short form)
@@ -49,5 +50,5 @@ This is a one-page index of conclusions. The authoritative record is `docs/RESUL
 
 - **Published noise models.** Needs the published PDF placed in `docs/refs/`. The plan is to diff it against v3 and run a P9b if its noise models differ.
 - **GPU Aer benchmark.** Needs installing qiskit-aer-gpu in WSL, which was deferred rather than done unattended. The circuits used are 3-7 qubits, where CPU is adequate.
-- **Data collection is closed (D-043).** C-B passed (D-041 rule). Reported p-values use (b+1)/(N+1); an earlier stored "p = 0" means p <= 1/(N+1).
+- **Experiments are FROZEN (D-046, tag experiments-frozen-2026-10-07).** E1 is the final Class-A experiment and passed (D-045); E2 was declined. Provenance: docs/FREEZE_MANIFEST.md. C-B passed (D-041 rule). Reported p-values use (b+1)/(N+1); an earlier stored "p = 0" means p <= 1/(N+1).
 - **P5 erratum (D-042).** The secondary "error reduction per extra shot" metric used a shard-local trial key. The held-out values are unchanged; dev values move by <= 0.09 LSB per shot. The P5 primary results are unchanged.

@@ -690,3 +690,16 @@ Labels as in D-037. The dev pool has NOT been run.
 - **The combined-method claim survives.** At equal-or-greater U, overlap (frozen global-EIG placement) + awqpe_bl beats extra shots with faithful AWQPE, in the C-B scope (ideal kernel model; n in {12, 16}; width 4; S0 = dS = 4, r = 2, A = 2).
 - **Exploratory, existing C-B data:** awqpe_bl vs frozen grid-MAP D2 on identical trajectories, +3.2 pts (descriptive only; caveat in RESULTS_LOG).
 - **E2 is not authorised.** Per the closure stop rule, experimentation freezes on 2026-10-12. No new experiment without a concrete validity problem in a primary claim.
+
+
+### D-046 (2026-10-07): experiments FROZEN (user decision)
+- **The experimental program is frozen as of 2026-10-07.** Tag: `experiments-frozen-2026-10-07`. Provenance: docs/FREEZE_MANIFEST.md, with every run used by the paper, its launch commit, config hash, output hashes, raw fingerprint and evidence class.
+- **E1 is the final Class-A experiment** (D-044, PASS per D-045). **E2 is explicitly declined.** BLAO's S0 = 4 scope is a stated limitation, not a pending experiment.
+- **Stop rule (closure audit, 2026-10-07).** No further experiment, before the 17 Oct meeting or after it, unless a concrete validity problem is found in a primary claim of the frozen evidence. A new parameter, reviewer speculation, a more complete figure, an interesting question, another noise model, width or eigenstate is never a reason; those become limitations or future work.
+- **Operating rule for the paper (Paper C).**
+  - Paper C is strictly downstream of this freeze: it may read frozen outputs but must not change the scientific experiment state.
+  - Writing ambiguity → fix the writing.
+  - Limitation → document it.
+  - Open question → future work.
+  - Numerical inconsistency → trace it to frozen data and fix the analysis or provenance, never the experiment.
+  - A validity problem that changes a primary claim → stop and report to the user.
