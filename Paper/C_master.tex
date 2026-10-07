@@ -1,0 +1,50 @@
+%% =====================================================================
+%%  Paper C: information-guided adaptivity in windowed (AWQPE-style)
+%%  quantum phase estimation. FIRST-DRAFT SKELETON.
+%%
+%%  JOURNAL-NEUTRAL MASTER (arXiv-first). Retargeting requires changing
+%%  only the two marked lines below plus C/config/<profile>.tex.
+%%  No file under C/sections/ contains journal-specific formatting.
+%%
+%%  Provenance rule: every quantitative result must trace
+%%    frozen run -> committed analysis output -> C/generated/ asset
+%%    -> macro/table/figure in this manuscript.
+%%  No hand-entered numbers in prose where a generated macro is possible.
+%%  Experiments are frozen (docs/DECISIONS.md D-046; docs/FREEZE_MANIFEST.md).
+%%
+%%  Build: see C/BUILD.md  (latexmk -r C/latexmkrc C_master.tex)
+%% =====================================================================
+
+% ---- JOURNAL SWITCH: these two lines, and nothing else ---------------
+\documentclass[preprint,11pt]{elsarticle}
+\newcommand{\JournalProfile}{neutral}
+% ----------------------------------------------------------------------
+
+\input{C/config/\JournalProfile}
+\input{C/preamble}
+% Generated, frozen-data-derived numbers (written by
+% research/analysis/scripts/make_paper_c_assets.py; absent until generated).
+\InputIfFileExists{C/generated/numbers}{}{}
+
+\begin{document}
+
+\input{C/frontmatter}
+
+\input{C/sections/01_introduction}
+\input{C/sections/02_background_model}
+\input{C/sections/03_methods_protocol}
+\input{C/sections/04_shot_allocation}
+\input{C/sections/05_overlap_vs_shots}
+\input{C/sections/06_boundary_local_decoding}
+\input{C/sections/07_stopping_unified}
+\input{C/sections/08_noise_circuit_validation}
+\input{C/sections/09_discussion}
+\input{C/sections/10_limitations}
+\input{C/sections/11_conclusion}
+
+\input{C/backmatter}
+
+\bibliographystyle{\BibStyle}
+\bibliography{refs_C}
+
+\end{document}

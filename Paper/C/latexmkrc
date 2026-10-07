@@ -1,0 +1,6 @@
+# latexmk config for Paper C (used via: latexmk -r C/latexmkrc ...).
+# bibtex runs inside the output directory C/build, so add Paper/ (two levels up,
+# where refs_C.bib lives) to BIBINPUTS as a relative path (portable across shells).
+ensure_path('BIBINPUTS', '../..');
+$pdf_mode = 1;
+$out_dir = 'C/build';

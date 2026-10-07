@@ -1,0 +1,47 @@
+%% =====================================================================
+%%  SUPPLEMENTARY INFORMATION for Paper C (skeleton). Standalone document.
+%%  Keep the documentclass in step with C_master.tex.
+%%  Build: latexmk -r C/latexmkrc C_supplementary.tex
+%% =====================================================================
+\documentclass[preprint,11pt]{elsarticle}
+\newcommand{\JournalProfile}{neutral}
+\input{C/config/\JournalProfile}
+\input{C/preamble}
+\InputIfFileExists{C/generated/numbers}{}{}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary Information: \PLACE{working title}}
+\end{frontmatter}
+
+\section{Baselines and characterisation (P2--P4)}\label{si:p2p4}
+\PLACE{P2a/P2b/P2c, P3, P4 \VALID{}/\DEVONLY{} as labelled in RESULTS\_SUMMARY.}
+
+\section{Initial-state and eigenstate analysis (P3)}\label{si:initial}
+\PLACE{P3 \VALID{}.}
+
+\section{BLAO pilot}\label{si:pilot}
+\PLACE{Instrumentation only; non-inferential \DEVONLY{}.}
+
+\section{BLAO development run and Track A}\label{si:blaodev}
+\PLACE{Dev Track B (preliminary) and D3 / Track A dev-stage stop \DEVONLY{}; D4/D6 \EXPLOR{}.}
+
+\section{V7 exact finite-shot rescue/harm map}\label{si:v7}
+\PLACE{V7 \VALID{}; band localisation \EXPLOR{} (bands contain a minority of harms).}
+
+\section{P6 follow-ups}\label{si:p6follow}
+\PLACE{n = 16 decline (post hoc, descriptive) with the conditioning caveat.}
+
+\section{Circuit-level validation and replication (P10)}\label{si:p10}
+\PLACE{From \texttt{p10a\_*} tables and the frozen P10 summaries; reproducibility statuses from the FREEZE\_MANIFEST addendum.}
+
+\section{Errata and analysis corrections}\label{si:errata}
+\PLACE{D-040 (D3 trial-key collision; quarantined output), D-042 (P5 secondary metric), P10 provenance note.}
+
+\section{Provenance and reproducibility}\label{si:provenance}
+\PLACE{FREEZE\_MANIFEST table: runs, commits, config hashes, raw fingerprints, output hashes; p-value convention.}
+
+\nocite{*}
+\bibliographystyle{\BibStyle}
+\bibliography{refs_C}
+\end{document}

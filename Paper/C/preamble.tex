@@ -1,0 +1,51 @@
+%% Journal-independent preamble for Paper C. Layout lives in C/config/.
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+% ---- draft markers: every open item greppable and visible -----------
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\PLACE}[1]{\textcolor{blue}{\textbf{[PLACEHOLDER: #1]}}}
+
+% ---- evidence classes (D-043/D-046) ---------------------------------
+% Used while drafting to prevent silent promotion of evidence. Every
+% result sentence carries exactly one tag. \EvidenceTagsfalse hides the
+% tags for submission without deleting them.
+%   \CONF    held-out confirmatory test (P5, P6, P8, P9 held-out; C-B; E1)
+%   \VALID   validation (P1/P2/P3/P10; V0--V7)
+%   \DEVONLY development / preliminary, incl. dev-stage stops (BLAO Track A)
+%   \EXPLOR  exploratory / descriptive (D2 vs awqpe_bl; D4/D6; V7 bands)
+\newif\ifEvidenceTags \EvidenceTagstrue
+\newcommand{\EvTag}[2]{\ifEvidenceTags\textsuperscript{\textcolor{#1}{\textsf{[#2]}}}\fi}
+\newcommand{\CONF}{\EvTag{green!50!black}{CONF}}
+\newcommand{\VALID}{\EvTag{blue!60!black}{VALID}}
+\newcommand{\DEVONLY}{\EvTag{orange!80!black}{DEV}}
+\newcommand{\EXPLOR}{\EvTag{purple!70!black}{EXPLOR}}
+
+% ---- terminology (never call D2 / awqpe_ext / awqpe_bl "AWQPE") ------
+\newcommand{\awqpe}{AWQPE}                      % faithful algorithm of Shukla & Vedula
+\newcommand{\Dtwo}{D2}                           % grid likelihood (MAP) decoder
+\newcommand{\awqpeext}{\texttt{awqpe\_ext}}      % extended decoder (P6)
+\newcommand{\awqpebl}{\texttt{awqpe\_bl}}        % boundary-local decoder (BLAO)
+\newcommand{\epssafe}{\varepsilon_{\mathrm{safe}}}
+
+% ---- the two BLAO estimands are distinct and must never be merged ----
+%   C-B: awqpe_bl vs awqpe_ext on IDENTICAL overlap data (decoder comparison)
+%   E1 : overlap + awqpe_bl vs U >= U(F) extra shots + faithful AWQPE
+%        (practical equal-cost comparison; the paper's practical headline)
+\newcommand{\CBname}{C-B (decoder comparison on identical overlap data)}
+\newcommand{\Eonename}{E1 (equal-or-greater-cost comparison against additional shots)}
+
+% ---- metrics: two different success criteria, always named -----------
+\newcommand{\tolmetric}{tolerance success $|\hat\varphi-\varphi|_{\circ}\le 2^{-n}$}
+\newcommand{\exactmetric}{exact-numerator success $\lfloor 2^n\hat\varphi+\tfrac12\rfloor \bmod 2^n = N^\ast$}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+% Supplementary pointers (separate document; literal, not \ref)
+\newcommand{\SI}{Supplementary Information}

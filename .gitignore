@@ -21,3 +21,5 @@ Paper/*.pdf
 research/results/**/shards/
 research/results/**/*.tmp
 docs/refs/*.pdf
+# Paper C build products
+Paper/C/build/

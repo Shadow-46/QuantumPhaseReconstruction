@@ -1,0 +1,1 @@
+Generated assets for Paper C. Written only by research/analysis/scripts/make_paper_c_assets.py from committed frozen summaries (docs/FREEZE_MANIFEST.md). Never edit by hand; never overwritten silently. Empty until the asset step is approved.
