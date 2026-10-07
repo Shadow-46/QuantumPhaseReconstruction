@@ -851,3 +851,12 @@ Script research/analysis/scripts/explore_cb_d2_vs_bl.py; output research/analysi
 - eps_safe: +3.23 pts [2.65, 3.79].
 - Per cell: n12 0.816 vs 0.804; n16 0.802 vs 0.751.
 - **Caveat.** D2 here is the frozen grid-MAP point decoder: argmax of the posterior on a 2^(n+refine) grid, then rounding. It is not a numerator-MAP rule, which maximises the posterior mass of each n-bit numerator. "awqpe_bl beats the likelihood decoder" holds only for this D2 variant, on the exact metric. It is descriptive, with no confirmatory status.
+
+
+## Provenance note (2026-10-07): P10b and P10a-replication figures recomputed from frozen runs (analysis-only)
+Committed summaries now exist (see the docs/FREEZE_MANIFEST.md addendum). Corrections to the earlier P10 entries, which stay unchanged above:
+- **P10b jitter max TV** is 0.0185; "0.019" was rounded up.
+- **P10b depolarisation fit R^2 values** (0.94-0.975) cannot be reproduced from the frozen run with a stated method. The recomputed values are 0.82-0.86, and the original fitting method was not recorded.
+- **P10a pooled analysis** covers 144 clusters, not 132: awqpe +0.25 [-1.06, 1.60], p 0.73.
+- **The "200k-shot high-power check"** is not in any frozen artefact and is UNAVAILABLE.
+- No conclusion changes.

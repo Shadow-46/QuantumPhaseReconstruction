@@ -59,3 +59,35 @@ Deterministic validations without a sharded run are recorded with their committe
   - Every run records its launch commit. All manifests here carry `dirty: true`; the runner's flag reflects `git status --porcelain -- research`, which includes untracked files. For BLAO dev, C-B and E1 the manifests also record per-file sha256 prefixes of the code actually run, and these match the commits.
   - For P5-P10 runs no per-file code hashes were recorded. Their code provenance is the launch commit, and uncommitted working-tree differences at launch cannot be excluded retrospectively. This is a documented limitation; the held-out results were each produced by a single frozen run.
 - **Known gap.** P10b and the P10a replication have no committed summary table; their numbers exist in docs/RESULTS_LOG.md and in the raw shards. Before Paper C cites them, an analysis-only summary must be produced from these frozen raw runs and committed with its hash. This is not an experiment.
+
+## Addendum (2026-10-07): P10b and P10a-replication summaries (analysis-only; closes the known gap)
+- **Script:** `research/analysis/scripts/summarize_p10_frozen.py`, commit 18dabe3, sha256 `9aa9dcb1bb85363e3e4c6aa81e4cefd05605ee37f9af67eb650656d9d5f2c5d7`.
+- **Sources:** the frozen raw runs only, with fingerprints verified unchanged before and after:
+  - P10b `1a072225…abc7`;
+  - P10a `34c01477…aa14`;
+  - P10a replication `7f5420e5…d6b1`.
+- **Determinism:** the outputs are deterministic; an in-memory recomputation is identical.
+
+| Output (`research/analysis/tables/`) | sha256 | Class |
+|---|---|---|
+| p10b_summary_FROZEN.json | `6629d29fbc30cabb23dbd7d8dd7075302115e003ece7c6674ce06fa733594ef2` | validation |
+| p10b_depol_blocks_FROZEN.csv | `cd8d5f44c7ca5c6c60541e4c2528bdd93eef5f7b46699254cc5c40a94b12ae9f` | validation |
+| p10a_replication_summary_FROZEN.json | `e6440891dc337313a69b38db6fd93ae6c9fcf6bcd505f72d24508cedaa82a4a6` | validation |
+
+**Reproducibility status of the RESULTS_LOG figures.** Paper C cites only the recomputed values from these outputs.
+- **P10b readout:** REPRODUCED. 24 tests, 1 with p < 0.05 (min 0.0227), max TV 0.0043.
+- **P10b jitter:**
+  - Max |z| 2.915 and the median of per-test maxima 1.043: REPRODUCED.
+  - Max TV is 0.0185 in the frozen data. The log's "0.019" rounded up, which is why the script labels jitter NOT_REPRODUCED; the difference is in the third decimal only.
+- **P10b depolarisation:**
+  - Unexplained share (mean fit TV / noise TV) is 42.5-45.9% by p_g: REPRODUCED (log 43-46%).
+  - The same-largest-power pair at p_g = 0.001, lambda 0.0175 (k,m = 3,2) vs 0.0179 (1,4): REPRODUCED.
+  - Fit R^2 is **NOT REPRODUCIBLE as logged.** Under the stated method (unweighted least squares on all phase x block rows, per p_g), R^2 is 0.82-0.84 for the q-law and 0.83-0.86 for the largest-power law, against 0.94-0.96 and 0.96-0.975 in the log. The original fitting method was not committed and is not reconstructed.
+  - c/p_g for the q-law is 0.45-0.47 (log 0.45-0.48). The qualitative ordering, largest power fitting at least as well as q, holds.
+- **P10a original post hoc** (awqpe +2.41 pts [0.79, 4.12], p = 0.0066, 72 clusters) and the **replication** (-1.90 [-3.75, -0.05], p = 0.064; eps_safe -0.56, p 0.47; D2 -0.19, p 0.83): REPRODUCED.
+- **P10a pooled:** NOT REPRODUCED as logged. The frozen runs contain 72 + 72 = **144** clusters, not 132. Recomputed:
+  - awqpe +0.25 [-1.06, 1.60], p = 0.73;
+  - eps_safe +0.44 [-0.56, 1.44];
+  - D2 +0.49 [-0.35, 1.30].
+  - The conclusion, no evidence of an Aer-vs-kernel end-to-end difference, is unchanged.
+- **"High-power check" (200k shots per block, 180 blocks):** UNAVAILABLE. No frozen artefact contains it; both frozen runs use 4,096-shot distributions. Paper C must not cite it.

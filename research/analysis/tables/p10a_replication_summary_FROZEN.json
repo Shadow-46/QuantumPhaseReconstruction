@@ -1,0 +1,202 @@
+{
+ "source_runs": {
+  "p10a": {
+   "run": "p10a_qiskit_sampling_validation/20260927T205818Z",
+   "fingerprint": "34c014774d579b47d39c268cd5b6477b8012b6a38d5501f009b485f9ebf1aa14"
+  },
+  "p10a_rep": {
+   "run": "p10a_replication/20260927T223846Z",
+   "fingerprint": "7f5420e50ab06707fb60aa29be14dd47426e90c676fa14be077bc22227a3d6b1"
+  }
+ },
+ "method": "D-035: per trial tol(aer) - tol(kernel) paired on (widths, shots_per_block, phase_id, replicate_id); cluster = (widths, phase_id), mean over its trials; estimate = mean of cluster means; percentile bootstrap over clusters (5,000, seed 0); two-sided sign-flip (20,000, seed 1), p = (b+1)/(N+1). Primary decoder awqpe (eps 0.9); all shot levels pooled (D-035 states no shot restriction).",
+ "analyses": {
+  "original_post_hoc": {
+   "awqpe": {
+    "clusters": 72,
+    "diff_pts": 2.4074074074074074,
+    "ci95_pts": [
+     0.787037037037037,
+     4.120370370370371
+    ],
+    "signflip_b": 132,
+    "p_two_sided": 0.0066496675166241685,
+    "paired_trials": 2160
+   },
+   "awqpe_eps_safe": {
+    "clusters": 72,
+    "diff_pts": 1.435185185185185,
+    "ci95_pts": [
+     0.04629629629629629,
+     2.87037037037037
+    ],
+    "signflip_b": 1147,
+    "p_two_sided": 0.057397130143492826,
+    "paired_trials": 2160
+   },
+   "likelihood": {
+    "clusters": 72,
+    "diff_pts": 1.1574074074074074,
+    "ci95_pts": [
+     0.04629629629629621,
+     2.2222222222222223
+    ],
+    "signflip_b": 1103,
+    "p_two_sided": 0.0551972401379931,
+    "paired_trials": 2160
+   }
+  },
+  "original_post_hoc_4shot_descriptive": {
+   "awqpe": {
+    "clusters": 72,
+    "diff_pts": 3.6111111111111107,
+    "ci95_pts": [
+     0.1388888888888887,
+     6.944444444444445
+    ],
+    "signflip_b": 1127,
+    "p_two_sided": 0.05639718014099295
+   },
+   "awqpe_eps_safe": {
+    "clusters": 72,
+    "diff_pts": 3.6111111111111107,
+    "ci95_pts": [
+     0.1388888888888887,
+     6.944444444444445
+    ],
+    "signflip_b": 1127,
+    "p_two_sided": 0.05639718014099295
+   },
+   "likelihood": {
+    "clusters": 72,
+    "diff_pts": 3.4722222222222223,
+    "ci95_pts": [
+     0.27777777777777773,
+     6.527777777777779
+    ],
+    "signflip_b": 877,
+    "p_two_sided": 0.04389780510974451
+   }
+  },
+  "replication": {
+   "awqpe": {
+    "clusters": 72,
+    "diff_pts": -1.8981481481481481,
+    "ci95_pts": [
+     -3.7500000000000004,
+     -0.04629629629629621
+    ],
+    "signflip_b": 1271,
+    "p_two_sided": 0.06359682015899205,
+    "paired_trials": 2160
+   },
+   "awqpe_eps_safe": {
+    "clusters": 72,
+    "diff_pts": -0.5555555555555556,
+    "ci95_pts": [
+     -1.8981481481481481,
+     0.8333333333333334
+    ],
+    "signflip_b": 9432,
+    "p_two_sided": 0.4716264186790661,
+    "paired_trials": 2160
+   },
+   "likelihood": {
+    "clusters": 72,
+    "diff_pts": -0.18518518518518515,
+    "ci95_pts": [
+     -1.435185185185185,
+     1.1111111111111112
+    ],
+    "signflip_b": 16676,
+    "p_two_sided": 0.8338083095845208,
+    "paired_trials": 2160
+   }
+  },
+  "replication_4shot_descriptive": {
+   "awqpe": {
+    "clusters": 72,
+    "diff_pts": -3.6111111111111116,
+    "ci95_pts": [
+     -6.944444444444445,
+     -0.27777777777777746
+    ],
+    "signflip_b": 966,
+    "p_two_sided": 0.048347582620868954
+   },
+   "awqpe_eps_safe": {
+    "clusters": 72,
+    "diff_pts": -3.6111111111111116,
+    "ci95_pts": [
+     -6.944444444444445,
+     -0.27777777777777746
+    ],
+    "signflip_b": 966,
+    "p_two_sided": 0.048347582620868954
+   },
+   "likelihood": {
+    "clusters": 72,
+    "diff_pts": -0.5555555555555554,
+    "ci95_pts": [
+     -4.444444444444445,
+     3.3333333333333326
+    ],
+    "signflip_b": 16622,
+    "p_two_sided": 0.8311084445777711
+   }
+  },
+  "pooled_both_runs": {
+   "awqpe": {
+    "clusters": 144,
+    "diff_pts": 0.25462962962962965,
+    "ci95_pts": [
+     -1.0648148148148149,
+     1.597222222222222
+    ],
+    "signflip_b": 14656,
+    "p_two_sided": 0.7328133593320334
+   },
+   "awqpe_eps_safe": {
+    "clusters": 144,
+    "diff_pts": 0.43981481481481477,
+    "ci95_pts": [
+     -0.5555555555555555,
+     1.4351851851851853
+    ],
+    "signflip_b": 8268,
+    "p_two_sided": 0.41342932853357334
+   },
+   "likelihood": {
+    "clusters": 144,
+    "diff_pts": 0.4861111111111111,
+    "ci95_pts": [
+     -0.3472222222222222,
+     1.2968749999999918
+    ],
+    "signflip_b": 5750,
+    "p_two_sided": 0.2875356232188391
+   }
+  }
+ },
+ "replication_distribution": {
+  "rows": 132,
+  "shots": [
+   4096.0
+  ],
+  "mean_tv": 0.007687334526991316,
+  "max_tv": 0.025162527520771742,
+  "frac_p_lt_0.05": 0.045454545454545456
+ },
+ "log": {
+  "original": "awqpe +2.4 [0.7, 4.1], p 0.007 (72 clusters); eps_safe/D2 +1.2 to +1.4, p about 0.055",
+  "replication": "awqpe -1.9 [-3.8, -0.05], p 0.064; eps_safe -0.6 (p 0.47); D2 -0.2 (p 0.83)",
+  "pooled": "132 clusters: awqpe +0.4 [-1.0, 1.8] p 0.59; eps_safe +0.5 [-0.5, 1.5]; D2 +0.5 [-0.3, 1.4]",
+  "high_power_check": "200k Aer shots per block, 180 blocks: KS 0.22, mean TV 0.001, top-bin diff -0.00004 +/- 0.0008"
+ },
+ "status": {
+  "original_awqpe": "REPRODUCED",
+  "replication_awqpe": "REPRODUCED",
+  "pooled": "NOT_REPRODUCED as stated: the frozen runs contain 72 + 72 = 144 clusters, not 132; pooled values recomputed on 144",
+  "high_power_check": "UNAVAILABLE: no frozen artefact contains 200k-shot distribution data (both frozen runs use 4,096 shots)"
+ }
+}

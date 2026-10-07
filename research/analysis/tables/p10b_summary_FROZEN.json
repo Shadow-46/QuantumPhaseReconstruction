@@ -1,0 +1,130 @@
+{
+ "source_run": "p10b_aer_noise/20260927T222838Z",
+ "source_fingerprint": "1a07222570e9f54ab82bebfb4f9dd1c47cbd0e7794e175efef9228df1250abc7",
+ "readout": {
+  "method": "one chi-square GOF per (phase, block, p) test, as stored",
+  "tests": 24,
+  "tests_p_lt_0.05": 1,
+  "min_p": 0.022738273560619172,
+  "max_tv": 0.0043389522574059595,
+  "params_p": [
+   0.01,
+   0.05
+  ],
+  "log": "24 tests; 1 with p<0.05 (min 0.023); max TV 0.004"
+ },
+ "jitter": {
+  "method": "per test: max |z| over bins and TV, as stored",
+  "tests": 24,
+  "max_abs_z": 2.9150328251384563,
+  "median_of_per_test_max_abs_z": 1.0425487379743803,
+  "max_tv": 0.01847058463348452,
+  "params_sigma": [
+   0.02,
+   0.04
+  ],
+  "log": "max |z| 2.92; median of per-test maxima 1.04; 24 tests; max TV 0.019"
+ },
+ "depol": {
+  "method": "per p_g: unweighted least squares of lambda_hat = 1 - exp(-c x) over all (phase, block) rows, x = q (U-queries) or 2^(k+m-1) (largest power); R^2 on lambda_hat. Original fitting method was not committed, so these are RECOMPUTED values.",
+  "per_p_g": {
+   "0.001": {
+    "rows": 72,
+    "mean_of_ratio_fitTV_over_noiseTV": 0.4586397777621898,
+    "ratio_of_means_fitTV_over_noiseTV": 0.49277570622588945,
+    "fit_q": {
+     "c": 0.00047461423297682256,
+     "c_over_p_g": 0.47461423297682254,
+     "R2": 0.8208832589137123
+    },
+    "fit_largest_power": {
+     "c": 0.0008726483327761805,
+     "c_over_p_g": 0.8726483327761805,
+     "R2": 0.8305862270381871
+    }
+   },
+   "0.003": {
+    "rows": 72,
+    "mean_of_ratio_fitTV_over_noiseTV": 0.45031855024454515,
+    "ratio_of_means_fitTV_over_noiseTV": 0.47798462702194944,
+    "fit_q": {
+     "c": 0.0014048966643380627,
+     "c_over_p_g": 0.46829888811268755,
+     "R2": 0.827922781804743
+    },
+    "fit_largest_power": {
+     "c": 0.0025788830964018463,
+     "c_over_p_g": 0.8596276988006154,
+     "R2": 0.839412057702329
+    }
+   },
+   "0.01": {
+    "rows": 72,
+    "mean_of_ratio_fitTV_over_noiseTV": 0.4253191543037595,
+    "ratio_of_means_fitTV_over_noiseTV": 0.43639182004285165,
+    "fit_q": {
+     "c": 0.00452488997592193,
+     "c_over_p_g": 0.45248899759219297,
+     "R2": 0.8423601028883523
+    },
+    "fit_largest_power": {
+     "c": 0.008252845896590155,
+     "c_over_p_g": 0.8252845896590154,
+     "R2": 0.8598374667240782
+    }
+   }
+  },
+  "log": "unexplained share 43-46% (mean fit TV / noise TV); q-law R^2 0.94-0.96, c/p_g 0.45-0.48; largest-power R^2 0.96-0.975; (3,2) q=24 vs (1,4) q=30: lam 0.0175 vs 0.0179",
+  "same_largest_power_pair": [
+   {
+    "param": 0.001,
+    "offset": 1,
+    "width": 4,
+    "q": 30.0,
+    "lambda_mean": 0.017888810073801012
+   },
+   {
+    "param": 0.001,
+    "offset": 3,
+    "width": 2,
+    "q": 24.0,
+    "lambda_mean": 0.017522672454486934
+   },
+   {
+    "param": 0.003,
+    "offset": 1,
+    "width": 4,
+    "q": 30.0,
+    "lambda_mean": 0.05244417891757444
+   },
+   {
+    "param": 0.003,
+    "offset": 3,
+    "width": 2,
+    "q": 24.0,
+    "lambda_mean": 0.051535156957965574
+   },
+   {
+    "param": 0.01,
+    "offset": 1,
+    "width": 4,
+    "q": 30.0,
+    "lambda_mean": 0.16157308708695914
+   },
+   {
+    "param": 0.01,
+    "offset": 3,
+    "width": 2,
+    "q": 24.0,
+    "lambda_mean": 0.16045448408388954
+   }
+  ]
+ },
+ "status": {
+  "readout": "REPRODUCED",
+  "jitter": "NOT_REPRODUCED",
+  "depol_unexplained_share": "REPRODUCED",
+  "depol_fits_R2_c": "RECOMPUTED (original fitting method not committed)",
+  "depol_same_largest_power_pair": "see same_largest_power_pair (the log does not state which p_g it quotes)"
+ }
+}
