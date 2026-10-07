@@ -22,7 +22,7 @@ the main text.
 
 \section{Implementation of faithful AWQPE}\label{si:impl}
 
-Faithful \awqpe{} follows Algorithms~1 and~2 of \AWQPEarxiv. Five points where the pseudocode admits more than
+Faithful \awqpe{} follows Algorithms~1 and~2 of Ref.~\cite{wqpe2025}, implemented from \AWQPEarxiv. Five points where the pseudocode admits more than
 one reading were fixed before any experiment:
 \begin{enumerate}
   \item exact count ties are broken uniformly at random by seeded jitter;
@@ -47,7 +47,7 @@ carry no claims.
   \item \emph{P1, model validation} \VALID{}. The cosine-sum kernel agrees with the ratio form and with Qiskit
   statevector simulation to machine precision, and analytic Fisher information agrees with finite differences. This
   phase established the phase independence of the ideal Fisher information (main text, Section~2.4).
-  \item \emph{P2, infinite-shot and finite-shot baselines} \VALID{}/\DEVONLY{}. Faithful \awqpe{} has a non-zero failure
+  \item \emph{P2, infinite-shot and finite-shot baselines} (validation and development) \VALID{}. Faithful \awqpe{} has a non-zero failure
   floor at $\varepsilon=0.9$ that no number of shots removes, whereas the likelihood decoder \Dtwo{} nearly eliminates
   decoder-induced errors on the same counts.
   \item \emph{P3, initial state} \DEVONLY{}. A non-eigenstate input on a modular-multiplication unitary is a mixture
@@ -137,12 +137,12 @@ replication analysis is reported on the 144 clusters the frozen runs contain.
   \item \emph{P10 provenance.} Recomputation from the frozen runs corrected or excluded four logged P10 quantities
   (Table~\ref{tab:SP10}). No conclusion changes.
   \item \emph{p-values.} Earlier records stored Monte Carlo p-values as $b/N$, including zeros. All p-values here use
-  $(b+1)/(N+1)$, and Holm decisions are unchanged.
+  $(b+1)/(N+1)$ \cite{phipson2010}, and Holm decisions are unchanged.
 \end{itemize}
 
 \section{Provenance and reproducibility}\label{si:provenance}
 
-The experimental record was frozen under tag \FreezeTag. Table~\ref{tab:Sfreeze} lists every run used, by its
+The experimental record was frozen before writing; its repository tag is \FreezeTag. Table~\ref{tab:Sfreeze} lists every run used, by its
 directory under \texttt{research/\allowbreak results/}, with:
 \begin{itemize}
   \item the launch commit;
@@ -176,7 +176,6 @@ E1 & \texttt{blao\_e1/20261006T193601Z} & e58779f & 0ae998392538c646 & bd2eda25f
 \end{tabular}
 \end{widetable}
 
-\nocite{*}
 \bibliographystyle{\BibStyle}
 \bibliography{refs_C}
 \end{document}

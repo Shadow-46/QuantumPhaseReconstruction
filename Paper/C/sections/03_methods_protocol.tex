@@ -200,7 +200,7 @@ then spends batches of 4 on the block with the largest eig\_cell score, with cel
 $\lceil\log_2(1/\tau)\rceil-1$ bits. It is capped at 128 shots per block. Trials that reach the cap are kept and scored.
 
 \paragraph{Fixed-budget comparator}
-The comparator is a fair, development-tuned fixed budget: the smallest fixed $S^\ast$ per block whose development
+The comparator is a fair fixed budget, tuned on the development split: the smallest fixed $S^\ast$ per block whose development
 coverage $P(|\hat\varphi-\varphi|_\circ\le\tau)$ reaches $0.95$. It is frozen in a table before the held-out run. To
 separate the saving from stopping from the trivial saving of measuring fewer low-order bits, every arm is also run on
 the shortest most-significant-first prefix of blocks that can resolve $\tau$ ($\tau$-matched truncation).
@@ -292,14 +292,15 @@ neighbour of a near-tie. The boundary-local experiments (BLAO development, C-B a
 \exactmetric{}. Numbers on the two metrics are not comparable, and every table states which metric it uses.
 
 \paragraph{Evidence classes}
-Every result carries one label:
+Every result belongs to one of four classes:
 \begin{itemize}
-  \item \CONF{} confirmatory, held out and frozen;
-  \item \VALID{} validation of the model or implementation;
-  \item \DEVONLY{} development stage, including the Track-A stop;
-  \item \EXPLOR{} exploratory or descriptive.
+  \item \emph{confirmatory}: held out, pre-declared and frozen;
+  \item \emph{validation}: validation of the model or implementation;
+  \item \emph{development stage}: including the Track-A stop;
+  \item \emph{exploratory or descriptive}.
 \end{itemize}
-Only \CONF{} results support claims.
+Only confirmatory results support claims. Results of the other classes are identified as such where they are
+reported (Table~\ref{tab:T1}).
 
 \subsection{Confirmatory protocol C-B: a decoder comparison}\label{sec:cbmethod}
 
