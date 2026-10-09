@@ -764,3 +764,57 @@ Labels as in D-037. The dev pool has NOT been run.
   - Record wall-clock decode time per trial.
   - The D2/EIG grid at n = 32 would hold 2^(32+refine) points per trial (refine >= 2: at least 1.4e11 bytes in float64 for a single trial). It is infeasible and is not run.
 - **Confirmatory test.** A confirmatory test is NOT authorised by this record.
+
+
+### D-049 (2026-10-10): ES1, confirmatory test of posterior-free overlap with awqpe_bl at n = 12 and n = 32; protocol FROZEN before any ES1 data (user-authorised research phase). Supersedes D-046 for this experiment only.
+- **Basis.** The D-048 development pilot (research/results/es_dev_pilot/20261009T193556Z) met its pre-declared go/no-go rule.
+  - The rule selected STATIC as the arm with the larger eps_safe upper-bracket Delta at n = 32: +14.9 pts [10.9, 19.0], 95% lower bound > 0.
+  - At n = 12, Delta(eps_safe, upper) was +7.7 > 0.
+  - Pilot effects are not used for sizing or for any threshold.
+- **Question.** With no grid posterior anywhere (an O(n) classical pipeline), does fixed overlap at every boundary, decoded by awqpe_bl, beat spending equal-or-greater U-queries on extra chunk shots decoded by faithful AWQPE?
+- **Arms** (code: research/awqpe/run_es_pilot.py es_shard, unchanged from the pilot):
+  - STATIC: 8 shots per chunk, plus one O-ext batch (v = 1, 4 shots) at every internal boundary. Primary; decoded by awqpe_bl.
+  - SHOTS: from the same 8-per-chunk state, round-robin batches of 4 over chunks 0..B-1 (the frozen P6 "uniform" semantics). Decoded by faithful AWQPE at the same eps, at the first path point with U >= U(STATIC) (upper bracket, conservative).
+  - Descriptive only: LOCAL, awqpe_ext, the lower bracket, and the chunk-only state.
+  - Common random numbers throughout. The true phase is used only to score.
+- **Metric.** Exact-numerator success.
+- **Estimand per test.** Delta = mean over phase clusters of [per-cluster mean awqpe_bl exact (STATIC) - per-cluster mean faithful exact (SHOTS, upper)]. Strata have equal cluster counts, so strata are weighted equally.
+- **Family.** n in {12 ([4,4,4]), 32 ([4]*8)} x eps in {0.9, eps_safe}: 4 one-sided tests, Holm over the 4.
+- **Sample.**
+  - Split test, master_seed 20261015 (new). Strata S1_final_half / S2_boundary / S4_uniform at 5,206 phases each, giving 15,618 clusters per cell.
+  - 3 replicates, so 46,854 trials per cell.
+  - Sizing used pilot variance only. The largest cluster SD was 0.3798 (n = 32, eps 0.9), so (1.645 x 0.3798 / 0.005)^2 = 15,615 clusters; 15,618 is the next multiple of 3.
+- **Inference.**
+  - Percentile cluster bootstrap, 5,000 resamples (seed 0), 95% and 90%.
+  - One-sided sign-flip of cluster means, 20,000 flips (seed 1), p = (b+1)/(N+1).
+- **Decision per test, with delta = 1 pp fixed before data:**
+  - PASS iff Holm p < 0.05 and Delta >= 1 pp;
+  - FAIL iff Delta <= 0 or 90% UB < 1 pp;
+  - otherwise INCONCLUSIVE.
+- **Exclusions.** Only trials whose upper-bracket match is unreachable within the stream cap. They are counted. Every other trial counts.
+- **Single look.** No interim analysis and no stopping rule. Failed shards are re-run deterministically with --resume --rerun-failed. The analysis refuses an incomplete run or any config hash other than the frozen one.
+- **Implementation checks,** asserted in every shard:
+  - CRN: the 8-shot chunk state equals the first stream entries;
+  - V1: awqpe_bl without O-ext shots equals faithful AWQPE;
+  - at n = 12, chunk_index 0, the SHOTS path equals the frozen P6 baseline_path(uniform), both U and faithful decodes.
+  - The code takes no phi argument in the trigger or allocation.
+- **Fresh pool.**
+  - n = 12 test phases: min circular distance 1.5e-9 to the 19,545 BLAO dev, C-B and E1 phases, and 5.4e-9 to the dev pilot.
+  - n = 32: 7.1e-8 to the dev pilot.
+  - All 15,618 phases per cell are unique.
+- **Frozen artefacts** (code commit 87d91280c565ae04fe65bdfa464c47533c552416; sha256 prefixes):
+  - research/configs/es_confirm.yaml 16cc063e6d174339, config_hash b33d6b4c224cc407;
+  - research/awqpe/run_es_pilot.py 179b8fe7e10b284d;
+  - research/analysis/scripts/summarize_es_confirm.py 74d1ea406e07579e;
+  - research/awqpe/decode/awqpe_bl.py 82fdbdcec7e5a16f (frozen BLAO decoder, unchanged);
+  - research/awqpe/baseline/awqpe.py ade10d261d69de3a;
+  - research/awqpe/run_adaptive_shots.py 2063f5127ebc40c8;
+  - research/awqpe/phases.py 69770475fa446b41.
+- **Commands:**
+  - `python -m research.awqpe.run_es_pilot --config research/configs/es_confirm.yaml --max-workers 4`;
+  - then `python -m research.analysis.scripts.summarize_es_confirm --run research/results/es_confirm/<run_id>`.
+- **Scope of any claim:**
+  - ideal kernel model; eigenstate input; 4-bit chunks; 8 shots per chunk plus one 4-shot O-ext batch per boundary;
+  - O-ext windows need 5 control qubits, whereas the chunks need 4;
+  - round-robin comparator; exact-numerator metric.
+- **Not a substitute.** ES1 does not replace C-B or E1, which stay as frozen.
