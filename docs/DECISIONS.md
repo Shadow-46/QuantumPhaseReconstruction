@@ -703,3 +703,64 @@ Labels as in D-037. The dev pool has NOT been run.
   - Open question → future work.
   - Numerical inconsistency → trace it to frozen data and fix the analysis or provenance, never the experiment.
   - A validity problem that changes a primary claim → stop and report to the user.
+
+
+### D-047 (2026-10-10): D1, deterministic replay of the frozen E1 run and a Bayes-optimal (cell-MAP) decoder; EXPLORATORY, analysis-only (user-authorised research phase, docs/PAPER_C_RESEARCH_OPPORTUNITIES.md)
+- **Status.** This adds no experiment. It does not change any frozen run, result, estimand, p-value or decision. Its outputs are EXPLORATORY/DESCRIPTIVE and never confirmatory.
+- **Why.** The frozen E1 shards store outcome flags but not per-block counts. The runs are deterministic, because common-random-number streams are derived from the config and the shard. The counts can therefore be regenerated exactly and checked against every stored column.
+- **Pre-declared questions** (equal cell weight, phase-cluster percentile bootstrap 95% CI, 5,000 resamples, seed 0; no p-values, no Holm, no decision rule):
+  - Q1: cell-MAP exact success on F-ext minus cell-MAP exact success on the shots-only path at the same matched row (U >= U(F)). This asks whether overlap carries more decision-relevant information than extra shots at equal-or-greater cost, independent of the decoder.
+  - Q2: awqpe_bl minus cell-MAP on F-ext. This is the gap between the boundary-local decoder and the Bayes decoder on the same data.
+  - Q3: cell-MAP minus faithful AWQPE on the shots-only path. This measures how much faithful decoding loses on the comparator.
+  - Also reported: the model-based expected success E[max_c pi(c | data)] (uniform prior), and the same quantities for G-ext (descriptive), at eps 0.9 and eps_safe where a decoder depends on eps.
+- **Definitions.**
+  - cell-MAP: the argmax over n-bit numerators c of the grid posterior mass of cell c. It uses the frozen GridPosterior log-likelihood with a uniform prior and the same cell map as d2_numerator, ((g + 2^(refine-1)) >> refine) mod 2^n.
+  - Cell-MAP is Bayes-optimal for exact-numerator success only under the uniform prior and the correct model. The E1 phases come from enriched strata, so cell-MAP is not claimed to be optimal for that mix.
+  - The true phase is used only to score.
+- **Pilot first.**
+  - Replay the D-044 pre-selected verification shard w4-4-4_c0428, using the frozen config dictionary from the E1 manifest and code whose file sha256 prefixes match the manifest.
+  - Recompute every stored column and require exact equality with the frozen shard file.
+  - Then do the same for w4-4-4-4_c0124.
+  - Any mismatch stops D1, and the mismatch is documented. Nothing is repaired or reinterpreted.
+- **Full replay** (only if both pilot shards pass): all 1,086 shards. Every shard must reproduce every stored column, or it is excluded and reported.
+- **Outputs and storage.**
+  - research/results/d1_replay_e1/<run_id>/ (git-ignored shards, with a manifest holding code hashes and a raw fingerprint);
+  - research/analysis/tables/d1_decoder_ceiling_EXPLORATORY.json.
+  - The frozen E1 run directory is read-only, and its fingerprint is checked before and after.
+- **C-B trajectories** are not replayed. E1's F-ext arm already carries both awqpe_ext and awqpe_bl on the same overlap design, so a C-B replay would add nothing to Q1–Q3.
+
+
+### D-048 (2026-10-10): E-S development pilot: posterior-free overlap with awqpe_bl at larger n; DEV ONLY (user-authorised research phase). Supersedes D-046 for this development pilot only.
+- **Scope.** This is a development-split pilot. It cannot support any claim. Any confirmatory test would need its own frozen decision record. Frozen runs P5–P10, Track A, C-B and E1 are untouched, and results go to research/results/es_dev_pilot/.
+- **Question.** Without any grid posterior (the classical pipeline is O(n) per trial), does overlap decoded by awqpe_bl beat spending equal-or-greater U-queries on extra chunk shots decoded by faithful AWQPE?
+- **Cells.**
+  - [4,4,4] (n=12) and [4,4,4,4,4,4,4,4] (n=32).
+  - Dev split, master_seed 20261014 (new), strata S1_final_half, S2_boundary and S4_uniform, 100 phases each, 3 replicates.
+  - That gives 900 trials and 300 clusters per cell.
+- **Arms.** All share common random numbers; the chunk streams are identical.
+  - CHUNK: 8 shots on every chunk (uniform; r = 2, S0 = 4).
+  - STATIC: CHUNK plus one O-ext batch (v = 1, 4 shots) at every internal boundary. Placement is fixed and uses no data.
+  - LOCAL: CHUNK plus one O-ext batch at boundary j if and only if the upper chunk j's top-two raw outcomes are adjacent mod M and C(t2)/C(t1) >= 0.5. This is BLAO design §3.3 U_j with tau1 = 0.5, fixed a priori. It reads only that chunk's counts.
+  - SHOTS (comparator): from the CHUNK state, round-robin batches of 4 shots over chunks 0..B-1 (the frozen P6 "uniform" policy semantics), until U >= U(arm). Decoded after every batch.
+- **Decoders.**
+  - Overlap arms: awqpe_bl (primary) and awqpe_ext (descriptive).
+  - SHOTS: faithful AWQPE at the same eps.
+  - eps is 0.9 and eps_safe.
+- **Metric.** Exact-numerator success. The true phase is used only for scoring; the trigger and allocation functions never receive phi.
+- **Estimand.** Delta = P(awqpe_bl exact on arm) - P(faithful exact on SHOTS at the matched point), averaged over clusters with equal cell weight.
+  - The UPPER bracket (first SHOTS point with U >= U(arm)) is primary, because it is conservative for the overlap claim.
+  - The LOWER bracket (last point with U <= U(arm)) is reported for sensitivity.
+  - Phase-cluster percentile bootstrap 95% CI (2,000 resamples, seed 0). There are no p-values. S4-only values are reported descriptively.
+- **Implementation checks** (pilot is invalid if any fails):
+  1. awqpe_bl with no O-ext shots equals faithful AWQPE on every pilot trial (V1);
+  2. the CHUNK state equals the first 8 stream entries per chunk, and the SHOTS path extends the same streams (CRN);
+  3. at n = 12 the SHOTS path's U sequence and faithful decodes equal the frozen P6 baseline_path(policy="uniform") on the same context;
+  4. the trigger and allocation code has no phi argument.
+- **Go/no-go rule** (fixed before any data). Propose a confirmatory test only if, for the arm with the larger eps_safe Delta at n = 32 under the upper bracket:
+  - the 95% lower bound of Delta(eps_safe, n = 32, upper) is > 0, AND
+  - Delta(eps_safe, n = 12, upper) is > 0.
+  - Otherwise record a negative or inconclusive finding. Nothing is tuned towards a positive result.
+- **Classical cost.**
+  - Record wall-clock decode time per trial.
+  - The D2/EIG grid at n = 32 would hold 2^(32+refine) points per trial (refine >= 2: at least 1.4e11 bytes in float64 for a single trial). It is infeasible and is not run.
+- **Confirmatory test.** A confirmatory test is NOT authorised by this record.

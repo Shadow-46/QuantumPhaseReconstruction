@@ -1,0 +1,19 @@
+experiment_id: es_dev_pilot
+status: DEV PILOT (D-048). Development split only; no claim; go/no-go for a possible confirmatory test.
+description: >
+  E-S: posterior-free overlap (O-ext, v = 1) decoded by awqpe_bl vs extra round-robin chunk shots decoded by faithful
+  AWQPE at equal-or-greater U-queries (upper bracket primary, lower bracket sensitivity). No grid posterior anywhere.
+  Exact-numerator success.
+design: docs/DECISIONS.md D-048
+master_seed: 20261014
+split: dev
+strata: [S1_final_half, S2_boundary, S4_uniform]
+per_stratum: 100
+replicates: 3
+partitions: [[4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4]]
+phases_per_shard: 25
+chunk_shots: 8          # CHUNK state: 8 shots per chunk (S0 = 4, r = 2)
+batch: 4                # O-ext batch size and SHOTS round-robin batch size
+local_tau: 0.5          # LOCAL trigger: adjacent top-two and C(t2)/C(t1) >= tau (BLAO design 3.3, tau1 = 0.5)
+max_extra_batches_per_chunk: 8
+likelihood_refine: {"12": 3}   # used only by the n = 12 implementation check against the frozen P6 baseline_path

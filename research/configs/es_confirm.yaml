@@ -1,0 +1,24 @@
+experiment_id: es_confirm
+status: CONFIRMATORY ES1 (frozen by D-049). Single look; no tuning; no interim analysis.
+description: >
+  ES1: posterior-free STATIC overlap (one O-ext batch, v = 1, 4 shots, at every internal boundary) decoded by
+  awqpe_bl vs round-robin extra chunk shots decoded by faithful AWQPE at U >= U(arm) (upper bracket). No grid posterior
+  anywhere. Exact-numerator success. Arms and code identical to the D-048 development pilot (run_es_pilot.es_shard).
+design: docs/DECISIONS.md D-049
+master_seed: 20261015
+split: test
+strata: [S1_final_half, S2_boundary, S4_uniform]
+per_stratum: 5206          # 15,618 clusters per cell (pilot-variance sizing, D-049)
+replicates: 3
+partitions: [[4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4]]
+phases_per_shard: 50
+chunk_shots: 8
+batch: 4
+local_tau: 0.5             # LOCAL arm is descriptive only
+max_extra_batches_per_chunk: 8
+likelihood_refine: {"12": 3}   # implementation check against the frozen P6 baseline_path at n = 12 only
+es1:
+  primary_arm: STATIC
+  primary: "Delta = P(awqpe_bl exact, STATIC) - P(faithful AWQPE exact, SHOTS at the first point with U >= U(STATIC))"
+  family: "4 tests: n in {12, 32} x eps in {0.9, eps_safe}; Holm over 4"
+  delta: 0.01
