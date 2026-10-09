@@ -818,3 +818,26 @@ Labels as in D-037. The dev pool has NOT been run.
   - O-ext windows need 5 control qubits, whereas the chunks need 4;
   - round-robin comparator; exact-numerator metric.
 - **Not a substitute.** ES1 does not replace C-B or E1, which stay as frozen.
+
+
+### D-050 (2026-10-10): ES1 result recorded (run exactly as frozen by D-049)
+- **Run.** research/results/es_confirm/20261009T194024Z.
+  - 626/626 shards, 0 failures; every per-shard implementation check passed (CRN, V1, P6-path equality at n = 12).
+  - Raw fingerprint ed7714315544f083940e996da2553a586d18da49689eba957d64d61a36a7374b.
+  - Analysed once with the frozen script. Output research/analysis/tables/es1_confirmatory_D049.json, sha256 830b9f5a6e05b849191eb52abcb7928c3254c67ee769b39820399b565b35fe3f.
+- **Result: PASS in all 4 tests** (0 exclusions; p = 1/20001; Holm p = 2.0e-4; on average the comparator had 1.41x the U-queries):
+
+| Cell | Delta (pts) | 95% CI | Exact success, awqpe_bl (STATIC) | Exact success, faithful (SHOTS) |
+|---|---|---|---|---|
+| n12, eps 0.9 | +14.28 | [13.76, 14.79] | 0.792 | 0.649 |
+| n12, eps_safe | +9.42 | [8.97, 9.89] | 0.792 | 0.698 |
+| n32, eps 0.9 | +24.74 | [24.15, 25.32] | 0.752 | 0.504 |
+| n32, eps_safe | +15.99 | [15.45, 16.53] | 0.752 | 0.592 |
+
+- **Descriptive only:**
+  - S4 uniform phases (eps 0.9 / eps_safe): n12 +6.63 / +3.72 [3.08, 4.34]; n32 +20.85 / +12.34 [11.47, 13.23].
+  - The lower bracket is larger in every cell.
+  - Same STATIC overlap decoded by awqpe_ext instead of awqpe_bl: n12 +3.45 / -1.40; n32 -2.50 / -11.25. The gain belongs to the pairing with the boundary-local decoder.
+  - LOCAL arm: n12 +10.03 / +5.81 (0.52 overlap batches per trial); n32 +16.52 / +8.63 (1.43 batches).
+- **Scope.** Ideal kernel model; eigenstate input; 4-bit chunks; 8 shots per chunk plus one 4-shot O-ext batch per boundary; O-ext windows use 5 control qubits; round-robin comparator; exact-numerator metric. No grid posterior is used anywhere.
+- C-B and E1 are unchanged.
