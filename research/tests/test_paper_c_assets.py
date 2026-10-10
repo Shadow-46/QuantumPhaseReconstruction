@@ -275,8 +275,20 @@ def test_paper_a_and_b_untouched():
     assert git("diff", "--name-only", PAPER_AB_BASE, "--", *paths) == ""
 
 
+# Files added after the freeze under their own decision records (D-048 dev pilot, D-049 ES1 freeze). They are new
+# experiments; no file present at the freeze tag may change.
+POST_FREEZE_ADDITIONS = {
+    "research/awqpe/run_es_pilot.py",
+    "research/configs/es_dev_pilot.yaml",
+    "research/configs/es_confirm.yaml",
+}
+
+
 def test_frozen_experiment_code_and_configs_untouched():
-    assert git("diff", "--name-only", FREEZE_TAG, "--", "research/awqpe", "research/configs") == ""
+    scope = ("research/awqpe", "research/configs")
+    assert git("diff", "--name-only", "--diff-filter=a", FREEZE_TAG, "--", *scope) == ""
+    added = set(git("diff", "--name-only", "--diff-filter=A", FREEZE_TAG, "--", *scope).split())
+    assert added <= POST_FREEZE_ADDITIONS, added - POST_FREEZE_ADDITIONS
 
 
 # ---------------------------------------------------------------------------------------------- forbidden claims
