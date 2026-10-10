@@ -9,3 +9,5 @@ Source of the plan: docs/PAPER_C_RESEARCH_OPPORTUNITIES.md. The frozen runs and 
 - 2026-10-10: E-S development pilot (D-048) met its go/no-go rule (STATIC; n32 eps_safe +14.9 [10.9, 19.0]; n12 +7.7).
 - 2026-10-10: D-049 froze the ES1 confirmatory protocol before any data (commit 87d9128 code, c6b7672 record).
 - 2026-10-10: ES1 PASS in all 4 tests (D-050). Uniform-phase (S4) values are smaller (n12 eps_safe +3.7, n32 +12.3) but positive. awqpe_ext on the same overlap loses to shots.
+- 2026-10-10: Full D1 replay PASS (1,086/1,086 shards exact). D-051 recorded. Grid cell-MAP is near the ceiling at n=12 only (refine 3); at n=16 (refine 2) awqpe_bl beats it by +3.9 pts, so the decoder-independent reading is restricted to n=12 (Q1 +0.01 [-0.31, 0.30]).
+- 2026-10-10: Test guard for frozen code now allows only the named post-freeze additions (commit 3920d78). Paper C text updated for D1 (Sections 3.1, 6, 9; SI); freeze table extended with ES dev, ES1 and D1 rows.

@@ -1,0 +1,8708 @@
+{
+ "design": "docs/DECISIONS.md D-047",
+ "label": "EXPLORATORY analysis-only replay of frozen E1 (D-044 run)",
+ "frozen_run": "research/results/blao_e1/20261006T193601Z",
+ "frozen_config_hash": "0ae998392538c646",
+ "code_sha256_16": {
+  "research/awqpe/run_blao_e1.py": "f565d32fe1551527",
+  "research/awqpe/run_blao_dev.py": "4fd8f558fd0d8c06",
+  "research/awqpe/run_blao_pilot.py": "50bca72e8ab96cf1",
+  "research/awqpe/decode/awqpe_bl.py": "82fdbdcec7e5a16f",
+  "research/awqpe/run_adaptive_overlap.py": "f0ce2cd39f483833",
+  "research/configs/blao_e1.yaml": "c80d9f6f6f6022cf",
+  "research/analysis/scripts/summarize_blao_e1.py": "c9e939c17a15ed17",
+  "research/analysis/scripts/d1_replay.py": "33cf7e3701ce1fba"
+ },
+ "shards_requested": 1086,
+ "shards_passed": 1086,
+ "checks": [
+  {
+   "shard_id": "w4-4-4-4_c0000",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 48.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0001",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 49.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0002",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 46.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0003",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 48.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0004",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0005",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0006",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0007",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0008",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0009",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0010",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0011",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0012",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0013",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0014",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0015",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0016",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0017",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0018",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0019",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0020",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0021",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0022",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0023",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0024",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0025",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0026",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0027",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0028",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0029",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0030",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0031",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 35.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0032",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0033",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0034",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0035",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0036",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0037",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0038",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0039",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0040",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0041",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0042",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0043",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0044",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0045",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0046",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0047",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0048",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0049",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0050",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0051",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0052",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0053",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0054",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0055",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0056",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0057",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0058",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0059",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0060",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0061",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0062",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0063",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0064",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0065",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0066",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0067",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0068",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0069",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0070",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0071",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0072",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0073",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0074",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0075",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0076",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0077",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0078",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 18.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0079",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0080",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0081",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0082",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0083",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0084",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0085",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0086",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0087",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0088",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0089",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0090",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0091",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0092",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0093",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0094",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0095",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0096",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0097",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 18.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0098",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0099",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0100",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0101",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0102",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0103",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0104",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0105",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0106",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 38.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0107",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0108",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0109",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0110",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0111",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0112",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0113",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0114",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0115",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0116",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0117",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0118",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 36.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0119",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 38.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0120",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 35.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0121",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0122",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0123",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0124",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0125",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0126",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0127",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0128",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0129",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0130",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 36.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0131",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0132",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 35.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0133",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 36.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0134",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0135",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0136",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 37.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0137",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0138",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 36.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0139",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0140",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0141",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0142",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 35.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0143",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0144",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0145",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0146",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 38.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0147",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0148",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 37.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0149",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0150",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0151",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0152",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0153",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 37.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0154",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0155",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0156",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 39.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0157",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 39.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0158",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0159",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0160",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0161",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0162",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0163",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0164",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0165",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0166",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0167",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0168",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0169",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0170",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0171",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0172",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0173",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0174",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0175",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0176",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0177",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0178",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0179",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0180",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0181",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0182",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0183",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0184",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0185",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0186",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0187",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0188",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0189",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0190",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0191",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0192",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0193",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0194",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0195",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0196",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0197",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0198",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0199",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0200",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0201",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0202",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0203",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0204",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0205",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0206",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0207",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0208",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0209",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0210",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0211",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0212",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0213",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0214",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0215",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0216",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 19.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0217",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0218",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0219",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0220",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0221",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0222",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0223",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0224",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0225",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0226",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0227",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0228",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0229",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0230",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0231",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0232",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0233",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0234",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0235",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0236",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0237",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0238",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0239",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0240",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0241",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0242",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0243",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0244",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0245",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0246",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0247",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0248",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0249",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0250",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0251",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0252",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0253",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0254",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0255",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0256",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0257",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0258",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0259",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0260",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0261",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0262",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0263",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0264",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0265",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0266",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0267",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0268",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0269",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 19.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0270",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0271",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0272",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0273",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0274",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0275",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0276",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0277",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0278",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0279",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0280",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 37.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0281",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 38.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0282",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 41.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0283",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 38.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0284",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 37.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0285",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 41.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0286",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 37.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0287",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 46.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0288",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0289",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0290",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 33.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0291",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0292",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0293",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0294",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0295",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0296",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0297",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0298",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 31.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0299",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0300",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0301",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0302",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0303",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0304",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0305",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0306",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0307",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0308",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0309",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0310",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0311",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0312",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0313",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0314",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0315",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0316",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0317",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0318",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0319",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0320",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0321",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0322",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0323",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0324",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0325",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0326",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 17.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0327",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0328",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0329",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0330",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0331",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0332",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0333",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0334",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0335",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0336",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0337",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0338",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0339",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0340",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 19.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0341",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0342",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0343",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0344",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0345",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0346",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0347",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0348",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0349",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0350",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0351",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0352",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0353",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0354",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0355",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0356",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0357",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0358",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 30.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0359",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0360",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0361",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0362",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0363",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0364",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0365",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0366",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 18.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0367",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0368",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 27.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0369",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0370",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0371",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0372",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0373",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0374",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 19.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0375",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0376",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0377",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0378",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0379",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0380",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34123.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0381",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34120.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0382",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34143.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0383",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 34135.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0384",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 37.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0385",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 37.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0386",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 32.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0387",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 25.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0388",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0389",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 22.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0390",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 23.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0391",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0392",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0393",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 28.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0394",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 58.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0395",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 79.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0396",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 106.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0397",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 114.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0398",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 117.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0399",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 121.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0400",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 93.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0401",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 112.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0402",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 101.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0403",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 83.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0404",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 84.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0405",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 96.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0406",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 116.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0407",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 108.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0408",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 99.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0409",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 96.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0410",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 90.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0411",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 100.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0412",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 106.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0413",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 83.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0414",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 100.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0415",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 87.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0416",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 85.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0417",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 99.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0418",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 94.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0419",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 67.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0420",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 76.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0421",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 94.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0422",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 84.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0423",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 86.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0424",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 86.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0425",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 82.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0426",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 75.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0427",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 79.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0428",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 80.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0429",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 79.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0430",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 85.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0431",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 82.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0432",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 110.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0433",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 76.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0434",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 99.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0435",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 106.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0436",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 85.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0437",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 90.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0438",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 84.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0439",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 91.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0440",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 75.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0441",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 86.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0442",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 85.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0443",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 97.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0444",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 66.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0445",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 91.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0446",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 74.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0447",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 109.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0448",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 100.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0449",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 128.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0450",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 90.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0451",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 90.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0452",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 71.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0453",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 88.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0454",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 89.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0455",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 93.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0456",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 83.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0457",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 79.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0458",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 94.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0459",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 86.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0460",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 87.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0461",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 88.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0462",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 82.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0463",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 90.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0464",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 115.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0465",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 88.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0466",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 92.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0467",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 83.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0468",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 85.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0469",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 82.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0470",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 80.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0471",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 88.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0472",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 97.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0473",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 87.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0474",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 80.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0475",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 74.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0476",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 50.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0477",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 50.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0478",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 40.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0479",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 21.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0480",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 20.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0481",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 26.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0482",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0483",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 24.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0484",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0485",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 42.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0486",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 69.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0487",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 36.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0488",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 97.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0489",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 89.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0490",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 99.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0491",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 80.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0492",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 95.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0493",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 88.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0494",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 104.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0495",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 75.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0496",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 87.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0497",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 86.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0498",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 85.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0499",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 64.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0500",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 91.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0501",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 83.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0502",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 87.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0503",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 83.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0504",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 80.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0505",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 84.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0506",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 92.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0507",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 78.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0508",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 85.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0509",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 83.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0510",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 101.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0511",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 94.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0512",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 83.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0513",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 91.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0514",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 102.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0515",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 99.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0516",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 102.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0517",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 94.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0518",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 90.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0519",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 74.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0520",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 85.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0521",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 95.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0522",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 93.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0523",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 110.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0524",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 76.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0525",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 87.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0526",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 86.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0527",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 100.2
+  },
+  {
+   "shard_id": "w4-4-4-4_c0528",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 8550.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0529",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 8536.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0530",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 8534.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0531",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 8510.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0532",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 42.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0533",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 52.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0534",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 35.7
+  },
+  {
+   "shard_id": "w4-4-4-4_c0535",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 42.1
+  },
+  {
+   "shard_id": "w4-4-4-4_c0536",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 41.8
+  },
+  {
+   "shard_id": "w4-4-4-4_c0537",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 63.0
+  },
+  {
+   "shard_id": "w4-4-4-4_c0538",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 41.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0539",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 82.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0540",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 82.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0541",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 64.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0542",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 66,
+   "seconds": 56.7
+  },
+  {
+   "shard_id": "w4-4-4_c0000",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.8
+  },
+  {
+   "shard_id": "w4-4-4_c0001",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.8
+  },
+  {
+   "shard_id": "w4-4-4_c0002",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.6
+  },
+  {
+   "shard_id": "w4-4-4_c0003",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.4
+  },
+  {
+   "shard_id": "w4-4-4_c0004",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0005",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0006",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0007",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0008",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0009",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0010",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0011",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0012",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.7
+  },
+  {
+   "shard_id": "w4-4-4_c0013",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0014",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0015",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0016",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0017",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0018",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0019",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0020",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0021",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0022",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0023",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0024",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0025",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0026",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0027",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0028",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0029",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0030",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0031",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0032",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0033",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0034",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0035",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0036",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0037",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0038",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0039",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0040",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0041",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0042",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0043",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0044",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0045",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0046",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0047",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0048",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0049",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0050",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0051",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.7
+  },
+  {
+   "shard_id": "w4-4-4_c0052",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0053",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0054",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0055",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0056",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0057",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0058",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0059",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0060",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0061",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0062",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0063",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0064",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0065",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0066",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0067",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0068",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0069",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0070",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0071",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0072",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0073",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0074",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0075",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0076",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0077",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0078",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0079",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0080",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0081",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0082",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0083",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.7
+  },
+  {
+   "shard_id": "w4-4-4_c0084",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0085",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0086",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0087",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0088",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0089",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0090",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0091",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0092",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0093",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0094",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0095",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0096",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0097",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0098",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0099",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0100",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0101",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0102",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.9
+  },
+  {
+   "shard_id": "w4-4-4_c0103",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0104",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0105",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0106",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0107",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0108",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0109",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0110",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0111",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0112",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0113",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0114",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0115",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0116",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.7
+  },
+  {
+   "shard_id": "w4-4-4_c0117",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0118",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0119",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0120",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0121",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0122",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0123",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0124",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0125",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0126",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0127",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0128",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0129",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0130",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0131",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0132",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0133",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0134",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0135",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0136",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0137",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0138",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0139",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0140",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.7
+  },
+  {
+   "shard_id": "w4-4-4_c0141",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0142",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0143",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.8
+  },
+  {
+   "shard_id": "w4-4-4_c0144",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0145",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0146",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.8
+  },
+  {
+   "shard_id": "w4-4-4_c0147",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0148",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0149",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.6
+  },
+  {
+   "shard_id": "w4-4-4_c0150",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0151",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0152",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0153",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0154",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.8
+  },
+  {
+   "shard_id": "w4-4-4_c0155",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0156",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0157",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0158",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0159",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0160",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.7
+  },
+  {
+   "shard_id": "w4-4-4_c0161",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.8
+  },
+  {
+   "shard_id": "w4-4-4_c0162",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0163",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0164",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0165",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0166",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0167",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0168",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.7
+  },
+  {
+   "shard_id": "w4-4-4_c0169",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0170",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0171",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.8
+  },
+  {
+   "shard_id": "w4-4-4_c0172",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0173",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0174",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.5
+  },
+  {
+   "shard_id": "w4-4-4_c0175",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0176",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0177",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.8
+  },
+  {
+   "shard_id": "w4-4-4_c0178",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0179",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.8
+  },
+  {
+   "shard_id": "w4-4-4_c0180",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0181",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0182",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0183",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0184",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0185",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0186",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0187",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0188",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0189",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0190",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0191",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0192",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0193",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0194",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0195",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0196",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0197",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0198",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0199",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0200",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0201",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0202",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0203",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0204",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0205",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.7
+  },
+  {
+   "shard_id": "w4-4-4_c0206",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0207",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0208",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0209",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0210",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0211",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0212",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0213",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0214",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0215",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0216",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0217",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0218",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0219",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0220",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0221",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0222",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0223",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0224",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0225",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0226",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0227",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0228",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0229",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0230",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0231",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0232",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0233",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0234",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0235",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0236",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0237",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0238",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0239",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0240",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0241",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0242",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0243",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0244",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0245",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0246",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0247",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0248",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0249",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0250",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0251",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0252",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.8
+  },
+  {
+   "shard_id": "w4-4-4_c0253",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0254",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0255",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0256",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0257",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0258",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0259",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.6
+  },
+  {
+   "shard_id": "w4-4-4_c0260",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0261",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0262",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0263",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0264",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0265",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0266",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0267",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0268",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0269",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0270",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0271",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0272",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0273",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0274",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0275",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0276",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0277",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0278",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0279",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0280",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0281",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0282",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0283",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0284",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0285",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0286",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0287",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0288",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0289",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0290",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0291",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0292",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0293",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0294",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0295",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0296",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0297",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0298",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0299",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0300",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0301",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0302",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0303",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0304",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0305",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0306",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0307",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0308",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0309",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0310",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0311",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0312",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0313",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.0
+  },
+  {
+   "shard_id": "w4-4-4_c0314",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0315",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.0
+  },
+  {
+   "shard_id": "w4-4-4_c0316",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0317",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0318",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.8
+  },
+  {
+   "shard_id": "w4-4-4_c0319",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0320",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0321",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0322",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0323",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0324",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0325",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0326",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0327",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0328",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0329",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0330",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0331",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0332",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0333",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0334",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0335",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0336",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0337",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0338",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0339",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0340",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0341",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0342",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0343",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0344",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0345",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0346",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0347",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0348",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0349",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0350",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0351",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0352",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0353",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0354",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0355",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0356",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0357",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0358",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0359",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0360",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0361",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0362",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0363",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0364",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0365",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0366",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0367",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0368",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0369",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.9
+  },
+  {
+   "shard_id": "w4-4-4_c0370",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0371",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.5
+  },
+  {
+   "shard_id": "w4-4-4_c0372",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0373",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0374",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.7
+  },
+  {
+   "shard_id": "w4-4-4_c0375",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.6
+  },
+  {
+   "shard_id": "w4-4-4_c0376",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0377",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0378",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0379",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0380",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0381",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0382",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0383",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0384",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0385",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0386",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0387",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0388",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0389",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0390",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0391",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0392",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0393",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0394",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0395",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0396",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0397",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0398",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.7
+  },
+  {
+   "shard_id": "w4-4-4_c0399",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0400",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.1
+  },
+  {
+   "shard_id": "w4-4-4_c0401",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.6
+  },
+  {
+   "shard_id": "w4-4-4_c0402",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0403",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0404",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0405",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0406",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0407",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0408",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0409",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0410",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0411",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0412",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0413",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0414",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0415",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0416",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0417",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0418",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0419",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0420",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0421",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0422",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0423",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0424",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0425",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0426",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0427",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0428",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0429",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0430",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0431",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0432",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0433",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0434",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0435",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0436",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0437",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0438",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0439",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0440",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0441",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0442",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0443",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0444",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0445",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0446",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0447",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0448",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0449",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0450",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0451",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0452",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0453",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0454",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0455",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0456",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0457",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0458",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0459",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0460",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0461",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0462",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0463",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0464",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0465",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0466",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0467",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0468",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0469",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0470",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0471",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0472",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0473",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0474",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0475",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.8
+  },
+  {
+   "shard_id": "w4-4-4_c0476",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.5
+  },
+  {
+   "shard_id": "w4-4-4_c0477",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.6
+  },
+  {
+   "shard_id": "w4-4-4_c0478",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0479",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.3
+  },
+  {
+   "shard_id": "w4-4-4_c0480",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.8
+  },
+  {
+   "shard_id": "w4-4-4_c0481",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.6
+  },
+  {
+   "shard_id": "w4-4-4_c0482",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.8
+  },
+  {
+   "shard_id": "w4-4-4_c0483",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.5
+  },
+  {
+   "shard_id": "w4-4-4_c0484",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.9
+  },
+  {
+   "shard_id": "w4-4-4_c0485",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.1
+  },
+  {
+   "shard_id": "w4-4-4_c0486",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.9
+  },
+  {
+   "shard_id": "w4-4-4_c0487",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 4.1
+  },
+  {
+   "shard_id": "w4-4-4_c0488",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.9
+  },
+  {
+   "shard_id": "w4-4-4_c0489",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0490",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0491",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0492",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0493",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0494",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0495",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.4
+  },
+  {
+   "shard_id": "w4-4-4_c0496",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.1
+  },
+  {
+   "shard_id": "w4-4-4_c0497",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0498",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0499",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0500",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0501",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0502",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0503",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0504",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0505",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.0
+  },
+  {
+   "shard_id": "w4-4-4_c0506",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0507",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0508",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0509",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0510",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0511",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0512",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4_c0513",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0514",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0515",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0516",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0517",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0518",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.0
+  },
+  {
+   "shard_id": "w4-4-4_c0519",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0520",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0521",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0522",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0523",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.8
+  },
+  {
+   "shard_id": "w4-4-4_c0524",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0525",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.5
+  },
+  {
+   "shard_id": "w4-4-4_c0526",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0527",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0528",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0529",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0530",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0531",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0532",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.6
+  },
+  {
+   "shard_id": "w4-4-4_c0533",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.7
+  },
+  {
+   "shard_id": "w4-4-4_c0534",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0535",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.4
+  },
+  {
+   "shard_id": "w4-4-4_c0536",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.2
+  },
+  {
+   "shard_id": "w4-4-4_c0537",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0538",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.2
+  },
+  {
+   "shard_id": "w4-4-4_c0539",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.3
+  },
+  {
+   "shard_id": "w4-4-4_c0540",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 2.1
+  },
+  {
+   "shard_id": "w4-4-4_c0541",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0542",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 66,
+   "seconds": 2.2
+  }
+ ]
+}

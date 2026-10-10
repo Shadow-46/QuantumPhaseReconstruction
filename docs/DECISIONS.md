@@ -841,3 +841,15 @@ Labels as in D-037. The dev pool has NOT been run.
   - LOCAL arm: n12 +10.03 / +5.81 (0.52 overlap batches per trial); n32 +16.52 / +8.63 (1.43 batches).
 - **Scope.** Ideal kernel model; eigenstate input; 4-bit chunks; 8 shots per chunk plus one 4-shot O-ext batch per boundary; O-ext windows use 5 control qubits; round-robin comparator; exact-numerator metric. No grid posterior is used anywhere.
 - C-B and E1 are unchanged.
+
+### D-051 (2026-10-10): D1 result recorded (EXPLORATORY; analysis-only replay of frozen E1, per D-047)
+- **Replay.** research/results/d1_replay_e1/20261009T193140Z. 1,086/1,086 shards reproduce all 38 stored E1 columns exactly; 0 exclusions. Raw fingerprint b45dd2fe5360e4fa3239cf503e430fde1416821e2ef716075713f36c08bccf16. Frozen E1 fingerprint bd2eda25fbf0178e... unchanged before and after.
+- **Summary.** research/analysis/tables/d1_decoder_ceiling_EXPLORATORY.json (sha256 9516f31a...), from summarize_d1.py (sha256 8732c39f...). The E1 Delta is reproduced from the replay (+10.23 pts at eps_safe, matching the frozen value).
+- **Pre-declared quantities (pooled, equal cell weight, 95% cluster-bootstrap CI):**
+  - Q1 cell-MAP(F-ext) - cell-MAP(shots): +0.25 [0.06, 0.45] at both eps.
+  - Q2 awqpe_bl - cell-MAP(F-ext): +2.19 [1.64, 2.77] (eps 0.9); +2.22 [1.67, 2.79] (eps_safe).
+  - Q3 cell-MAP(shots) - faithful(shots): +11.77 [11.08, 12.47] (eps 0.9); +7.75 [7.10, 8.41] (eps_safe).
+- **Finding not anticipated by D-047.** Cell masses come from the frozen likelihood grid with 2^refine points per cell (refine 3 at n=12, 2 at n=16). At n=16 awqpe_bl beats grid cell-MAP by +3.87 [2.95, 4.82] (and by +4.3 on S4 uniform phases), so the grid decoder is not at the Bayes ceiling there. At n=12: Q2 +0.52 [-0.11, 1.15] (S4 -0.20) and Q1 +0.01 [-0.31, 0.30].
+- **Added after the full run (descriptive):** a per-register breakdown (by_cell) in the summary JSON. No pre-declared number changed.
+- **Interpretation for the paper.** Where the ceiling can be measured (n=12), overlap carries no measurable extra decision-relevant information over equal-or-greater-cost shots; the E1 gain is information faithful AWQPE discards on the shots path, which awqpe_bl recovers from the overlap. At n=16 Q1 is not decoder-independent. No confirmatory claim; C-B and E1 unchanged.
+- **Not done (possible follow-up).** A continuous-prior ceiling at n=16 would need finer cell quadrature (replay with refine >= 4); not run.

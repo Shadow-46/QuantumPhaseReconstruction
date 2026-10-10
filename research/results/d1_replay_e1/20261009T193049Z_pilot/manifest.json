@@ -1,0 +1,36 @@
+{
+ "design": "docs/DECISIONS.md D-047",
+ "label": "EXPLORATORY analysis-only replay of frozen E1 (D-044 run)",
+ "frozen_run": "research/results/blao_e1/20261006T193601Z",
+ "frozen_config_hash": "0ae998392538c646",
+ "code_sha256_16": {
+  "research/awqpe/run_blao_e1.py": "f565d32fe1551527",
+  "research/awqpe/run_blao_dev.py": "4fd8f558fd0d8c06",
+  "research/awqpe/run_blao_pilot.py": "50bca72e8ab96cf1",
+  "research/awqpe/decode/awqpe_bl.py": "82fdbdcec7e5a16f",
+  "research/awqpe/run_adaptive_overlap.py": "f0ce2cd39f483833",
+  "research/configs/blao_e1.yaml": "c80d9f6f6f6022cf",
+  "research/analysis/scripts/summarize_blao_e1.py": "c9e939c17a15ed17",
+  "research/analysis/scripts/d1_replay.py": "33cf7e3701ce1fba"
+ },
+ "shards_requested": 2,
+ "shards_passed": 2,
+ "checks": [
+  {
+   "shard_id": "w4-4-4-4_c0124",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 29.3
+  },
+  {
+   "shard_id": "w4-4-4_c0428",
+   "status": "PASS",
+   "columns_checked": 38,
+   "mismatched_columns": [],
+   "rows": 72,
+   "seconds": 3.9
+  }
+ ]
+}

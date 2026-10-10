@@ -32,6 +32,36 @@ Four decoders appear in this paper (Table~\ref{tab:T1}). Only the first is \awqp
 
 \PCwide{C/generated/tab_T1}
 
+\paragraph{A decoder-independent yardstick}
+How much information a measurement record carries should not be judged through one particular decoder. Decision
+theory gives the right yardstick.
+
+\begin{proposition}[Bayes-optimal decoding]\label{prop:bayes}
+Let the record $D$ be generated from $\varphi\sim p$ under the correct likelihood, and let $\pi(c\mid D)$ be the posterior
+probability of the $n$-bit answer cell $c$. For any decoder $d$,
+\begin{equation}
+  P\bigl(d(D)=N^\ast\bigr)=\mathbb{E}\bigl[\pi(d(D)\mid D)\bigr]\le\mathbb{E}\Bigl[\max_c\pi(c\mid D)\Bigr],
+  \label{eq:ceiling}
+\end{equation}
+with equality for the cell-MAP decoder $d^\ast(D)=\arg\max_c\pi(c\mid D)$. For tolerance success, the optimal estimate
+maximises the posterior mass of the arc $[\hat\varphi-\tau,\hat\varphi+\tau]$.
+\end{proposition}
+
+\noindent\emph{Proof.} The equality is the tower property, conditioning on $D$. The inequality holds pointwise in
+$D$. \hfill$\square$
+
+Three consequences matter here.
+\begin{itemize}
+  \item \Dtwo{} reports the rounded MAP \emph{point}, which is not the cell-MAP decoder.
+  \item The right-hand side of Eq.~\eqref{eq:ceiling} bounds every decoder, including \awqpebl{}, on the same data.
+  \item The optimality holds for the prior $p$. Under the uniform prior it applies to uniformly drawn phases, not to
+  the enriched strata of our test pools.
+  \item Our implementation takes $\pi(c\mid D)$ from the likelihood grid, with $2^r$ points per cell. It is therefore
+  exact for a uniform prior on the grid, and only approximates the continuous-prior decoder. The approximation
+  coarsens as $r$ falls.
+\end{itemize}
+We use cell-MAP as an exploratory yardstick in Section~\ref{sec:ladder}.
+
 \subsection{Information-guided shot allocation}\label{sec:eigmethod}
 
 \paragraph{Budget}
@@ -55,14 +85,17 @@ the current \Dtwo{} grid posterior $\pi_t$:
 The batch goes to $\arg\max_b I_b$, with seeded random tie-breaking. The posterior support is truncated at tail
 mass $10^{-6}$, keeping at most 8,192 grid points. The signal targets the quantity the estimate is scored on, the
 answer cell, rather than the local sensitivity measured by Fisher information. It is the expected reduction in
-uncertainty about the final answer from one more shot \cite{wiebe2016,granade2012}.
+uncertainty about the final answer from one more shot \cite{wiebe2016,granade2012}. In the language of Bayesian
+experimental design, it is a \emph{goal-oriented} expected information gain, whose quantity of interest is the answer
+cell rather than $\varphi$ itself \cite{attia2018,zhong2024}.
 
 \paragraph{Comparators}
 The same allocation loop is run with five other signals, each fixed a priori:
 \begin{itemize}
   \item the entropy of a block's empirical outcome distribution;
   \item the ratio $C(t_2)/C(t_1)$;
-  \item the legacy window score $C_w$ of earlier work;
+  \item the window confidence score $C_w$ of our companion work on windowed reconstruction \cite{paperA}, imported
+  unchanged;
   \item uniformly random block choice;
   \item Fisher information (Section~\ref{sec:fisher}), the pre-declared negative control.
 \end{itemize}
@@ -87,6 +120,17 @@ at most $A$ overlap batches per trial:
   bits above boundary $j$.
 \end{itemize}
 Both are priced by Eq.~\eqref{eq:ucost}.
+
+Measuring overlapping scales is a classical idea in phase estimation. Kitaev's algorithm and its descendants resolve the
+carry between successive powers through consistency between neighbouring measurements
+\cite{kitaev1995,svore2014,higgins2007}, and robust phase estimation tolerates errors by the same redundancy
+\cite{kimmel2015,rudinger2017}. What is specific here is twofold:
+\begin{itemize}
+  \item overlap is inserted adaptively into a windowed estimator, and compared with extra shots at equal total
+  evolution time;
+  \item overlap is decoded by a stitching rule whose use of the overlap block is certified locally
+  (Section~\ref{sec:blmethod}).
+\end{itemize}
 
 \paragraph{Triggers}
 The adaptive arm (B4 in our labelling) chooses at each step between all chunk blocks and every overlap candidate, by
@@ -191,6 +235,13 @@ how often the two rules agree at the first overlap decision, where the two arms 
 CRN. If they agree almost always, the comparison has no content. A practical threshold $\delta_A=0.25$ percentage
 points was fixed before data, and a 90\% upper bound below it stops the track at the development stage.
 
+\paragraph{Terminology}
+Our records call this whole line of work BLAO, for boundary-local adaptive overlap. Only half of that name survived
+testing. The adaptive-placement component (Track A) was stopped at the development stage
+(Section~\ref{sec:tracka}). The contribution that held up is the boundary-local \emph{decoder} \awqpebl{}, applied to
+overlap placed by the global rule (C-B, E1) or by no rule at all (ES1, Section~\ref{sec:esmethod}). The label BLAO
+appears only in the provenance tables.
+
 \subsection{Credible stopping and the unified controller}\label{sec:stoppingmethod}
 
 \paragraph{Stopping rule}
@@ -198,6 +249,27 @@ For a tolerance $\tau$ and $\alpha=0.05$, a trial stops when the \Dtwo{} grid po
 MAP is at least $1-\alpha$. The rule was fixed and not tuned. The stopping arm starts with $S_0=4$ shots per block and
 then spends batches of 4 on the block with the largest eig\_cell score, with cell resolution
 $\lceil\log_2(1/\tau)\rceil-1$ bits. It is capped at 128 shots per block. Trials that reach the cap are kept and scored.
+
+\paragraph{Why credible stopping is calibrated}
+A posterior-credible rule inherits its coverage from Bayes' rule, whatever the stopping time.
+
+\begin{proposition}[Prior-averaged coverage]\label{prop:stop}
+Let $\varphi\sim p$, let the likelihood be correct, and let the stopping time $\sigma$ depend on the data only. If every
+trial stops with a credible set $C_\sigma$ of posterior mass $\pi(C_\sigma\mid D_\sigma)\ge1-\alpha$, then
+$P(\varphi\in C_\sigma)=\mathbb{E}[\pi(C_\sigma\mid D_\sigma)]\ge1-\alpha$.
+\end{proposition}
+
+\noindent\emph{Proof.} The posterior at $\sigma$ is the ordinary posterior given $D_\sigma$, because the stopping rule
+depends on the data only. The tower property then gives the equality. \hfill$\square$
+
+The guarantee is a statement of prior calibration \cite{deheide2021,hendriksen2021}, and it has four limits:
+\begin{itemize}
+  \item it averages over the prior, so it holds for uniformly drawn phases but not stratum by stratum;
+  \item it assumes the correct likelihood, so a misspecified noise model voids it (Section~\ref{sec:p9});
+  \item trials capped before reaching the credible mass are not covered by the bound;
+  \item the credible mass is computed on a finite grid.
+\end{itemize}
+Optimal confidence intervals from few control qubits are a complementary, design-level route \cite{kristjuhan2026}.
 
 \paragraph{Fixed-budget comparator}
 The comparator is a fair fixed budget, tuned on the development split: the smallest fixed $S^\ast$ per block whose development
@@ -218,6 +290,32 @@ overlap candidates, with at most $A=2$ overlap batches. The overlap mechanisms a
 frozen beforehand. With no overlap candidate the controller is bit-identical to the P8 stopping arm. The primary
 family is 12 cells (three partitions, $\tau\in\{2^{-n/2},2^{-n}\}$, two mechanisms), each comparing shots used against
 the same controller without overlap.
+
+\subsection{Resource accounting}\label{sec:resources}
+
+We account four resources. Using the vocabulary of early-fault-tolerant phase estimation
+\cite{lintong2022,dinglin2023}:
+\begin{itemize}
+  \item \emph{control qubits per block}: $m_i$ for chunk $i$, $m_j+1$ for O-ext$_j$ and $m_j$ for O-bridge$_j$. The
+  O-ext windows used in C-B, E1 and ES1 therefore need one more control qubit (five for 4-bit chunks) than the chunks;
+  \item \emph{maximal controlled power} (maximal evolution time): $2^{n-1}$ for the last chunk. Overlap never increases
+  it, since O-ext$_j$ reaches $2^{k_{j+1}}\le2^{n-1}$;
+  \item \emph{total controlled-$U$ applications} (total evolution time): our U-queries, Eq.~\eqref{eq:ucost}, the
+  currency of every equal-cost comparison;
+  \item \emph{classical cost}.
+\end{itemize}
+
+\paragraph{Classical cost}
+The two families of components differ by an exponential factor.
+\begin{itemize}
+  \item \emph{Grid-based.} The grid posterior used by \Dtwo{}, the information-gain signal and the credible-stopping
+  rule costs $\Theta(G\sum_b M_b)$ per update, with $G=2^{n+r}$ grid points.
+  \item \emph{Stitching decoders.} Faithful \awqpe{}, \awqpeext{} and \awqpebl{} cost $O(\sum_b M_b)$ per decode, that is
+  linear in $n$ for fixed window width.
+\end{itemize}
+This matters for the boundary-local results. The overlap in C-B and E1 is placed by the grid-based information-gain
+rule, so a user of that pipeline already holds the full posterior. ES1 (Section~\ref{sec:esmethod}) removes the
+posterior entirely. At $n=32$ the grid would hold at least $2^{34}$ points per trial.
 
 \subsection{Noise and circuit-level validation}\label{sec:noisemethod}
 
@@ -288,7 +386,7 @@ stored values to $(b+1)/(N+1)$ and recomputing Holm leaves every decision unchan
 
 \paragraph{Two success metrics}
 The allocation, overlap, stopping, unified and noise experiments (P5--P9) score \tolmetric{}, which accepts either
-neighbour of a near-tie. The boundary-local experiments (BLAO development, C-B and E1) score the stricter
+neighbour of a near-tie. The boundary-local experiments (the development run, C-B, E1 and ES1) score the stricter
 \exactmetric{}. Numbers on the two metrics are not comparable, and every table states which metric it uses.
 
 \paragraph{Evidence classes}
@@ -376,3 +474,40 @@ replacing the evaluation truth leaves every trajectory and match unchanged. C-B 
 
 C-B and E1 are different estimands with different comparators. They are reported in separate panels of
 Table~\ref{tab:T4} and are never combined.
+
+\subsection{Confirmatory protocol ES1: posterior-free overlap at larger registers}\label{sec:esmethod}
+
+E1's overlap is placed by the grid-based information-gain rule, whose classical cost is exponential in $n$
+(Section~\ref{sec:resources}). ES1 asks whether the practical benefit survives without any posterior, at a register
+size where no grid posterior is feasible. ES1 was added after the original program was frozen. Its protocol was fixed
+in a new decision record, after a development pilot and before any held-out data.
+
+\paragraph{Arms}
+All arms share common random numbers.
+\begin{itemize}
+  \item \emph{Overlap arm.} Every chunk receives 8 shots, and every internal boundary receives one O-ext batch
+  ($v=1$, 4 shots). Placement is fixed and uses no data.
+  \item \emph{Comparator.} From the same 8-shot state, round-robin batches of 4 shots over the chunks, continued to the
+  first point with at least the overlap arm's U-queries (upper bracket).
+  \item \emph{Decoders.} \awqpebl{} on the overlap arm; faithful \awqpe{} on the comparator, at the same
+  $\varepsilon$.
+\end{itemize}
+The whole pipeline is classically $O(n)$.
+
+\paragraph{Development pilot}
+A development pilot at $n=12$ and $n=32$ compared this static arm with a counts-only local trigger. The trigger places
+overlap at boundary $j$ when chunk $j$'s two leading outcomes are adjacent and of comparable frequency. The pilot
+selected the static arm by a pre-declared rule and met a pre-declared go/no-go criterion. Pilot effects were not used
+for sizing.
+
+\paragraph{Test}
+\begin{itemize}
+  \item \emph{Cells:} $n=12$ ($[4,4,4]$) and $n=32$ ($[4,4,4,4,4,4,4,4]$), each at $\varepsilon\in\{0.9,\epssafe\}$.
+  This gives four one-sided tests, with Holm over the four.
+  \item \emph{Pool:} a fresh held-out pool, with \EsClusters{} phase clusters per cell in three equal strata and three
+  replicates each (\EsTrials{} trials per cell), sized from pilot variance alone.
+  \item \emph{Metric:} \exactmetric{}.
+  \item \emph{Inference:} that of E1, with the threshold $\delta=1$ point.
+  \item \emph{Verification:} per-shard checks of common random numbers, of \awqpebl{}'s reduction to faithful
+  \awqpe{} without overlap, and of the comparator path against the frozen P6 code at $n=12$.
+\end{itemize}

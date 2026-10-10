@@ -1,0 +1,901 @@
+{
+ "generator": "research/analysis/scripts/make_paper_c_assets_ext.py",
+ "generator_sha256": "f379b1c8ed9707616e77b0ad89bd39426933b3151870b22a2aad4353eedd913f",
+ "p_value_convention": "(b+1)/(N+1), N = 20000",
+ "sources_sha256": {
+  "blao_e1_confirmatory_D044.json": "99e6d24745dc55620d99e15aa6a59a132b61ce0474957643daab10ce3162cea9",
+  "blao_test_CB_confirmatory_D041.json": "7da95f7e4e6cad9fecd50edcfb376e8c6587145072366be20769298ab7bd2308",
+  "d1_decoder_ceiling_EXPLORATORY.json": "9516f31adb3f1986f0ed6bd90de128f160d349bc27cc4cead8e85fbbc2102550",
+  "es1_confirmatory_D049.json": "830b9f5a6e05b849191eb52abcb7928c3254c67ee769b39820399b565b35fe3f",
+  "p5_test_primary.csv": "1ed54e2d2544b00f4aa828fc277bec830c1a25e231298fbc427aa9992a67bfb4",
+  "p5_test_regimes.csv": "e8c4ee740960b319907fce573d793f0bd44b03c81bd6e3032746e4924bc951e8",
+  "p8_test_strata.csv": "6161099e5035ade8f64c4d5027c055cc7b65bccefa3ee3bcb5f1bf6141e7d755"
+ },
+ "macros": {
+  "DoneBlNine": {
+   "text": "0.806",
+   "raw": 0.8060885136863648,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].rates.bl_F",
+   "evidence": "EXPLOR"
+  },
+  "DoneBlSafe": {
+   "text": "0.806",
+   "raw": 0.806369915579432,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].rates.bl_F",
+   "evidence": "EXPLOR"
+  },
+  "DoneCellFNine": {
+   "text": "0.784",
+   "raw": 0.7841391660271169,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].rates.cellmap_F",
+   "evidence": "EXPLOR"
+  },
+  "DoneCellFSafe": {
+   "text": "0.784",
+   "raw": 0.7841391660271169,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].rates.cellmap_F",
+   "evidence": "EXPLOR"
+  },
+  "DoneCellShotsNine": {
+   "text": "0.782",
+   "raw": 0.7816321309797902,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].rates.cellmap_shots",
+   "evidence": "EXPLOR"
+  },
+  "DoneCellShotsSafe": {
+   "text": "0.782",
+   "raw": 0.7816321309797902,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].rates.cellmap_shots",
+   "evidence": "EXPLOR"
+  },
+  "DoneDtwoFNine": {
+   "text": "0.782",
+   "raw": 0.7822205167562036,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].rates.d2_F",
+   "evidence": "EXPLOR"
+  },
+  "DoneDtwoFSafe": {
+   "text": "0.782",
+   "raw": 0.7822205167562036,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].rates.d2_F",
+   "evidence": "EXPLOR"
+  },
+  "DoneFaithNine": {
+   "text": "0.664",
+   "raw": 0.6639038117165516,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].rates.faithful_shots",
+   "evidence": "EXPLOR"
+  },
+  "DoneFaithSafe": {
+   "text": "0.704",
+   "raw": 0.704093118444615,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].rates.faithful_shots",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneCIHiNine": {
+   "text": "0.45",
+   "raw": 0.4451266308518803,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q1_cellmapF_minus_cellmapShots.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneCIHiNsixteen": {
+   "text": "0.75",
+   "raw": 0.7469941161422358,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n16.Q1.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneCIHiNtwelve": {
+   "text": "0.30",
+   "raw": 0.3018674852903556,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n12.Q1.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneCIHiSafe": {
+   "text": "0.45",
+   "raw": 0.4451266308518803,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q1_cellmapF_minus_cellmapShots.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneCILoNine": {
+   "text": "0.06",
+   "raw": 0.05628037861345617,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q1_cellmapF_minus_cellmapShots.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneCILoNsixteen": {
+   "text": "0.25",
+   "raw": 0.2507035047326682,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n16.Q1.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneCILoNtwelve": {
+   "text": "$-$0.31",
+   "raw": -0.30698388334612425,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n12.Q1.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneCILoSafe": {
+   "text": "0.06",
+   "raw": 0.05628037861345617,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q1_cellmapF_minus_cellmapShots.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneNine": {
+   "text": "0.25",
+   "raw": 0.25070350473266817,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q1_cellmapF_minus_cellmapShots.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneNsixteen": {
+   "text": "0.50",
+   "raw": 0.4962906114095676,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n16.Q1.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneNtwelve": {
+   "text": "0.01",
+   "raw": 0.0051163980557687345,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n12.Q1.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQoneSafe": {
+   "text": "0.25",
+   "raw": 0.25070350473266817,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q1_cellmapF_minus_cellmapShots.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQthreeCIHiNine": {
+   "text": "12.47",
+   "raw": 12.466103862880532,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q3_cellmapShots_minus_faithfulShots.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQthreeCIHiSafe": {
+   "text": "8.41",
+   "raw": 8.406305960603735,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q3_cellmapShots_minus_faithfulShots.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQthreeCILoNine": {
+   "text": "11.08",
+   "raw": 11.082118188795087,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q3_cellmapShots_minus_faithfulShots.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQthreeCILoSafe": {
+   "text": "7.10",
+   "raw": 7.098938347403427,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q3_cellmapShots_minus_faithfulShots.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQthreeNine": {
+   "text": "11.77",
+   "raw": 11.772831926323867,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q3_cellmapShots_minus_faithfulShots.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQthreeSafe": {
+   "text": "7.75",
+   "raw": 7.7539012535175225,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q3_cellmapShots_minus_faithfulShots.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoCIHiNine": {
+   "text": "2.77",
+   "raw": 2.7654771041187,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q2_bl_minus_cellmapF.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoCIHiNsixteen": {
+   "text": "4.82",
+   "raw": 4.819646968534152,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n16.Q2.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoCIHiNtwelve": {
+   "text": "1.15",
+   "raw": 1.1462010744435898,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n12.Q2.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoCIHiSafe": {
+   "text": "2.79",
+   "raw": 2.7936172934254278,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q2_bl_minus_cellmapF.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoCILoNine": {
+   "text": "1.64",
+   "raw": 1.6449219749296493,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q2_bl_minus_cellmapF.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoCILoNsixteen": {
+   "text": "2.95",
+   "raw": 2.946789460220005,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n16.Q2.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoCILoNtwelve": {
+   "text": "$-$0.11",
+   "raw": -0.11256075722691225,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n12.Q2.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoCILoSafe": {
+   "text": "1.67",
+   "raw": 1.6679457661806087,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q2_bl_minus_cellmapF.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoNine": {
+   "text": "2.19",
+   "raw": 2.1949347659247884,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].Q2_bl_minus_cellmapF.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoNsixteen": {
+   "text": "3.87",
+   "raw": 3.873113328216935,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n16.Q2.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoNtwelve": {
+   "text": "0.52",
+   "raw": 0.5167562036326425,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n12.Q2.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoSFourNine": {
+   "text": "2.05",
+   "raw": 2.0497466605251033,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_stratum.S4_uniform.Q2",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoSFourNsixteen": {
+   "text": "4.30",
+   "raw": 4.299094119453399,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n16.Q2_S4_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoSFourNtwelve": {
+   "text": "$-$0.20",
+   "raw": -0.19960079840319347,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n12.Q2_S4_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoSFourSafe": {
+   "text": "2.07",
+   "raw": 2.0727775218793183,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].by_stratum.S4_uniform.Q2",
+   "evidence": "EXPLOR"
+  },
+  "DoneQtwoSafe": {
+   "text": "2.22",
+   "raw": 2.2230749552315165,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[eps_safe].Q2_bl_minus_cellmapF.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DoneRefineNsixteen": {
+   "text": "2",
+   "raw": 2,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n16.likelihood_refine",
+   "evidence": "EXPLOR"
+  },
+  "DoneRefineNtwelve": {
+   "text": "3",
+   "raw": 3,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "by_eps[0.9].by_cell.n12.likelihood_refine",
+   "evidence": "EXPLOR"
+  },
+  "DoneShards": {
+   "text": "1{,}086",
+   "raw": 1086,
+   "source": "d1_decoder_ceiling_EXPLORATORY.json",
+   "selector": "shards (replayed, all stored columns reproduced)",
+   "evidence": "EXPLOR"
+  },
+  "EpsStarFourFour": {
+   "text": "0.7792",
+   "raw": 0.7791726893600024,
+   "source": "analytic: research/awqpe/verification/theory.py (Prop. 2)",
+   "selector": "min_j eps*(k_j,m_j) for [4,4]",
+   "evidence": "VALID"
+  },
+  "EsCIHiNthirtytwoNine": {
+   "text": "25.32",
+   "raw": 25.323398215733977,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "EsCIHiNthirtytwoSafe": {
+   "text": "16.53",
+   "raw": 16.52793784948991,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "EsCIHiNtwelveNine": {
+   "text": "14.79",
+   "raw": 14.788545268280192,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "EsCIHiNtwelveSafe": {
+   "text": "9.89",
+   "raw": 9.890297519955608,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "EsCILoNthirtytwoNine": {
+   "text": "24.15",
+   "raw": 24.15370085798438,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "EsCILoNthirtytwoSafe": {
+   "text": "15.45",
+   "raw": 15.45220258675887,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "EsCILoNtwelveNine": {
+   "text": "13.76",
+   "raw": 13.764032953429805,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "EsCILoNtwelveSafe": {
+   "text": "8.97",
+   "raw": 8.970418747598925,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "EsClusters": {
+   "text": "15{,}618",
+   "raw": 15618,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[*].clusters (per cell)",
+   "evidence": "CONF"
+  },
+  "EsDecisionNthirtytwoNine": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].decision",
+   "evidence": "CONF"
+  },
+  "EsDecisionNthirtytwoSafe": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].decision",
+   "evidence": "CONF"
+  },
+  "EsDecisionNtwelveNine": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].decision",
+   "evidence": "CONF"
+  },
+  "EsDecisionNtwelveSafe": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].decision",
+   "evidence": "CONF"
+  },
+  "EsDeltaNthirtytwoNine": {
+   "text": "24.74",
+   "raw": 24.74281811584924,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].delta_pts",
+   "evidence": "CONF"
+  },
+  "EsDeltaNthirtytwoSafe": {
+   "text": "15.99",
+   "raw": 15.990096896743072,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].delta_pts",
+   "evidence": "CONF"
+  },
+  "EsDeltaNtwelveNine": {
+   "text": "14.28",
+   "raw": 14.276262432236312,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].delta_pts",
+   "evidence": "CONF"
+  },
+  "EsDeltaNtwelveSafe": {
+   "text": "9.42",
+   "raw": 9.420753831049645,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].delta_pts",
+   "evidence": "CONF"
+  },
+  "EsExclusions": {
+   "text": "0",
+   "raw": 0,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "sum primary[*].excluded_unreachable",
+   "evidence": "CONF"
+  },
+  "EsExtNthirtytwoNine": {
+   "text": "$-$2.50",
+   "raw": -2.5013872881717676,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].secondary_descriptive.ext_vs_shots_upper.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsExtNthirtytwoSafe": {
+   "text": "$-$11.25",
+   "raw": -11.254108507277929,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].secondary_descriptive.ext_vs_shots_upper.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsExtNtwelveNine": {
+   "text": "3.45",
+   "raw": 3.4511461134588304,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].secondary_descriptive.ext_vs_shots_upper.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsExtNtwelveSafe": {
+   "text": "$-$1.40",
+   "raw": -1.4043624877278353,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].secondary_descriptive.ext_vs_shots_upper.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsHolmNthirtytwoNine": {
+   "text": "2.0\\times10^{-4}",
+   "raw": 0.000199990000499975,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].p_holm",
+   "evidence": "CONF"
+  },
+  "EsHolmNthirtytwoSafe": {
+   "text": "2.0\\times10^{-4}",
+   "raw": 0.000199990000499975,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].p_holm",
+   "evidence": "CONF"
+  },
+  "EsHolmNtwelveNine": {
+   "text": "2.0\\times10^{-4}",
+   "raw": 0.000199990000499975,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].p_holm",
+   "evidence": "CONF"
+  },
+  "EsHolmNtwelveSafe": {
+   "text": "2.0\\times10^{-4}",
+   "raw": 0.000199990000499975,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].p_holm",
+   "evidence": "CONF"
+  },
+  "EsLocalBatchesNthirtytwo": {
+   "text": "1.43",
+   "raw": 1.4294830750843044,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "local_arm_descriptive[n32|0.9].mean_overlap_batches",
+   "evidence": "DESCR"
+  },
+  "EsLocalBatchesNtwelve": {
+   "text": "0.52",
+   "raw": 0.5218978102189781,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "local_arm_descriptive[n12|0.9].mean_overlap_batches",
+   "evidence": "DESCR"
+  },
+  "EsLocalNthirtytwoNine": {
+   "text": "16.52",
+   "raw": 16.52366927049985,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "local_arm_descriptive[n32|0.9].delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsLocalNthirtytwoSafe": {
+   "text": "8.63",
+   "raw": 8.631066717889615,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "local_arm_descriptive[n32|eps_safe].delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsLocalNtwelveNine": {
+   "text": "10.03",
+   "raw": 10.031160626627395,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "local_arm_descriptive[n12|0.9].delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsLocalNtwelveSafe": {
+   "text": "5.81",
+   "raw": 5.811670294958808,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "local_arm_descriptive[n12|eps_safe].delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsLowerNthirtytwoNine": {
+   "text": "25.84",
+   "raw": 25.835574337303115,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].secondary_descriptive.lower_bracket.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsLowerNthirtytwoSafe": {
+   "text": "17.30",
+   "raw": 17.304819225679772,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].secondary_descriptive.lower_bracket.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsLowerNtwelveNine": {
+   "text": "15.82",
+   "raw": 15.819353737140906,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].secondary_descriptive.lower_bracket.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsLowerNtwelveSafe": {
+   "text": "11.08",
+   "raw": 11.076962479190678,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].secondary_descriptive.lower_bracket.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsPNthirtytwoNine": {
+   "text": "5.0\\times10^{-5}",
+   "raw": 4.999750012499375e-05,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].p_one_sided ((b+1)/(N+1))",
+   "evidence": "CONF"
+  },
+  "EsPNthirtytwoSafe": {
+   "text": "5.0\\times10^{-5}",
+   "raw": 4.999750012499375e-05,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].p_one_sided ((b+1)/(N+1))",
+   "evidence": "CONF"
+  },
+  "EsPNtwelveNine": {
+   "text": "5.0\\times10^{-5}",
+   "raw": 4.999750012499375e-05,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].p_one_sided ((b+1)/(N+1))",
+   "evidence": "CONF"
+  },
+  "EsPNtwelveSafe": {
+   "text": "5.0\\times10^{-5}",
+   "raw": 4.999750012499375e-05,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].p_one_sided ((b+1)/(N+1))",
+   "evidence": "CONF"
+  },
+  "EsPblNthirtytwoNine": {
+   "text": "0.752",
+   "raw": 0.7518675033081487,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].p_bl",
+   "evidence": "CONF"
+  },
+  "EsPblNthirtytwoSafe": {
+   "text": "0.752",
+   "raw": 0.7518675033081487,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].p_bl",
+   "evidence": "CONF"
+  },
+  "EsPblNtwelveNine": {
+   "text": "0.792",
+   "raw": 0.792205574764161,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].p_bl",
+   "evidence": "CONF"
+  },
+  "EsPblNtwelveSafe": {
+   "text": "0.792",
+   "raw": 0.792205574764161,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].p_bl",
+   "evidence": "CONF"
+  },
+  "EsPshotsNthirtytwoNine": {
+   "text": "0.504",
+   "raw": 0.5044393221496564,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].p_shots_upper",
+   "evidence": "CONF"
+  },
+  "EsPshotsNthirtytwoSafe": {
+   "text": "0.592",
+   "raw": 0.591966534340718,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].p_shots_upper",
+   "evidence": "CONF"
+  },
+  "EsPshotsNtwelveNine": {
+   "text": "0.649",
+   "raw": 0.6494429504417979,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].p_shots_upper",
+   "evidence": "CONF"
+  },
+  "EsPshotsNtwelveSafe": {
+   "text": "0.698",
+   "raw": 0.6979980364536645,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].p_shots_upper",
+   "evidence": "CONF"
+  },
+  "EsSFourCIHiNthirtytwoNine": {
+   "text": "21.80",
+   "raw": 21.80176719170188,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].S4 ci95[1]",
+   "evidence": "DESCR"
+  },
+  "EsSFourCIHiNthirtytwoSafe": {
+   "text": "13.23",
+   "raw": 13.23472915866308,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].S4 ci95[1]",
+   "evidence": "DESCR"
+  },
+  "EsSFourCIHiNtwelveNine": {
+   "text": "7.34",
+   "raw": 7.337687283903188,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].S4 ci95[1]",
+   "evidence": "DESCR"
+  },
+  "EsSFourCIHiNtwelveSafe": {
+   "text": "4.34",
+   "raw": 4.3413049045972585,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].S4 ci95[1]",
+   "evidence": "DESCR"
+  },
+  "EsSFourCILoNthirtytwoNine": {
+   "text": "19.92",
+   "raw": 19.919323857087974,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].S4 ci95[0]",
+   "evidence": "DESCR"
+  },
+  "EsSFourCILoNthirtytwoSafe": {
+   "text": "11.47",
+   "raw": 11.47394032526572,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].S4 ci95[0]",
+   "evidence": "DESCR"
+  },
+  "EsSFourCILoNtwelveNine": {
+   "text": "5.93",
+   "raw": 5.929056217185299,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].S4 ci95[0]",
+   "evidence": "DESCR"
+  },
+  "EsSFourCILoNtwelveSafe": {
+   "text": "3.08",
+   "raw": 3.0797797413241135,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].S4 ci95[0]",
+   "evidence": "DESCR"
+  },
+  "EsSFourNthirtytwoNine": {
+   "text": "20.85",
+   "raw": 20.854142655909843,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|0.9].secondary_descriptive.S4_uniform_upper.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsSFourNthirtytwoSafe": {
+   "text": "12.34",
+   "raw": 12.34473043923678,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n32|eps_safe].secondary_descriptive.S4_uniform_upper.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsSFourNtwelveNine": {
+   "text": "6.63",
+   "raw": 6.633371750544245,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|0.9].secondary_descriptive.S4_uniform_upper.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsSFourNtwelveSafe": {
+   "text": "3.72",
+   "raw": 3.7200665898322454,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[n12|eps_safe].secondary_descriptive.S4_uniform_upper.delta_pts",
+   "evidence": "DESCR"
+  },
+  "EsTrials": {
+   "text": "46{,}854",
+   "raw": 46854,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[*].trials (per cell)",
+   "evidence": "CONF"
+  },
+  "EsUratio": {
+   "text": "1.41",
+   "raw": 1.4093151313525296,
+   "source": "es1_confirmatory_D049.json",
+   "selector": "primary[*].u_ratio_upper_mean",
+   "evidence": "DESCR"
+  },
+  "FailNineFourEight": {
+   "text": "1.80",
+   "raw": 1.8040543899717452,
+   "source": "analytic: research/awqpe/verification/theory.py (Prop. 2)",
+   "selector": "F([4, 4, 4, 4, 4, 4, 4, 4], eps=0.9)*100",
+   "evidence": "VALID"
+  },
+  "FailNineFourFour": {
+   "text": "1.80",
+   "raw": 1.8040543899717452,
+   "source": "analytic: research/awqpe/verification/theory.py (Prop. 2)",
+   "selector": "F([4, 4], eps=0.9)*100",
+   "evidence": "VALID"
+  },
+  "FailNineFourFourFourFour": {
+   "text": "1.80",
+   "raw": 1.8040543899717452,
+   "source": "analytic: research/awqpe/verification/theory.py (Prop. 2)",
+   "selector": "F([4, 4, 4, 4], eps=0.9)*100",
+   "evidence": "VALID"
+  },
+  "FailNineTwoTwoTwoTwo": {
+   "text": "12.85",
+   "raw": 12.847432131041522,
+   "source": "analytic: research/awqpe/verification/theory.py (Prop. 2)",
+   "selector": "F([2, 2, 2, 2], eps=0.9)*100",
+   "evidence": "VALID"
+  },
+  "UniCBNine": {
+   "text": "15.69",
+   "raw": 15.691693536004914,
+   "source": "blao_test_CB_confirmatory_D041.json",
+   "selector": "C-B[eps=0.9].by_stratum_descriptive.S4_uniform.(rescue-harm)/trials*100",
+   "evidence": "DESCR"
+  },
+  "UniCBSafe": {
+   "text": "15.69",
+   "raw": 15.691693536004914,
+   "source": "blao_test_CB_confirmatory_D041.json",
+   "selector": "C-B[eps=eps_safe].by_stratum_descriptive.S4_uniform.(rescue-harm)/trials*100",
+   "evidence": "DESCR"
+  },
+  "UniEoneNine": {
+   "text": "7.53",
+   "raw": 7.531091662828193,
+   "source": "blao_e1_confirmatory_D044.json",
+   "selector": "E1[eps=0.9].strata_descriptive.S4_uniform.(p_bl_F-p_shots_F)*100",
+   "evidence": "DESCR"
+  },
+  "UniEoneSafe": {
+   "text": "4.50",
+   "raw": 4.498694917856594,
+   "source": "blao_e1_confirmatory_D044.json",
+   "selector": "E1[eps=eps_safe].strata_descriptive.S4_uniform.(p_bl_F-p_shots_F)*100",
+   "evidence": "DESCR"
+  },
+  "UniPeightMinCov": {
+   "text": "0.958",
+   "raw": 0.9583333333333334,
+   "source": "p8_test_strata.csv",
+   "selector": "min coverage, stop arms, S4_uniform",
+   "evidence": "DESCR"
+  },
+  "UniPfiveDtwo": {
+   "text": "3.09",
+   "raw": 3.09027777777777,
+   "source": "p5_test_regimes.csv",
+   "selector": "factor=stratum,policy=eig_cell,decoder=likelihood,level=S4_uniform.mean*100",
+   "evidence": "DESCR"
+  },
+  "UniPfiveNine": {
+   "text": "2.81",
+   "raw": 2.8125,
+   "source": "p5_test_regimes.csv",
+   "selector": "factor=stratum,policy=eig_cell,decoder=awqpe,level=S4_uniform.mean*100",
+   "evidence": "DESCR"
+  },
+  "UniPfiveSafe": {
+   "text": "5.00",
+   "raw": 5.0,
+   "source": "p5_test_regimes.csv",
+   "selector": "factor=stratum,policy=eig_cell,decoder=awqpe_eps_safe,level=S4_uniform.mean*100",
+   "evidence": "DESCR"
+  }
+ },
+ "tables": {
+  "tab_T7": {
+   "sources": [
+    "es1_confirmatory_D049.json"
+   ],
+   "evidence": "CONF"
+  },
+  "tab_S_ES1": {
+   "sources": [
+    "es1_confirmatory_D049.json"
+   ],
+   "evidence": "EXPLOR"
+  },
+  "tab_S_D1": {
+   "sources": [
+    "d1_decoder_ceiling_EXPLORATORY.json"
+   ],
+   "evidence": "EXPLOR"
+  },
+  "tab_S_Uniform": {
+   "sources": [
+    "p5_test_regimes.csv",
+    "p5_test_primary.csv",
+    "blao_e1_confirmatory_D044.json",
+    "blao_test_CB_confirmatory_D041.json",
+    "es1_confirmatory_D049.json",
+    "p8_test_strata.csv"
+   ],
+   "evidence": "EXPLOR"
+  }
+ }
+}

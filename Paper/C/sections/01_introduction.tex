@@ -40,8 +40,8 @@ only confirmatory results carry claims.
 \begin{enumerate}
   \item \emph{A failure floor and a safe threshold.} We show that faithful \awqpe{}, as implemented from the arXiv
   text, has an exactly characterised infinite-shot failure floor at the suggested ambiguity threshold
-  $\varepsilon=0.9$. We derive an a priori safe threshold $\epssafe$ that removes it \VALID{}
-  (Section~\ref{sec:background}).
+  $\varepsilon=0.9$, and give its size in closed form (Proposition~\ref{prop:floor}). We derive an a priori safe
+  threshold $\epssafe$ that removes it \VALID{} (Section~\ref{sec:background}).
   \item \emph{Information-guided allocation.} Allocating shots by the expected information they carry about the final
   answer cell beats uniform allocation under every decoder ($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} pts).
   Fisher-information allocation is harmful (\PfiveFisherDeltaNine{} to \PfiveFisherDeltaDtwo{} pts), as the phase
@@ -58,17 +58,24 @@ only confirmatory results carry claims.
   $+$\EoneDeltaNine{} pts at $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at $\epssafe$ \CONF{}
   (Section~\ref{sec:e1}). This is the paper's practical result. The gain comes from the pairing of the overlap
   measurement with a decoder that can certify its use, not from either alone.
+  \item \emph{Without a posterior, at larger registers.} E1's overlap is placed by a controller whose classical cost is
+  exponential in $n$. In a further held-out test, ES1, overlap fixed at every boundary and decoded by the
+  boundary-local rule beats equal-or-greater-cost extra shots decoded by faithful \awqpe{} at $n=12$ and $n=32$, for
+  example $+$\EsDeltaNthirtytwoSafe{} pts at $n=32$ and $\epssafe$ \CONF{}. The whole pipeline is classically $O(n)$
+  (Section~\ref{sec:es1}).
   \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
   information-gain placement. This is a development-stage stop \DEVONLY{} (Section~\ref{sec:tracka}).
   \item \emph{Credible stopping.} A posterior-credible stopping rule saves \PeightSavingMin--\PeightSavingMax\% of
   shots at fine tolerance, and it holds its coverage out of sample where a development-tuned fixed budget may not
-  \CONF{}. Under noise it stays calibrated only if its likelihood models the noise \CONF{}
+  \CONF{}. Proposition~\ref{prop:stop} explains why: under the correct model, posterior-credible stopping is calibrated
+  on average over the prior. Under noise it stays calibrated only if its likelihood models the noise \CONF{}
   (Sections~\ref{sec:stopping}--\ref{sec:noise}).
 \end{enumerate}
 
 \paragraph{Scope}
 All of this is established in an ideal kernel model, validated against circuit simulation, with stylised noise and
-without hardware. The boundary-local results cover 4-bit windows at a single shot budget. We make no claim of
+without hardware. The boundary-local results cover 4-bit windows, one shot budget per experiment and $n\le32$. We make
+no claim of
 universality beyond the tested scope (Section~\ref{sec:limitations}).
 
 \paragraph{Outline}

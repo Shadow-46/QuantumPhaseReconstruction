@@ -19,8 +19,8 @@ controlled cost. Each confirmatory test was pre-declared and run once on held-ou
 random numbers and matched in quantum cost (U-queries) so as to favour the comparator. They use an analytically exact
 Dirichlet-kernel model validated against circuit simulation.
 
-The adaptive windowed algorithm \awqpe{} has an exactly characterised infinite-shot failure floor at its suggested
-threshold $\varepsilon=0.9$. A geometry-dependent safe threshold removes it.
+The adaptive windowed algorithm \awqpe{} has an infinite-shot failure floor at its suggested threshold
+$\varepsilon=0.9$, whose size we give in closed form. A geometry-dependent safe threshold removes it.
 
 Allocating shots by expected information gain about the answer cell beats uniform allocation under every decoder
 ($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} points). Fisher-information allocation is harmful.
@@ -31,13 +31,17 @@ substitution. Collecting overlap and decoding it with this rule beats spending e
 additional shots decoded by faithful \awqpe{}: $+$\EoneDeltaNine{} points [\EoneCILoNine, \EoneCIHiNine] at
 $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} [\EoneCILoSafe, \EoneCIHiSafe] at the safe threshold. Separately, as a
 decoder comparison on identical overlap data, the rule exceeds an earlier extended decoder by $+$\CBDeltaNine{} points.
-Placing overlap by a boundary-local criterion adds nothing measurable beyond global information-gain placement.
+Placing overlap by a boundary-local criterion adds nothing measurable beyond global information-gain placement. In a
+further held-out test that uses no posterior at all, overlap fixed at every boundary and decoded by the same rule beats
+equal-or-greater-cost extra shots at $n=12$ and $n=32$ ($+$\EsDeltaNthirtytwoSafe{} points at $n=32$ and the safe
+threshold), with a classical pipeline linear in $n$.
 
 Posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots at fine tolerance and keeps its
-coverage out of sample. Under noise it stays calibrated only if its likelihood models the noise.
+coverage out of sample, as prior calibration predicts. Under noise it stays calibrated only if its likelihood models the
+noise.
 
-The scope is an ideal model with stylised noise and no hardware. The boundary-local results cover 4-bit windows at one
-shot budget.
+The scope is an ideal model with stylised noise and no hardware. The boundary-local results cover 4-bit windows, one
+shot budget per experiment and $n\le32$.
 \end{abstract}
 
 \begin{keyword}

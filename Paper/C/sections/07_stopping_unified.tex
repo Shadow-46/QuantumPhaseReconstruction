@@ -24,7 +24,9 @@ Table~\ref{tab:T5}) the fixed baseline under-covered on held-out data. That is e
 use fewer shots than the stopping rule.
 
 A rule that adapts its budget to each phase keeps its nominal coverage out of sample. A budget tuned on development
-phases can be marginal out of sample.
+phases can be marginal out of sample. Proposition~\ref{prop:stop} explains the first observation: under the correct
+model, posterior-credible stopping is calibrated on average over the prior, whatever the stopping time. On uniformly
+drawn phases (stratum S4), the lowest stopping coverage was \UniPeightMinCov{} (descriptive) \EXPLOR{}.
 
 \PCwide{C/generated/tab_T5}
 \input{C/figures/F7_stopping}

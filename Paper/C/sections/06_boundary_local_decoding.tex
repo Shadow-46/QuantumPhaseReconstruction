@@ -76,7 +76,8 @@ Both pre-declared comparisons passed (Table~\ref{tab:T4}, panel A) \CONF{}.
 The development estimate ($+$\DevBDeltaNine{} pts \DEVONLY{}) lies inside the confirmatory interval. The effect is
 larger at $n=16$ ($+$\CBDeltaNineNsixteen{} pts) than at $n=12$ ($+$\CBDeltaNineNtwelve{} pts) \EXPLOR{}, as expected
 for a rule that removes a coupling growing with the number of chunks below a boundary. Across \CBTrials{} trials,
-\awqpebl{} rescued \CBRescueNine{} decodes that \awqpeext{} got wrong and harmed \CBHarmNine{}.
+\awqpebl{} rescued \CBRescueNine{} decodes that \awqpeext{} got wrong and harmed \CBHarmNine{}. On uniformly drawn
+phases (stratum S4) the difference is $+$\UniCBNine{} pts (descriptive) \EXPLOR{}.
 
 \paragraph{Interpretation}
 C-B is a decoder comparison. It measures how much more the boundary-local rule extracts from overlap data that have
@@ -121,6 +122,10 @@ arm (descriptive). The effect is similar in both cells \EXPLOR{}:
 Relative to the shots-only comparator at $\varepsilon=0.9$, overlap with \awqpebl{} rescued \EoneRescueNine{} trials
 and harmed \EoneHarmNine{} \EXPLOR{}.
 
+The equal stratum weights over-represent boundary-hard phases. On uniformly drawn phases alone (stratum S4) the
+difference is smaller, $+$\UniEoneNine{} pts at $\varepsilon=0.9$ and $+$\UniEoneSafe{} pts at $\epssafe$
+(descriptive) \EXPLOR{}.
+
 \paragraph{Interpretation}
 E1 is the paper's practical result. Within the stated scope, overlap collected by the frozen global controller and
 decoded by the boundary-local rule beats spending equal or greater quantum cost on additional shots decoded by faithful
@@ -158,3 +163,66 @@ On the identical C-B trajectories, \awqpebl{} exceeded the frozen \Dtwo{} decode
 descriptive only and has a caveat. \Dtwo{} is a grid point-MAP decoder, rounded to $n$ bits. It is not a rule that
 maximises the posterior mass of each $n$-bit numerator, and a numerator-MAP decoder could behave differently on this
 metric. We make no claim that \awqpebl{} outperforms likelihood decoding in general.
+
+\paragraph{Bayes decoder ceiling (exploratory)}
+Because every E1 trajectory is generated from recorded seeds, we replayed the frozen run and reproduced every stored
+column of all \DoneShards{} shards exactly. We then applied the cell-MAP decoder of Proposition~\ref{prop:bayes} to the
+same records (post hoc; table in the \SI{}) \EXPLOR{}. The reading depends on the register, because cell masses come
+from a grid with $2^{\DoneRefineNtwelve}$ points per cell at $n=12$ but only $2^{\DoneRefineNsixteen}$ at $n=16$.
+\begin{itemize}
+  \item At $n=12$, cell-MAP is close to the ceiling. \awqpebl{} on F-ext differs from it by $+$\DoneQtwoNtwelve{} pts
+  [\DoneQtwoCILoNtwelve, \DoneQtwoCIHiNtwelve], and by \DoneQtwoSFourNtwelve{} pts on uniformly drawn phases. On the
+  same footing, overlap and the equal-or-greater-cost shots path carry the same decision-relevant information:
+  cell-MAP success differs by $+$\DoneQoneNtwelve{} pts [\DoneQoneCILoNtwelve, \DoneQoneCIHiNtwelve].
+  \item At $n=16$, \awqpebl{} exceeds the grid cell-MAP decoder by $+$\DoneQtwoNsixteen{} pts
+  [\DoneQtwoCILoNsixteen, \DoneQtwoCIHiNsixteen], so that decoder is not at the ceiling and the corresponding overlap
+  difference ($+$\DoneQoneNsixteen{} pts) is not decoder-independent.
+  \item Faithful \awqpe{} on the shots path falls below cell-MAP on the same records by \DoneQthreeNine{} pts at
+  $\varepsilon=0.9$ and \DoneQthreeSafe{} at $\epssafe$.
+\end{itemize}
+Where it can be measured, then, the E1 gain is not extra information in the overlap. It is information that faithful
+\awqpe{} discards on the shots path and that \awqpebl{}, reading the overlap, recovers almost completely.
+
+\subsection{Overlap without a posterior, at larger registers (ES1)}\label{sec:es1}
+
+E1's overlap was placed by a controller that needs the grid posterior. ES1 removes that controller. One O-ext batch is
+fixed at every internal boundary, decoded by \awqpebl{}, and compared with round-robin extra shots decoded by faithful
+\awqpe{} at equal or greater cost. No component of either arm uses a posterior (Section~\ref{sec:esmethod}).
+
+\paragraph{Result}
+All four pre-declared tests passed, with \EsExclusions{} trials excluded (Table~\ref{tab:T7}) \CONF{}.
+\begin{itemize}
+  \item At $n=12$: $\Delta=+$\EsDeltaNtwelveNine{} pts [\EsCILoNtwelveNine, \EsCIHiNtwelveNine] at $\varepsilon=0.9$,
+  and $+$\EsDeltaNtwelveSafe{} pts [\EsCILoNtwelveSafe, \EsCIHiNtwelveSafe] at $\epssafe$.
+  \item At $n=32$: $\Delta=+$\EsDeltaNthirtytwoNine{} pts [\EsCILoNthirtytwoNine, \EsCIHiNthirtytwoNine] at
+  $\varepsilon=0.9$, and $+$\EsDeltaNthirtytwoSafe{} pts [\EsCILoNthirtytwoSafe, \EsCIHiNthirtytwoSafe] at $\epssafe$.
+\end{itemize}
+Every test has Holm $p=\EsHolmNtwelveNine$. On average the comparator used \EsUratio{} times the overlap arm's
+U-queries.
+
+\paragraph{Descriptive checks}
+\EXPLOR{}
+\begin{itemize}
+  \item \emph{Uniform phases.} The effect is smaller on uniformly drawn phases (stratum S4) but remains positive:
+  $+$\EsSFourNtwelveSafe{} pts [\EsSFourCILoNtwelveSafe, \EsSFourCIHiNtwelveSafe] at $n=12$ and
+  $+$\EsSFourNthirtytwoSafe{} pts [\EsSFourCILoNthirtytwoSafe, \EsSFourCIHiNthirtytwoSafe] at $n=32$, both at $\epssafe$.
+  \item \emph{Pairing.} The same static overlap decoded by \awqpeext{} instead of \awqpebl{} gives
+  \EsExtNthirtytwoSafe{} pts at $n=32$ and $\epssafe$, worse than buying shots. As in E1, the gain belongs to the
+  pairing of overlap with a decoder that can certify its use.
+  \item \emph{Counts-only trigger.} The local trigger used fewer overlap batches (\EsLocalBatchesNthirtytwo{} per trial
+  at $n=32$) and gained less ($+$\EsLocalNthirtytwoSafe{} pts at $\epssafe$).
+\end{itemize}
+
+\paragraph{Reading}
+The advantage is larger at $n=32$ than at $n=12$. That is consistent with each boundary being a chance for the faithful
+stitcher to fail and for the certified substitution to repair it, although two cells do not establish a trend. ES1 does not replace E1, which tests overlap placed by the information-gain
+controller. It shows that a classically cheap version of the same pairing works at $n=32$.
+
+The scope is narrow:
+\begin{itemize}
+  \item the ideal kernel model, 4-bit chunks and one budget;
+  \item O-ext windows, which use five control qubits;
+  \item a round-robin comparator, not an information-guided one, since the latter would itself need the posterior.
+\end{itemize}
+
+\PCwide{C/generated_ext/tab_T7}

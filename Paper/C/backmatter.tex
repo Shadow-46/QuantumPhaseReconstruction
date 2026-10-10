@@ -15,6 +15,20 @@ sectors.
 The author declares no known competing financial interests or personal relationships that could have appeared to
 influence the work reported in this paper.
 
+\section*{Relation to companion manuscripts}
+Two companion manuscripts address windowed phase estimation from different angles.
+\begin{itemize}
+  \item \emph{Paper A} \cite{paperA} proposes confidence-guided adaptive reconstruction for windowed QPE within a
+  modular Shor pipeline. It introduces the window confidence statistic $C_w$.
+  \item \emph{Paper B} \cite{paperB} is a controlled study of where a windowed Shor pipeline fails under classical
+  budgets, noise and compilation, using circuit-level simulation.
+\end{itemize}
+Paper C shares no data, experiments or results with either. Its simulator, decoders, adaptive controllers and held-out
+experiments are new. The only reused component is the implementation of $C_w$, which is imported unchanged from
+Paper A's frozen code as one comparator signal in the allocation experiment. Paper C uses its own statistical
+procedures: phase-cluster bootstraps, sign-flip tests and $(b+1)/(N+1)$ p-values. It shares only the general
+conventions of paired comparisons and Holm correction.
+
 \section*{Reproducibility and provenance}
 Every quantitative statement in this paper is generated from frozen analysis outputs by a script that reads only those
 summaries, never raw data. Each number is typeset from a generated macro whose source file and field are recorded

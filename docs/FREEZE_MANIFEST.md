@@ -91,3 +91,18 @@ Deterministic validations without a sharded run are recorded with their committe
   - D2 +0.49 [-0.35, 1.30].
   - The conclusion, no evidence of an Aer-vs-kernel end-to-end difference, is unchanged.
 - **"High-power check" (200k shots per block, 180 blocks):** UNAVAILABLE. No frozen artefact contains it; both frozen runs use 4,096-shot distributions. Paper C must not cite it.
+
+## Addendum (2026-10-10): post-freeze runs under D-047 to D-051
+These runs were added after the freeze tag under their own decision records. The frozen runs above are unchanged (E1 fingerprint re-verified after the D1 replay).
+
+| Run | Path (`research/results/...`) | Launch commit | Config hash | Shards | Raw fingerprint (sha256) | Evidence class |
+|---|---|---|---|---|---|---|
+| ES dev pilot (D-048) | es_dev_pilot/20261009T193556Z | c6aa863 (dirty; code committed in 87d9128) | 7f44e4b5eebff88e | 24 | 79516b529dbe94720f57801233f93874090f03de532d36b59c5036955b18692a | development |
+| ES1 (D-049/D-050) | es_confirm/20261009T194024Z | c6b7672 | b33d6b4c224cc407 | 626 | ed7714315544f083940e996da2553a586d18da49689eba957d64d61a36a7374b | confirmatory |
+| D1 replay (D-047/D-051) | d1_replay_e1/20261009T193140Z | 87d9128 code | 0ae998392538c646 (frozen E1) | 1,086 | b45dd2fe5360e4fa3239cf503e430fde1416821e2ef716075713f36c08bccf16 | exploratory |
+
+| Output (`research/analysis/tables/`) | sha256 | Class |
+|---|---|---|
+| es_dev_pilot_summary_DEV.json | `04a81cb82c56c847cf199c7ba54745fcac68bfcdc55a9b3cbfa87c45ca16dd4e` | development |
+| es1_confirmatory_D049.json | `830b9f5a6e05b849191eb52abcb7928c3254c67ee769b39820399b565b35fe3f` | confirmatory |
+| d1_decoder_ceiling_EXPLORATORY.json | `9516f31adb3f1986f0ed6bd90de128f160d349bc27cc4cead8e85fbbc2102550` | exploratory |

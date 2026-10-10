@@ -9,45 +9,57 @@ eigenstate inputs, which change the decoding problem, are outside the scope.
 \paragraph{Noise}
 The noise results use stylised analytic channels. Readout error and control-phase jitter transfer to circuit-level noise
 of those types. The global depolarisation channel is only an approximation of gate-level depolarisation, so its exact
-numbers are not circuit-level predictions. The noise models of the published version of the reference algorithm were
-not compared.
+numbers are not circuit-level predictions. Neither the boundary-local decoder nor the posterior-free overlap of ES1 was
+tested under noise.
 
 \paragraph{Reference algorithm}
-Faithful \awqpe{} is implemented from \AWQPEarxiv. Where that text was ambiguous, documented readings were fixed
-in advance. The $\varepsilon=0.9$ floor holds under every reading we could construct, but it should be read as a
-property of this implementation until it is checked against the published version.
+Faithful \awqpe{} is implemented from \AWQPEarxiv{}, the last public version. Where that text was ambiguous,
+documented readings were fixed in advance. The article has since been published (2026), but its full text was not
+accessible to us. The $\varepsilon=0.9$ floor holds under every reading we could construct, and
+Proposition~\ref{prop:floor} gives its size. It should still be read as a property of this implementation until it is
+checked against the published version.
 
 \paragraph{Scope of the boundary-local results}
-\awqpebl{}, C-B and E1 cover:
+\awqpebl{}, C-B, E1 and ES1 cover:
 \begin{itemize}
   \item 4-bit boundaries only;
-  \item $n\in\{12,16\}$ with partitions $[4,4,4]$ and $[4,4,4,4]$;
-  \item one shot budget ($S_0=\Delta S=4$, $r=2$, $A=2$);
-  \item overlap placed by the frozen global controller;
+  \item $n\in\{12,16\}$ for C-B and E1, and $n\in\{12,32\}$ for ES1;
+  \item one shot budget per experiment;
   \item the ideal model.
 \end{itemize}
-Width-3 boundaries would need a separate certificate. Other budgets, widths, partitions and noise were not tested, and
-a second equal-cost experiment over them (``E2'') was deliberately not run. These results therefore do not establish
-that the boundary-local rule helps universally, under noise or on hardware.
+The O-ext windows need one more control qubit than the chunks (Section~\ref{sec:resources}), so the overlap and shots
+arms are equal in total evolution time but not in maximal window width. Width-3 boundaries would need a separate
+certificate. Other budgets, widths and noise were not tested. These results therefore do not establish that the
+boundary-local rule helps universally, under noise or on hardware.
 
 \paragraph{Comparators and metrics}
 \begin{itemize}
-  \item The E1 comparator is faithful \awqpe{} on a shots-only path that is itself information-guided, matched at the
-  upper bracket. It is not matched at exactly equal cost, and it is not a likelihood decoder.
-  \item The comparison of \awqpebl{} with \Dtwo{} is exploratory, and it uses a grid point-MAP rule.
-  \item The tolerance metric (P5--P9) and the exact-numerator metric (C-B, E1) are not comparable.
+  \item The E1 comparator is an information-guided shots-only path, and the ES1 comparator a round-robin one. Both are
+  decoded by faithful \awqpe{} and matched at the upper bracket rather than at exactly equal cost. Neither is a
+  likelihood decoder.
+  \item The comparisons with \Dtwo{} and with the Bayes cell-MAP decoder are exploratory.
+  \item The tolerance metric (P5--P9) and the exact-numerator metric (C-B, E1, ES1) are not comparable.
 \end{itemize}
+
+\paragraph{Phase distribution}
+The primary estimands weight pre-declared strata equally, and several strata over-represent boundary-hard or near-tie
+phases. Effects on uniformly drawn phases are reported descriptively. They are smaller for the boundary-local
+comparisons and similar for allocation (\SI{}).
 
 \paragraph{Small effects}
 Of the \PsevenPositive{} positive unified-controller cells, \PsevenBorderline{} are borderline. The non-replication in
 Section~\ref{sec:p10} shows that single-run phase-cluster intervals for small effects can be optimistic.
 
 \paragraph{Classical cost}
-Classical processing cost is not accounted. The information-gain signal and the likelihood decoder evaluate a grid
-posterior whose cost grows with $2^n$. The stitching decoders are much cheaper. Comparisons here count shots and
-U-queries only.
+Classical cost is analysed asymptotically (Section~\ref{sec:resources}), not benchmarked. The allocation, stopping and
+E1 placement rules need a grid posterior whose cost grows as $2^n$. Only ES1 and the stitching decoders avoid it.
+
+\paragraph{Post-freeze additions}
+ES1 and the decoder-ceiling replay were added after the original experimental programme was frozen, in a separate
+research phase. ES1 has its own development pilot and was frozen before its held-out run. The replay reproduces the
+frozen E1 records exactly and is labelled exploratory. Neither changes any earlier result.
 
 \paragraph{Provenance}
 The allocation-to-circuit experiments (P5--P10) record their code provenance by launch commit. The boundary-local
-experiments additionally carry per-file hashes of the frozen code. All runs, configuration hashes and raw-data
+experiments and ES1 additionally carry per-file hashes of the frozen code. All runs, configuration hashes and raw-data
 fingerprints are listed in the \SI{}.

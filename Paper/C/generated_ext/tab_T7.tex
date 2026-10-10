@@ -1,0 +1,15 @@
+%% GENERATED (tab_T7); sources: es1_confirmatory_D049.json; evidence: CONF
+\begin{widetable}
+\centering\small
+\caption{Posterior-free overlap at larger registers (ES1, a separate held-out test frozen before data, 46{,}854 trials per cell). Metric: \exactmetric{}. One O-ext batch at every internal boundary, placed with no posterior and decoded by \awqpebl{}, against round-robin extra chunk shots decoded by faithful \awqpe{} at the first point with at least the same U-queries (on average 1.41 times the overlap arm's). No grid posterior is used anywhere. Success rates in parentheses. Adjusted $p$: Holm over the four tests, one-sided sign-flip, $p=(b+1)/(N+1)$.}\label{tab:T7}
+\begin{tabular}{llp{0.27\linewidth}p{0.18\linewidth}rlll}
+\toprule
+$n$ & $\varepsilon$ & Baseline & Proposed & $\Delta$ (pts) & 95\% CI & Adjusted $p$ & Evidence class \\
+\midrule
+$12$ & $0.9$ & faithful \awqpe{}, round-robin shots, $U\ge U(\mathrm{arm})$ (0.649) & static O-ext + \awqpebl{} (0.792) & 14.28 & [13.76, 14.79] & $2.0\times10^{-4}$ & \CONF{} \\
+$12$ & $\epssafe$ & faithful \awqpe{}, round-robin shots, $U\ge U(\mathrm{arm})$ (0.698) & static O-ext + \awqpebl{} (0.792) & 9.42 & [8.97, 9.89] & $2.0\times10^{-4}$ & \CONF{} \\
+$32$ & $0.9$ & faithful \awqpe{}, round-robin shots, $U\ge U(\mathrm{arm})$ (0.504) & static O-ext + \awqpebl{} (0.752) & 24.74 & [24.15, 25.32] & $2.0\times10^{-4}$ & \CONF{} \\
+$32$ & $\epssafe$ & faithful \awqpe{}, round-robin shots, $U\ge U(\mathrm{arm})$ (0.592) & static O-ext + \awqpebl{} (0.752) & 15.99 & [15.45, 16.53] & $2.0\times10^{-4}$ & \CONF{} \\
+\bottomrule
+\end{tabular}
+\end{widetable}

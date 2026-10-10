@@ -38,7 +38,9 @@ shot-equal comparison and a U-equal comparison can disagree.
 
 The adaptive windowed QPE algorithm (\awqpe{}) of Shukla and Vedula \cite{wqpe2025} reconstructs $N^\ast$ from the
 block counts in two steps. We implement it from \AWQPEarxiv{} and call this implementation \emph{faithful}
-\awqpe{}.
+\awqpe{}. The article was subsequently published in \emph{Advanced Quantum Technologies} (2026). Its full text was not
+accessible to us, so we follow \AWQPEarxiv{} (November 2025), the last public version, and make no claim about any
+difference between the two.
 \begin{enumerate}
   \item \emph{Per block (Algorithm~1).} Let $t_1$ and $t_2$ be the most and second-most frequent outcomes, with counts
   $C(t_1)\ge C(t_2)$. The block is flagged ambiguous if $C(t_2)/C(t_1)>\varepsilon$. A flagged non-final block reports
@@ -59,11 +61,11 @@ involves faithful \awqpe{} is reported at both.
 \subsection{An infinite-shot failure floor at $\varepsilon=0.9$}\label{sec:floor}
 
 In the infinite-shot limit the counts equal the probabilities in Eq.~\eqref{eq:kernel}, so any remaining error is a
-property of the decoder. Consider a boundary between chunk $j$ and chunk $j+1$, with $k$ bits below it, and let the
+property of the decoder. Consider a boundary between chunk $j$ and chunk $j+1$, with $\ell$ bits below it, and let the
 lower bits round, or tie, to exactly $10\cdots0$. The two leading outcomes of the upper block then have the
 probability ratio
 \begin{equation}
-  \varepsilon^\ast(k,m)=\frac{K_M\!\bigl((\tfrac12+2^{-(k+1)})/M\bigr)}{K_M\!\bigl((\tfrac12-2^{-(k+1)})/M\bigr)} .
+  \varepsilon^\ast(\ell,m)=\frac{K_M\!\bigl((\tfrac12+2^{-(\ell+1)})/M\bigr)}{K_M\!\bigl((\tfrac12-2^{-(\ell+1)})/M\bigr)} .
   \label{eq:epsstar}
 \end{equation}
 If $\varepsilon\ge\varepsilon^\ast$ the upper block is not flagged, and the borrow logic resolves the half-way case
@@ -79,18 +81,48 @@ We verified this mechanism exhaustively in the limit \VALID{} (Fig.~\ref{fig:F2}
   \item the failure onset lies within $0.01$ above $\min_j\varepsilon^\ast$ for every partition;
   \item the floor persists under all 216 combinations of plausible readings of the ambiguous pseudocode steps.
 \end{itemize}
-For partitions with 4-bit chunks the floor is non-zero at $\varepsilon=0.9$, and it vanishes only once every
-boundary has at least about six bits below it (Fig.~\ref{fig:F2}).
+The verified mechanism gives the size of the floor in closed form.
 
-We describe this as a potential decoder limitation of our arXiv-v3 implementation, not as a flaw of the published
-algorithm, whose final version we have not been able to compare. The threshold is therefore treated as
-correctness-critical. The conservative condition
+\begin{proposition}[Infinite-shot failure measure]\label{prop:floor}
+Let $\varphi$ be uniform on $[0,1)$. For boundary $j$, let $\ell_j$ bits lie below it and let the upper block have width
+$m_j$. Let $\rho_m(\delta)=K_M\bigl(\max(\delta,1-\delta)/M\bigr)/K_M\bigl(\min(\delta,1-\delta)/M\bigr)$ be the
+top-two probability ratio of an $m$-bit block, and let $w_j(\varepsilon)\ge0$ be the smallest solution of
+$\rho_{m_j}(\tfrac12+w)\le\varepsilon$. In the infinite-shot limit, faithful \awqpe{} fails with probability
 \begin{equation}
-  \epssafe=\mathrm{floor}_{0.01}\Bigl(\min_j \varepsilon^\ast(k_j,m_j)\Bigr)-0.02
+  F(\varepsilon)=\sum_{j}\max\Bigl\{0,\;2^{-(\ell_j+1)}-w_j(\varepsilon)\Bigr\},
+  \label{eq:floor}
+\end{equation}
+and $F(\varepsilon)=0$ if and only if $\varepsilon\le\min_j\varepsilon^\ast(\ell_j,m_j)$.
+\end{proposition}
+
+\noindent\emph{Proof sketch.} By the verified predicate, boundary $j$ causes a failure if and only if three conditions
+hold for the uniform variable $\delta_j=\mathrm{frac}(2^{n-\ell_j}\varphi)$:
+\begin{itemize}
+  \item the lower bits round to $10\cdots0$, that is $|\delta_j-\tfrac12|\le2^{-(\ell_j+1)}$;
+  \item the upper block is unflagged, that is $\rho_{m_j}(\delta_j)\le\varepsilon$;
+  \item $\delta_j>\tfrac12$, the side on which the special-chunk rule suppresses the needed borrow.
+\end{itemize}
+Since $\rho_m$ decreases strictly in $|\delta-\tfrac12|$ on the band (checked for $m=2,\dots,6$), these conditions select
+an interval of length $\max\{0,2^{-(\ell_j+1)}-w_j\}$. The bands of different boundaries are disjoint: on the band of
+boundary $j$, the remainder at any lower boundary lies near $0$ or $1$, far from $\tfrac12$. Summing over $j$ gives
+Eq.~\eqref{eq:floor}. \hfill$\square$
+
+A Monte Carlo of the verified predicate over $4\times10^6$ uniform phases matches Eq.~\eqref{eq:floor} within
+$1.5$ standard errors for 14 partitions and 11 thresholds \VALID{}. At $\varepsilon=0.9$:
+\begin{itemize}
+  \item $F=\FailNineFourFour\%$ for every all-4-bit partition, since only the last boundary contributes;
+  \item $F=\FailNineTwoTwoTwoTwo\%$ for $[2,2,2,2]$.
+\end{itemize}
+We describe this as a potential decoder limitation of our implementation of \AWQPEarxiv{}, not as a flaw of the
+published algorithm. The threshold is nevertheless correctness-critical. Proposition~\ref{prop:floor} gives the analytic
+basis for the conservative condition
+\begin{equation}
+  \epssafe=\mathrm{floor}_{0.01}\Bigl(\min_j \varepsilon^\ast(\ell_j,m_j)\Bigr)-0.02
   \label{eq:epssafe}
 \end{equation}
-gives no infinite-shot failures on any of the 13 swept partitions \VALID{}, and equals $0.75$ for the 4-bit partitions
-used in the main experiments. At finite shots, $\epssafe$ flags more blocks through sampling noise alone. That cost is
+Because $\epssafe<\min_j\varepsilon^\ast$, Proposition~\ref{prop:floor} gives $F(\epssafe)=0$ for every partition. This
+was confirmed on all 13 swept partitions \VALID{}. $\epssafe$ equals $0.75$ for the 4-bit partitions used in the main
+experiments. At finite shots, $\epssafe$ flags more blocks through sampling noise alone. That cost is
 measured, not assumed.
 
 \PCwide{C/figures/F1_model}
@@ -109,5 +141,11 @@ It does not depend on $\varphi$. A Fisher-driven allocator therefore cannot tell
 one. It reduces to a fixed schedule that favours the least-significant block, the one with the largest $k$. Under
 noise, the CFI becomes strongly phase dependent: it vanishes at grid-aligned phases under readout error or
 depolarisation and peaks near half-way points. In other words, it measures local sensitivity, not the reliability of
-the discrete bit decisions the decoder makes. We therefore carried Fisher-information allocation into the held-out
-allocation test as a pre-declared negative control (Section~\ref{sec:allocation}).
+the discrete bit decisions the decoder makes.
+
+The phase independence is the windowed instance of a known property of periodic likelihoods
+\cite{ferrie2013}. In phase metrology, ambiguity is resolved by spending more repetitions on the coarse measurements
+\cite{berry2009,higgins2009}, the opposite of what Fisher information rewards. Recent Bayesian phase-estimation work
+nevertheless chooses designs by expected Fisher information \cite{akoramurthy2026}. We therefore carried
+Fisher-information allocation into the held-out allocation test as a pre-declared negative control
+(Section~\ref{sec:allocation}).
