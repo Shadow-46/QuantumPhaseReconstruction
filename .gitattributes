@@ -5,3 +5,5 @@ Paper/C/figures/*.json text eol=lf
 Paper/C/figures/*.pdf binary
 research/analysis/scripts/make_paper_c_assets.py text eol=lf
 research/analysis/scripts/make_paper_c_figures.py text eol=lf
+Paper/C/generated_ext/* text eol=lf
+research/analysis/scripts/make_paper_c_assets_ext.py text eol=lf
