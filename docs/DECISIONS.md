@@ -886,3 +886,4 @@ Labels as in D-037. The dev pool has NOT been run.
   - Shard memory is linear (4.8 MB to 20.7 MB for 1,000 trials, n = 12..48).
   - The comparator path, decoded after each of B batches, is O(n^2), but this is evaluation scaffolding, not part of either method.
   - Limits: the int64 numerator limits the implementation to n <= 62, and float64 phases limit the simulator's outcome fidelity above about n = 40. Neither affects n <= 32.
+- **D-052 amendment (2026-10-11, before any full-run result was examined).** The first full launch stored only per-level correct/incorrect flags. That cannot verify convergence criterion (a), agreement of the chosen cell between the rules. It was stopped after about 66 n=12 shards, kept as research/results/d1r_refine_e1/20261011T125844Z_ABORTED_no_winner_columns (not analysed), and relaunched with the winning cell stored per level and rule. Nothing else changed.

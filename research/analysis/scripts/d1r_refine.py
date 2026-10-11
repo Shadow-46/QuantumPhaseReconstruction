@@ -142,6 +142,7 @@ def refine_shard(cfg: dict, spec: dict) -> tuple[pd.DataFrame, dict]:
         rank = {}
         for (Rv, r), w in res.items():
             out[f"{path}_ok_R{Rv}_{r}"] = w == best
+            out[f"{path}_win_R{Rv}_{r}"] = w  # winning cell, for the rule-agreement convergence criterion (D-052 a)
             rank[(Rv, r)] = np.array([int(np.sum(mass[t] > mass[t][w[t]])) for t in range(T)])
         top = max(LEVELS[n])
         out[f"{path}_rank_frozen_of_R{top}_grid"] = rank[(top, "grid")]
