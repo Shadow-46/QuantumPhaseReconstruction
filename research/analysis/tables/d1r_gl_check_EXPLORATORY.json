@@ -1,0 +1,72 @@
+{
+ "design": "docs/DECISIONS.md D-052 amendment 2",
+ "label": "EXPLORATORY validation",
+ "shards": [
+  "w4-4-4_c0000",
+  "w4-4-4_c0181",
+  "w4-4-4_c0361",
+  "w4-4-4_c0542",
+  "w4-4-4-4_c0000",
+  "w4-4-4-4_c0181",
+  "w4-4-4-4_c0361",
+  "w4-4-4-4_c0542"
+ ],
+ "by_n": {
+  "n12": {
+   "trials_x_paths": 282,
+   "strata": {
+    "S2_boundary": 144,
+    "S1_final_half": 72,
+    "S4_uniform": 66
+   },
+   "gl_self_agreement": {
+    "gl32_vs_gl128": 1.0,
+    "gl64_vs_gl128": 1.0
+   },
+   "agreement_with_gl128": {
+    "R3_grid": 0.8936170212765957,
+    "R3_mid": 1.0,
+    "R4_grid": 0.9432624113475178,
+    "R4_mid": 1.0,
+    "R5_grid": 0.9893617021276596,
+    "R5_mid": 1.0,
+    "R6_grid": 0.9893617021276596,
+    "R6_mid": 1.0,
+    "R8_grid": 0.9964539007092199,
+    "R8_mid": 1.0,
+    "R10_grid": 1.0,
+    "R10_mid": 1.0,
+    "R2_grid": 0.0,
+    "R2_mid": 0.0
+   }
+  },
+  "n16": {
+   "trials_x_paths": 282,
+   "strata": {
+    "S2_boundary": 144,
+    "S1_final_half": 72,
+    "S4_uniform": 66
+   },
+   "gl_self_agreement": {
+    "gl32_vs_gl128": 1.0,
+    "gl64_vs_gl128": 1.0
+   },
+   "agreement_with_gl128": {
+    "R3_grid": 0.8581560283687943,
+    "R3_mid": 1.0,
+    "R4_grid": 0.9078014184397163,
+    "R4_mid": 1.0,
+    "R5_grid": 0.9397163120567376,
+    "R5_mid": 1.0,
+    "R6_grid": 0.9609929078014184,
+    "R6_mid": 1.0,
+    "R8_grid": 0.9893617021276596,
+    "R8_mid": 1.0,
+    "R10_grid": 0.9929078014184397,
+    "R10_mid": 1.0,
+    "R2_grid": 0.7588652482269503,
+    "R2_mid": 1.0
+   }
+  }
+ }
+}
