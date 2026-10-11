@@ -914,3 +914,4 @@ Labels as in D-037. The dev pool has NOT been run.
   - (iii) Within E1's own pipeline, which already holds a grid posterior for placement, Bayes cell-MAP decoding of the shots-only data would beat overlap plus awqpe_bl by 2.1 to 3.2 points.
   - The E1 gain is therefore a gain over faithful AWQPE decoding, not over the best use of the posterior that E1's controller already computes. The practical case for awqpe_bl rests where no posterior is affordable (ES1).
   - E1, C-B and ES1 confirmatory results are unchanged.
+- **D-054 correction (2026-10-12).** "At most 6 of 19,545 trials" above summed level-pair differences and so counted the same trial more than once. Counted per trial (cell chosen at any level differs from the R=10 choice), the mid-rule changes are 1 (F) and 1 (S) at n=12, and 0 (F) and 1 (S) at n=16. Recorded in the D1-R summary as mid_winner_changes.

@@ -71,7 +71,11 @@ def main() -> None:
             if ok_agree and ok_rate:
                 conv = R
                 break
+        top = levels[-1]
+        changes = {p: int(np.any([(v[f"{p}_win_R{R}_mid"] != v[f"{p}_win_R{top}_mid"]).to_numpy() for R in levels], axis=0).sum())
+                   for p in ("F", "S")}  # trials whose mid-rule cell differs from the finest level at any level
         rec = {"refine_frozen": int(g.refine_frozen.iloc[0]), "levels": {str(R): lev[R] for R in levels},
+               "mid_winner_changes": changes,
                "converged_level": conv, "trials_valid": int(len(v)),
                "bl_rate": {"0.9": float(v["bl_exact_F_0.9"].mean()), "eps_safe": float(v["bl_exact_F_eps_safe"].mean())},
                "faithful_shots_rate_0.9": float(v["shots_exact_F_0.9"].mean()),

@@ -13,10 +13,11 @@ only through a decoder able to use what it gathers. Each conclusion below holds 
   \item \emph{The combination.} Collecting overlap and decoding it with this rule beats spending equal or greater
   quantum cost on additional shots decoded by faithful \awqpe{}. E1 gives $+$\EoneDeltaNine{} pts at
   $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at $\epssafe$ \CONF{}. The advantage is over faithful decoding: on the
-  same records, a Bayes decoder applied to the shots alone does better \EXPLOR{}.
+  same records, an approximate Bayes decoder applied to the shots alone does better \EXPLOR{}.
   \item \emph{Without a posterior.} With overlap simply fixed at every boundary and no posterior anywhere, the same
   pairing beats equal-or-greater-cost extra shots at $n=12$ and $n=32$ (ES1: $+$\EsDeltaNthirtytwoSafe{} pts at $n=32$
-  and $\epssafe$) \CONF{}, with fixed placement and classical decoding linear in $n$.
+  and $\epssafe$) \CONF{}, with fixed placement and classical decoding linear in $n$. Within the tested conditions,
+  this is the stronger practical result for pipelines that cannot afford a posterior.
   \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
   information-gain placement \DEVONLY{}.
   \item \emph{Stopping.} Posterior-credible stopping holds its nominal coverage out of sample, saves most at fine

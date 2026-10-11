@@ -19,8 +19,8 @@ depend on the phase at all (Eq.~\ref{eq:fisher}).
 \paragraph{Overlap pays through its decoder}
 For a stitching decoder, an overlap block resolves which side of a boundary the phase lies on, something that more
 shots on the existing windows cannot settle locally (Section~\ref{sec:overlap}). A likelihood decoder can infer the
-side from the chunk counts as well. Where the replay could measure it, at $n=12$, the Bayes decoder obtained the same
-decision-relevant information from overlap as from equal-or-greater-cost shots (Section~\ref{sec:ladder}) \EXPLOR{}.
+side from the chunk counts as well. On the E1 records, an approximate Bayes decoder showed no measurable advantage in exact
+success from overlap over equal-or-greater-cost shots, at either register (Section~\ref{sec:ladder}) \EXPLOR{}.
 How much of the available information is realised therefore depends on the decoder. A likelihood decoder
 extracts a small, consistent gain at equal quantum cost. A stitching decoder can extract a large gain, but only if its
 rule for using the overlap block is certified by information that is actually available at that boundary.
@@ -31,9 +31,11 @@ The boundary-local rule supplies such a certificate. The confirmatory comparison
   ($+$\CBDeltaNine{} pts at $\varepsilon=0.9$) \CONF{}. That is a statement about decoders.
   \item E1 shows that collecting overlap and decoding it this way beats spending equal or greater quantum cost on more
   shots decoded by faithful \awqpe{}, by $+$\EoneDeltaNine{} pts at $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at
-  $\epssafe$ \CONF{}. That is a statement about the use of resources.
+  $\epssafe$ \CONF{}. That is a statement about the use of resources relative to faithful decoding. It is not
+  evidence that overlap beats the best use of the controller's posterior (Section~\ref{sec:ladder}).
   \item ES1 shows that the same pairing pays without any posterior, with overlap simply fixed at every boundary, up to
   $n=32$: $+$\EsDeltaNthirtytwoSafe{} pts at $\epssafe$ \CONF{}. That is a statement about classical cost and scale.
+  Within the tested conditions it is the stronger practical result, for pipelines that cannot afford a posterior.
 \end{itemize}
 These three results answer different questions and are not to be combined. The descriptive ladder
 (Fig.~\ref{fig:F6}) shows why the decoder comparison and the resource comparison must be kept apart. The same overlap data decoded by
@@ -80,9 +82,9 @@ at the register sizes windowing is meant for, where a grid posterior is infeasib
 it with likelihood decoding on identical counts, likelihood decoding scored higher. This held in every cell of the
 analytic-noise family (Section~\ref{sec:p9}) and on the descriptive rungs of Fig.~\ref{fig:F6}. The boundary-local rule
 is one way to keep a stitching decoder's simplicity while closing part of that gap. On the E1 records it closes most
-of it but not all: relative to a Bayes decoder on the same overlap data it scores \DrQtwoNtwelve{} pts at $n=12$ and
-\DrQtwoNsixteen{} pts at $n=16$ (Section~\ref{sec:ladder}) \EXPLOR{}. Where a posterior is
-affordable, it should be used for decoding. The boundary-local rule is for registers where it is not.
+of it but not all: relative to an approximate Bayes decoder on the same overlap data it scores \DrQtwoNtwelve{} pts at
+$n=12$ and \DrQtwoNsixteen{} pts at $n=16$ (Section~\ref{sec:ladder}) \EXPLOR{}. This suggests that a posterior, where
+affordable, should be used for decoding, and that the boundary-local rule belongs to registers where it is not.
 
 \subsection{Methodological lessons}
 

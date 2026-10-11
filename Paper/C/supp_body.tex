@@ -139,7 +139,7 @@ After the result was recorded, a separate audit checked the run without changing
   simulator's fidelity above about $n=40$. Neither limit affects $n\le32$.
 \end{itemize}
 
-\section{Bayes decoder ceiling on the E1 data}\label{si:d1}
+\section{Approximate Bayes decoder on the E1 data}\label{si:d1}
 
 The frozen E1 shards store outcome flags, not per-block counts. Because every trajectory is generated from recorded
 seeds, we regenerated the counts with the frozen code and checked them against the record. All stored columns of all
@@ -147,7 +147,7 @@ seeds, we regenerated the counts with the frozen code and checked them against t
 applied to the same records. The analysis is post hoc and exploratory. It does not alter the E1 estimand, test or
 decision.
 
-\paragraph{First analysis: frozen grid (superseded as a ceiling)}
+\paragraph{First analysis: frozen grid (superseded)}
 The first analysis took cell masses from the frozen likelihood grid, with $2^{\DoneRefineNtwelve}$ points per cell at
 $n=12$ and $2^{\DoneRefineNsixteen}$ at $n=16$ (Table~\ref{tab:SD1}). This grid is a first-order quadrature and
 understates the Bayes decoder. At $n=16$, \awqpebl{} exceeded the grid decoder by $+$\DoneQtwoNsixteen{} pts, and at
@@ -165,7 +165,9 @@ Gauss--Legendre quadrature with 32, 64 and 128 nodes per cell, which agreed with
 with 128-node Gauss--Legendre in \DrGlMidAgreeNtwelve\% of sampled trial-paths at every level. The frozen-style grid rule
 agreed in only \DrGlGridAgreeLowNsixteen\% at its coarsest $n=16$ level. The pre-declared convergence criterion was not
 met (main text, Section~6), so the refined values are reported as an accurate approximation, not a certified ceiling.
-The replay took \DrCpuHours{} CPU-hours (\DrWallHours{} hours on 11 processes, at most \DrPeakGB{} GB each).
+The midpoint rule's chosen cell differed from its finest-level choice in at most \DrMidChangesMax{} of \DrTrialsValid{}
+trials per register and path. The replay took \DrCpuHours{} CPU-hours (\DrWallHours{} hours on \DrWorkers{} processes,
+at most \DrPeakGB{} GB each).
 
 \PCwide{C/generated_ext/tab_S_D1R}
 

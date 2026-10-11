@@ -26,11 +26,12 @@ Allocating shots by expected information gain about the answer cell beats unifor
 ($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} points). Fisher-information allocation is harmful.
 
 Windows straddling a boundary beat additional shots at equal or greater quantum cost, by an amount set by the decoder.
-We derive a boundary-local decoding rule that uses such a window only when a local certificate guarantees the
-substitution. Collecting overlap and decoding it with this rule beats spending equal or greater quantum cost on
+We derive a boundary-local decoding rule that uses such a window only when a local certificate, exact in the
+infinite-shot limit, supports the substitution. Collecting overlap and decoding it with this rule beats spending equal or greater quantum cost on
 additional shots decoded by faithful \awqpe{}: $+$\EoneDeltaNine{} points [\EoneCILoNine, \EoneCIHiNine] at
-$\varepsilon=0.9$ and $+$\EoneDeltaSafe{} [\EoneCILoSafe, \EoneCIHiSafe] at the safe threshold. A replay of these
-records shows that the advantage is over faithful decoding: a Bayes decoder gets more from the extra shots alone. Separately, as a
+$\varepsilon=0.9$ and $+$\EoneDeltaSafe{} [\EoneCILoSafe, \EoneCIHiSafe] at the safe threshold. A post hoc replay of
+these records indicates that the advantage is over faithful decoding: an approximate Bayes decoder achieves higher
+exact success from the extra shots alone. Separately, as a
 decoder comparison on identical overlap data, the rule exceeds an earlier extended decoder by $+$\CBDeltaNine{} points.
 Placing overlap by a boundary-local criterion adds nothing measurable beyond global information-gain placement. In a
 further held-out test that uses no posterior at all, overlap fixed at every boundary and decoded by the same rule beats

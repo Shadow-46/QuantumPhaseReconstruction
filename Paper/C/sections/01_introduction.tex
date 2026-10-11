@@ -50,21 +50,24 @@ only confirmatory results carry claims.
   greater quantum cost. The size of the benefit is set by the decoder: small for a likelihood decoder, larger for a
   stitching decoder that can read overlap \CONF{} (Section~\ref{sec:overlap}).
   \item \emph{Boundary-local decoding.} We derive a stitching rule that uses an overlap block only when a locally
-  available certificate guarantees the substitution, and verify it exhaustively in the infinite-shot limit \VALID{}.
+  available certificate supports the substitution. The certificate is exact in the infinite-shot limit, where we
+  verify the rule exhaustively \VALID{}; at finite shots it can be falsely satisfied.
   On identical overlap data it extracts substantially more than the earlier extended rule. This is a decoder
   comparison: $+$\CBDeltaNine{} pts \CONF{}, labelled C-B (Section~\ref{sec:cb}).
   \item \emph{The equal-cost test.} In a separate held-out experiment, E1, collecting overlap and decoding it with the
   boundary-local rule beats spending equal or greater quantum cost on additional shots decoded by faithful \awqpe{}:
   $+$\EoneDeltaNine{} pts at $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at $\epssafe$ \CONF{}
-  (Section~\ref{sec:e1}). This is the paper's practical result. The gain comes from the pairing of the overlap
-  measurement with a decoder that can certify its use, not from either alone. A replay of the E1 records shows that the
-  advantage is over faithful decoding, not extra information in the overlap. A Bayes decoder applied to the shots
-  alone would do better still \EXPLOR{} (Section~\ref{sec:ladder}).
+  (Section~\ref{sec:e1}). The gain comes from the pairing of the overlap measurement with a decoder that can certify
+  its use, not from either alone. It is a gain over faithful decoding. A post hoc replay of the E1 records finds no
+  measurable advantage of overlap in exact success under an approximate Bayes decoder, and that decoder applied to the
+  shots alone does better still \EXPLOR{} (Section~\ref{sec:ladder}). E1 is therefore not evidence that overlap beats the
+  best use of its controller's posterior.
   \item \emph{Without a posterior, at larger registers.} E1's overlap is placed by a controller whose classical cost is
   exponential in $n$. In a further held-out test, ES1, overlap fixed at every boundary and decoded by the
   boundary-local rule beats equal-or-greater-cost extra shots decoded by faithful \awqpe{} at $n=12$ and $n=32$, for
   example $+$\EsDeltaNthirtytwoSafe{} pts at $n=32$ and $\epssafe$ \CONF{}. Neither arm uses a posterior, and their
-  classical decoding is linear in $n$ (Section~\ref{sec:es1}).
+  classical decoding is linear in $n$ (Section~\ref{sec:es1}). Within the tested conditions, this is the paper's
+  stronger practical result, for pipelines that cannot afford a posterior.
   \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
   information-gain placement. This is a development-stage stop \DEVONLY{} (Section~\ref{sec:tracka}).
   \item \emph{Credible stopping.} A posterior-credible stopping rule saves \PeightSavingMin--\PeightSavingMax\% of

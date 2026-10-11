@@ -186,7 +186,7 @@ def d1(X: Ext):
             f"{f_prob(r['rates']['cellmap_F'])} & {f_pts(r['Q1_cellmapF_minus_cellmapShots']['est_pts'])} & "
             f"{f_pts(r['Q2_bl_minus_cellmapF']['est_pts'])} & {f_pts(r['Q3_cellmapShots_minus_faithfulShots']['est_pts'])}" for e, r in rows]
     X.t("tab_S_D1", tab(
-        "Decoder ceiling on the E1 data \\EXPLOR{} (post hoc, analysis-only replay of the frozen E1 run; every stored column "
+        "Frozen-grid cell-MAP on the E1 data, first analysis \\EXPLOR{} (superseded by the refined analysis of Table~\\ref{tab:SD1R}; post hoc, analysis-only replay of the frozen E1 run; every stored column "
         f"of all {X.macros['DoneShards']['text']} shards reproduced exactly). Exact-numerator success of faithful \\awqpe{{}} and "
         "of the Bayes cell-MAP decoder on the shots-only comparator, and of \\awqpebl{} and cell-MAP on F-ext. "
         "Q1 = cell-MAP(F-ext) $-$ cell-MAP(shots); Q2 = \\awqpebl{} $-$ cell-MAP on F-ext; Q3 = cell-MAP $-$ faithful on shots "
@@ -206,6 +206,10 @@ def d1r(X: Ext):
     X.m("DrCpuHours", f"{rt['cpu_seconds_sum_of_shards'] / 3600:.0f}", rt["cpu_seconds_sum_of_shards"] / 3600, s, "runtime.cpu_seconds_sum_of_shards / 3600", "EXPLOR")
     X.m("DrWallHours", f"{rt['wall_seconds'] / 3600:.1f}", rt["wall_seconds"] / 3600, s, "runtime.wall_seconds / 3600", "EXPLOR")
     X.m("DrPeakGB", f"{rt['peak_mem_mb_max'] / 1024:.1f}", rt["peak_mem_mb_max"] / 1024, s, "runtime.peak_mem_mb_max / 1024", "EXPLOR")
+    X.m("DrWorkers", f_int(rt["workers"]), rt["workers"], s, "runtime.workers", "EXPLOR")
+    ch = max(max(r["mid_winner_changes"].values()) for r in d["by_n"].values())
+    X.m("DrMidChangesMax", f_int(ch), ch, s, "max over registers and paths of by_n.*.mid_winner_changes", "EXPLOR")
+    X.m("DrTrialsValid", f_int(d["by_n"]["n16"]["trials_valid"]), d["by_n"]["n16"]["trials_valid"], s, "by_n.n16.trials_valid", "EXPLOR")
     body = []
     for c, nm in (("n12", "Ntwelve"), ("n16", "Nsixteen")):
         r = d["by_n"][c]
@@ -238,7 +242,7 @@ def d1r(X: Ext):
         X.m(f"DrGlGridAgreeLow{nm}", f"{100 * g['agreement_with_gl128'][f'R{min(map(int, r['levels']))}_grid']:.0f}",
             100 * g["agreement_with_gl128"][f"R{min(map(int, r['levels']))}_grid"], s2, f"by_n.{c}.agreement_with_gl128[R(min)_grid] (percent)", "EXPLOR")
     X.t("tab_S_D1R", tab(
-        "Converged decoder ceiling on the E1 data \\EXPLOR{} (post hoc; D-052). Cell masses by quadrature with $2^R$ points "
+        "Refined Bayes cell-MAP decoder on the E1 data \\EXPLOR{} (post hoc; D-052). Cell masses by quadrature with $2^R$ points "
         "per cell: the frozen grid rule (left-edge weighted) and the midpoint rule. Agreement: share of F-ext trials in "
         "which the two rules choose the same cell (\\%). Success of cell-MAP on F-ext (grid, mid) and on the shots-only path "
         "(mid); Q1 = cell-MAP(F-ext) $-$ cell-MAP(shots), Q2 = \\awqpebl{} $-$ cell-MAP(F-ext) at $\\varepsilon=0.9$, in "

@@ -58,7 +58,9 @@ Three consequences matter here.
   the enriched strata of our test pools.
   \item $\pi(c\mid D)$ is an integral over the cell. The likelihood grid evaluates it with $2^r$ points per cell, a
   first-order rule that is exact only for a uniform prior on the grid. Section~\ref{sec:ladder} therefore uses a
-  midpoint rule refined until stable and checked against Gauss--Legendre quadrature.
+  midpoint rule refined until stable and checked against Gauss--Legendre quadrature. The proposition is a statement
+  about the exact posterior. The numerical values approximate the bound of Eq.~\eqref{eq:ceiling}; they do not
+  certify it.
 \end{itemize}
 We use cell-MAP as an exploratory yardstick in Section~\ref{sec:ladder}.
 
@@ -337,7 +339,7 @@ settings were declared before the development data:
   \item all three combined, with readout $0.02$, $\gamma=10^{-5}$ and jitter $0.02$.
 \end{itemize}
 They were crossed with $[4,4]$, $[4,4,4]$ and $[4,4,4,4]$. One endpoint was moved before the held-out data were seen:
-from $S=64$ to $S=16$ shots per block, because \Dtwo{} was at ceiling at $S=64$ on the development split. The primary
+from $S=64$ to $S=16$ shots per block, because \Dtwo{} was near saturation at $S=64$ on the development split. The primary
 family has 36 cells and three sub-families:
 \begin{itemize}
   \item (F1) noise-aware \Dtwo{} against faithful \awqpe{} at $\epssafe$;

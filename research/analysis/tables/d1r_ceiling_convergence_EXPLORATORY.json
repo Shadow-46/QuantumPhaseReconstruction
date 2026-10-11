@@ -72,6 +72,10 @@
      "cellS_mid": 0.8321309797902277
     }
    },
+   "mid_winner_changes": {
+    "F": 1,
+    "S": 1
+   },
    "converged_level": null,
    "trials_valid": 19545,
    "bl_rate": {
@@ -461,6 +465,10 @@
      "cellF_mid": 0.8298797646456895,
      "cellS_mid": 0.8331030954208237
     }
+   },
+   "mid_winner_changes": {
+    "F": 0,
+    "S": 1
    },
    "converged_level": null,
    "trials_valid": 19545,

@@ -164,33 +164,37 @@ descriptive only and has a caveat. \Dtwo{} is a grid point-MAP decoder, rounded 
 maximises the posterior mass of each $n$-bit numerator, and a numerator-MAP decoder could behave differently on this
 metric. We make no claim that \awqpebl{} outperforms likelihood decoding in general.
 
-\paragraph{Bayes decoder ceiling (exploratory)}
+\paragraph{Comparison with an approximate Bayes decoder (exploratory)}
 Because every E1 trajectory is generated from recorded seeds, we replayed the frozen run and reproduced every stored
-column of all \DrShards{} shards exactly. We then applied the cell-MAP decoder of Proposition~\ref{prop:bayes} to the
-same records (post hoc; \SI{}) \EXPLOR{}. The cell masses have to be computed accurately. The frozen likelihood grid
-(Section~\ref{sec:eigmethod}) gives a first-order quadrature with $2^3$ points per cell at $n=12$ and $2^2$ at $n=16$,
-and it understates cell-MAP success by several points. We therefore recomputed the masses with up to
-$2^{\DrTopNsixteen}$ points per cell. The midpoint rule gave the same success rates at every resolution, and its
-choices matched 128-node Gauss--Legendre quadrature in every sampled trial. A pre-declared criterion, that the grid and
-midpoint rules choose the same cell in at least 99.9\% of trials, was not met: agreement reached \DrGridAgreeNtwelve\%
-and \DrGridAgreeNsixteen\% at the finest level, because the first-order rule converges slowly at near-tie phases. We
-therefore treat the midpoint values as an accurate, but not formally certified, approximation to the uniform-prior Bayes
-decoder.
+column of all \DrShards{} shards exactly. We then applied a numerical approximation to the cell-MAP decoder of
+Proposition~\ref{prop:bayes} to the same records (post hoc; \SI{}) \EXPLOR{}. The cell masses have to be computed
+accurately. The frozen likelihood grid (Section~\ref{sec:eigmethod}) gives a first-order quadrature with
+$2^{\DoneRefineNtwelve}$ points per cell at $n=12$ and $2^{\DoneRefineNsixteen}$ at $n=16$, and it understates cell-MAP
+success by several points. We therefore recomputed the masses with up to $2^{\DrTopNsixteen}$ points per cell. With the
+midpoint rule, the chosen cell differed from the finest-level choice in at most \DrMidChangesMax{} of \DrTrialsValid{}
+trials per register and path, and the success rates did not change at the reported precision. In every sampled trial
+its choices matched 128-node Gauss--Legendre quadrature. A pre-declared criterion, that the grid and midpoint rules
+choose the same cell in at least 99.9\% of trials, was not met: agreement reached \DrGridAgreeNtwelve\% and
+\DrGridAgreeNsixteen\% at the finest level, because the first-order rule converges slowly at near-tie phases. We
+therefore treat the midpoint values as an accurate approximation to the uniform-prior Bayes decoder, not as a certified
+optimum.
 \begin{itemize}
-  \item \emph{Overlap carries no extra decision-relevant information.} Bayes success on F-ext minus Bayes success on
-  the equal-or-greater-cost shots path is \DrQoneNtwelve{} pts [\DrQoneCILoNtwelve, \DrQoneCIHiNtwelve] at $n=12$ and
-  \DrQoneNsixteen{} pts [\DrQoneCILoNsixteen, \DrQoneCIHiNsixteen] at $n=16$.
-  \item \emph{\awqpebl{} is not Bayes-optimal.} On the same overlap data it scores \DrQtwoNtwelve{} pts
-  [\DrQtwoCILoNtwelve, \DrQtwoCIHiNtwelve] at $n=12$ and \DrQtwoNsixteen{} pts [\DrQtwoCILoNsixteen,
-  \DrQtwoCIHiNsixteen] at $n=16$ relative to the Bayes decoder (\DrQtwoSFourNtwelve{} and \DrQtwoSFourNsixteen{} on
+  \item \emph{No measurable advantage of overlap in exact success.} Approximate-Bayes success on F-ext minus
+  approximate-Bayes success on the equal-or-greater-cost shots path is \DrQoneNtwelve{} pts [\DrQoneCILoNtwelve,
+  \DrQoneCIHiNtwelve] at $n=12$ and \DrQoneNsixteen{} pts [\DrQoneCILoNsixteen, \DrQoneCIHiNsixteen] at $n=16$. This
+  concerns one decision metric. It does not show that the overlap block carries no additional information of any kind.
+  \item \emph{\awqpebl{} falls below the approximate Bayes decoder.} On the same overlap data it scores
+  \DrQtwoNtwelve{} pts [\DrQtwoCILoNtwelve, \DrQtwoCIHiNtwelve] at $n=12$ and \DrQtwoNsixteen{} pts
+  [\DrQtwoCILoNsixteen, \DrQtwoCIHiNsixteen] at $n=16$ relative to it (\DrQtwoSFourNtwelve{} and \DrQtwoSFourNsixteen{} on
   uniformly drawn phases).
-  \item \emph{Bayes decoding of the shots alone does better still.} \awqpebl{} on F-ext minus the Bayes decoder on the
-  shots-only path is \DrQfourNtwelve{} pts [\DrQfourCILoNtwelve, \DrQfourCIHiNtwelve] at $n=12$ and \DrQfourNsixteen{}
-  pts [\DrQfourCILoNsixteen, \DrQfourCIHiNsixteen] at $n=16$.
+  \item \emph{The approximate Bayes decoder applied to the shots alone does better still.} \awqpebl{} on F-ext minus
+  that decoder on the shots-only path is \DrQfourNtwelve{} pts [\DrQfourCILoNtwelve, \DrQfourCIHiNtwelve] at $n=12$ and
+  \DrQfourNsixteen{} pts [\DrQfourCILoNsixteen, \DrQfourCIHiNsixteen] at $n=16$.
 \end{itemize}
-The E1 gain is therefore not extra information in the overlap. It is information that faithful \awqpe{} discards on the
-shots path and that \awqpebl{}, reading the overlap, recovers in large part but not in full. E1's controller already
-holds a grid posterior, and within that pipeline decoding the shots with it would gain more. The practical case for
+All intervals are post hoc phase-cluster bootstrap intervals, without multiplicity control. The E1 gain therefore does
+not reflect a measurable advantage of the overlap in exact-success probability. It reflects information that faithful
+\awqpe{} leaves unused on the shots path and that \awqpebl{}, reading the overlap, recovers in large part but not in
+full. E1's controller already holds a grid posterior, and on this evidence decoding the shots with it would do better. The practical case for
 \awqpebl{} lies where no posterior is affordable (Section~\ref{sec:es1}). An earlier analysis that used the frozen grid
 alone suggested that \awqpebl{} was close to the Bayes decoder at $n=12$. That reading is withdrawn (\SI{}).
 

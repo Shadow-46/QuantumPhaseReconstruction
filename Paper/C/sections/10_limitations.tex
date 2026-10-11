@@ -37,7 +37,7 @@ boundary-local rule helps universally, under noise or on hardware.
 \begin{itemize}
   \item The E1 comparator is an information-guided shots-only path, and the ES1 comparator a round-robin one. Both are
   decoded by faithful \awqpe{} and matched at the upper bracket rather than at exactly equal cost. Neither is a
-  likelihood decoder. On the E1 records, a Bayes decoder applied to the shots-only path alone would exceed overlap
+  likelihood decoder. On the E1 records, an approximate Bayes decoder applied to the shots-only path alone would exceed overlap
   decoded by \awqpebl{} (Section~\ref{sec:ladder}) \EXPLOR{}. E1 therefore establishes an advantage over faithful
   decoding, not over the best use of the posterior that E1's controller computes.
   \item The comparisons with \Dtwo{} and with the Bayes cell-MAP decoder are exploratory.
@@ -58,7 +58,7 @@ Classical cost is analysed asymptotically (Section~\ref{sec:resources}), not ben
 E1 placement rules need a grid posterior whose cost grows as $2^n$. Only ES1 and the stitching decoders avoid it.
 
 \paragraph{Post-freeze additions}
-ES1 and the decoder-ceiling replay were added after the original experimental programme was frozen, in a separate
+ES1 and the Bayes-decoder replays were added after the original experimental programme was frozen, in a separate
 research phase. ES1 has its own development pilot and was frozen before its held-out run. The replay reproduces the
 frozen E1 records exactly and is labelled exploratory. Neither changes any earlier result.
 

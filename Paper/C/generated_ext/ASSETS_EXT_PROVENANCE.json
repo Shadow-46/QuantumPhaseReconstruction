@@ -1,12 +1,12 @@
 {
  "generator": "research/analysis/scripts/make_paper_c_assets_ext.py",
- "generator_sha256": "e3695c7aabaa85e6d4a6061ed4b725e072cb9182d6423d581472745c92180305",
+ "generator_sha256": "e9adff3e6de9936becce4d1a9cb4b80f6b00b34eff6c6a78435f53acb7b36a7b",
  "p_value_convention": "(b+1)/(N+1), N = 20000",
  "sources_sha256": {
   "blao_e1_confirmatory_D044.json": "99e6d24745dc55620d99e15aa6a59a132b61ce0474957643daab10ce3162cea9",
   "blao_test_CB_confirmatory_D041.json": "7da95f7e4e6cad9fecd50edcfb376e8c6587145072366be20769298ab7bd2308",
   "d1_decoder_ceiling_EXPLORATORY.json": "9516f31adb3f1986f0ed6bd90de128f160d349bc27cc4cead8e85fbbc2102550",
-  "d1r_ceiling_convergence_EXPLORATORY.json": "2fe8b64ffe40758655022a8dae6a82225f19dcec8b0fa8732fa77f5695edc90c",
+  "d1r_ceiling_convergence_EXPLORATORY.json": "192498d16d993ceb2eefb588b5a0529b7bf8aec206501ad92510e0c9605f9c80",
   "d1r_gl_check_EXPLORATORY.json": "e762bc75c97f70b3530a5ed889f334b708c69dece2f047d4aa60e325dc4b3106",
   "es1_audit_D053.json": "1cb6b62ad5d7691e951cfd2a6fbb31530447c89c2eb33bfc9d720ac294163421",
   "es1_confirmatory_D049.json": "830b9f5a6e05b849191eb52abcb7928c3254c67ee769b39820399b565b35fe3f",
@@ -464,6 +464,13 @@
    "selector": "by_n.n12.levels[10].agree_F (percent)",
    "evidence": "EXPLOR"
   },
+  "DrMidChangesMax": {
+   "text": "1",
+   "raw": 1,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "max over registers and paths of by_n.*.mid_winner_changes",
+   "evidence": "EXPLOR"
+  },
   "DrPeakGB": {
    "text": "1.3",
    "raw": 1.28125,
@@ -688,11 +695,25 @@
    "selector": "by_n.n12.levels (max)",
    "evidence": "EXPLOR"
   },
+  "DrTrialsValid": {
+   "text": "19{,}545",
+   "raw": 19545,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.trials_valid",
+   "evidence": "EXPLOR"
+  },
   "DrWallHours": {
    "text": "3.8",
    "raw": 3.799777777777778,
    "source": "d1r_ceiling_convergence_EXPLORATORY.json",
    "selector": "runtime.wall_seconds / 3600",
+   "evidence": "EXPLOR"
+  },
+  "DrWorkers": {
+   "text": "11",
+   "raw": 11,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "runtime.workers",
    "evidence": "EXPLOR"
   },
   "EpsStarFourFour": {
