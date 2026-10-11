@@ -853,3 +853,19 @@ Labels as in D-037. The dev pool has NOT been run.
 - **Added after the full run (descriptive):** a per-register breakdown (by_cell) in the summary JSON. No pre-declared number changed.
 - **Interpretation for the paper.** Where the ceiling can be measured (n=12), overlap carries no measurable extra decision-relevant information over equal-or-greater-cost shots; the E1 gain is information faithful AWQPE discards on the shots path, which awqpe_bl recovers from the overlap. At n=16 Q1 is not decoder-independent. No confirmatory claim; C-B and E1 unchanged.
 - **Not done (possible follow-up).** A continuous-prior ceiling at n=16 would need finer cell quadrature (replay with refine >= 4); not run.
+
+### D-052 (2026-10-11): D1-R, converged cell-MAP decoder ceiling by quadrature refinement; EXPLORATORY, analysis-only (user-authorised)
+- **Why.** D-051 found that grid cell-MAP is not at the Bayes ceiling at n=16, because the frozen grid has 2^2 points per cell there. D1-R recomputes cell-MAP with cell masses converged in the quadrature resolution, so that Q1/Q2 can be stated against a justified approximation of the continuous uniform-prior decoder. Nothing frozen changes; D1 (D-051) outputs are kept as they are.
+- **Replay.** The same deterministic replay as D-047, of every E1 shard, with the frozen config and code-hash check, and the same exact-agreement check of all 38 stored columns. In addition, the per-block counts of the F-ext arm and of every step of the shots-only path are captured in memory. Nothing feeds back into any decision.
+- **Likelihood.** The ideal model, evaluated through the same block_probabilities path and LOG_FLOOR as the frozen GridPosterior, at dyadic phases with exact integer phase reduction (float64).
+- **Cell masses.** Uniform prior. For cell c and level R, mass_R(c) = logsumexp of log L over 2^R points per cell.
+  - "grid" rule: the frozen points g/2^(n+R) with cell map ((g + 2^(R-1)) >> R) mod 2^n.
+  - "mid" rule: midpoints (2j+1)/2^(n+R+1).
+  - Levels: R in {2,3,4,5,6,8,10} at n=16 and R in {3,4,5,6,8,10} at n=12.
+- **Candidate cells.** All cells whose frozen-resolution grid mass is >= 1e-6 x the maximum (at least 2, at most 64), taken from the frozen-resolution grid. The refined argmax is taken over the candidates; the frozen-resolution rank of the refined winner is recorded to check the truncation.
+- **Validation (required before any interpretation).** At the frozen resolution (R = refine, grid rule), the independent evaluation must reproduce the stored D1 cellmap_exact_F and cellmap_shots_exact_F for every trial. A pilot on shards w4-4-4_c0428 and w4-4-4-4_c0124 must reproduce the stored columns first.
+- **Convergence criterion (pre-declared).** Cell-MAP is called converged at level R if (a) grid and mid rules agree on the argmax in >= 99.9% of trials, and (b) the pooled success rate changes by < 0.05 points between R and the next level for both rules. Only a converged level may be described as the Bayes (cell-MAP) ceiling, and only under the uniform prior and the ideal model.
+- **Outputs.**
+  - research/results/d1r_refine_e1/<run_id>/ (shards plus a manifest with code hashes, runtime and peak memory per shard);
+  - research/analysis/tables/d1r_ceiling_convergence_EXPLORATORY.json.
+  - Quantities: Q1 and Q2 per register at every level (equal cell weight, phase-cluster bootstrap 95% CI, 5,000 resamples, seed 0). No p-values, no decision rule, no confirmatory claim.
