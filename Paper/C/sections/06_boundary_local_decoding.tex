@@ -197,8 +197,11 @@ All four pre-declared tests passed, with \EsExclusions{} trials excluded (Table~
   \item At $n=32$: $\Delta=+$\EsDeltaNthirtytwoNine{} pts [\EsCILoNthirtytwoNine, \EsCIHiNthirtytwoNine] at
   $\varepsilon=0.9$, and $+$\EsDeltaNthirtytwoSafe{} pts [\EsCILoNthirtytwoSafe, \EsCIHiNthirtytwoSafe] at $\epssafe$.
 \end{itemize}
-Every test has Holm $p=\EsHolmNtwelveNine$. On average the comparator used \EsUratio{} times the overlap arm's
-U-queries.
+Every test has Holm $p=\EsHolmNtwelveNine$. In every trial the comparator reached the matched point after exactly one
+extra 4-shot batch on every chunk (\EsCompBatchesNtwelve{} batches at $n=12$, \EsCompBatchesNthirtytwo{} at $n=32$). This
+cost \EsUratio{} times the overlap arm's U-queries on average. The last point below it omits the most expensive chunk's
+batch and costs \EsUratioLower{} times as much; the lower-bracket estimates are in the \SI{}. An independent audit
+replayed all \EsReplayShards{} ES1 shards bit for bit and rebuilt every cost from the block geometry \VALID{}.
 
 \paragraph{Descriptive checks}
 \EXPLOR{}

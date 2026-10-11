@@ -27,8 +27,9 @@ checked against the published version.
   \item one shot budget per experiment;
   \item the ideal model.
 \end{itemize}
-The O-ext windows need one more control qubit than the chunks (Section~\ref{sec:resources}), so the overlap and shots
-arms are equal in total evolution time but not in maximal window width. Width-3 boundaries would need a separate
+The O-ext windows need one more control qubit than the chunks (Section~\ref{sec:resources}). The shots arms are given
+equal or greater total evolution time, but they use narrower windows, so the comparisons are not equal in hardware
+width. Width-3 boundaries would need a separate
 certificate. Other budgets, widths and noise were not tested. These results therefore do not establish that the
 boundary-local rule helps universally, under noise or on hardware.
 

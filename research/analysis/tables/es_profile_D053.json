@@ -1,0 +1,116 @@
+{
+ "label": "ES classical-cost profile (D-053), timing only; synthetic phases, not the test pool",
+ "note": "numpy vectorised over trials; per-trial = total / trials. The shard rows are medians of repeats on a machine shared with a concurrent 10-worker job and are noisy; the decoder micro-benchmark (minimum of 15 interleaved repeats on random counts) is the scaling measurement",
+ "rows": [
+  {
+   "n": 12,
+   "B": 3,
+   "trials": 1000,
+   "bl_us": 1.5697000053478405,
+   "shots_path_us": 10.566800003289245,
+   "comparator_batches": 3.0,
+   "shard_wall_s": 0.1322881999949459,
+   "peak_mb": 4.77492618560791
+  },
+  {
+   "n": 16,
+   "B": 4,
+   "trials": 1000,
+   "bl_us": 2.1919999999227002,
+   "shots_path_us": 17.556699996930547,
+   "comparator_batches": 4.0,
+   "shard_wall_s": 0.17816100000345614,
+   "peak_mb": 6.384308815002441
+  },
+  {
+   "n": 24,
+   "B": 6,
+   "trials": 1000,
+   "bl_us": 3.563000005669892,
+   "shots_path_us": 35.1436999917496,
+   "comparator_batches": 6.0,
+   "shard_wall_s": 0.2760846000019228,
+   "peak_mb": 9.952945709228516
+  },
+  {
+   "n": 32,
+   "B": 8,
+   "trials": 1000,
+   "bl_us": 27.51919999718666,
+   "shots_path_us": 430.9466999984579,
+   "comparator_batches": 8.0,
+   "shard_wall_s": 3.090420200009248,
+   "peak_mb": 13.522522926330566
+  },
+  {
+   "n": 40,
+   "B": 10,
+   "trials": 1000,
+   "bl_us": 35.986599992611445,
+   "shots_path_us": 602.3273000027984,
+   "comparator_batches": 10.0,
+   "shard_wall_s": 3.6245495999901323,
+   "peak_mb": 17.09181785583496
+  },
+  {
+   "n": 48,
+   "B": 12,
+   "trials": 1000,
+   "bl_us": 43.26550000405405,
+   "shots_path_us": 908.0724000086775,
+   "comparator_batches": 12.0,
+   "shard_wall_s": 4.78799880000588,
+   "peak_mb": 20.66096591949463
+  }
+ ],
+ "loglog_slope_vs_n": {
+  "bl_us": 2.7034157111653503,
+  "shots_path_us": 3.534877319908164,
+  "shard_wall_s": 2.9367040414722454
+ },
+ "decoder_microbench": {
+  "n": [
+   12,
+   16,
+   20,
+   24,
+   28,
+   32,
+   36,
+   40,
+   44,
+   48,
+   52
+  ],
+  "awqpe_bl_us_per_trial": [
+   4.5448,
+   6.2166,
+   7.7872,
+   9.4488,
+   11.3541,
+   13.4637,
+   14.9421,
+   16.4985,
+   18.7872,
+   20.2961,
+   22.4004
+  ],
+  "faithful_us_per_trial": [
+   3.3399,
+   4.5739,
+   5.6493,
+   6.8659,
+   8.3745,
+   9.5037,
+   10.8755,
+   11.8713,
+   13.6073,
+   14.6309,
+   15.5381
+  ],
+  "loglog_slope": {
+   "awqpe_bl": 1.0886265148595633,
+   "faithful": 1.0639793681807983
+  }
+ }
+}

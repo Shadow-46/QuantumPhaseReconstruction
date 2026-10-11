@@ -1,12 +1,14 @@
 {
  "generator": "research/analysis/scripts/make_paper_c_assets_ext.py",
- "generator_sha256": "f379b1c8ed9707616e77b0ad89bd39426933b3151870b22a2aad4353eedd913f",
+ "generator_sha256": "f601b55e2fc36e3d89718b1a55263dc770751417530cc582e4c474d8aa839708",
  "p_value_convention": "(b+1)/(N+1), N = 20000",
  "sources_sha256": {
   "blao_e1_confirmatory_D044.json": "99e6d24745dc55620d99e15aa6a59a132b61ce0474957643daab10ce3162cea9",
   "blao_test_CB_confirmatory_D041.json": "7da95f7e4e6cad9fecd50edcfb376e8c6587145072366be20769298ab7bd2308",
   "d1_decoder_ceiling_EXPLORATORY.json": "9516f31adb3f1986f0ed6bd90de128f160d349bc27cc4cead8e85fbbc2102550",
+  "es1_audit_D053.json": "1cb6b62ad5d7691e951cfd2a6fbb31530447c89c2eb33bfc9d720ac294163421",
   "es1_confirmatory_D049.json": "830b9f5a6e05b849191eb52abcb7928c3254c67ee769b39820399b565b35fe3f",
+  "es_profile_D053.json": "64d1415a6893284622d39212126494053082e74a592d3b280cefc5311668aafd",
   "p5_test_primary.csv": "1ed54e2d2544b00f4aa828fc277bec830c1a25e231298fbc427aa9992a67bfb4",
   "p5_test_regimes.csv": "e8c4ee740960b319907fce573d793f0bd44b03c81bd6e3032746e4924bc951e8",
   "p8_test_strata.csv": "6161099e5035ade8f64c4d5027c055cc7b65bccefa3ee3bcb5f1bf6141e7d755"
@@ -411,6 +413,20 @@
    "selector": "primary[*].clusters (per cell)",
    "evidence": "CONF"
   },
+  "EsCompBatchesNthirtytwo": {
+   "text": "8",
+   "raw": 8,
+   "source": "es1_audit_D053.json",
+   "selector": "C_ledger.n32.k_up_values (single value)",
+   "evidence": "VALID"
+  },
+  "EsCompBatchesNtwelve": {
+   "text": "3",
+   "raw": 3,
+   "source": "es1_audit_D053.json",
+   "selector": "C_ledger.n12.k_up_values (single value)",
+   "evidence": "VALID"
+  },
   "EsDecisionNthirtytwoNine": {
    "text": "PASS",
    "raw": "PASS",
@@ -684,6 +700,13 @@
    "selector": "primary[n12|eps_safe].p_shots_upper",
    "evidence": "CONF"
   },
+  "EsReplayShards": {
+   "text": "626",
+   "raw": 626,
+   "source": "es1_audit_D053.json",
+   "selector": "B_replay.shards (count, all identical)",
+   "evidence": "VALID"
+  },
   "EsSFourCIHiNthirtytwoNine": {
    "text": "21.80",
    "raw": 21.80176719170188,
@@ -768,6 +791,34 @@
    "selector": "primary[n12|eps_safe].secondary_descriptive.S4_uniform_upper.delta_pts",
    "evidence": "DESCR"
   },
+  "EsScaleBlSlope": {
+   "text": "1.09",
+   "raw": 1.0886265148595633,
+   "source": "es_profile_D053.json",
+   "selector": "decoder_microbench.loglog_slope.awqpe_bl",
+   "evidence": "VALID"
+  },
+  "EsScaleFaithSlope": {
+   "text": "1.06",
+   "raw": 1.0639793681807983,
+   "source": "es_profile_D053.json",
+   "selector": "decoder_microbench.loglog_slope.faithful",
+   "evidence": "VALID"
+  },
+  "EsScaleNmax": {
+   "text": "52",
+   "raw": 52,
+   "source": "es_profile_D053.json",
+   "selector": "decoder_microbench.n (max)",
+   "evidence": "VALID"
+  },
+  "EsScaleNmin": {
+   "text": "12",
+   "raw": 12,
+   "source": "es_profile_D053.json",
+   "selector": "decoder_microbench.n (min)",
+   "evidence": "VALID"
+  },
   "EsTrials": {
    "text": "46{,}854",
    "raw": 46854,
@@ -781,6 +832,13 @@
    "source": "es1_confirmatory_D049.json",
    "selector": "primary[*].u_ratio_upper_mean",
    "evidence": "DESCR"
+  },
+  "EsUratioLower": {
+   "text": "0.97",
+   "raw": 0.9686888455038929,
+   "source": "es1_audit_D053.json",
+   "selector": "C_ledger.n32.u_ratio_lower",
+   "evidence": "VALID"
   },
   "FailNineFourEight": {
    "text": "1.80",

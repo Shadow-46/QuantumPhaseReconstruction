@@ -34,14 +34,14 @@ decoder comparison on identical overlap data, the rule exceeds an earlier extend
 Placing overlap by a boundary-local criterion adds nothing measurable beyond global information-gain placement. In a
 further held-out test that uses no posterior at all, overlap fixed at every boundary and decoded by the same rule beats
 equal-or-greater-cost extra shots at $n=12$ and $n=32$ ($+$\EsDeltaNthirtytwoSafe{} points at $n=32$ and the safe
-threshold), with a classical pipeline linear in $n$.
+threshold), with classical decoding linear in $n$.
 
 Posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots at fine tolerance and keeps its
 coverage out of sample, as prior calibration predicts. Under noise it stays calibrated only if its likelihood models the
 noise.
 
 The scope is an ideal model with stylised noise and no hardware. The boundary-local results cover 4-bit windows, one
-shot budget per experiment and $n\le32$.
+shot budget per experiment and $n\le32$, and their overlap windows use one more control qubit than the chunks.
 \end{abstract}
 
 \begin{keyword}

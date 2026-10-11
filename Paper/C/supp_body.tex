@@ -120,6 +120,25 @@ They are descriptive and carry no test.
 
 \PCwide{C/generated_ext/tab_S_ES1}
 
+\paragraph{Independent audit (analysis-only)}
+After the result was recorded, a separate audit checked the run without changing any estimand or decision \VALID{}.
+\begin{itemize}
+  \item \emph{Code identity.} The frozen code and configuration match the hashes in the decision record, and the
+  repository shows no change to them since the freeze commit.
+  \item \emph{Replay.} All \EsReplayShards{} shards were re-run from their seeds with the committed code. Every stored
+  column except wall-clock timings was reproduced exactly.
+  \item \emph{Cost ledger.} The cost of every block was recomputed from its geometry. A chunk at offset $k$ costs
+  $15\cdot2^k$ controlled-$U$ applications per shot, and the five-qubit O-ext window at offset $k$ costs $31\cdot2^k$.
+  The stored arm costs and matched comparator costs agree exactly. The upper matched point always lies at or above the
+  arm's cost and the lower one at or below it. The comparator always stops after one extra batch on every chunk.
+  \item \emph{Estimates.} The primary $\Delta$ values were recomputed independently, both as cluster means and as
+  means of equally weighted strata. Both agree with the recorded values to floating-point precision.
+  \item \emph{Classical cost.} \awqpebl{} and faithful \awqpe{} were timed on synthetic counts for
+  $n=\EsScaleNmin$--$\EsScaleNmax$. Their log--log slopes are \EsScaleBlSlope{} and \EsScaleFaithSlope{}, and memory
+  grows linearly. The integer representation limits the implementation to $n\le62$, and double-precision phases limit the
+  simulator's fidelity above about $n=40$. Neither limit affects $n\le32$.
+\end{itemize}
+
 \section{Bayes decoder ceiling on the E1 data}\label{si:d1}
 
 The frozen E1 shards store outcome flags, not per-block counts. Because every trajectory is generated from recorded

@@ -492,7 +492,11 @@ All arms share common random numbers.
   \item \emph{Decoders.} \awqpebl{} on the overlap arm; faithful \awqpe{} on the comparator, at the same
   $\varepsilon$.
 \end{itemize}
-The whole pipeline is classically $O(n)$.
+Neither arm computes a posterior. Overlap placement is fixed, and each arm is decoded by a stitching rule whose cost is
+$O(n)$ per decode. Profiling confirmed linear scaling over $n=\EsScaleNmin$--$\EsScaleNmax$, with log--log slopes
+\EsScaleBlSlope{} for \awqpebl{} and \EsScaleFaithSlope{} for faithful \awqpe{} (\SI{}) \VALID{}. Only the evaluation of
+the comparator grows faster, because it decodes after every batch to locate the matched point. That cost belongs to
+the comparison, not to either method.
 
 \paragraph{Development pilot}
 A development pilot at $n=12$ and $n=32$ compared this static arm with a counts-only local trigger. The trigger places

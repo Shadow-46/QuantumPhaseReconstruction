@@ -869,3 +869,20 @@ Labels as in D-037. The dev pool has NOT been run.
   - research/results/d1r_refine_e1/<run_id>/ (shards plus a manifest with code hashes, runtime and peak memory per shard);
   - research/analysis/tables/d1r_ceiling_convergence_EXPLORATORY.json.
   - Quantities: Q1 and Q2 per register at every level (equal cell weight, phase-cluster bootstrap 95% CI, 5,000 resamples, seed 0). No p-values, no decision rule, no confirmatory claim.
+
+### D-053 (2026-10-11): ES1 independent audit and classical-cost profile; analysis-only (user-authorised)
+- **Scope.** Read-only checks of the frozen ES1 run (D-049/D-050). No new experiment, no retuning, and no change to any ES1 estimand, test or decision. Scripts: research/analysis/scripts/es1_audit.py and es_profile.py.
+- **A. Code identity.** The current sha256 prefixes of run_es_pilot.py, es_confirm.yaml, summarize_es_confirm.py and awqpe_bl.py equal D-049's. git shows no change to them since 87d9128. (The run manifest is marked dirty because of uncommitted manuscript files at launch; it records no per-file hashes.)
+- **B. Deterministic replay.** All 626 ES1 shards were re-run with the committed code; every stored column except the two wall-clock timing columns is identical (193 s CPU).
+- **C. Ledger from first principles.** U per shot = sum over the block's powers 2^(k+p).
+  - Chunks: 15 x 16^j. O-ext (offset 4j, 5 qubits): 31 x 16^j.
+  - The stored u_arm equals 8 x sum(u_chunk) + 4 x sum(u_oext) for every STATIC trial.
+  - The comparator cost at the matched point equals the round-robin ledger, with upper >= arm >= lower in every trial.
+  - The comparator stops after exactly B batches in every trial (3 at n=12, 8 at n=32): one extra 4-shot batch on every chunk. U ratio 1.409 upper, 0.969 lower.
+  - O-ext uses 5 control qubits against 4 for chunks. Its largest power is 2^(n-4) against 2^(n-1) for the chunks, so overlap does not increase maximum depth.
+- **D. Estimates.** The primary Delta recomputed independently as a cluster mean and as a stratum-weighted mean agrees with the frozen values to floating-point precision. Strata have 5,206 clusters each, phase ids are unique across strata, and there are 3 replicates per phase.
+- **E. Classical cost (synthetic phases from seed 20261099; timing only).**
+  - The awqpe_bl and faithful decoders scale linearly in n: log-log slopes 1.09 and 1.06 over n = 12..52 (minimum of 15 interleaved repeats), about 0.8 to 3.7 microseconds per trial (vectorised).
+  - Shard memory is linear (4.8 MB to 20.7 MB for 1,000 trials, n = 12..48).
+  - The comparator path, decoded after each of B batches, is O(n^2), but this is evaluation scaffolding, not part of either method.
+  - Limits: the int64 numerator limits the implementation to n <= 62, and float64 phases limit the simulator's outcome fidelity above about n = 40. Neither affects n <= 32.

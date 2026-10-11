@@ -23,7 +23,8 @@ from research.awqpe.verification.theory import partition_epsilon_star, safe_epsi
 TABLES = REPO_ROOT / "research" / "analysis" / "tables"
 DEFAULT_OUT = REPO_ROOT / "Paper" / "C" / "generated_ext"
 SOURCES = ["es1_confirmatory_D049.json", "d1_decoder_ceiling_EXPLORATORY.json", "blao_e1_confirmatory_D044.json",
-           "blao_test_CB_confirmatory_D041.json", "p5_test_regimes.csv", "p5_test_primary.csv", "p8_test_strata.csv"]
+           "blao_test_CB_confirmatory_D041.json", "p5_test_regimes.csv", "p5_test_primary.csv", "p8_test_strata.csv",
+           "es1_audit_D053.json", "es_profile_D053.json"]
 ANALYTIC = "analytic: research/awqpe/verification/theory.py (Prop. 2)"
 CELL = {"n12": "Ntwelve", "n32": "Nthirtytwo"}
 EPS = {"0.9": "Nine", "eps_safe": "Safe"}
@@ -134,6 +135,27 @@ def es1(X: Ext):
         "tab:SES1", "llrlrr", "$n$ & $\\varepsilon$ & Lower bracket & S4 only & \\awqpeext{} & LOCAL", body2), [s], "EXPLOR")
 
 
+def audit(X: Ext):
+    """ES1 audit (D-053): replay, first-principles ledger and classical-cost scaling. Validation, not a test."""
+    s, a = "es1_audit_D053.json", src("es1_audit_D053.json")
+    if not (a["A_code_identity"]["match_D049"] and a["B_replay"]["all_identical"]):
+        raise ValueError("ES1 audit did not pass; refusing to typeset it")
+    X.m("EsReplayShards", f_int(len(a["B_replay"]["shards"])), len(a["B_replay"]["shards"]), s, "B_replay.shards (count, all identical)", "VALID")
+    led = a["C_ledger"]
+    for c, nm in (("n12", "Ntwelve"), ("n32", "Nthirtytwo")):
+        k = [int(v) for v in led[c]["k_up_values"]]
+        if len(k) != 1:
+            raise ValueError("comparator batch count is not constant; text assumes it is")
+        X.m(f"EsCompBatches{nm}", f_int(k[0]), k[0], s, f"C_ledger.{c}.k_up_values (single value)", "VALID")
+    lo = led["n32"]["u_ratio_lower"]
+    X.m("EsUratioLower", f"{lo:.2f}", lo, s, "C_ledger.n32.u_ratio_lower", "VALID")
+    s2, p = "es_profile_D053.json", src("es_profile_D053.json")["decoder_microbench"]
+    X.m("EsScaleBlSlope", f"{p['loglog_slope']['awqpe_bl']:.2f}", p["loglog_slope"]["awqpe_bl"], s2, "decoder_microbench.loglog_slope.awqpe_bl", "VALID")
+    X.m("EsScaleFaithSlope", f"{p['loglog_slope']['faithful']:.2f}", p["loglog_slope"]["faithful"], s2, "decoder_microbench.loglog_slope.faithful", "VALID")
+    X.m("EsScaleNmin", f_int(min(p["n"])), min(p["n"]), s2, "decoder_microbench.n (min)", "VALID")
+    X.m("EsScaleNmax", f_int(max(p["n"])), max(p["n"]), s2, "decoder_microbench.n (max)", "VALID")
+
+
 def d1(X: Ext):
     s, d = "d1_decoder_ceiling_EXPLORATORY.json", src("d1_decoder_ceiling_EXPLORATORY.json")
     X.m("DoneShards", f_int(d["shards"]), d["shards"], s, "shards (replayed, all stored columns reproduced)", "EXPLOR")
@@ -229,6 +251,7 @@ def theory(X: Ext):
 def build() -> Ext:
     X = Ext()
     es1(X)
+    audit(X)
     d1(X)
     uniform(X)
     theory(X)

@@ -56,6 +56,8 @@
 \newcommand{\EsCILoNtwelveNine}{13.76}  % CONF: es1_confirmatory_D049.json :: primary[n12|0.9].ci95_pts[0]
 \newcommand{\EsCILoNtwelveSafe}{8.97}  % CONF: es1_confirmatory_D049.json :: primary[n12|eps_safe].ci95_pts[0]
 \newcommand{\EsClusters}{15{,}618}  % CONF: es1_confirmatory_D049.json :: primary[*].clusters (per cell)
+\newcommand{\EsCompBatchesNthirtytwo}{8}  % VALID: es1_audit_D053.json :: C_ledger.n32.k_up_values (single value)
+\newcommand{\EsCompBatchesNtwelve}{3}  % VALID: es1_audit_D053.json :: C_ledger.n12.k_up_values (single value)
 \newcommand{\EsDecisionNthirtytwoNine}{PASS}  % CONF: es1_confirmatory_D049.json :: primary[n32|0.9].decision
 \newcommand{\EsDecisionNthirtytwoSafe}{PASS}  % CONF: es1_confirmatory_D049.json :: primary[n32|eps_safe].decision
 \newcommand{\EsDecisionNtwelveNine}{PASS}  % CONF: es1_confirmatory_D049.json :: primary[n12|0.9].decision
@@ -95,6 +97,7 @@
 \newcommand{\EsPshotsNthirtytwoSafe}{0.592}  % CONF: es1_confirmatory_D049.json :: primary[n32|eps_safe].p_shots_upper
 \newcommand{\EsPshotsNtwelveNine}{0.649}  % CONF: es1_confirmatory_D049.json :: primary[n12|0.9].p_shots_upper
 \newcommand{\EsPshotsNtwelveSafe}{0.698}  % CONF: es1_confirmatory_D049.json :: primary[n12|eps_safe].p_shots_upper
+\newcommand{\EsReplayShards}{626}  % VALID: es1_audit_D053.json :: B_replay.shards (count, all identical)
 \newcommand{\EsSFourCIHiNthirtytwoNine}{21.80}  % DESCR: es1_confirmatory_D049.json :: primary[n32|0.9].S4 ci95[1]
 \newcommand{\EsSFourCIHiNthirtytwoSafe}{13.23}  % DESCR: es1_confirmatory_D049.json :: primary[n32|eps_safe].S4 ci95[1]
 \newcommand{\EsSFourCIHiNtwelveNine}{7.34}  % DESCR: es1_confirmatory_D049.json :: primary[n12|0.9].S4 ci95[1]
@@ -107,8 +110,13 @@
 \newcommand{\EsSFourNthirtytwoSafe}{12.34}  % DESCR: es1_confirmatory_D049.json :: primary[n32|eps_safe].secondary_descriptive.S4_uniform_upper.delta_pts
 \newcommand{\EsSFourNtwelveNine}{6.63}  % DESCR: es1_confirmatory_D049.json :: primary[n12|0.9].secondary_descriptive.S4_uniform_upper.delta_pts
 \newcommand{\EsSFourNtwelveSafe}{3.72}  % DESCR: es1_confirmatory_D049.json :: primary[n12|eps_safe].secondary_descriptive.S4_uniform_upper.delta_pts
+\newcommand{\EsScaleBlSlope}{1.09}  % VALID: es_profile_D053.json :: decoder_microbench.loglog_slope.awqpe_bl
+\newcommand{\EsScaleFaithSlope}{1.06}  % VALID: es_profile_D053.json :: decoder_microbench.loglog_slope.faithful
+\newcommand{\EsScaleNmax}{52}  % VALID: es_profile_D053.json :: decoder_microbench.n (max)
+\newcommand{\EsScaleNmin}{12}  % VALID: es_profile_D053.json :: decoder_microbench.n (min)
 \newcommand{\EsTrials}{46{,}854}  % CONF: es1_confirmatory_D049.json :: primary[*].trials (per cell)
 \newcommand{\EsUratio}{1.41}  % DESCR: es1_confirmatory_D049.json :: primary[*].u_ratio_upper_mean
+\newcommand{\EsUratioLower}{0.97}  % VALID: es1_audit_D053.json :: C_ledger.n32.u_ratio_lower
 \newcommand{\FailNineFourEight}{1.80}  % VALID: analytic: research/awqpe/verification/theory.py (Prop. 2) :: F([4, 4, 4, 4, 4, 4, 4, 4], eps=0.9)*100
 \newcommand{\FailNineFourFour}{1.80}  % VALID: analytic: research/awqpe/verification/theory.py (Prop. 2) :: F([4, 4], eps=0.9)*100
 \newcommand{\FailNineFourFourFourFour}{1.80}  % VALID: analytic: research/awqpe/verification/theory.py (Prop. 2) :: F([4, 4, 4, 4], eps=0.9)*100
