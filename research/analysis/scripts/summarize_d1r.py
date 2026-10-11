@@ -53,7 +53,8 @@ def main() -> None:
     for n, g in d.groupby("n"):
         v = g[g.match_valid_F].copy()
         cl = v.phase_id
-        levels = sorted({int(c.split("_R")[1].split("_")[0]) for c in v.columns if c.startswith("F_ok_R")})
+        levels = sorted({int(c.split("_R")[1].split("_")[0]) for c in v.columns
+                         if c.startswith("F_ok_R") and v[c].notna().all()})  # registers have different level sets
         lev = {}
         for R in levels:
             row = {"agree_F": float((v[f"F_win_R{R}_grid"] == v[f"F_win_R{R}_mid"]).mean()),
@@ -82,6 +83,8 @@ def main() -> None:
                  "Q1_grid": boot(v[f"F_ok_R{R}_grid"].astype(float) - v[f"S_ok_R{R}_grid"].astype(float), cl)}
             for e in ("0.9", "eps_safe"):
                 q[f"Q2_mid_{e}"] = boot(v[f"bl_exact_F_{e}"].astype(float) - v[f"F_ok_R{R}_mid"].astype(float), cl)
+                # added after the full run (descriptive): awqpe_bl on F-ext against the Bayes decoder on the shots path
+                q[f"Q4_bl_minus_cellS_mid_{e}"] = boot(v[f"bl_exact_F_{e}"].astype(float) - v[f"S_ok_R{R}_mid"].astype(float), cl)
             s4 = v.stratum == "S4_uniform"
             q["Q2_mid_0.9_S4_pts"] = 100 * float((v[s4]["bl_exact_F_0.9"].astype(float) - v[s4][f"F_ok_R{R}_mid"].astype(float)).mean())
             q["Q1_mid_S4_pts"] = 100 * float((v[s4][f"F_ok_R{R}_mid"].astype(float) - v[s4][f"S_ok_R{R}_mid"].astype(float)).mean())

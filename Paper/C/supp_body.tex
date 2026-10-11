@@ -145,13 +145,29 @@ The frozen E1 shards store outcome flags, not per-block counts. Because every tr
 seeds, we regenerated the counts with the frozen code and checked them against the record. All stored columns of all
 \DoneShards{} shards were reproduced exactly, after which the Bayes cell-MAP decoder (main text, Section~3.1) was
 applied to the same records. The analysis is post hoc and exploratory. It does not alter the E1 estimand, test or
-decision (Table~\ref{tab:SD1}). The table pools the two registers. Because the grid has $2^{\DoneRefineNtwelve}$
-points per cell at $n=12$ but $2^{\DoneRefineNsixteen}$ at $n=16$, cell-MAP is close to the ceiling only at $n=12$
-(main text, Section~6). There, \awqpebl{} minus cell-MAP is $+$\DoneQtwoNtwelve{} pts and Q1 is
-$+$\DoneQoneNtwelve{} pts [\DoneQoneCILoNtwelve, \DoneQoneCIHiNtwelve]. At $n=16$, \awqpebl{} exceeds the grid
-decoder by $+$\DoneQtwoNsixteen{} pts. The per-register breakdown was added after the full replay.
+decision.
+
+\paragraph{First analysis: frozen grid (superseded as a ceiling)}
+The first analysis took cell masses from the frozen likelihood grid, with $2^{\DoneRefineNtwelve}$ points per cell at
+$n=12$ and $2^{\DoneRefineNsixteen}$ at $n=16$ (Table~\ref{tab:SD1}). This grid is a first-order quadrature and
+understates the Bayes decoder. At $n=16$, \awqpebl{} exceeded the grid decoder by $+$\DoneQtwoNsixteen{} pts, and at
+$n=12$ it appeared close to it ($+$\DoneQtwoNtwelve{} pts). Both readings are artefacts of the quadrature and are
+withdrawn. The table is kept as the record of the analysis as first declared.
 
 \PCwide{C/generated_ext/tab_S_D1}
+
+\paragraph{Refined analysis}
+A second replay of all \DrShards{} shards reproduced every stored E1 and first-analysis column exactly. It then recomputed
+the masses of all candidate cells: those within a factor $10^{6}$ of the most probable, at most 64. The two quadrature
+rules of Table~\ref{tab:SD1R} were used with up to $2^{\DrTopNsixteen}$ points per cell, in double precision with exact
+integer reduction of the phase. A further sample of \DrGlTrialsNtwelve{} trial-paths per register was checked against
+Gauss--Legendre quadrature with 32, 64 and 128 nodes per cell, which agreed with one another. The midpoint rule agreed
+with 128-node Gauss--Legendre in \DrGlMidAgreeNtwelve\% of sampled trial-paths at every level. The frozen-style grid rule
+agreed in only \DrGlGridAgreeLowNsixteen\% at its coarsest $n=16$ level. The pre-declared convergence criterion was not
+met (main text, Section~6), so the refined values are reported as an accurate approximation, not a certified ceiling.
+The replay took \DrCpuHours{} CPU-hours (\DrWallHours{} hours on 11 processes, at most \DrPeakGB{} GB each).
+
+\PCwide{C/generated_ext/tab_S_D1R}
 
 \section{Uniform-phase sensitivity}\label{si:uniform}
 
@@ -213,7 +229,7 @@ sha256 of its source.
 \begin{widetable}
 \centering\small
 \caption{Frozen runs used in this paper. Rows below the second rule were added after the freeze tag under decision
-records D-047 to D-050. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
+records D-047 to D-054. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
 the ES1 freeze. The D1 replay re-executes the frozen E1 configuration, whose hash it shows.}\label{tab:Sfreeze}
 \begin{tabular}{llllll}
 \toprule
@@ -234,6 +250,7 @@ E1 & \texttt{blao\_e1/20261006T193601Z} & e58779f & 0ae998392538c646 & bd2eda25f
 ES dev & \texttt{es\_dev\_pilot/20261009T193556Z} & c6aa863 & 7f44e4b5eebff88e & 79516b529dbe9472 & \DEVONLY{} \\
 ES1 & \texttt{es\_confirm/20261009T194024Z} & c6b7672 & b33d6b4c224cc407 & ed7714315544f083 & \CONF{} \\
 D1 replay & \texttt{d1\_replay\_e1/20261009T193140Z} & 87d9128 & 0ae998392538c646 & b45dd2fe5360e4fa & \EXPLOR{} \\
+D1 refined & \texttt{d1r\_refine\_e1/20261011T131217Z} & a63ffcd & 0ae998392538c646 & 880278731d322629 & \EXPLOR{} \\
 \bottomrule
 \end{tabular}
 \end{widetable}

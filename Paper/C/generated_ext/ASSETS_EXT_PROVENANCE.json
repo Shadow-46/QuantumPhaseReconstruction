@@ -1,11 +1,13 @@
 {
  "generator": "research/analysis/scripts/make_paper_c_assets_ext.py",
- "generator_sha256": "f601b55e2fc36e3d89718b1a55263dc770751417530cc582e4c474d8aa839708",
+ "generator_sha256": "e3695c7aabaa85e6d4a6061ed4b725e072cb9182d6423d581472745c92180305",
  "p_value_convention": "(b+1)/(N+1), N = 20000",
  "sources_sha256": {
   "blao_e1_confirmatory_D044.json": "99e6d24745dc55620d99e15aa6a59a132b61ce0474957643daab10ce3162cea9",
   "blao_test_CB_confirmatory_D041.json": "7da95f7e4e6cad9fecd50edcfb376e8c6587145072366be20769298ab7bd2308",
   "d1_decoder_ceiling_EXPLORATORY.json": "9516f31adb3f1986f0ed6bd90de128f160d349bc27cc4cead8e85fbbc2102550",
+  "d1r_ceiling_convergence_EXPLORATORY.json": "2fe8b64ffe40758655022a8dae6a82225f19dcec8b0fa8732fa77f5695edc90c",
+  "d1r_gl_check_EXPLORATORY.json": "e762bc75c97f70b3530a5ed889f334b708c69dece2f047d4aa60e325dc4b3106",
   "es1_audit_D053.json": "1cb6b62ad5d7691e951cfd2a6fbb31530447c89c2eb33bfc9d720ac294163421",
   "es1_confirmatory_D049.json": "830b9f5a6e05b849191eb52abcb7928c3254c67ee769b39820399b565b35fe3f",
   "es_profile_D053.json": "64d1415a6893284622d39212126494053082e74a592d3b280cefc5311668aafd",
@@ -341,6 +343,356 @@
    "raw": 1086,
    "source": "d1_decoder_ceiling_EXPLORATORY.json",
    "selector": "shards (replayed, all stored columns reproduced)",
+   "evidence": "EXPLOR"
+  },
+  "DrBlNsixteen": {
+   "text": "0.801",
+   "raw": 0.8009209516500384,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.bl_rate[0.9]",
+   "evidence": "EXPLOR"
+  },
+  "DrBlNtwelve": {
+   "text": "0.811",
+   "raw": 0.8112560757226912,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.bl_rate[0.9]",
+   "evidence": "EXPLOR"
+  },
+  "DrCellFNsixteen": {
+   "text": "0.830",
+   "raw": 0.8298797646456895,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.levels[10].cellF_mid",
+   "evidence": "EXPLOR"
+  },
+  "DrCellFNtwelve": {
+   "text": "0.830",
+   "raw": 0.8298797646456895,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.levels[10].cellF_mid",
+   "evidence": "EXPLOR"
+  },
+  "DrCellSNsixteen": {
+   "text": "0.833",
+   "raw": 0.8331030954208237,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.levels[10].cellS_mid",
+   "evidence": "EXPLOR"
+  },
+  "DrCellSNtwelve": {
+   "text": "0.832",
+   "raw": 0.8321309797902277,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.levels[10].cellS_mid",
+   "evidence": "EXPLOR"
+  },
+  "DrConvNsixteen": {
+   "text": "none",
+   "raw": null,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.converged_level (D-052 criterion)",
+   "evidence": "EXPLOR"
+  },
+  "DrConvNtwelve": {
+   "text": "none",
+   "raw": null,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.converged_level (D-052 criterion)",
+   "evidence": "EXPLOR"
+  },
+  "DrCpuHours": {
+   "text": "42",
+   "raw": 41.73725,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "runtime.cpu_seconds_sum_of_shards / 3600",
+   "evidence": "EXPLOR"
+  },
+  "DrGlGridAgreeLowNsixteen": {
+   "text": "76",
+   "raw": 75.88652482269504,
+   "source": "d1r_gl_check_EXPLORATORY.json",
+   "selector": "by_n.n16.agreement_with_gl128[R(min)_grid] (percent)",
+   "evidence": "EXPLOR"
+  },
+  "DrGlGridAgreeLowNtwelve": {
+   "text": "89",
+   "raw": 89.36170212765957,
+   "source": "d1r_gl_check_EXPLORATORY.json",
+   "selector": "by_n.n12.agreement_with_gl128[R(min)_grid] (percent)",
+   "evidence": "EXPLOR"
+  },
+  "DrGlMidAgreeNsixteen": {
+   "text": "100",
+   "raw": 100.0,
+   "source": "d1r_gl_check_EXPLORATORY.json",
+   "selector": "by_n.n16.agreement_with_gl128 (min over mid levels, percent)",
+   "evidence": "EXPLOR"
+  },
+  "DrGlMidAgreeNtwelve": {
+   "text": "100",
+   "raw": 100.0,
+   "source": "d1r_gl_check_EXPLORATORY.json",
+   "selector": "by_n.n12.agreement_with_gl128 (min over mid levels, percent)",
+   "evidence": "EXPLOR"
+  },
+  "DrGlTrialsNsixteen": {
+   "text": "282",
+   "raw": 282,
+   "source": "d1r_gl_check_EXPLORATORY.json",
+   "selector": "by_n.n16.trials_x_paths",
+   "evidence": "EXPLOR"
+  },
+  "DrGlTrialsNtwelve": {
+   "text": "282",
+   "raw": 282,
+   "source": "d1r_gl_check_EXPLORATORY.json",
+   "selector": "by_n.n12.trials_x_paths",
+   "evidence": "EXPLOR"
+  },
+  "DrGridAgreeNsixteen": {
+   "text": "99.88",
+   "raw": 99.87720644666155,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.levels[10].agree_F (percent)",
+   "evidence": "EXPLOR"
+  },
+  "DrGridAgreeNtwelve": {
+   "text": "99.84",
+   "raw": 99.84139166027117,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.levels[10].agree_F (percent)",
+   "evidence": "EXPLOR"
+  },
+  "DrPeakGB": {
+   "text": "1.3",
+   "raw": 1.28125,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "runtime.peak_mem_mb_max / 1024",
+   "evidence": "EXPLOR"
+  },
+  "DrQfourCIHiNsixteen": {
+   "text": "$-$2.79",
+   "raw": -2.7884369403939626,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q4_bl_minus_cellS_mid_0.9.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DrQfourCIHiNtwelve": {
+   "text": "$-$1.68",
+   "raw": -1.6832949603479153,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q4_bl_minus_cellS_mid_0.9.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DrQfourCILoNsixteen": {
+   "text": "$-$3.65",
+   "raw": -3.64799181376311,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q4_bl_minus_cellS_mid_0.9.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DrQfourCILoNtwelve": {
+   "text": "$-$2.49",
+   "raw": -2.486569455103607,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q4_bl_minus_cellS_mid_0.9.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DrQfourNsixteen": {
+   "text": "$-$3.22",
+   "raw": -3.218214377078536,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q4_bl_minus_cellS_mid_0.9.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQfourNtwelve": {
+   "text": "$-$2.09",
+   "raw": -2.0874904067536457,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q4_bl_minus_cellS_mid_0.9.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQoneCIHiNsixteen": {
+   "text": "$-$0.01",
+   "raw": -0.0051163980557687345,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q1_mid.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DrQoneCIHiNtwelve": {
+   "text": "0.09",
+   "raw": 0.09209516500383727,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q1_mid.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DrQoneCILoNsixteen": {
+   "text": "$-$0.64",
+   "raw": -0.6446661550268611,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q1_mid.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DrQoneCILoNtwelve": {
+   "text": "$-$0.54",
+   "raw": -0.5372217958557176,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q1_mid.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DrQoneNsixteen": {
+   "text": "$-$0.32",
+   "raw": -0.32233307751343054,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q1_mid.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQoneNtwelve": {
+   "text": "$-$0.23",
+   "raw": -0.2251215144538245,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q1_mid.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQoneSFourNsixteen": {
+   "text": "$-$0.23",
+   "raw": -0.23030861354214646,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q1_mid_S4_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQoneSFourNtwelve": {
+   "text": "$-$0.35",
+   "raw": -0.35313987409795794,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q1_mid_S4_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoCIHiNsixteen": {
+   "text": "$-$2.56",
+   "raw": -2.563315425940138,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q2_mid_0.9.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoCIHiNtwelve": {
+   "text": "$-$1.55",
+   "raw": -1.545152212842159,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q2_mid_0.9.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoCILoNsixteen": {
+   "text": "$-$3.23",
+   "raw": -3.233563571245843,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q2_mid_0.9.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoCILoNtwelve": {
+   "text": "$-$2.18",
+   "raw": -2.184701969813251,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q2_mid_0.9.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoNsixteen": {
+   "text": "$-$2.90",
+   "raw": -2.8958812995651053,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q2_mid_0.9.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoNtwelve": {
+   "text": "$-$1.86",
+   "raw": -1.862368892299821,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q2_mid_0.9.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoSFourNsixteen": {
+   "text": "$-$3.09",
+   "raw": -3.0861354214647627,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q2_mid_0.9_S4_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoSFourNtwelve": {
+   "text": "$-$2.23",
+   "raw": -2.226316597574083,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q2_mid_0.9_S4_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoSafeCIHiNsixteen": {
+   "text": "$-$2.51",
+   "raw": -2.507035047326682,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q2_mid_eps_safe.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoSafeCIHiNtwelve": {
+   "text": "$-$1.55",
+   "raw": -1.545152212842159,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q2_mid_eps_safe.ci95_pts[1]",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoSafeCILoNsixteen": {
+   "text": "$-$3.18",
+   "raw": -3.182399590688155,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q2_mid_eps_safe.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoSafeCILoNtwelve": {
+   "text": "$-$2.18",
+   "raw": -2.184701969813251,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q2_mid_eps_safe.ci95_pts[0]",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoSafeNsixteen": {
+   "text": "$-$2.84",
+   "raw": -2.83960092095165,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.Q[10].Q2_mid_eps_safe.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrQtwoSafeNtwelve": {
+   "text": "$-$1.86",
+   "raw": -1.862368892299821,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.Q[10].Q2_mid_eps_safe.est_pts",
+   "evidence": "EXPLOR"
+  },
+  "DrShards": {
+   "text": "1{,}086",
+   "raw": 1086,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "shards (replayed; stored E1 and D1 columns reproduced)",
+   "evidence": "EXPLOR"
+  },
+  "DrTopNsixteen": {
+   "text": "10",
+   "raw": 10,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n16.levels (max)",
+   "evidence": "EXPLOR"
+  },
+  "DrTopNtwelve": {
+   "text": "10",
+   "raw": 10,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "by_n.n12.levels (max)",
+   "evidence": "EXPLOR"
+  },
+  "DrWallHours": {
+   "text": "3.8",
+   "raw": 3.799777777777778,
+   "source": "d1r_ceiling_convergence_EXPLORATORY.json",
+   "selector": "runtime.wall_seconds / 3600",
    "evidence": "EXPLOR"
   },
   "EpsStarFourFour": {
@@ -941,6 +1293,13 @@
   "tab_S_D1": {
    "sources": [
     "d1_decoder_ceiling_EXPLORATORY.json"
+   ],
+   "evidence": "EXPLOR"
+  },
+  "tab_S_D1R": {
+   "sources": [
+    "d1r_ceiling_convergence_EXPLORATORY.json",
+    "d1r_gl_check_EXPLORATORY.json"
    ],
    "evidence": "EXPLOR"
   },

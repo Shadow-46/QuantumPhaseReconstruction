@@ -79,11 +79,12 @@ Faithful \awqpe{} remains attractive because it is simple, local and inexpensive
 at the register sizes windowing is meant for, where a grid posterior is infeasible (Section~\ref{sec:resources}). Where we compared
 it with likelihood decoding on identical counts, likelihood decoding scored higher. This held in every cell of the
 analytic-noise family (Section~\ref{sec:p9}) and on the descriptive rungs of Fig.~\ref{fig:F6}. The boundary-local rule
-is one way to keep a stitching decoder's simplicity while closing part of that gap. Its comparison with the grid
-point-MAP decoder on the exact metric (Section~\ref{sec:ladder}) is exploratory and carries an explicit caveat about the
-form of the MAP rule.
+is one way to keep a stitching decoder's simplicity while closing part of that gap. On the E1 records it closes most
+of it but not all: relative to a Bayes decoder on the same overlap data it scores \DrQtwoNtwelve{} pts at $n=12$ and
+\DrQtwoNsixteen{} pts at $n=16$ (Section~\ref{sec:ladder}) \EXPLOR{}. Where a posterior is
+affordable, it should be used for decoding. The boundary-local rule is for registers where it is not.
 
-\subsection{Method}
+\subsection{Methodological lessons}
 
 Several design choices proved important for keeping the claims honest. Each confirmatory test was frozen before a
 single run on a fresh pool. Every comparison was paired by common random numbers. Overlap and shots were compared at

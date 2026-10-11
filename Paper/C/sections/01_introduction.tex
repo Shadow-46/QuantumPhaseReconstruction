@@ -57,7 +57,9 @@ only confirmatory results carry claims.
   boundary-local rule beats spending equal or greater quantum cost on additional shots decoded by faithful \awqpe{}:
   $+$\EoneDeltaNine{} pts at $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at $\epssafe$ \CONF{}
   (Section~\ref{sec:e1}). This is the paper's practical result. The gain comes from the pairing of the overlap
-  measurement with a decoder that can certify its use, not from either alone.
+  measurement with a decoder that can certify its use, not from either alone. A replay of the E1 records shows that the
+  advantage is over faithful decoding, not extra information in the overlap. A Bayes decoder applied to the shots
+  alone would do better still \EXPLOR{} (Section~\ref{sec:ladder}).
   \item \emph{Without a posterior, at larger registers.} E1's overlap is placed by a controller whose classical cost is
   exponential in $n$. In a further held-out test, ES1, overlap fixed at every boundary and decoded by the
   boundary-local rule beats equal-or-greater-cost extra shots decoded by faithful \awqpe{} at $n=12$ and $n=32$, for

@@ -37,7 +37,9 @@ boundary-local rule helps universally, under noise or on hardware.
 \begin{itemize}
   \item The E1 comparator is an information-guided shots-only path, and the ES1 comparator a round-robin one. Both are
   decoded by faithful \awqpe{} and matched at the upper bracket rather than at exactly equal cost. Neither is a
-  likelihood decoder.
+  likelihood decoder. On the E1 records, a Bayes decoder applied to the shots-only path alone would exceed overlap
+  decoded by \awqpebl{} (Section~\ref{sec:ladder}) \EXPLOR{}. E1 therefore establishes an advantage over faithful
+  decoding, not over the best use of the posterior that E1's controller computes.
   \item The comparisons with \Dtwo{} and with the Bayes cell-MAP decoder are exploratory.
   \item The tolerance metric (P5--P9) and the exact-numerator metric (C-B, E1, ES1) are not comparable.
 \end{itemize}

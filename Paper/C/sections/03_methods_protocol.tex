@@ -56,9 +56,9 @@ Three consequences matter here.
   \item The right-hand side of Eq.~\eqref{eq:ceiling} bounds every decoder, including \awqpebl{}, on the same data.
   \item The optimality holds for the prior $p$. Under the uniform prior it applies to uniformly drawn phases, not to
   the enriched strata of our test pools.
-  \item Our implementation takes $\pi(c\mid D)$ from the likelihood grid, with $2^r$ points per cell. It is therefore
-  exact for a uniform prior on the grid, and only approximates the continuous-prior decoder. The approximation
-  coarsens as $r$ falls.
+  \item $\pi(c\mid D)$ is an integral over the cell. The likelihood grid evaluates it with $2^r$ points per cell, a
+  first-order rule that is exact only for a uniform prior on the grid. Section~\ref{sec:ladder} therefore uses a
+  midpoint rule refined until stable and checked against Gauss--Legendre quadrature.
 \end{itemize}
 We use cell-MAP as an exploratory yardstick in Section~\ref{sec:ladder}.
 

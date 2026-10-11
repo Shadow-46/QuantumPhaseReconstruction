@@ -24,7 +24,8 @@ TABLES = REPO_ROOT / "research" / "analysis" / "tables"
 DEFAULT_OUT = REPO_ROOT / "Paper" / "C" / "generated_ext"
 SOURCES = ["es1_confirmatory_D049.json", "d1_decoder_ceiling_EXPLORATORY.json", "blao_e1_confirmatory_D044.json",
            "blao_test_CB_confirmatory_D041.json", "p5_test_regimes.csv", "p5_test_primary.csv", "p8_test_strata.csv",
-           "es1_audit_D053.json", "es_profile_D053.json"]
+           "es1_audit_D053.json", "es_profile_D053.json", "d1r_ceiling_convergence_EXPLORATORY.json",
+           "d1r_gl_check_EXPLORATORY.json"]
 ANALYTIC = "analytic: research/awqpe/verification/theory.py (Prop. 2)"
 CELL = {"n12": "Ntwelve", "n32": "Nthirtytwo"}
 EPS = {"0.9": "Nine", "eps_safe": "Safe"}
@@ -196,6 +197,58 @@ def d1(X: Ext):
         body, wide=True), [s], "EXPLOR")
 
 
+def d1r(X: Ext):
+    """D1-R (D-052): quadrature-refined cell-MAP on the replayed E1 data, with its Gauss-Legendre validation. EXPLORATORY."""
+    s, d = "d1r_ceiling_convergence_EXPLORATORY.json", src("d1r_ceiling_convergence_EXPLORATORY.json")
+    s2, gl = "d1r_gl_check_EXPLORATORY.json", src("d1r_gl_check_EXPLORATORY.json")
+    rt = d["runtime"]
+    X.m("DrShards", f_int(d["shards"]), d["shards"], s, "shards (replayed; stored E1 and D1 columns reproduced)", "EXPLOR")
+    X.m("DrCpuHours", f"{rt['cpu_seconds_sum_of_shards'] / 3600:.0f}", rt["cpu_seconds_sum_of_shards"] / 3600, s, "runtime.cpu_seconds_sum_of_shards / 3600", "EXPLOR")
+    X.m("DrWallHours", f"{rt['wall_seconds'] / 3600:.1f}", rt["wall_seconds"] / 3600, s, "runtime.wall_seconds / 3600", "EXPLOR")
+    X.m("DrPeakGB", f"{rt['peak_mem_mb_max'] / 1024:.1f}", rt["peak_mem_mb_max"] / 1024, s, "runtime.peak_mem_mb_max / 1024", "EXPLOR")
+    body = []
+    for c, nm in (("n12", "Ntwelve"), ("n16", "Nsixteen")):
+        r = d["by_n"][c]
+        top = str(max(int(k) for k in r["levels"]))
+        conv = r["converged_level"]
+        X.m(f"DrConv{nm}", "none" if conv is None else f_int(conv), conv, s, f"by_n.{c}.converged_level (D-052 criterion)", "EXPLOR")
+        X.m(f"DrTop{nm}", f_int(int(top)), int(top), s, f"by_n.{c}.levels (max)", "EXPLOR")
+        L, Q = r["levels"][top], r["Q"][top]
+        X.m(f"DrCellF{nm}", f_prob(L["cellF_mid"]), L["cellF_mid"], s, f"by_n.{c}.levels[{top}].cellF_mid", "EXPLOR")
+        X.m(f"DrCellS{nm}", f_prob(L["cellS_mid"]), L["cellS_mid"], s, f"by_n.{c}.levels[{top}].cellS_mid", "EXPLOR")
+        X.m(f"DrBl{nm}", f_prob(r["bl_rate"]["0.9"]), r["bl_rate"]["0.9"], s, f"by_n.{c}.bl_rate[0.9]", "EXPLOR")
+        X.m(f"DrGridAgree{nm}", f"{100 * L['agree_F']:.2f}",100 * L["agree_F"], s, f"by_n.{c}.levels[{top}].agree_F (percent)", "EXPLOR")
+        for q, k in (("Qone", "Q1_mid"), ("Qtwo", "Q2_mid_0.9"), ("QtwoSafe", "Q2_mid_eps_safe"),
+                     ("Qfour", "Q4_bl_minus_cellS_mid_0.9")):
+            v = Q[k]
+            X.m(f"Dr{q}{nm}", f_pts(v["est_pts"]), v["est_pts"], s, f"by_n.{c}.Q[{top}].{k}.est_pts", "EXPLOR")
+            X.m(f"Dr{q}CILo{nm}", f_pts(v["ci95_pts"][0]), v["ci95_pts"][0], s, f"by_n.{c}.Q[{top}].{k}.ci95_pts[0]", "EXPLOR")
+            X.m(f"Dr{q}CIHi{nm}", f_pts(v["ci95_pts"][1]), v["ci95_pts"][1], s, f"by_n.{c}.Q[{top}].{k}.ci95_pts[1]", "EXPLOR")
+        X.m(f"DrQtwoSFour{nm}", f_pts(Q["Q2_mid_0.9_S4_pts"]), Q["Q2_mid_0.9_S4_pts"], s, f"by_n.{c}.Q[{top}].Q2_mid_0.9_S4_pts", "EXPLOR")
+        X.m(f"DrQoneSFour{nm}", f_pts(Q["Q1_mid_S4_pts"]), Q["Q1_mid_S4_pts"], s, f"by_n.{c}.Q[{top}].Q1_mid_S4_pts", "EXPLOR")
+        nn = "$n=12$" if c == "n12" else "$n=16$"
+        for R in sorted(r["levels"], key=int):
+            Lr, Qr = r["levels"][R], r["Q"][R]
+            body.append(f"{nn} & {R} & {100 * Lr['agree_F']:.2f} &{f_prob(Lr['cellF_grid'])} & {f_prob(Lr['cellF_mid'])} & "
+                        f"{f_prob(Lr['cellS_mid'])} & {f_pts(Qr['Q1_mid']['est_pts'])} & {f_pts(Qr['Q2_mid_0.9']['est_pts'])}")
+        g = gl["by_n"][c]
+        mids = [v for k, v in g["agreement_with_gl128"].items() if k.endswith("_mid") and int(k[1:].split("_")[0]) in map(int, r["levels"])]
+        X.m(f"DrGlMidAgree{nm}", f"{100 * min(mids):.0f}", 100 * min(mids), s2, f"by_n.{c}.agreement_with_gl128 (min over mid levels, percent)", "EXPLOR")
+        X.m(f"DrGlTrials{nm}", f_int(g["trials_x_paths"]), g["trials_x_paths"], s2, f"by_n.{c}.trials_x_paths", "EXPLOR")
+        X.m(f"DrGlGridAgreeLow{nm}", f"{100 * g['agreement_with_gl128'][f'R{min(map(int, r['levels']))}_grid']:.0f}",
+            100 * g["agreement_with_gl128"][f"R{min(map(int, r['levels']))}_grid"], s2, f"by_n.{c}.agreement_with_gl128[R(min)_grid] (percent)", "EXPLOR")
+    X.t("tab_S_D1R", tab(
+        "Converged decoder ceiling on the E1 data \\EXPLOR{} (post hoc; D-052). Cell masses by quadrature with $2^R$ points "
+        "per cell: the frozen grid rule (left-edge weighted) and the midpoint rule. Agreement: share of F-ext trials in "
+        "which the two rules choose the same cell (\\%). Success of cell-MAP on F-ext (grid, mid) and on the shots-only path "
+        "(mid); Q1 = cell-MAP(F-ext) $-$ cell-MAP(shots), Q2 = \\awqpebl{} $-$ cell-MAP(F-ext) at $\\varepsilon=0.9$, in "
+        "points, both with the midpoint rule. The pre-declared convergence criterion (agreement $\\ge99.9\\%$ and a change "
+        "below 0.05 points to the next level) was not met at any level, because the grid rule converges slowly on near-tie "
+        "phases. Midpoint winners matched 128-node Gauss--Legendre quadrature in every sampled trial.",
+        "tab:SD1R", "lrrrrrrr", "Register & $R$ & Agree. & Cell F (grid) & Cell F (mid) & Cell S (mid) & Q1 & Q2", body, wide=True),
+        [s, s2], "EXPLOR")
+
+
 def uniform(X: Ext):
     p5 = src("p5_test_regimes.csv")
     p5p = src("p5_test_primary.csv").set_index(["policy", "decoder"])
@@ -253,6 +306,7 @@ def build() -> Ext:
     es1(X)
     audit(X)
     d1(X)
+    d1r(X)
     uniform(X)
     theory(X)
     return X

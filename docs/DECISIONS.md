@@ -888,3 +888,29 @@ Labels as in D-037. The dev pool has NOT been run.
   - Limits: the int64 numerator limits the implementation to n <= 62, and float64 phases limit the simulator's outcome fidelity above about n = 40. Neither affects n <= 32.
 - **D-052 amendment (2026-10-11, before any full-run result was examined).** The first full launch stored only per-level correct/incorrect flags. That cannot verify convergence criterion (a), agreement of the chosen cell between the rules. It was stopped after about 66 n=12 shards, kept as research/results/d1r_refine_e1/20261011T125844Z_ABORTED_no_winner_columns (not analysed), and relaunched with the winning cell stored per level and rule. Nothing else changed.
 - **D-052 amendment 2 (2026-10-11).** Declared after a dry run of the summary on the first 20 n=12 shards (all stratum S1, near-tie). There, the mid-rule winners were identical at every level from R=3 to R=10, and the grid rule disagreed with them on 0.5% of trials at R=10, all near-ties. The grid rule weights the cell's left edge (first order), so near-ties may keep criterion (a) from being met even when the cell masses are accurate. Nothing in D-052 is changed. A further independent check is added: on a fixed sample of 4 shards per register (evenly spaced over the sorted shard ids), each candidate cell's mass is computed by Gauss-Legendre quadrature with N in {32, 64, 128} nodes, evaluating the likelihood at non-dyadic phases directly, and its argmax is compared with the mid and grid winners at every level. The full-run summary reports criterion (a)/(b) exactly as pre-declared. Gauss-Legendre agreement is reported alongside it as validation evidence; it does not replace the criterion.
+
+### D-054 (2026-10-11): D1-R result recorded (EXPLORATORY; per D-052 and its amendments)
+- **Run.** research/results/d1r_refine_e1/20261011T131217Z: 1,086/1,086 shards reproduce all 38 stored E1 columns and the stored D1 cellmap columns exactly. Raw fingerprint 880278731d32262938fa69423ceba452bcb180c9d8676cb202e5631991ef6425. Cost 150,254 CPU-s (41.7 CPU-h), 13,679 s wall on 11 workers, peak 1.31 GB per worker. Float64, exact integer phase reduction, LOG_FLOOR as frozen. Candidate truncation: maximum frozen-resolution rank of the R=10 winner is 2 (n=12) and 7 (n=16), against a cap of 64.
+- **Pre-declared convergence criterion: NOT MET at any level.** Grid/mid agreement reaches only 99.84% (n=12) and 99.88% (n=16) at R=10, the highest level, below 99.9%, and there is no higher level to compare with. This is recorded as a failure of the criterion as declared.
+- **Supporting evidence (not a substitute for the criterion).**
+  - The mid-rule winners change across levels in at most 6 of 19,545 trials per path and register, i.e. near-exact ties.
+  - The mid-rule success rates are identical to 4 decimals at every level.
+  - The grid rule approaches them from below (R=8 to 10 changes are at most 0.05 points; at R=10 it is within 0.06 points of the mid rule).
+  - In the declared Gauss-Legendre sample (564 trial-paths), the mid winners equal GL128 at every level and GL32/64/128 agree.
+  - On this evidence the mid-rule cell-MAP is treated as an accurate approximation of the uniform-prior Bayes decoder. The paper must state that the pre-declared criterion was not met and why.
+- **Results (mid rule, R=10; equal-weight phase-cluster bootstrap 95% CI; descriptive).**
+
+  | Register | Cell-MAP, F-ext | Cell-MAP, shots | awqpe_bl | Q1 = cell-MAP F - cell-MAP shots | Q2 = awqpe_bl - cell-MAP F (eps 0.9) | awqpe_bl - cell-MAP shots |
+  |---|---|---|---|---|---|---|
+  | n=12 | 0.8299 | 0.8321 | 0.8113 | -0.23 [-0.54, 0.09] | -1.86 [-2.18, -1.55] | -2.09 [-2.49, -1.68] |
+  | n=16 | 0.8299 | 0.8331 | 0.8009 | -0.32 [-0.64, -0.01] | -2.90 [-3.23, -2.56] | -3.22 [-3.65, -2.79] |
+
+  - S4 (uniform phases): Q2 -2.23 / -3.09; Q1 -0.35 / -0.23.
+- **What changes relative to D-051.**
+  - D-051's n=12 reading (awqpe_bl within +0.52 of cell-MAP, "close to the ceiling") is withdrawn. The frozen grid decoder was itself about 2.4 points below the converged decoder at n=12 (first-order quadrature, 2^3 points per cell). The D-051 numbers stay as recorded, as a frozen-grid analysis.
+- **Interpretation for the paper (exploratory).**
+  - (i) Overlap carries no more decision-relevant information than the equal-or-greater-cost shots path, and slightly less at n=16.
+  - (ii) awqpe_bl is not Bayes-optimal: it falls 1.9 to 2.9 points below the converged Bayes decoder on the same overlap data.
+  - (iii) Within E1's own pipeline, which already holds a grid posterior for placement, Bayes cell-MAP decoding of the shots-only data would beat overlap plus awqpe_bl by 2.1 to 3.2 points.
+  - The E1 gain is therefore a gain over faithful AWQPE decoding, not over the best use of the posterior that E1's controller already computes. The practical case for awqpe_bl rests where no posterior is affordable (ES1).
+  - E1, C-B and ES1 confirmatory results are unchanged.

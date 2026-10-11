@@ -106,3 +106,6 @@ These runs were added after the freeze tag under their own decision records. The
 | es_dev_pilot_summary_DEV.json | `04a81cb82c56c847cf199c7ba54745fcac68bfcdc55a9b3cbfa87c45ca16dd4e` | development |
 | es1_confirmatory_D049.json | `830b9f5a6e05b849191eb52abcb7928c3254c67ee769b39820399b565b35fe3f` | confirmatory |
 | d1_decoder_ceiling_EXPLORATORY.json | `9516f31adb3f1986f0ed6bd90de128f160d349bc27cc4cead8e85fbbc2102550` | exploratory |
+| D1-R refined replay (D-052/D-054) | d1r_refine_e1/20261011T131217Z | a63ffcd code | 0ae998392538c646 (frozen E1) | 1,086 | 880278731d32262938fa69423ceba452bcb180c9d8676cb202e5631991ef6425 | exploratory |
+
+Further outputs (`research/analysis/tables/`): es1_audit_D053.json, es_profile_D053.json (validation, D-053); d1r_ceiling_convergence_EXPLORATORY.json, d1r_gl_check_EXPLORATORY.json (exploratory, D-052/D-054). Their sha256 values are recorded in Paper/C/generated_ext/ASSETS_EXT_PROVENANCE.json. The aborted first D1-R launch (20261011T125844Z_ABORTED_no_winner_columns) and the D1-R pilot are not analysed.

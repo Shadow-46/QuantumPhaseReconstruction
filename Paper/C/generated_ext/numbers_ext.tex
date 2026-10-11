@@ -46,6 +46,56 @@
 \newcommand{\DoneRefineNsixteen}{2}  % EXPLOR: d1_decoder_ceiling_EXPLORATORY.json :: by_eps[0.9].by_cell.n16.likelihood_refine
 \newcommand{\DoneRefineNtwelve}{3}  % EXPLOR: d1_decoder_ceiling_EXPLORATORY.json :: by_eps[0.9].by_cell.n12.likelihood_refine
 \newcommand{\DoneShards}{1{,}086}  % EXPLOR: d1_decoder_ceiling_EXPLORATORY.json :: shards (replayed, all stored columns reproduced)
+\newcommand{\DrBlNsixteen}{0.801}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.bl_rate[0.9]
+\newcommand{\DrBlNtwelve}{0.811}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.bl_rate[0.9]
+\newcommand{\DrCellFNsixteen}{0.830}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.levels[10].cellF_mid
+\newcommand{\DrCellFNtwelve}{0.830}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.levels[10].cellF_mid
+\newcommand{\DrCellSNsixteen}{0.833}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.levels[10].cellS_mid
+\newcommand{\DrCellSNtwelve}{0.832}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.levels[10].cellS_mid
+\newcommand{\DrConvNsixteen}{none}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.converged_level (D-052 criterion)
+\newcommand{\DrConvNtwelve}{none}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.converged_level (D-052 criterion)
+\newcommand{\DrCpuHours}{42}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: runtime.cpu_seconds_sum_of_shards / 3600
+\newcommand{\DrGlGridAgreeLowNsixteen}{76}  % EXPLOR: d1r_gl_check_EXPLORATORY.json :: by_n.n16.agreement_with_gl128[R(min)_grid] (percent)
+\newcommand{\DrGlGridAgreeLowNtwelve}{89}  % EXPLOR: d1r_gl_check_EXPLORATORY.json :: by_n.n12.agreement_with_gl128[R(min)_grid] (percent)
+\newcommand{\DrGlMidAgreeNsixteen}{100}  % EXPLOR: d1r_gl_check_EXPLORATORY.json :: by_n.n16.agreement_with_gl128 (min over mid levels, percent)
+\newcommand{\DrGlMidAgreeNtwelve}{100}  % EXPLOR: d1r_gl_check_EXPLORATORY.json :: by_n.n12.agreement_with_gl128 (min over mid levels, percent)
+\newcommand{\DrGlTrialsNsixteen}{282}  % EXPLOR: d1r_gl_check_EXPLORATORY.json :: by_n.n16.trials_x_paths
+\newcommand{\DrGlTrialsNtwelve}{282}  % EXPLOR: d1r_gl_check_EXPLORATORY.json :: by_n.n12.trials_x_paths
+\newcommand{\DrGridAgreeNsixteen}{99.88}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.levels[10].agree_F (percent)
+\newcommand{\DrGridAgreeNtwelve}{99.84}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.levels[10].agree_F (percent)
+\newcommand{\DrPeakGB}{1.3}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: runtime.peak_mem_mb_max / 1024
+\newcommand{\DrQfourCIHiNsixteen}{$-$2.79}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q4_bl_minus_cellS_mid_0.9.ci95_pts[1]
+\newcommand{\DrQfourCIHiNtwelve}{$-$1.68}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q4_bl_minus_cellS_mid_0.9.ci95_pts[1]
+\newcommand{\DrQfourCILoNsixteen}{$-$3.65}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q4_bl_minus_cellS_mid_0.9.ci95_pts[0]
+\newcommand{\DrQfourCILoNtwelve}{$-$2.49}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q4_bl_minus_cellS_mid_0.9.ci95_pts[0]
+\newcommand{\DrQfourNsixteen}{$-$3.22}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q4_bl_minus_cellS_mid_0.9.est_pts
+\newcommand{\DrQfourNtwelve}{$-$2.09}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q4_bl_minus_cellS_mid_0.9.est_pts
+\newcommand{\DrQoneCIHiNsixteen}{$-$0.01}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q1_mid.ci95_pts[1]
+\newcommand{\DrQoneCIHiNtwelve}{0.09}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q1_mid.ci95_pts[1]
+\newcommand{\DrQoneCILoNsixteen}{$-$0.64}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q1_mid.ci95_pts[0]
+\newcommand{\DrQoneCILoNtwelve}{$-$0.54}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q1_mid.ci95_pts[0]
+\newcommand{\DrQoneNsixteen}{$-$0.32}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q1_mid.est_pts
+\newcommand{\DrQoneNtwelve}{$-$0.23}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q1_mid.est_pts
+\newcommand{\DrQoneSFourNsixteen}{$-$0.23}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q1_mid_S4_pts
+\newcommand{\DrQoneSFourNtwelve}{$-$0.35}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q1_mid_S4_pts
+\newcommand{\DrQtwoCIHiNsixteen}{$-$2.56}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q2_mid_0.9.ci95_pts[1]
+\newcommand{\DrQtwoCIHiNtwelve}{$-$1.55}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q2_mid_0.9.ci95_pts[1]
+\newcommand{\DrQtwoCILoNsixteen}{$-$3.23}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q2_mid_0.9.ci95_pts[0]
+\newcommand{\DrQtwoCILoNtwelve}{$-$2.18}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q2_mid_0.9.ci95_pts[0]
+\newcommand{\DrQtwoNsixteen}{$-$2.90}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q2_mid_0.9.est_pts
+\newcommand{\DrQtwoNtwelve}{$-$1.86}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q2_mid_0.9.est_pts
+\newcommand{\DrQtwoSFourNsixteen}{$-$3.09}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q2_mid_0.9_S4_pts
+\newcommand{\DrQtwoSFourNtwelve}{$-$2.23}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q2_mid_0.9_S4_pts
+\newcommand{\DrQtwoSafeCIHiNsixteen}{$-$2.51}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q2_mid_eps_safe.ci95_pts[1]
+\newcommand{\DrQtwoSafeCIHiNtwelve}{$-$1.55}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q2_mid_eps_safe.ci95_pts[1]
+\newcommand{\DrQtwoSafeCILoNsixteen}{$-$3.18}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q2_mid_eps_safe.ci95_pts[0]
+\newcommand{\DrQtwoSafeCILoNtwelve}{$-$2.18}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q2_mid_eps_safe.ci95_pts[0]
+\newcommand{\DrQtwoSafeNsixteen}{$-$2.84}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.Q[10].Q2_mid_eps_safe.est_pts
+\newcommand{\DrQtwoSafeNtwelve}{$-$1.86}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.Q[10].Q2_mid_eps_safe.est_pts
+\newcommand{\DrShards}{1{,}086}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: shards (replayed; stored E1 and D1 columns reproduced)
+\newcommand{\DrTopNsixteen}{10}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n16.levels (max)
+\newcommand{\DrTopNtwelve}{10}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: by_n.n12.levels (max)
+\newcommand{\DrWallHours}{3.8}  % EXPLOR: d1r_ceiling_convergence_EXPLORATORY.json :: runtime.wall_seconds / 3600
 \newcommand{\EpsStarFourFour}{0.7792}  % VALID: analytic: research/awqpe/verification/theory.py (Prop. 2) :: min_j eps*(k_j,m_j) for [4,4]
 \newcommand{\EsCIHiNthirtytwoNine}{25.32}  % CONF: es1_confirmatory_D049.json :: primary[n32|0.9].ci95_pts[1]
 \newcommand{\EsCIHiNthirtytwoSafe}{16.53}  % CONF: es1_confirmatory_D049.json :: primary[n32|eps_safe].ci95_pts[1]
