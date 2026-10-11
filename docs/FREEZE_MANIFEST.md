@@ -100,12 +100,12 @@ These runs were added after the freeze tag under their own decision records. The
 | ES dev pilot (D-048) | es_dev_pilot/20261009T193556Z | c6aa863 (dirty; code committed in 87d9128) | 7f44e4b5eebff88e | 24 | 79516b529dbe94720f57801233f93874090f03de532d36b59c5036955b18692a | development |
 | ES1 (D-049/D-050) | es_confirm/20261009T194024Z | c6b7672 | b33d6b4c224cc407 | 626 | ed7714315544f083940e996da2553a586d18da49689eba957d64d61a36a7374b | confirmatory |
 | D1 replay (D-047/D-051) | d1_replay_e1/20261009T193140Z | 87d9128 code | 0ae998392538c646 (frozen E1) | 1,086 | b45dd2fe5360e4fa3239cf503e430fde1416821e2ef716075713f36c08bccf16 | exploratory |
+| D1-R refined replay (D-052/D-054) | d1r_refine_e1/20261011T131217Z | a63ffcd code | 0ae998392538c646 (frozen E1) | 1,086 | 880278731d32262938fa69423ceba452bcb180c9d8676cb202e5631991ef6425 | exploratory |
 
 | Output (`research/analysis/tables/`) | sha256 | Class |
 |---|---|---|
 | es_dev_pilot_summary_DEV.json | `04a81cb82c56c847cf199c7ba54745fcac68bfcdc55a9b3cbfa87c45ca16dd4e` | development |
 | es1_confirmatory_D049.json | `830b9f5a6e05b849191eb52abcb7928c3254c67ee769b39820399b565b35fe3f` | confirmatory |
 | d1_decoder_ceiling_EXPLORATORY.json | `9516f31adb3f1986f0ed6bd90de128f160d349bc27cc4cead8e85fbbc2102550` | exploratory |
-| D1-R refined replay (D-052/D-054) | d1r_refine_e1/20261011T131217Z | a63ffcd code | 0ae998392538c646 (frozen E1) | 1,086 | 880278731d32262938fa69423ceba452bcb180c9d8676cb202e5631991ef6425 | exploratory |
 
 Further outputs (`research/analysis/tables/`): es1_audit_D053.json, es_profile_D053.json (validation, D-053); d1r_ceiling_convergence_EXPLORATORY.json, d1r_gl_check_EXPLORATORY.json (exploratory, D-052/D-054). Their sha256 values are recorded in Paper/C/generated_ext/ASSETS_EXT_PROVENANCE.json. The aborted first D1-R launch (20261011T125844Z_ABORTED_no_winner_columns) and the D1-R pilot are not analysed.
