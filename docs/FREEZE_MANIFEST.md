@@ -101,6 +101,11 @@ These runs were added after the freeze tag under their own decision records. The
 | ES1 (D-049/D-050) | es_confirm/20261009T194024Z | c6b7672 | b33d6b4c224cc407 | 626 | ed7714315544f083940e996da2553a586d18da49689eba957d64d61a36a7374b | confirmatory |
 | D1 replay (D-047/D-051) | d1_replay_e1/20261009T193140Z | 87d9128 code | 0ae998392538c646 (frozen E1) | 1,086 | b45dd2fe5360e4fa3239cf503e430fde1416821e2ef716075713f36c08bccf16 | exploratory |
 | D1-R refined replay (D-052/D-054) | d1r_refine_e1/20261011T131217Z | a63ffcd code | 0ae998392538c646 (frozen E1) | 1,086 | 880278731d32262938fa69423ceba452bcb180c9d8676cb202e5631991ef6425 | exploratory |
+| ES1 n=12 approx-Bayes replay (D-055) | es1_bayes_replay/20261012T194417Z | 2a05b9f code | b33d6b4c224cc407 (frozen ES1) | 313 | b18aea81db7263c14aaf539d936f603b4f226535cbb02a60c5d4d0de99d4aebb | exploratory |
+| Trellis E1 validation (D-056 Gate 2) | trellis_e1_validation/20261012T204105Z | b696ff3 code | 0ae998392538c646 (frozen E1) | 40 | 08aaf083ae5c74bc010a46cb98c280bced67c1ab7a40be2c90e97c0d31765b94 | exploratory |
+| Trellis ES1 n=32 (D-056 Gate 3) | trellis_es1_n32/20261012T204523Z | b696ff3 code | b33d6b4c224cc407 (frozen ES1) | 313 | f32edb04921e81eb2ab5382ff2303ced15776d205fc8f8adaabde392ef0225e2 | exploratory |
+| Trellis D=20 check (D-056 amend. 3) | trellis_es1_n32_D20check/20261012T205438Z | b696ff3 code | b33d6b4c224cc407 (frozen ES1) | 2 | 3336b89290aec996c699bdd961be120e512e80d5d9a58116710024dbf62a711c | exploratory |
+| ES2 dev pilot (D-057) | es2_dev_pilot/20261012T212630Z | uncommitted at run; code committed with this row | 2ac02cdd7c4ad70c (embedded) | 60 | c2badf60a71f86f42eafd951b4b3eeb0571c002468842ce09be5b34e268deefb | development |
 
 | Output (`research/analysis/tables/`) | sha256 | Class |
 |---|---|---|

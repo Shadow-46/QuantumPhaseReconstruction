@@ -1,0 +1,52 @@
+{
+ "design": "docs/DECISIONS.md D-056 Gate 1(b)",
+ "label": "EXPLORATORY synthetic convergence check",
+ "cases": {
+  "n8": {
+   "trials": 300,
+   "gl64_vs_gl128": 1.0,
+   "gl128_success": 0.9166666666666666,
+   "D8": {
+    "cell_map_agree_gl128": 0.98,
+    "cell_map_success": 0.9166666666666666,
+    "joint_map_agree_gl128": 0.9266666666666666,
+    "joint_map_success": 0.8766666666666667
+   },
+   "D12": {
+    "cell_map_agree_gl128": 1.0,
+    "cell_map_success": 0.9166666666666666,
+    "joint_map_agree_gl128": 0.9966666666666667,
+    "joint_map_success": 0.9133333333333333
+   },
+   "D16": {
+    "cell_map_agree_gl128": 1.0,
+    "cell_map_success": 0.9166666666666666,
+    "joint_map_agree_gl128": 0.9933333333333333,
+    "joint_map_success": 0.9133333333333333
+   }
+  },
+  "n12": {
+   "trials": 60,
+   "gl64_vs_gl128": 1.0,
+   "gl128_success": 0.9,
+   "D8": {
+    "cell_map_agree_gl128": 0.9666666666666667,
+    "cell_map_success": 0.8666666666666667,
+    "joint_map_agree_gl128": 0.9,
+    "joint_map_success": 0.8333333333333334
+   },
+   "D12": {
+    "cell_map_agree_gl128": 0.9833333333333333,
+    "cell_map_success": 0.8833333333333333,
+    "joint_map_agree_gl128": 0.95,
+    "joint_map_success": 0.8833333333333333
+   },
+   "D16": {
+    "cell_map_agree_gl128": 1.0,
+    "cell_map_success": 0.9,
+    "joint_map_agree_gl128": 0.9833333333333333,
+    "joint_map_success": 0.8833333333333333
+   }
+  }
+ }
+}

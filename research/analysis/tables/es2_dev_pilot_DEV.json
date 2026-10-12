@@ -1,0 +1,233 @@
+{
+ "design": "docs/DECISIONS.md D-057",
+ "label": "DEV PILOT (development split; exploratory; no claim)",
+ "run": "research/results/es2_dev_pilot/20261012T212630Z",
+ "decoder": "trellis cell-MAP prototype, D=16 primary",
+ "by_n": {
+  "n12": {
+   "trials": 900,
+   "u_ratio_mean": 1.4093151313525298,
+   "rates": {
+    "trellis_static": 0.8077777777777778,
+    "trellis_shots": 0.8166666666666667,
+    "bl": 0.7822222222222223,
+    "faith_shots_0.9": 0.6522222222222223
+   },
+   "P1_trellisStatic_minus_trellisShots": {
+    "est_pts": -0.8888888888888891,
+    "ci95_pts": [
+     -3.1111111111111107,
+     1.222222222222222
+    ],
+    "cluster_sd": 0.19256591111904614,
+    "clusters": 300
+   },
+   "P2_trellisShots_minus_bl": {
+    "est_pts": 3.4444444444444438,
+    "ci95_pts": [
+     1.0,
+     6.0
+    ],
+    "cluster_sd": 0.21792292238104682,
+    "clusters": 300
+   },
+   "P3_trellisStatic_minus_bl": {
+    "est_pts": 2.555555555555556,
+    "ci95_pts": [
+     0.6666666666666667,
+     4.444444444444444
+    ],
+    "cluster_sd": 0.1627027696592776,
+    "clusters": 300
+   },
+   "S4": {
+    "P1_pts": 0.6666666666666667,
+    "P2_pts": 2.3333333333333335
+   },
+   "D12_vs_D16": {
+    "static": 0.99,
+    "shots": 0.9966666666666667
+   }
+  },
+  "n16": {
+   "trials": 900,
+   "u_ratio_mean": 1.4090215217905442,
+   "rates": {
+    "trellis_static": 0.7822222222222223,
+    "trellis_shots": 0.7822222222222223,
+    "bl": 0.7555555555555555,
+    "faith_shots_0.9": 0.6133333333333333
+   },
+   "P1_trellisStatic_minus_trellisShots": {
+    "est_pts": 0.0,
+    "ci95_pts": [
+     -2.3333333333333335,
+     2.22499999999996
+    ],
+    "cluster_sd": 0.20218060589170397,
+    "clusters": 300
+   },
+   "P2_trellisShots_minus_bl": {
+    "est_pts": 2.666666666666667,
+    "ci95_pts": [
+     0.2222222222222221,
+     5.222222222222221
+    ],
+    "cluster_sd": 0.22154486137995782,
+    "clusters": 300
+   },
+   "P3_trellisStatic_minus_bl": {
+    "est_pts": 2.6666666666666665,
+    "ci95_pts": [
+     1.1111111111111112,
+     4.222222222222221
+    ],
+    "cluster_sd": 0.13366736308433885,
+    "clusters": 300
+   },
+   "S4": {
+    "P1_pts": -0.6666666666666667,
+    "P2_pts": 3.6666666666666665
+   },
+   "D12_vs_D16": {
+    "static": 0.9966666666666667,
+    "shots": 0.9933333333333333
+   }
+  },
+  "n24": {
+   "trials": 900,
+   "u_ratio_mean": 1.4090020333701134,
+   "rates": {
+    "trellis_static": 0.83,
+    "trellis_shots": 0.8111111111111111,
+    "bl": 0.7766666666666666,
+    "faith_shots_0.9": 0.6144444444444445
+   },
+   "P1_trellisStatic_minus_trellisShots": {
+    "est_pts": 1.8888888888888888,
+    "ci95_pts": [
+     -0.22222222222222227,
+     4.0
+    ],
+    "cluster_sd": 0.1869354915160742,
+    "clusters": 300
+   },
+   "P2_trellisShots_minus_bl": {
+    "est_pts": 3.4444444444444438,
+    "ci95_pts": [
+     0.8888888888888887,
+     6.0
+    ],
+    "cluster_sd": 0.2295494000008563,
+    "clusters": 300
+   },
+   "P3_trellisStatic_minus_bl": {
+    "est_pts": 5.333333333333334,
+    "ci95_pts": [
+     3.6666666666666665,
+     7.111111111111111
+    ],
+    "cluster_sd": 0.15698762161637303,
+    "clusters": 300
+   },
+   "S4": {
+    "P1_pts": 0.33333333333333337,
+    "P2_pts": 7.000000000000001
+   },
+   "D12_vs_D16": {
+    "static": 0.9955555555555555,
+    "shots": 0.9966666666666667
+   }
+  },
+  "n32": {
+   "trials": 900,
+   "u_ratio_mean": 1.4090019572456893,
+   "rates": {
+    "trellis_static": 0.8322222222222222,
+    "trellis_shots": 0.8011111111111111,
+    "bl": 0.76,
+    "faith_shots_0.9": 0.4922222222222222
+   },
+   "P1_trellisStatic_minus_trellisShots": {
+    "est_pts": 3.1111111111111107,
+    "ci95_pts": [
+     0.7777777777777777,
+     5.444444444444444
+    ],
+    "cluster_sd": 0.205269368001807,
+    "clusters": 300
+   },
+   "P2_trellisShots_minus_bl": {
+    "est_pts": 4.111111111111112,
+    "ci95_pts": [
+     1.3333333333333335,
+     6.8888888888888875
+    ],
+    "cluster_sd": 0.242644806084903,
+    "clusters": 300
+   },
+   "P3_trellisStatic_minus_bl": {
+    "est_pts": 7.222222222222221,
+    "ci95_pts": [
+     5.222222222222221,
+     9.333333333333334
+    ],
+    "cluster_sd": 0.18177524464012884,
+    "clusters": 300
+   },
+   "S4": {
+    "P1_pts": 3.0,
+    "P2_pts": 6.333333333333334
+   },
+   "D12_vs_D16": {
+    "static": 0.9955555555555555,
+    "shots": 0.9922222222222222
+   }
+  },
+  "n40": {
+   "trials": 900,
+   "u_ratio_mean": 1.4090019569483287,
+   "rates": {
+    "trellis_static": 0.7988888888888889,
+    "trellis_shots": 0.7844444444444445,
+    "bl": 0.7088888888888889,
+    "faith_shots_0.9": 0.4411111111111111
+   },
+   "P1_trellisStatic_minus_trellisShots": {
+    "est_pts": 1.444444444444444,
+    "ci95_pts": [
+     -1.1111111111111112,
+     3.888888888888889
+    ],
+    "cluster_sd": 0.22184378776785235,
+    "clusters": 300
+   },
+   "P2_trellisShots_minus_bl": {
+    "est_pts": 7.5555555555555545,
+    "ci95_pts": [
+     4.444444444444445,
+     10.555555555555554
+    ],
+    "cluster_sd": 0.26331976219680914,
+    "clusters": 300
+   },
+   "P3_trellisStatic_minus_bl": {
+    "est_pts": 9.0,
+    "ci95_pts": [
+     6.8888888888888875,
+     11.0
+    ],
+    "cluster_sd": 0.18199317614953156,
+    "clusters": 300
+   },
+   "S4": {
+    "P1_pts": 3.0,
+    "P2_pts": 7.666666666666666
+   },
+   "D12_vs_D16": {
+    "static": 0.9977777777777778,
+    "shots": 0.9988888888888889
+   }
+  }
+ }
+}

@@ -1,0 +1,379 @@
+{
+ "design": "docs/DECISIONS.md D-057",
+ "label": "DEV PILOT (development split; no claim)",
+ "config": {
+  "experiment_id": "es2_dev_pilot",
+  "master_seed": 20261021,
+  "split": "dev",
+  "strata": [
+   "S1_final_half",
+   "S2_boundary",
+   "S4_uniform"
+  ],
+  "per_stratum": 100,
+  "replicates": 3,
+  "partitions": [
+   [
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  ],
+  "phases_per_shard": 25,
+  "chunk_shots": 8,
+  "batch": 4,
+  "local_tau": 0.5,
+  "max_extra_batches_per_chunk": 8,
+  "likelihood_refine": {
+   "12": 3
+  }
+ },
+ "config_sha256_16": "2ac02cdd7c4ad70c",
+ "code_sha256_16": {
+  "research/analysis/prototypes/es2_dev_pilot.py": "9dca19afe73ad6ab",
+  "research/analysis/prototypes/trellis_decoder.py": "0ede1d23724ab116",
+  "research/awqpe/run_es_pilot.py": "179b8fe7e10b284d"
+ },
+ "workers": 8,
+ "wall_seconds": 111.2,
+ "shards_requested": 60,
+ "shards_passed": 60,
+ "checks": [
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0000",
+   "status": "PASS",
+   "seconds": 33.0
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0001",
+   "status": "PASS",
+   "seconds": 33.3
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0002",
+   "status": "PASS",
+   "seconds": 33.1
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0003",
+   "status": "PASS",
+   "seconds": 33.1
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0004",
+   "status": "PASS",
+   "seconds": 33.5
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0005",
+   "status": "PASS",
+   "seconds": 33.3
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0006",
+   "status": "PASS",
+   "seconds": 33.3
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0007",
+   "status": "PASS",
+   "seconds": 33.3
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0008",
+   "status": "PASS",
+   "seconds": 4.7
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0009",
+   "status": "PASS",
+   "seconds": 4.7
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0010",
+   "status": "PASS",
+   "seconds": 4.5
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4-4-4_c0011",
+   "status": "PASS",
+   "seconds": 4.6
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0000",
+   "status": "PASS",
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0001",
+   "status": "PASS",
+   "seconds": 25.7
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0002",
+   "status": "PASS",
+   "seconds": 26.2
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0003",
+   "status": "PASS",
+   "seconds": 26.0
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0004",
+   "status": "PASS",
+   "seconds": 26.4
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0005",
+   "status": "PASS",
+   "seconds": 26.3
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0006",
+   "status": "PASS",
+   "seconds": 26.4
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0007",
+   "status": "PASS",
+   "seconds": 26.1
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0008",
+   "status": "PASS",
+   "seconds": 5.0
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0009",
+   "status": "PASS",
+   "seconds": 4.9
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0010",
+   "status": "PASS",
+   "seconds": 4.9
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0011",
+   "status": "PASS",
+   "seconds": 4.8
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0000",
+   "status": "PASS",
+   "seconds": 18.7
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0001",
+   "status": "PASS",
+   "seconds": 18.7
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0002",
+   "status": "PASS",
+   "seconds": 18.8
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0003",
+   "status": "PASS",
+   "seconds": 18.5
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0004",
+   "status": "PASS",
+   "seconds": 18.8
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0005",
+   "status": "PASS",
+   "seconds": 18.7
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0006",
+   "status": "PASS",
+   "seconds": 18.7
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0007",
+   "status": "PASS",
+   "seconds": 18.7
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0008",
+   "status": "PASS",
+   "seconds": 3.9
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0009",
+   "status": "PASS",
+   "seconds": 3.9
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0010",
+   "status": "PASS",
+   "seconds": 3.8
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4_c0011",
+   "status": "PASS",
+   "seconds": 3.6
+  },
+  {
+   "shard_id": "w4-4-4-4_c0000",
+   "status": "PASS",
+   "seconds": 12.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0001",
+   "status": "PASS",
+   "seconds": 12.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0002",
+   "status": "PASS",
+   "seconds": 12.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0003",
+   "status": "PASS",
+   "seconds": 12.4
+  },
+  {
+   "shard_id": "w4-4-4-4_c0004",
+   "status": "PASS",
+   "seconds": 12.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0005",
+   "status": "PASS",
+   "seconds": 12.3
+  },
+  {
+   "shard_id": "w4-4-4-4_c0006",
+   "status": "PASS",
+   "seconds": 12.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0007",
+   "status": "PASS",
+   "seconds": 12.5
+  },
+  {
+   "shard_id": "w4-4-4-4_c0008",
+   "status": "PASS",
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0009",
+   "status": "PASS",
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0010",
+   "status": "PASS",
+   "seconds": 2.9
+  },
+  {
+   "shard_id": "w4-4-4-4_c0011",
+   "status": "PASS",
+   "seconds": 2.8
+  },
+  {
+   "shard_id": "w4-4-4_c0000",
+   "status": "PASS",
+   "seconds": 9.8
+  },
+  {
+   "shard_id": "w4-4-4_c0001",
+   "status": "PASS",
+   "seconds": 8.9
+  },
+  {
+   "shard_id": "w4-4-4_c0002",
+   "status": "PASS",
+   "seconds": 9.1
+  },
+  {
+   "shard_id": "w4-4-4_c0003",
+   "status": "PASS",
+   "seconds": 8.8
+  },
+  {
+   "shard_id": "w4-4-4_c0004",
+   "status": "PASS",
+   "seconds": 9.1
+  },
+  {
+   "shard_id": "w4-4-4_c0005",
+   "status": "PASS",
+   "seconds": 9.0
+  },
+  {
+   "shard_id": "w4-4-4_c0006",
+   "status": "PASS",
+   "seconds": 9.0
+  },
+  {
+   "shard_id": "w4-4-4_c0007",
+   "status": "PASS",
+   "seconds": 8.9
+  },
+  {
+   "shard_id": "w4-4-4_c0008",
+   "status": "PASS",
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0009",
+   "status": "PASS",
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0010",
+   "status": "PASS",
+   "seconds": 1.9
+  },
+  {
+   "shard_id": "w4-4-4_c0011",
+   "status": "PASS",
+   "seconds": 1.9
+  }
+ ]
+}

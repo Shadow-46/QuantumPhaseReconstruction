@@ -83,3 +83,11 @@ Status: approved planning document. It is not a frozen experiment record; decisi
   - the comparison note on 2509.05010;
   - decisions for Alok: the structured-decoder direction, how his design is treated, E1 versus ES1 as the headline, and authorship.
 - **After 17 Oct.** Manuscript changes (C1-C3), B2 and/or C2 as decided at the meeting. No confirmatory runs before the exams from 23 Oct.
+
+## 7. Status update (2026-10-13, end of night; appended — earlier sections and criteria unchanged)
+- **A2 completed** (D-056; docs/TRELLIS_FEASIBILITY_REPORT.md).
+  - The derivation holds: the chain in the partial phases is exact and the D-bit transition is exact. The plan's proposed separate Q factor was unnecessary; the residual is the low D-4 bits of the state.
+  - Gate 1 PASS. Gate 2 GO under the unchanged thresholds (D=16: 100% agreement, 0.00 pp, both registers and paths).
+  - Gate 3 on frozen ES1 n=32: trellis on shots beats awqpe_bl on overlap by +4.84 pp. Under the interpretation rule declared in section 5, **ES1's posterior-free niche does not survive at n=32 under the tested conditions.**
+- **D-057 development pilot (new, development split).** Overlap's value under trellis decoding is near zero at n <= 16 and positive in point estimate at n >= 24 (significant only at n=32 at this size). It informs whether to propose ES2.
+- **Next, for the meeting:** docs/MEETING_17OCT_BRIEF.md and docs/NOTE_OVERLAP_PRIOR_ART_2509_05010.md. No manuscript change before the meeting.
