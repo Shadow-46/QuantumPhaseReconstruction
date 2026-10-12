@@ -915,3 +915,33 @@ Labels as in D-037. The dev pool has NOT been run.
   - The E1 gain is therefore a gain over faithful AWQPE decoding, not over the best use of the posterior that E1's controller already computes. The practical case for awqpe_bl rests where no posterior is affordable (ES1).
   - E1, C-B and ES1 confirmatory results are unchanged.
 - **D-054 correction (2026-10-12).** "At most 6 of 19,545 trials" above summed level-pair differences and so counted the same trial more than once. Counted per trial (cell chosen at any level differs from the R=10 choice), the mid-rule changes are 1 (F) and 1 (S) at n=12, and 0 (F) and 1 (S) at n=16. Recorded in the D1-R summary as mid_winner_changes.
+
+### D-055 (2026-10-13): A1, approximate-Bayes replay of the frozen ES1 n=12 trajectories; EXPLORATORY, analysis-only (approved research plan)
+- **Scope.** This reads the frozen ES1 run (D-049/D-050). It changes no ES1 estimand, test or decision. Its outputs are exploratory and are not added to the manuscript before the 17 Oct meeting.
+- **Reconstruction.**
+  - Every n=12 ES1 shard is first re-run with the committed es_shard, and all stored non-timing columns must match the frozen shard.
+  - The per-block outcome streams are then rebuilt exactly as in es_shard (same seed derivation, make_streams, block order and jitter stream).
+  - STATIC counts = first 8 chunk entries plus the first 4 O-ext entries per boundary.
+  - SHOTS counts at the upper match = first 8 + 4 x (round-robin batches on that chunk up to k_up) entries.
+  - Validation, per trial: awqpe_bl on the rebuilt STATIC counts must equal the stored bl_exact, and faithful AWQPE on the rebuilt SHOTS counts must equal the stored shots_exact_up, at both eps. Any mismatch excludes the shard and is reported.
+- **Bayes decoder.** As in D-052, the uniform-prior ideal model and LOG_FLOOR as frozen.
+  - Candidates are cells within 1e-6 of the maximum (2 to 64) on a refine-3 grid.
+  - Midpoint-rule cell masses at R = 6 and R = 8, plus the grid rule at R = 3 for reference.
+  - Gauss-Legendre (128 nodes) on a fixed sample: shards with chunk_index divisible by 25.
+- **Agreement check.** R=6 and R=8 midpoint winners agree in at least 99.9% of trials, and the GL sample agrees in at least 99.9%. If either fails, it is reported and the values are not called accurate.
+- **Quantities.** Per eps, equal-weight phase-cluster bootstrap 95% CI (5,000 resamples, seed 0), S4 descriptive; no p-values:
+  - Bayes(STATIC) - Bayes(SHOTS);
+  - awqpe_bl(STATIC) - Bayes(STATIC);
+  - awqpe_bl(STATIC) - Bayes(SHOTS);
+  - Bayes(SHOTS) - faithful(SHOTS).
+- **Outputs.** research/results/es1_bayes_replay/<run_id>/ and research/analysis/tables/es1_bayes_n12_EXPLORATORY.json.
+- **D-055 result (2026-10-13).**
+  - **Run.** research/results/es1_bayes_replay/20261012T194417Z: 313/313 n=12 shards. Every stored non-timing ES1 column was reproduced, and the rebuilt counts re-decode to the stored awqpe_bl and faithful outcomes in every trial. Raw fingerprint b18aea81db7263c14aaf539d936f603b4f226535cbb02a60c5d4d0de99d4aebb. Summary es1_bayes_n12_EXPLORATORY.json (sha256 33690b89...). Cost: 2,263 CPU-s, 229 s wall on 10 workers.
+  - **Accuracy.** mid R6 and R8 winners agree in 100% of trials; GL128 agrees with mid R8 in 100% of 1,950 sampled trials; the frozen-style grid R3 agrees in only 88.6%.
+  - **Results (46,854 trials, 15,618 clusters, equal weight; exploratory):**
+    - Bayes(STATIC) - Bayes(SHOTS) = -0.44 pp [-0.73, -0.14];
+    - awqpe_bl - Bayes(STATIC) = -2.00 [-2.22, -1.78];
+    - awqpe_bl - Bayes(SHOTS) = -2.45 [-2.76, -2.12] (S4 -2.78);
+    - Bayes(SHOTS) - faithful(SHOTS) = +16.72 (eps 0.9) / +11.87 (eps_safe);
+    - the ES1 Delta reproduces (+14.28 / +9.42).
+  - **Reading.** The D1-R pattern holds for ES1's static overlap and round-robin comparator at n=12. Where a Bayes decoder is affordable, the shots alone decoded by it beat overlap decoded by awqpe_bl. ES1's practical value is confined to pipelines without a posterior.

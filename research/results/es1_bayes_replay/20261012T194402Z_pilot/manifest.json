@@ -1,0 +1,56 @@
+{
+ "design": "docs/DECISIONS.md D-055",
+ "label": "EXPLORATORY analysis-only replay of frozen ES1 (n=12)",
+ "frozen_run": "research/results/es_confirm/20261009T194024Z",
+ "frozen_config_hash": "b33d6b4c224cc407",
+ "code_sha256_16": {
+  "research/awqpe/run_es_pilot.py": "179b8fe7e10b284d",
+  "research/configs/es_confirm.yaml": "16cc063e6d174339",
+  "research/analysis/scripts/summarize_es_confirm.py": "74d1ea406e07579e",
+  "research/awqpe/decode/awqpe_bl.py": "82fdbdcec7e5a16f",
+  "research/analysis/scripts/es1_bayes_replay.py": "2e9c65e8c424eb5d",
+  "research/analysis/scripts/d1r_refine.py": "5cb761289f60abd2"
+ },
+ "levels": {
+  "mid": [
+   6,
+   8
+  ],
+  "grid": 3,
+  "gl_nodes": 128,
+  "gl_every_chunk_index": 25
+ },
+ "workers": 3,
+ "wall_seconds": 9.8,
+ "shards_requested": 3,
+ "shards_passed": 3,
+ "checks": [
+  {
+   "shard_id": "w4-4-4_c0000",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 9.0
+  },
+  {
+   "shard_id": "w4-4-4_c0001",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0002",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  }
+ ]
+}

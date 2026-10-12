@@ -1,0 +1,2846 @@
+{
+ "design": "docs/DECISIONS.md D-055",
+ "label": "EXPLORATORY analysis-only replay of frozen ES1 (n=12)",
+ "frozen_run": "research/results/es_confirm/20261009T194024Z",
+ "frozen_config_hash": "b33d6b4c224cc407",
+ "code_sha256_16": {
+  "research/awqpe/run_es_pilot.py": "179b8fe7e10b284d",
+  "research/configs/es_confirm.yaml": "16cc063e6d174339",
+  "research/analysis/scripts/summarize_es_confirm.py": "74d1ea406e07579e",
+  "research/awqpe/decode/awqpe_bl.py": "82fdbdcec7e5a16f",
+  "research/analysis/scripts/es1_bayes_replay.py": "2e9c65e8c424eb5d",
+  "research/analysis/scripts/d1r_refine.py": "5cb761289f60abd2"
+ },
+ "levels": {
+  "mid": [
+   6,
+   8
+  ],
+  "grid": 3,
+  "gl_nodes": 128,
+  "gl_every_chunk_index": 25
+ },
+ "workers": 10,
+ "wall_seconds": 229.1,
+ "shards_requested": 313,
+ "shards_passed": 313,
+ "checks": [
+  {
+   "shard_id": "w4-4-4_c0000",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 16.0
+  },
+  {
+   "shard_id": "w4-4-4_c0001",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 11.6
+  },
+  {
+   "shard_id": "w4-4-4_c0002",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 11.7
+  },
+  {
+   "shard_id": "w4-4-4_c0003",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 12.4
+  },
+  {
+   "shard_id": "w4-4-4_c0004",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 12.3
+  },
+  {
+   "shard_id": "w4-4-4_c0005",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 11.9
+  },
+  {
+   "shard_id": "w4-4-4_c0006",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 11.9
+  },
+  {
+   "shard_id": "w4-4-4_c0007",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 11.9
+  },
+  {
+   "shard_id": "w4-4-4_c0008",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 11.9
+  },
+  {
+   "shard_id": "w4-4-4_c0009",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 12.0
+  },
+  {
+   "shard_id": "w4-4-4_c0010",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.2
+  },
+  {
+   "shard_id": "w4-4-4_c0011",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.4
+  },
+  {
+   "shard_id": "w4-4-4_c0012",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.4
+  },
+  {
+   "shard_id": "w4-4-4_c0013",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.1
+  },
+  {
+   "shard_id": "w4-4-4_c0014",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.5
+  },
+  {
+   "shard_id": "w4-4-4_c0015",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.5
+  },
+  {
+   "shard_id": "w4-4-4_c0016",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.6
+  },
+  {
+   "shard_id": "w4-4-4_c0017",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.2
+  },
+  {
+   "shard_id": "w4-4-4_c0018",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0019",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0020",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0021",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0022",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.9
+  },
+  {
+   "shard_id": "w4-4-4_c0023",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0024",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0025",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 10.9
+  },
+  {
+   "shard_id": "w4-4-4_c0026",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0027",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0028",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.8
+  },
+  {
+   "shard_id": "w4-4-4_c0029",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0030",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0031",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0032",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0033",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0034",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.9
+  },
+  {
+   "shard_id": "w4-4-4_c0035",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0036",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0037",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0038",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0039",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0040",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0041",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0042",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0043",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0044",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.8
+  },
+  {
+   "shard_id": "w4-4-4_c0045",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0046",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 8.2
+  },
+  {
+   "shard_id": "w4-4-4_c0047",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0048",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0049",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0050",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 11.2
+  },
+  {
+   "shard_id": "w4-4-4_c0051",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0052",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0053",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0054",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0055",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0056",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0057",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0058",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0059",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0060",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0061",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0062",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0063",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0064",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0065",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0066",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0067",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0068",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0069",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.8
+  },
+  {
+   "shard_id": "w4-4-4_c0070",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0071",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.9
+  },
+  {
+   "shard_id": "w4-4-4_c0072",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0073",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0074",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0075",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 11.1
+  },
+  {
+   "shard_id": "w4-4-4_c0076",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.8
+  },
+  {
+   "shard_id": "w4-4-4_c0077",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0078",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0079",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0080",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0081",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0082",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0083",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0084",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0085",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0086",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0087",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0088",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0089",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0090",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0091",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0092",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0093",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0094",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0095",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0096",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0097",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0098",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0099",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0100",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 11.3
+  },
+  {
+   "shard_id": "w4-4-4_c0101",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0102",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0103",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0104",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0105",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0106",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.6
+  },
+  {
+   "shard_id": "w4-4-4_c0107",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0108",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0109",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0110",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0111",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0112",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0113",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0114",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0115",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0116",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0117",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0118",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.6
+  },
+  {
+   "shard_id": "w4-4-4_c0119",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0120",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0121",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0122",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0123",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0124",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0125",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 10.7
+  },
+  {
+   "shard_id": "w4-4-4_c0126",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0127",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0128",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0129",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0130",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0131",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0132",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0133",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0134",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0135",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.6
+  },
+  {
+   "shard_id": "w4-4-4_c0136",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0137",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.6
+  },
+  {
+   "shard_id": "w4-4-4_c0138",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0139",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0140",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0141",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0142",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0143",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0144",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0145",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0146",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0147",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0148",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0149",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0150",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 10.6
+  },
+  {
+   "shard_id": "w4-4-4_c0151",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0152",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0153",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0154",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0155",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0156",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0157",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0158",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0159",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0160",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0161",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.6
+  },
+  {
+   "shard_id": "w4-4-4_c0162",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0163",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0164",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.7
+  },
+  {
+   "shard_id": "w4-4-4_c0165",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0166",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0167",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0168",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0169",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0170",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0171",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0172",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0173",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0174",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0175",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 10.0
+  },
+  {
+   "shard_id": "w4-4-4_c0176",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0177",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0178",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0179",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0180",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0181",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0182",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0183",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0184",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.9
+  },
+  {
+   "shard_id": "w4-4-4_c0185",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0186",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0187",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0188",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0189",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0190",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0191",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0192",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0193",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0194",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.3
+  },
+  {
+   "shard_id": "w4-4-4_c0195",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0196",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0197",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.4
+  },
+  {
+   "shard_id": "w4-4-4_c0198",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0199",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0200",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 10.6
+  },
+  {
+   "shard_id": "w4-4-4_c0201",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.5
+  },
+  {
+   "shard_id": "w4-4-4_c0202",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0203",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.2
+  },
+  {
+   "shard_id": "w4-4-4_c0204",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0205",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.8
+  },
+  {
+   "shard_id": "w4-4-4_c0206",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0207",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.6
+  },
+  {
+   "shard_id": "w4-4-4_c0208",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0209",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0210",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0211",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0212",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0213",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0214",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0215",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0216",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0217",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0218",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.9
+  },
+  {
+   "shard_id": "w4-4-4_c0219",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0220",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0221",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0222",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.0
+  },
+  {
+   "shard_id": "w4-4-4_c0223",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0224",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0225",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 9.3
+  },
+  {
+   "shard_id": "w4-4-4_c0226",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.0
+  },
+  {
+   "shard_id": "w4-4-4_c0227",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.9
+  },
+  {
+   "shard_id": "w4-4-4_c0228",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.0
+  },
+  {
+   "shard_id": "w4-4-4_c0229",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0230",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0231",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0232",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.0
+  },
+  {
+   "shard_id": "w4-4-4_c0233",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0234",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0235",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0236",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0237",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.6
+  },
+  {
+   "shard_id": "w4-4-4_c0238",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0239",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.6
+  },
+  {
+   "shard_id": "w4-4-4_c0240",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0241",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0242",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0243",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0244",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.0
+  },
+  {
+   "shard_id": "w4-4-4_c0245",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 7.1
+  },
+  {
+   "shard_id": "w4-4-4_c0246",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0247",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0248",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0249",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0250",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 9.4
+  },
+  {
+   "shard_id": "w4-4-4_c0251",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.9
+  },
+  {
+   "shard_id": "w4-4-4_c0252",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0253",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.9
+  },
+  {
+   "shard_id": "w4-4-4_c0254",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0255",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0256",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.6
+  },
+  {
+   "shard_id": "w4-4-4_c0257",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0258",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0259",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0260",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0261",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0262",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0263",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0264",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0265",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.9
+  },
+  {
+   "shard_id": "w4-4-4_c0266",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0267",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0268",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0269",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0270",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0271",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.0
+  },
+  {
+   "shard_id": "w4-4-4_c0272",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0273",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0274",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0275",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 9.7
+  },
+  {
+   "shard_id": "w4-4-4_c0276",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0277",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0278",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0279",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.5
+  },
+  {
+   "shard_id": "w4-4-4_c0280",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0281",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0282",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0283",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0284",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.0
+  },
+  {
+   "shard_id": "w4-4-4_c0285",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0286",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0287",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0288",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0289",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.7
+  },
+  {
+   "shard_id": "w4-4-4_c0290",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.0
+  },
+  {
+   "shard_id": "w4-4-4_c0291",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0292",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0293",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0294",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0295",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0296",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0297",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0298",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0299",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.4
+  },
+  {
+   "shard_id": "w4-4-4_c0300",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": true,
+   "seconds": 9.4
+  },
+  {
+   "shard_id": "w4-4-4_c0301",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0302",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0303",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.2
+  },
+  {
+   "shard_id": "w4-4-4_c0304",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0305",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.3
+  },
+  {
+   "shard_id": "w4-4-4_c0306",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 6.1
+  },
+  {
+   "shard_id": "w4-4-4_c0307",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.8
+  },
+  {
+   "shard_id": "w4-4-4_c0308",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.8
+  },
+  {
+   "shard_id": "w4-4-4_c0309",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.4
+  },
+  {
+   "shard_id": "w4-4-4_c0310",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.5
+  },
+  {
+   "shard_id": "w4-4-4_c0311",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 5.0
+  },
+  {
+   "shard_id": "w4-4-4_c0312",
+   "columns_checked": 25,
+   "mismatched": [],
+   "rebuild_matches_stored": true,
+   "status": "PASS",
+   "gl_sample": false,
+   "seconds": 2.0
+  }
+ ]
+}

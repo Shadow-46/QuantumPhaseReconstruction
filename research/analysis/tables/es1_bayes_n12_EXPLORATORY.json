@@ -1,0 +1,102 @@
+{
+ "design": "docs/DECISIONS.md D-055",
+ "label": "EXPLORATORY (analysis-only replay of frozen ES1, n=12)",
+ "run": "research/results/es1_bayes_replay/20261012T194417Z",
+ "shards": 313,
+ "trials": 46854,
+ "agreement": {
+  "mid6_vs_mid8_static": 1.0,
+  "mid6_vs_mid8_shots": 1.0,
+  "gl128_vs_mid8_static": 1.0,
+  "gl128_vs_mid8_shots": 1.0,
+  "gl_trials": 1950,
+  "grid3_vs_mid8_static": 0.8863704272847569
+ },
+ "rates": {
+  "bayes_static_mid8": 0.8122465531224655,
+  "bayes_shots_mid8": 0.8166858752721219,
+  "bl_0.9": 0.792205574764161,
+  "bl_eps_safe": 0.792205574764161,
+  "faith_shots_0.9": 0.6494429504417979,
+  "faith_shots_eps_safe": 0.6979980364536645
+ },
+ "Q": {
+  "bayesStatic_minus_bayesShots": {
+   "est_pts": -0.4439322149656379,
+   "ci95_pts": [
+    -0.7299270072992701,
+    -0.14299739616681603
+   ],
+   "clusters": 15618
+  },
+  "bl_minus_bayesStatic_0.9": {
+   "est_pts": -2.0040978358304518,
+   "ci95_pts": [
+    -2.2217953643232167,
+    -1.782131728347633
+   ],
+   "clusters": 15618
+  },
+  "bl_minus_bayesShots_0.9": {
+   "est_pts": -2.4480300507960897,
+   "ci95_pts": [
+    -2.7596363170700475,
+    -2.1172151790668883
+   ],
+   "clusters": 15618
+  },
+  "bayesShots_minus_faithShots_0.9": {
+   "est_pts": 16.724292483032396,
+   "ci95_pts": [
+    16.286709779314464,
+    17.161821829512952
+   ],
+   "clusters": 15618
+  },
+  "ES1_delta_reproduced_0.9": {
+   "est_pts": 14.276262432236308,
+   "ci95_pts": [
+    13.764032953429803,
+    14.788545268280192
+   ],
+   "clusters": 15618
+  },
+  "bl_minus_bayesStatic_eps_safe": {
+   "est_pts": -2.0040978358304518,
+   "ci95_pts": [
+    -2.2217953643232167,
+    -1.782131728347633
+   ],
+   "clusters": 15618
+  },
+  "bl_minus_bayesShots_eps_safe": {
+   "est_pts": -2.4480300507960897,
+   "ci95_pts": [
+    -2.7596363170700475,
+    -2.1172151790668883
+   ],
+   "clusters": 15618
+  },
+  "bayesShots_minus_faithShots_eps_safe": {
+   "est_pts": 11.868783881845731,
+   "ci95_pts": [
+    11.50590131045375,
+    12.244472190207878
+   ],
+   "clusters": 15618
+  },
+  "ES1_delta_reproduced_eps_safe": {
+   "est_pts": 9.420753831049643,
+   "ci95_pts": [
+    8.970418747598924,
+    9.890297519955606
+   ],
+   "clusters": 15618
+  }
+ },
+ "S4": {
+  "bayesStatic_minus_bayesShots_pts": -0.22410039697784606,
+  "bl_minus_bayesShots_0.9_pts": -2.778844922525291,
+  "bl_minus_bayesShots_eps_safe_pts": -2.778844922525291
+ }
+}
