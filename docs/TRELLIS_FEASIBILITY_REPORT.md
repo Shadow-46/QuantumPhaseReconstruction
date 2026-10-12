@@ -109,7 +109,9 @@ Sections 5-9 are filled in as the gated phases complete; a phase that fails stop
 - **Bayesian robust phase estimation:** Hurant, Sun, Jia, Kim and Brown, arXiv:2407.18339 (2024). It replaces RPE's trigonometric step with Bayesian estimation, for single-qubit calibration.
 - **Overlapping windowed blocks with consistency stitching:** Shukla and Vedula, arXiv:2509.05010. Hard pass/fail consistency over top-k candidates.
 - **Trellis (BCJR) inference over quantised phase states** is standard in communications for phase noise; this is an analogy, not a QPE result.
-- **Not found in our searches:** exact marginal-MAP (soft, Bayesian) trellis decoding over the digit chain for windowed multi-bit QPE counts, with a cell-MAP target. This is a **conjectured** gap, not an established novelty claim.
+- **Closest "soft" precedent.** Svore, Hastings and Freedman (arXiv:1304.0741) modify Kitaev's inference to use the continuous per-scale estimate instead of the rounded octant. That keeps more information, but it is not a Bayesian or trellis decoder over windowed counts.
+- **Related but distinct.** QPE multi-eigenvalue Bayesian or time-series post-processing (O'Brien, Tarasinski and Terhal, arXiv:1809.09697). Soft (BP/BCJR) decoding is standard in quantum error correction, but it decodes syndromes, not phase digits.
+- **Not found in our searches** (two further extended searches on 2026-10-13): exact marginal-MAP (soft, Bayesian) trellis decoding over the digit chain for windowed multi-bit QPE counts, with a cell-MAP target. This is a **conjectured** gap, not an established novelty claim.
 
 ## 4. Prototype design
 - Implementation: research/analysis/prototypes/trellis_decoder.py. It is separate from the production decoders and imports frozen code read-only.
