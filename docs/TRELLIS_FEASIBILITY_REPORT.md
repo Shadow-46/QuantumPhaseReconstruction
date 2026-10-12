@@ -153,6 +153,7 @@ Sections 5-9 are filled in as the gated phases complete; a phase that fails stop
 - **Caveat.** At D=16 with n ≤ 16 the state holds every digit, so Gate 2 validates the emission and residual approximation at resolution 2^−17, not the digit dropping used at n=32.
   - Digit dropping is exact by Gate 1(a), including n=16 at D=8 (two drops) against brute force.
   - Its accuracy is set by the same per-level bound. At n=32 this was checked internally (§7).
+- **Cross-implementation check** (D-056 amendment 4): on all 46,854 frozen ES1 n=12 trials, the trellis (D=16) and D-055's independent midpoint/candidate Bayes decoder choose the same cell in 100.000% (overlap arm) and 99.998% (shots arm; 1 trial) of trials, with identical success. This covers ES1's static design: a 4-shot O-ext at every boundary, and round-robin shots.
 - **Viterbi contrast.** Joint-MAP success on F-ext at D=16: 0.8215 (n=12) and 0.8312 (n=16). It differs from cell-MAP, as expected for a different objective.
 
 ## 7. ES1 n=32 (Gate 3; authorised by the GO). EXPLORATORY

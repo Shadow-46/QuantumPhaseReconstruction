@@ -1,0 +1,12 @@
+{
+ "design": "docs/DECISIONS.md D-056 amendment 4",
+ "label": "EXPLORATORY cross-implementation validation",
+ "trials": 46854,
+ "static_agreement": 1.0,
+ "shots_agreement": 0.9999786571050497,
+ "static_success_trellis": 0.8122465531224655,
+ "static_success_ref": 0.8122465531224655,
+ "shots_success_trellis": 0.8167072181670721,
+ "shots_success_ref": 0.8166858752721219,
+ "wall_seconds": 139.7
+}
