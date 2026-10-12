@@ -945,3 +945,43 @@ Labels as in D-037. The dev pool has NOT been run.
     - Bayes(SHOTS) - faithful(SHOTS) = +16.72 (eps 0.9) / +11.87 (eps_safe);
     - the ES1 Delta reproduces (+14.28 / +9.42).
   - **Reading.** The D1-R pattern holds for ES1's static overlap and round-robin comparator at n=12. Where a Bayes decoder is affordable, the shots alone decoded by it beat overlap decoded by awqpe_bl. ES1's practical value is confined to pipelines without a posterior.
+
+### D-056 (2026-10-13): A2, trellis (finite-precision chain) cell-MAP decoder; prototype and validation, EXPLORATORY, analysis-only
+- **Derivation.** docs/TRELLIS_FEASIBILITY_REPORT.md §2. The windowed likelihood is an exact chain in the partial phases r_l (after the half-cell shift psi = phi + 2^-(n+1)). The D-bit state transition is exact; the only approximations are midpoint evaluation of the emissions (error <= 2^-(D+1)) and a 2^(D-4)-bin rule for the residual. The target is cell-MAP (marginal MAP), implemented exactly on the truncated model by summing residual groups before maximising digits. Viterbi (joint MAP) is a contrast only.
+- **Gate 1, tiny instances.** Before any frozen data is used:
+  - (a) the DP objective and argmax equal a brute-force enumeration of the same truncated model for every cell (n = 8, 12; D = 8, 12, 16; synthetic counts including edge phases, zero-count blocks, wrap phases and O-ext blocks); max |log-mass difference| <= 1e-9;
+  - (b) as D grows, the truncated-model cell-MAP agrees with 128-node Gauss-Legendre cell-MAP on the exact model.
+  - Any failure of (a) stops A2.
+- **Gate 2, E1 validation (thresholds from docs/NEXT_RESEARCH_PLAN.md, unchanged).**
+  - Fixed sample: 20 shards per register, evenly spaced over the sorted shard ids, replayed with d1r_refine._hooked_replay. Every stored E1 column must match.
+  - Compare the trellis cell-MAP on F-ext and on the shots-only path against the D1-R midpoint R10 winners (F_win_R10_mid, S_win_R10_mid).
+  - **GO** only if, at D = 16, both n = 12 and n = 16 have exact-success rates within 0.3 pp of the reference and selected-cell agreement >= 99%, for each path. D = 8 and 12 are reported, not used for the decision.
+  - The reference is an accurate approximation, not certified (D-054). It is described as such.
+- **Gate 3, ES1 n = 32 (only on GO).**
+  - Rebuild all 313 n=32 ES1 shards (es1_bayes_replay.rebuild, with the stored-outcome checks of D-055). Decode STATIC and SHOTS with the trellis at D = 8, 12, 16.
+  - Compare with the stored bl_exact and shots_exact_up (equal-weight cluster bootstrap, 95% CI). Report runtime and memory. No p-values.
+  - Interpretation rule from the plan: trellis-Bayes on SHOTS beating awqpe_bl on STATIC by > 1 pp means ES1's posterior-free niche does not survive under the tested conditions.
+- **Locations.** research/analysis/prototypes/ (code), research/tests/test_trellis_prototype.py, research/results/trellis_e1_validation/, research/results/trellis_es1_n32/, research/analysis/tables/trellis_*_EXPLORATORY.json.
+- **D-056 Gate 1 (2026-10-13).** (a) PASS: the DP objective equals brute-force enumeration of the truncated model to <= 7e-15 and the argmax is identical on every non-tied trial (n=8, D=8/12/16; n=12, D=8/12; n=16, D=8 (two digit drops) and D=12; synthetic data with edge, wrap and zero-count blocks). research/tests/test_trellis_prototype.py: 16/16 pass. (b) Convergence to exhaustive GL128 cell-MAP: >= 99% at n=8, D=16 (test); the larger n=8/12 sweep was still running when Gate 2 started.
+- **D-056 Gate 2 result (2026-10-13).** **GO.**
+  - Run research/results/trellis_e1_validation/20261012T204105Z: 40/40 sample shards replay every stored E1 column. Fingerprint 08aaf083ae5c74bc010a46cb98c280bced67c1ab7a40be2c90e97c0d31765b94; summary trellis_e1_validation_EXPLORATORY.json (sha256 7bfc2d256ad5e42d...).
+  - At D=16, against the D1-R midpoint reference: n=12 F 100.0% agreement and +0.00 pp; n=12 S 100.0% and +0.00; n=16 F 100.0% and +0.00; n=16 S 100.0% and +0.00. D=12 would fail at n=16 F (+0.42 pp, 99.30%); D=8 fails more widely.
+  - **Caveat.** At D=16 with n <= 16 the state holds every digit, so Gate 2 validates the emission and residual approximation (resolution 2^-17 per level) but not the digit-dropping that n=32 needs. Dropping is exact by Gate 1a; its accuracy is governed by the same per-level bound, but n=32 has twice the levels.
+- **D-056 amendment 3 (declared before Gate 3).** An internal convergence check at n=32 is added: D=20 on two fixed ES1 n=32 shards (the first and the middle of the sorted ids), in a single process because the tables are large. Report D16-versus-D20 cell agreement on both arms. Gate 3's interpretation rule is unchanged.
+- **D-056 Gate 3 result (2026-10-13). EXPLORATORY; no p-values.**
+  - **Run.** research/results/trellis_es1_n32/20261012T204523Z: 313/313 n=32 ES1 shards. Every stored non-timing column was reproduced, and the rebuilt counts re-decode to the stored awqpe_bl and faithful outcomes. Fingerprint f32edb04921e81eb2ab5382ff2303ced15776d205fc8f8adaabde392ef0225e2; summary trellis_es1_n32_EXPLORATORY.json (sha256 9b185e45452aa3bb...). Cost: 505 s wall on 8 workers, 4,013 CPU-s, peak 471 MB per worker; D=16 runs at 38.9 ms per trial-path (median).
+  - **Success at D=16 (46,854 trials, 15,618 clusters):**
+    - trellis on STATIC 0.8169; trellis on SHOTS 0.8003;
+    - awqpe_bl 0.7519 (both eps);
+    - faithful on SHOTS 0.5044 (eps 0.9) / 0.5920 (eps_safe).
+  - **Differences (equal-weight cluster bootstrap 95% CI):**
+    - trellis(SHOTS) - awqpe_bl(STATIC) = +4.84 pp [4.47, 5.22] (S4 +5.79);
+    - awqpe_bl - trellis(STATIC) = -6.50 [-6.78, -6.22];
+    - trellis(STATIC) - trellis(SHOTS) = +1.66 [1.35, 1.97], with SHOTS using 1.41x the STATIC U-queries;
+    - trellis(SHOTS) - faithful(SHOTS) = +29.59 (eps 0.9) / +20.83 (eps_safe).
+  - **D sensitivity.** D=12 versus D=16 cell agreement 99.38% (STATIC) and 99.52% (SHOTS), with rates within 0.04 pp. D=8 versus D=16: 93.8% / 94.0%.
+  - **Amendment-3 check.** research/results/trellis_es1_n32_D20check/ (fingerprint above): D=16 versus D=20 agreement 100% on both arms, on both fixed shards (600 trial-paths), with identical success. D=20 costs 0.18-0.58 s per trial-path and 4.2 GB.
+  - **Interpretation (rule declared in D-056).** trellis(SHOTS) beats awqpe_bl(STATIC) by more than 1 pp, so under the tested conditions ES1's posterior-free practical niche does not survive at n=32: a linear-time approximate-Bayes decoder is affordable and better on the cheaper comparator data.
+  - **New exploratory observation.** At n=32, overlap decoded by the trellis beats more expensive extra shots decoded by the trellis (+1.66 pp); at n=12 the Bayes comparison went the other way (-0.44 pp, D-055). This is post hoc and needs a pre-registered test before any claim.
+- **Scaling profile.** trellis_profile_EXPLORATORY.json (synthetic, timing only): log-log slope in n is 1.22 / 0.82 / 0.81 at D=8/12/16 (n=12..60). At D=16 the cost is 4.3 ms per trial at n=12 and 16.9 ms at n=60; tables are 56 MB to 344 MB.
+  - D20-check fingerprint 3336b89290aec996c699bdd961be120e512e80d5d9a58116710024dbf62a711c; profile JSON sha256 d7748e6a4670d5e5...

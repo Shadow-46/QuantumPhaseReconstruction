@@ -1,0 +1,187 @@
+{
+ "design": "docs/DECISIONS.md D-056 (Gate 3)",
+ "label": "EXPLORATORY",
+ "run": "research/results/trellis_es1_n32/20261012T204523Z",
+ "cost_note": "SHOTS at the upper match uses 1.41x the STATIC arm's U-queries (D-053 ledger); arms are not equal-cost",
+ "trials": 46854,
+ "clusters": 15618,
+ "rates": {
+  "bl_0.9": 0.7518675033081487,
+  "bl_eps_safe": 0.7518675033081487,
+  "faith_shots_0.9": 0.5044393221496564,
+  "faith_shots_eps_safe": 0.591966534340718
+ },
+ "convergence": {
+  "static_D12_vs_D16": 0.9938319033593717,
+  "shots_D12_vs_D16": 0.9951551628462885,
+  "static_D8_vs_D16": 0.9382336620139156,
+  "shots_D8_vs_D16": 0.9399410936099373
+ },
+ "by_D": {
+  "D8": {
+   "trellis_static": 0.8059503991121356,
+   "trellis_shots": 0.7918000597601058,
+   "trellisShots_minus_trellisStatic": {
+    "est_pts": -1.4150339352029708,
+    "ci95_pts": [
+     -1.745848806932172,
+     -1.0714133265036068
+    ]
+   },
+   "trellisShots_minus_bl_0.9": {
+    "est_pts": 3.9932556451957146,
+    "ci95_pts": [
+     3.602627310368378,
+     4.386018269518076
+    ]
+   },
+   "bl_minus_trellisStatic_0.9": {
+    "est_pts": -5.408289580398685,
+    "ci95_pts": [
+     -5.749775899603022,
+     -5.062481324966918
+    ]
+   },
+   "trellisShots_minus_faithShots_0.9": {
+    "est_pts": 28.73607376104495,
+    "ci95_pts": [
+     28.19396422930806,
+     29.261108976821614
+    ]
+   },
+   "S4_trellisShots_minus_bl_0.9_pts": 5.275963631707005,
+   "trellisShots_minus_bl_eps_safe": {
+    "est_pts": 3.9932556451957146,
+    "ci95_pts": [
+     3.602627310368378,
+     4.386018269518076
+    ]
+   },
+   "bl_minus_trellisStatic_eps_safe": {
+    "est_pts": -5.408289580398685,
+    "ci95_pts": [
+     -5.749775899603022,
+     -5.062481324966918
+    ]
+   },
+   "trellisShots_minus_faithShots_eps_safe": {
+    "est_pts": 19.98335254193879,
+    "ci95_pts": [
+     19.498815469330257,
+     20.444359072864643
+    ]
+   },
+   "S4_trellisShots_minus_bl_eps_safe_pts": 5.275963631707005
+  },
+  "D12": {
+   "trellis_static": 0.8165151321125197,
+   "trellis_shots": 0.8000384172109105,
+   "trellisShots_minus_trellisStatic": {
+    "est_pts": -1.6476714901609253,
+    "ci95_pts": [
+     -1.9614120459299098,
+     -1.340280445639647
+    ]
+   },
+   "trellisShots_minus_bl_0.9": {
+    "est_pts": 4.817091390276176,
+    "ci95_pts": [
+     4.437187860161352,
+     5.194860630895974
+    ]
+   },
+   "bl_minus_trellisStatic_0.9": {
+    "est_pts": -6.464762880437103,
+    "ci95_pts": [
+     -6.740086225295598,
+     -6.183036667093524
+    ]
+   },
+   "trellisShots_minus_faithShots_0.9": {
+    "est_pts": 29.559909506125408,
+    "ci95_pts": [
+     29.047680027318908,
+     30.0807295001494
+    ]
+   },
+   "S4_trellisShots_minus_bl_0.9_pts": 5.8202074529389165,
+   "trellisShots_minus_bl_eps_safe": {
+    "est_pts": 4.817091390276176,
+    "ci95_pts": [
+     4.437187860161352,
+     5.194860630895974
+    ]
+   },
+   "bl_minus_trellisStatic_eps_safe": {
+    "est_pts": -6.464762880437103,
+    "ci95_pts": [
+     -6.740086225295598,
+     -6.183036667093524
+    ]
+   },
+   "trellisShots_minus_faithShots_eps_safe": {
+    "est_pts": 20.80718828701925,
+    "ci95_pts": [
+     20.348316045588426,
+     21.253254791479915
+    ]
+   },
+   "S4_trellisShots_minus_bl_eps_safe_pts": 5.8202074529389165
+  },
+  "D16": {
+   "trellis_static": 0.8168779613266743,
+   "trellis_shots": 0.8002945319503137,
+   "trellisShots_minus_trellisStatic": {
+    "est_pts": -1.6583429376360606,
+    "ci95_pts": [
+     -1.967814914414991,
+     -1.3467366713621034
+    ]
+   },
+   "trellisShots_minus_bl_0.9": {
+    "est_pts": 4.842702864216502,
+    "ci95_pts": [
+     4.467014555854355,
+     5.224740683826354
+    ]
+   },
+   "bl_minus_trellisStatic_0.9": {
+    "est_pts": -6.501045801852563,
+    "ci95_pts": [
+     -6.780637725701114,
+     -6.21926623127161
+    ]
+   },
+   "trellisShots_minus_faithShots_0.9": {
+    "est_pts": 29.585520980065734,
+    "ci95_pts": [
+     29.069022922269177,
+     30.10415332735732
+    ]
+   },
+   "S4_trellisShots_minus_bl_0.9_pts": 5.794595978998592,
+   "trellisShots_minus_bl_eps_safe": {
+    "est_pts": 4.842702864216502,
+    "ci95_pts": [
+     4.467014555854355,
+     5.224740683826354
+    ]
+   },
+   "bl_minus_trellisStatic_eps_safe": {
+    "est_pts": -6.501045801852563,
+    "ci95_pts": [
+     -6.780637725701114,
+     -6.21926623127161
+    ]
+   },
+   "trellisShots_minus_faithShots_eps_safe": {
+    "est_pts": 20.83279976095957,
+    "ci95_pts": [
+     20.36960558330132,
+     21.274597686430184
+    ]
+   },
+   "S4_trellisShots_minus_bl_eps_safe_pts": 5.794595978998592
+  }
+ }
+}

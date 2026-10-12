@@ -1,0 +1,93 @@
+{
+ "design": "docs/DECISIONS.md D-056 (Gate 2)",
+ "run": "research/results/trellis_e1_validation/20261012T204105Z",
+ "label": "EXPLORATORY",
+ "reference": "D1-R midpoint R10 cell-MAP (accurate approximation; D-054 criterion not met)",
+ "by_n": {
+  "n12": {
+   "F": {
+    "trials": 717,
+    "ref_success": 0.8284518828451883,
+    "D8": {
+     "success": 0.8200836820083682,
+     "success_minus_ref_pp": -0.8368200836820106,
+     "agreement": 0.9665271966527197
+    },
+    "D12": {
+     "success": 0.8284518828451883,
+     "success_minus_ref_pp": 0.0,
+     "agreement": 1.0
+    },
+    "D16": {
+     "success": 0.8284518828451883,
+     "success_minus_ref_pp": 0.0,
+     "agreement": 1.0
+    },
+    "viterbi_D16_success": 0.8214783821478382
+   },
+   "S": {
+    "trials": 717,
+    "ref_success": 0.810320781032078,
+    "D8": {
+     "success": 0.8075313807531381,
+     "success_minus_ref_pp": -0.2789400278939924,
+     "agreement": 0.9804741980474198
+    },
+    "D12": {
+     "success": 0.8089260808926081,
+     "success_minus_ref_pp": -0.1394700139469962,
+     "agreement": 0.99860529986053
+    },
+    "D16": {
+     "success": 0.810320781032078,
+     "success_minus_ref_pp": 0.0,
+     "agreement": 1.0
+    }
+   },
+   "go": true
+  },
+  "n16": {
+   "F": {
+    "trials": 717,
+    "ref_success": 0.8298465829846583,
+    "D8": {
+     "success": 0.8326359832635983,
+     "success_minus_ref_pp": 0.2789400278940035,
+     "agreement": 0.9525801952580195
+    },
+    "D12": {
+     "success": 0.8340306834030683,
+     "success_minus_ref_pp": 0.4184100418409997,
+     "agreement": 0.99302649930265
+    },
+    "D16": {
+     "success": 0.8298465829846583,
+     "success_minus_ref_pp": 0.0,
+     "agreement": 1.0
+    },
+    "viterbi_D16_success": 0.8312412831241283
+   },
+   "S": {
+    "trials": 717,
+    "ref_success": 0.8368200836820083,
+    "D8": {
+     "success": 0.8270571827057183,
+     "success_minus_ref_pp": -0.9762900976290068,
+     "agreement": 0.9539748953974896
+    },
+    "D12": {
+     "success": 0.8340306834030683,
+     "success_minus_ref_pp": -0.2789400278940035,
+     "agreement": 0.99721059972106
+    },
+    "D16": {
+     "success": 0.8368200836820083,
+     "success_minus_ref_pp": 0.0,
+     "agreement": 1.0
+    }
+   },
+   "go": true
+  }
+ },
+ "GO": true
+}

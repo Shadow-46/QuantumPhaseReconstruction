@@ -1,0 +1,41 @@
+{
+ "design": "docs/DECISIONS.md D-056 amendment 3",
+ "label": "EXPLORATORY D=20 convergence check, n=32",
+ "shards": [
+  "w4-4-4-4-4-4-4-4_c0000",
+  "w4-4-4-4-4-4-4-4_c0156"
+ ],
+ "wall_seconds": 243.3,
+ "by_shard": {
+  "w4-4-4-4-4-4-4-4_c0000": {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0000",
+   "D16_ms_per_trial_path": 37.252133333325524,
+   "D20_ms_per_trial_path": 582.75468066667,
+   "status": "PASS",
+   "seconds": 186.1,
+   "peak_mem_mb": 4227,
+   "static_D16_vs_D20": 1.0,
+   "shots_D16_vs_D20": 1.0,
+   "success_static_D16": 0.68,
+   "success_static_D20": 0.68,
+   "success_shots_D16": 0.7066666666666667,
+   "success_shots_D20": 0.7066666666666667,
+   "trials": 150
+  },
+  "w4-4-4-4-4-4-4-4_c0156": {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0156",
+   "D16_ms_per_trial_path": 10.745344000000236,
+   "D20_ms_per_trial_path": 179.38321533333996,
+   "status": "PASS",
+   "seconds": 57.1,
+   "peak_mem_mb": 4227,
+   "static_D16_vs_D20": 1.0,
+   "shots_D16_vs_D20": 1.0,
+   "success_static_D16": 0.94,
+   "success_static_D20": 0.94,
+   "success_shots_D16": 0.9266666666666666,
+   "success_shots_D20": 0.9266666666666666,
+   "trials": 150
+  }
+ }
+}

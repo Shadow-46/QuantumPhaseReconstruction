@@ -1,0 +1,3154 @@
+{
+ "design": "docs/DECISIONS.md D-056 (Gate 3)",
+ "label": "EXPLORATORY trellis decoding of frozen ES1 n=32",
+ "frozen_run": "research/results/es_confirm/20261009T194024Z",
+ "frozen_config_hash": "b33d6b4c224cc407",
+ "D": [
+  8,
+  12,
+  16
+ ],
+ "code_sha256_16": {
+  "research/analysis/prototypes/trellis_decoder.py": "0ede1d23724ab116",
+  "research/analysis/prototypes/trellis_es1_n32.py": "fed38efdc33b1ab2",
+  "research/analysis/scripts/es1_bayes_replay.py": "2e9c65e8c424eb5d"
+ },
+ "workers": 8,
+ "wall_seconds": 504.8,
+ "cpu_seconds_sum_of_shards": 4012.7,
+ "peak_mem_mb_max": 471,
+ "shards_requested": 313,
+ "shards_passed": 313,
+ "checks": [
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0000",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09488266667176504,
+   "D12_ms_per_trial_path": 3.818454333328797,
+   "D16_ms_per_trial_path": 107.12205333333259,
+   "status": "PASS",
+   "seconds": 33.6,
+   "peak_mem_mb": 462
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0001",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.11008166666821732,
+   "D12_ms_per_trial_path": 3.61616066666708,
+   "D16_ms_per_trial_path": 107.42279333332893,
+   "status": "PASS",
+   "seconds": 33.6,
+   "peak_mem_mb": 461
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0002",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.17053133332713818,
+   "D12_ms_per_trial_path": 3.927613999997751,
+   "D16_ms_per_trial_path": 107.33366400001007,
+   "status": "PASS",
+   "seconds": 33.6,
+   "peak_mem_mb": 463
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0003",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09590099999816933,
+   "D12_ms_per_trial_path": 3.8826520000050855,
+   "D16_ms_per_trial_path": 108.63650233333222,
+   "status": "PASS",
+   "seconds": 33.9,
+   "peak_mem_mb": 462
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0004",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09043366666446673,
+   "D12_ms_per_trial_path": 3.713379333336585,
+   "D16_ms_per_trial_path": 108.8021579999986,
+   "status": "PASS",
+   "seconds": 33.9,
+   "peak_mem_mb": 463
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0005",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.11458499999813891,
+   "D12_ms_per_trial_path": 3.7501883333243313,
+   "D16_ms_per_trial_path": 107.53462200000892,
+   "status": "PASS",
+   "seconds": 33.6,
+   "peak_mem_mb": 463
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0006",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09703499999886844,
+   "D12_ms_per_trial_path": 3.8619650000085435,
+   "D16_ms_per_trial_path": 107.80482466667308,
+   "status": "PASS",
+   "seconds": 33.7,
+   "peak_mem_mb": 462
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0007",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.12124266667039289,
+   "D12_ms_per_trial_path": 3.970752666670402,
+   "D16_ms_per_trial_path": 107.92385133333785,
+   "status": "PASS",
+   "seconds": 33.8,
+   "peak_mem_mb": 462
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0008",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06667033332632855,
+   "D12_ms_per_trial_path": 0.9151253333402565,
+   "D16_ms_per_trial_path": 37.26248666665924,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0009",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05370533333916683,
+   "D12_ms_per_trial_path": 1.1229893333317402,
+   "D16_ms_per_trial_path": 37.669342333332075,
+   "status": "PASS",
+   "seconds": 11.8,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0010",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08108866666589165,
+   "D12_ms_per_trial_path": 1.1549696666770615,
+   "D16_ms_per_trial_path": 37.524715999995045,
+   "status": "PASS",
+   "seconds": 11.8,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0011",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03977333333750721,
+   "D12_ms_per_trial_path": 0.9938363333397623,
+   "D16_ms_per_trial_path": 37.601326666675355,
+   "status": "PASS",
+   "seconds": 11.7,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0012",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0694403333424513,
+   "D12_ms_per_trial_path": 1.1520249999981995,
+   "D16_ms_per_trial_path": 36.8645709999934,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0013",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06512833333545132,
+   "D12_ms_per_trial_path": 2.3910986666669487,
+   "D16_ms_per_trial_path": 34.55408966667164,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0014",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09505866666586371,
+   "D12_ms_per_trial_path": 2.097145999990365,
+   "D16_ms_per_trial_path": 35.43908799999675,
+   "status": "PASS",
+   "seconds": 11.5,
+   "peak_mem_mb": 464
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0015",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07857666666192624,
+   "D12_ms_per_trial_path": 2.1255786666612644,
+   "D16_ms_per_trial_path": 35.240495666669936,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0016",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05072500000096625,
+   "D12_ms_per_trial_path": 0.6872126666591308,
+   "D16_ms_per_trial_path": 36.141663333328324,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0017",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.053160000000692285,
+   "D12_ms_per_trial_path": 0.9042926666613008,
+   "D16_ms_per_trial_path": 36.48014399999132,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0018",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.051293333344801795,
+   "D12_ms_per_trial_path": 1.5961750000011914,
+   "D16_ms_per_trial_path": 35.41025599999557,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0019",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.055016999989068914,
+   "D12_ms_per_trial_path": 1.7168149999997695,
+   "D16_ms_per_trial_path": 35.73540800000046,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0020",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.053527333329839166,
+   "D12_ms_per_trial_path": 1.697252999996029,
+   "D16_ms_per_trial_path": 36.252058666662684,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0021",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.053874999988086834,
+   "D12_ms_per_trial_path": 1.6624153333274687,
+   "D16_ms_per_trial_path": 35.34434533332387,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0022",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.18691199999011587,
+   "D12_ms_per_trial_path": 1.9944910000049276,
+   "D16_ms_per_trial_path": 36.524340666668046,
+   "status": "PASS",
+   "seconds": 11.8,
+   "peak_mem_mb": 465
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0023",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09462300000450341,
+   "D12_ms_per_trial_path": 1.5819896666653221,
+   "D16_ms_per_trial_path": 35.236482666671996,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0024",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03361300000202997,
+   "D12_ms_per_trial_path": 0.9094513333305562,
+   "D16_ms_per_trial_path": 32.85035600000507,
+   "status": "PASS",
+   "seconds": 10.3,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0025",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04873233333152408,
+   "D12_ms_per_trial_path": 0.923798000003444,
+   "D16_ms_per_trial_path": 33.92076433334296,
+   "status": "PASS",
+   "seconds": 10.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0026",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.053348666660895105,
+   "D12_ms_per_trial_path": 1.0398056666599587,
+   "D16_ms_per_trial_path": 32.764930999995464,
+   "status": "PASS",
+   "seconds": 10.3,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0027",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06463966667070054,
+   "D12_ms_per_trial_path": 1.1244916666692006,
+   "D16_ms_per_trial_path": 33.21147333333405,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0028",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06711033332976513,
+   "D12_ms_per_trial_path": 1.0981873333245555,
+   "D16_ms_per_trial_path": 33.136951999998324,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0029",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0737706666647379,
+   "D12_ms_per_trial_path": 1.3837333333382655,
+   "D16_ms_per_trial_path": 32.46119400000074,
+   "status": "PASS",
+   "seconds": 10.4,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0030",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08713866666463825,
+   "D12_ms_per_trial_path": 1.4068140000017593,
+   "D16_ms_per_trial_path": 32.847788666658744,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0031",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.048686999992545076,
+   "D12_ms_per_trial_path": 1.2635136666600981,
+   "D16_ms_per_trial_path": 32.04250566667421,
+   "status": "PASS",
+   "seconds": 10.3,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0032",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10033866667072289,
+   "D12_ms_per_trial_path": 1.1648916666672449,
+   "D16_ms_per_trial_path": 34.45246199999625,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0033",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05624266667534054,
+   "D12_ms_per_trial_path": 0.846016333331742,
+   "D16_ms_per_trial_path": 34.550369333337585,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0034",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06859833333389058,
+   "D12_ms_per_trial_path": 1.2047876666717154,
+   "D16_ms_per_trial_path": 34.981987999999546,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0035",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05160300000473702,
+   "D12_ms_per_trial_path": 1.1440516666698386,
+   "D16_ms_per_trial_path": 34.880391333341926,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0036",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08203133334366915,
+   "D12_ms_per_trial_path": 1.1758519999906032,
+   "D16_ms_per_trial_path": 35.00299933332523,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0037",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06926600000345691,
+   "D12_ms_per_trial_path": 1.0589839999981148,
+   "D16_ms_per_trial_path": 34.934627000002365,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0038",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.058543333325360436,
+   "D12_ms_per_trial_path": 1.4874499999981101,
+   "D16_ms_per_trial_path": 34.21229099999133,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0039",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.15369100000195127,
+   "D12_ms_per_trial_path": 1.788177333328349,
+   "D16_ms_per_trial_path": 33.48857566666993,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0040",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0418096666665709,
+   "D12_ms_per_trial_path": 0.9934520000024349,
+   "D16_ms_per_trial_path": 34.11647700000079,
+   "status": "PASS",
+   "seconds": 10.7,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0041",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04312633334241885,
+   "D12_ms_per_trial_path": 0.956081333339777,
+   "D16_ms_per_trial_path": 33.832941000000574,
+   "status": "PASS",
+   "seconds": 10.6,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0042",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04407199999453345,
+   "D12_ms_per_trial_path": 0.9442510000008042,
+   "D16_ms_per_trial_path": 33.66497166667008,
+   "status": "PASS",
+   "seconds": 10.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0043",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08350199999161607,
+   "D12_ms_per_trial_path": 0.7946143333295671,
+   "D16_ms_per_trial_path": 34.85816600000059,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0044",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07022666667277615,
+   "D12_ms_per_trial_path": 0.8777553333372149,
+   "D16_ms_per_trial_path": 33.967044333330705,
+   "status": "PASS",
+   "seconds": 10.7,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0045",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.055426333334859613,
+   "D12_ms_per_trial_path": 2.0332633333358294,
+   "D16_ms_per_trial_path": 33.88753633333787,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0046",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.061214999999113694,
+   "D12_ms_per_trial_path": 2.143391000002642,
+   "D16_ms_per_trial_path": 32.95521299999867,
+   "status": "PASS",
+   "seconds": 10.7,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0047",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07319833332682417,
+   "D12_ms_per_trial_path": 2.6442320000084387,
+   "D16_ms_per_trial_path": 32.69560733333492,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0048",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10885566665820079,
+   "D12_ms_per_trial_path": 1.144266999993609,
+   "D16_ms_per_trial_path": 33.404926666662504,
+   "status": "PASS",
+   "seconds": 10.6,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0049",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04469566666860677,
+   "D12_ms_per_trial_path": 1.0234299999986736,
+   "D16_ms_per_trial_path": 33.09643800000534,
+   "status": "PASS",
+   "seconds": 10.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0050",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0491399999979573,
+   "D12_ms_per_trial_path": 1.1711506666688365,
+   "D16_ms_per_trial_path": 33.12361766666678,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0051",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09265033332970536,
+   "D12_ms_per_trial_path": 0.8679653333335106,
+   "D16_ms_per_trial_path": 33.00505733333315,
+   "status": "PASS",
+   "seconds": 10.4,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0052",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04984766666893847,
+   "D12_ms_per_trial_path": 1.345965999995921,
+   "D16_ms_per_trial_path": 32.846838333328684,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0053",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07054066667478764,
+   "D12_ms_per_trial_path": 1.5411073333355791,
+   "D16_ms_per_trial_path": 33.05027266667215,
+   "status": "PASS",
+   "seconds": 10.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0054",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0518733333350004,
+   "D12_ms_per_trial_path": 1.4739393333366024,
+   "D16_ms_per_trial_path": 32.76586700000431,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0055",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07789566666663934,
+   "D12_ms_per_trial_path": 1.4405953333334764,
+   "D16_ms_per_trial_path": 32.78709733333623,
+   "status": "PASS",
+   "seconds": 10.6,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0056",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06252066666396179,
+   "D12_ms_per_trial_path": 1.0211229999913485,
+   "D16_ms_per_trial_path": 36.59265566666969,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0057",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09736633333280527,
+   "D12_ms_per_trial_path": 1.0443833333314008,
+   "D16_ms_per_trial_path": 35.255766333333064,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 466
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0058",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05808900000071541,
+   "D12_ms_per_trial_path": 1.1082876666720647,
+   "D16_ms_per_trial_path": 36.59664333333543,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0059",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05559466666454682,
+   "D12_ms_per_trial_path": 0.9909853333374485,
+   "D16_ms_per_trial_path": 36.966184333335455,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0060",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03337033333082218,
+   "D12_ms_per_trial_path": 1.102313666669943,
+   "D16_ms_per_trial_path": 36.66329066666852,
+   "status": "PASS",
+   "seconds": 11.5,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0061",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07100000000112534,
+   "D12_ms_per_trial_path": 1.5817119999943923,
+   "D16_ms_per_trial_path": 35.468372000007854,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0062",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08533633333475639,
+   "D12_ms_per_trial_path": 1.2026903333389782,
+   "D16_ms_per_trial_path": 36.37656699999449,
+   "status": "PASS",
+   "seconds": 11.5,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0063",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05234733333054464,
+   "D12_ms_per_trial_path": 1.2915576666758473,
+   "D16_ms_per_trial_path": 36.7535453333403,
+   "status": "PASS",
+   "seconds": 11.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0064",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0660036666643767,
+   "D12_ms_per_trial_path": 1.2984883333410835,
+   "D16_ms_per_trial_path": 40.02558999999261,
+   "status": "PASS",
+   "seconds": 12.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0065",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08660599999226785,
+   "D12_ms_per_trial_path": 1.3789293333441794,
+   "D16_ms_per_trial_path": 39.07747933333061,
+   "status": "PASS",
+   "seconds": 12.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0066",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08184266667133973,
+   "D12_ms_per_trial_path": 1.02953433333217,
+   "D16_ms_per_trial_path": 40.092226333338964,
+   "status": "PASS",
+   "seconds": 12.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0067",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08052733333897777,
+   "D12_ms_per_trial_path": 1.1336343333338543,
+   "D16_ms_per_trial_path": 39.064106666664884,
+   "status": "PASS",
+   "seconds": 12.3,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0068",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07873633333171408,
+   "D12_ms_per_trial_path": 1.701312333328436,
+   "D16_ms_per_trial_path": 37.81007433333192,
+   "status": "PASS",
+   "seconds": 12.1,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0069",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06566166666743811,
+   "D12_ms_per_trial_path": 1.66061666666792,
+   "D16_ms_per_trial_path": 37.87941799999923,
+   "status": "PASS",
+   "seconds": 12.1,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0070",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10646566666158226,
+   "D12_ms_per_trial_path": 1.7191366666641745,
+   "D16_ms_per_trial_path": 38.20516433333978,
+   "status": "PASS",
+   "seconds": 12.3,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0071",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.16553833332485132,
+   "D12_ms_per_trial_path": 1.70982633332945,
+   "D16_ms_per_trial_path": 37.88042200000442,
+   "status": "PASS",
+   "seconds": 12.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0072",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.039204333334055264,
+   "D12_ms_per_trial_path": 1.143019333333844,
+   "D16_ms_per_trial_path": 36.2092676666604,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0073",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07138033333224787,
+   "D12_ms_per_trial_path": 1.2071406666655093,
+   "D16_ms_per_trial_path": 36.84937166666108,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0074",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.046817999997680694,
+   "D12_ms_per_trial_path": 1.3158683333313093,
+   "D16_ms_per_trial_path": 34.90002200000163,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0075",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04791266666870797,
+   "D12_ms_per_trial_path": 1.1830826666603873,
+   "D16_ms_per_trial_path": 36.4765739999954,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0076",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07681300000209983,
+   "D12_ms_per_trial_path": 1.544143333339889,
+   "D16_ms_per_trial_path": 35.04624266666118,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0077",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.1113463333240361,
+   "D12_ms_per_trial_path": 1.5065026666585861,
+   "D16_ms_per_trial_path": 35.73032033332614,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0078",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06783500000892673,
+   "D12_ms_per_trial_path": 1.6169836666692088,
+   "D16_ms_per_trial_path": 35.45994400000685,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0079",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.047667666658526286,
+   "D12_ms_per_trial_path": 1.4958243333361072,
+   "D16_ms_per_trial_path": 34.062806666673474,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0080",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06425233332265634,
+   "D12_ms_per_trial_path": 1.2392070000108408,
+   "D16_ms_per_trial_path": 38.959917333340854,
+   "status": "PASS",
+   "seconds": 12.2,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0081",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0583816666767234,
+   "D12_ms_per_trial_path": 1.3317200000043765,
+   "D16_ms_per_trial_path": 39.67365600000145,
+   "status": "PASS",
+   "seconds": 12.5,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0082",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06819633334089303,
+   "D12_ms_per_trial_path": 1.1786753333338613,
+   "D16_ms_per_trial_path": 40.45421633333414,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0083",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05877466667395007,
+   "D12_ms_per_trial_path": 1.4702053333288252,
+   "D16_ms_per_trial_path": 39.219432000002904,
+   "status": "PASS",
+   "seconds": 12.4,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0084",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08703433332508818,
+   "D12_ms_per_trial_path": 2.105889666660611,
+   "D16_ms_per_trial_path": 38.99381833332882,
+   "status": "PASS",
+   "seconds": 12.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0085",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.14220266665991707,
+   "D12_ms_per_trial_path": 2.480663333335542,
+   "D16_ms_per_trial_path": 39.67056533333865,
+   "status": "PASS",
+   "seconds": 12.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0086",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.16904133333203694,
+   "D12_ms_per_trial_path": 2.388131333330724,
+   "D16_ms_per_trial_path": 40.125910333323795,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0087",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.13272633333447934,
+   "D12_ms_per_trial_path": 2.2086843333333186,
+   "D16_ms_per_trial_path": 39.12906966666924,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0088",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08197066667586721,
+   "D12_ms_per_trial_path": 1.3756879999952314,
+   "D16_ms_per_trial_path": 45.02019366666597,
+   "status": "PASS",
+   "seconds": 14.2,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0089",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08535533333391261,
+   "D12_ms_per_trial_path": 1.8981906666643529,
+   "D16_ms_per_trial_path": 42.69890033333164,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0090",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07041100000302929,
+   "D12_ms_per_trial_path": 1.889226333332772,
+   "D16_ms_per_trial_path": 44.02383166666065,
+   "status": "PASS",
+   "seconds": 14.0,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0091",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05800266667696027,
+   "D12_ms_per_trial_path": 1.2721906666774885,
+   "D16_ms_per_trial_path": 43.47466600000189,
+   "status": "PASS",
+   "seconds": 13.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0092",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0677920000089216,
+   "D12_ms_per_trial_path": 1.6071806666635287,
+   "D16_ms_per_trial_path": 42.832924666666564,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0093",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04194066666968865,
+   "D12_ms_per_trial_path": 2.0021190000018882,
+   "D16_ms_per_trial_path": 43.16887333333094,
+   "status": "PASS",
+   "seconds": 13.8,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0094",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09894833333722393,
+   "D12_ms_per_trial_path": 2.142478999994637,
+   "D16_ms_per_trial_path": 43.42553066665763,
+   "status": "PASS",
+   "seconds": 14.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0095",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.036181999991337456,
+   "D12_ms_per_trial_path": 1.732228333336631,
+   "D16_ms_per_trial_path": 43.335874666663585,
+   "status": "PASS",
+   "seconds": 13.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0096",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05124800000582278,
+   "D12_ms_per_trial_path": 1.1578303333347624,
+   "D16_ms_per_trial_path": 33.435694333335654,
+   "status": "PASS",
+   "seconds": 10.6,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0097",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07266833332929916,
+   "D12_ms_per_trial_path": 1.043402666655311,
+   "D16_ms_per_trial_path": 33.09407666666326,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0098",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04653966666713435,
+   "D12_ms_per_trial_path": 1.1352100000052208,
+   "D16_ms_per_trial_path": 33.058400666668604,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0099",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05650566666493736,
+   "D12_ms_per_trial_path": 1.3651479999922838,
+   "D16_ms_per_trial_path": 34.12113499999881,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0100",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06213933333735137,
+   "D12_ms_per_trial_path": 1.083222999999028,
+   "D16_ms_per_trial_path": 32.62655666666736,
+   "status": "PASS",
+   "seconds": 10.3,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0101",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09079266666958574,
+   "D12_ms_per_trial_path": 1.0997433333250228,
+   "D16_ms_per_trial_path": 34.05019733333271,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0102",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05883333333864963,
+   "D12_ms_per_trial_path": 1.4410759999979443,
+   "D16_ms_per_trial_path": 33.36120766666378,
+   "status": "PASS",
+   "seconds": 10.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0103",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06705566667127034,
+   "D12_ms_per_trial_path": 1.7957606666702002,
+   "D16_ms_per_trial_path": 33.05038766666257,
+   "status": "PASS",
+   "seconds": 10.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0104",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05733266666842004,
+   "D12_ms_per_trial_path": 1.1060916666610865,
+   "D16_ms_per_trial_path": 36.08422299999802,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0105",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06583700000192039,
+   "D12_ms_per_trial_path": 1.1398630000015448,
+   "D16_ms_per_trial_path": 35.46985100000408,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0106",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05425799999405475,
+   "D12_ms_per_trial_path": 1.8738783333295335,
+   "D16_ms_per_trial_path": 36.2232533333372,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0107",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.061552000006486196,
+   "D12_ms_per_trial_path": 1.705618000002384,
+   "D16_ms_per_trial_path": 35.57106833333819,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0108",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07096599999689109,
+   "D12_ms_per_trial_path": 1.1582799999935862,
+   "D16_ms_per_trial_path": 35.218695999998694,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0109",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06473800000094343,
+   "D12_ms_per_trial_path": 1.5052546666629496,
+   "D16_ms_per_trial_path": 34.988643333332824,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0110",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09413066666941934,
+   "D12_ms_per_trial_path": 1.8908969999999197,
+   "D16_ms_per_trial_path": 35.22222433332596,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0111",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06327166667081958,
+   "D12_ms_per_trial_path": 1.8937346666643862,
+   "D16_ms_per_trial_path": 35.48668433332447,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0112",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.060481000000436325,
+   "D12_ms_per_trial_path": 1.36621233332941,
+   "D16_ms_per_trial_path": 34.58120166667262,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0113",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07574700000986923,
+   "D12_ms_per_trial_path": 1.2080066666627924,
+   "D16_ms_per_trial_path": 35.67647166666575,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0114",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05550899998828148,
+   "D12_ms_per_trial_path": 1.1685406666704996,
+   "D16_ms_per_trial_path": 34.69110433333602,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0115",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05985266667266842,
+   "D12_ms_per_trial_path": 1.1688626666606676,
+   "D16_ms_per_trial_path": 34.42215600000054,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0116",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05895666666522933,
+   "D12_ms_per_trial_path": 1.5078716666782082,
+   "D16_ms_per_trial_path": 34.7028599999976,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0117",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04002099999828109,
+   "D12_ms_per_trial_path": 1.934865333326646,
+   "D16_ms_per_trial_path": 34.17619233333729,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0118",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04717366666833792,
+   "D12_ms_per_trial_path": 1.3079069999973096,
+   "D16_ms_per_trial_path": 35.05786466666905,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0119",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07344033333841556,
+   "D12_ms_per_trial_path": 1.6041833333292743,
+   "D16_ms_per_trial_path": 34.99564966667094,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0120",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.050149000004845824,
+   "D12_ms_per_trial_path": 1.1119733333301458,
+   "D16_ms_per_trial_path": 35.20952466665525,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0121",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05278366666364794,
+   "D12_ms_per_trial_path": 1.2403876666697518,
+   "D16_ms_per_trial_path": 35.64223800000036,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0122",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08846366666451407,
+   "D12_ms_per_trial_path": 0.8859680000023218,
+   "D16_ms_per_trial_path": 33.291109333331406,
+   "status": "PASS",
+   "seconds": 10.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0123",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.062319333337654825,
+   "D12_ms_per_trial_path": 0.8726403333275812,
+   "D16_ms_per_trial_path": 35.63622566666405,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0124",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.2646736666671738,
+   "D12_ms_per_trial_path": 1.5984606666703864,
+   "D16_ms_per_trial_path": 33.39241299998927,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0125",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.051722333337238524,
+   "D12_ms_per_trial_path": 1.1312479999954423,
+   "D16_ms_per_trial_path": 34.52485300000262,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0126",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.12896999999308414,
+   "D12_ms_per_trial_path": 1.7600213333328913,
+   "D16_ms_per_trial_path": 33.1366196666689,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0127",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03666533333065066,
+   "D12_ms_per_trial_path": 1.5148606666601456,
+   "D16_ms_per_trial_path": 33.46318199998981,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0128",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03784699999717608,
+   "D12_ms_per_trial_path": 1.068342333334537,
+   "D16_ms_per_trial_path": 35.02666466665687,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0129",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09292800000063532,
+   "D12_ms_per_trial_path": 1.2419349999981932,
+   "D16_ms_per_trial_path": 34.70513566667554,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0130",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04532233332914378,
+   "D12_ms_per_trial_path": 1.1532746666610667,
+   "D16_ms_per_trial_path": 35.47948800000692,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0131",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.054902333334515184,
+   "D12_ms_per_trial_path": 1.0431110000111705,
+   "D16_ms_per_trial_path": 35.01698766666474,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0132",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08272899999913837,
+   "D12_ms_per_trial_path": 1.2149970000003425,
+   "D16_ms_per_trial_path": 35.13383766666569,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0133",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0942859999971309,
+   "D12_ms_per_trial_path": 1.0460480000013679,
+   "D16_ms_per_trial_path": 34.89968800000497,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 467
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0134",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05186799999743622,
+   "D12_ms_per_trial_path": 1.2441443333348918,
+   "D16_ms_per_trial_path": 34.03663166666471,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0135",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08808466667687753,
+   "D12_ms_per_trial_path": 1.911420666668467,
+   "D16_ms_per_trial_path": 33.75615666666514,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0136",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07176899999952487,
+   "D12_ms_per_trial_path": 1.2523650000002817,
+   "D16_ms_per_trial_path": 34.79330766665953,
+   "status": "PASS",
+   "seconds": 11.0,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0137",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07295533333187147,
+   "D12_ms_per_trial_path": 1.5303386666588874,
+   "D16_ms_per_trial_path": 34.94757933333555,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0138",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07087366666382877,
+   "D12_ms_per_trial_path": 0.9814163333309504,
+   "D16_ms_per_trial_path": 35.699924333336334,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0139",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05109566667670151,
+   "D12_ms_per_trial_path": 1.352741666669317,
+   "D16_ms_per_trial_path": 35.59960200000205,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0140",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.056244666666316334,
+   "D12_ms_per_trial_path": 1.0680453333285793,
+   "D16_ms_per_trial_path": 35.249516333339365,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0141",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0455100000059853,
+   "D12_ms_per_trial_path": 1.28038233332821,
+   "D16_ms_per_trial_path": 34.66717833334163,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0142",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.11555899999317869,
+   "D12_ms_per_trial_path": 1.015692999996342,
+   "D16_ms_per_trial_path": 34.932734333330394,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0143",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0641659999989012,
+   "D12_ms_per_trial_path": 1.5579243333316601,
+   "D16_ms_per_trial_path": 35.68312633332729,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0144",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10303600000042934,
+   "D12_ms_per_trial_path": 1.0430340000069311,
+   "D16_ms_per_trial_path": 33.93253033333167,
+   "status": "PASS",
+   "seconds": 10.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0145",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08622400000604102,
+   "D12_ms_per_trial_path": 1.5218656666669024,
+   "D16_ms_per_trial_path": 33.99409466666839,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0146",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03782099999322478,
+   "D12_ms_per_trial_path": 0.9113456666697554,
+   "D16_ms_per_trial_path": 34.50422666666176,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0147",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05569933332784179,
+   "D12_ms_per_trial_path": 0.8967813333341231,
+   "D16_ms_per_trial_path": 34.82817733332922,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0148",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05212300001100326,
+   "D12_ms_per_trial_path": 1.5311836666660383,
+   "D16_ms_per_trial_path": 33.884135666667135,
+   "status": "PASS",
+   "seconds": 10.8,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0149",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.056151666673637614,
+   "D12_ms_per_trial_path": 1.2152410000029097,
+   "D16_ms_per_trial_path": 33.839051999990865,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0150",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05197966666552626,
+   "D12_ms_per_trial_path": 1.0949646666631452,
+   "D16_ms_per_trial_path": 33.74607899999925,
+   "status": "PASS",
+   "seconds": 10.7,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0151",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09617666666599689,
+   "D12_ms_per_trial_path": 1.9532936666655587,
+   "D16_ms_per_trial_path": 34.056748666674444,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0152",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06315833333549865,
+   "D12_ms_per_trial_path": 1.2612913333335503,
+   "D16_ms_per_trial_path": 36.399179000000004,
+   "status": "PASS",
+   "seconds": 11.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0153",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03818933332998616,
+   "D12_ms_per_trial_path": 1.368134999999408,
+   "D16_ms_per_trial_path": 36.550002333327335,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0154",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04568933333454576,
+   "D12_ms_per_trial_path": 1.111610999990565,
+   "D16_ms_per_trial_path": 36.19647066666706,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0155",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04044200000256145,
+   "D12_ms_per_trial_path": 1.6394626666685024,
+   "D16_ms_per_trial_path": 35.884208333336574,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0156",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06342033332960757,
+   "D12_ms_per_trial_path": 1.4130659999985558,
+   "D16_ms_per_trial_path": 37.2407263333298,
+   "status": "PASS",
+   "seconds": 11.8,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0157",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05905399999998432,
+   "D12_ms_per_trial_path": 1.5834029999920556,
+   "D16_ms_per_trial_path": 36.42807766666616,
+   "status": "PASS",
+   "seconds": 11.7,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0158",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09367299999818594,
+   "D12_ms_per_trial_path": 1.705436666670721,
+   "D16_ms_per_trial_path": 36.83300033332974,
+   "status": "PASS",
+   "seconds": 11.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0159",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06763033332390478,
+   "D12_ms_per_trial_path": 1.4995910000046326,
+   "D16_ms_per_trial_path": 35.56822899999437,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0160",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.057700333333438415,
+   "D12_ms_per_trial_path": 1.2709266666691594,
+   "D16_ms_per_trial_path": 35.142577000005986,
+   "status": "PASS",
+   "seconds": 11.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0161",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0457280000046012,
+   "D12_ms_per_trial_path": 1.056574333330597,
+   "D16_ms_per_trial_path": 34.55616666666174,
+   "status": "PASS",
+   "seconds": 10.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0162",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.046497333326745625,
+   "D12_ms_per_trial_path": 1.0226669999974547,
+   "D16_ms_per_trial_path": 35.82198133333198,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0163",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07284366666378143,
+   "D12_ms_per_trial_path": 1.297426666666676,
+   "D16_ms_per_trial_path": 36.501519000000066,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0164",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05203799999435432,
+   "D12_ms_per_trial_path": 1.4979006666665857,
+   "D16_ms_per_trial_path": 35.16951899999791,
+   "status": "PASS",
+   "seconds": 11.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0165",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.045490333335086085,
+   "D12_ms_per_trial_path": 1.4014486666686328,
+   "D16_ms_per_trial_path": 35.44298233333393,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0166",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09405733332338666,
+   "D12_ms_per_trial_path": 1.4462110000022221,
+   "D16_ms_per_trial_path": 35.29269666666854,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0167",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08590533333820834,
+   "D12_ms_per_trial_path": 1.5179573333322576,
+   "D16_ms_per_trial_path": 35.474561666669615,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0168",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0328813333301999,
+   "D12_ms_per_trial_path": 1.1910843333316734,
+   "D16_ms_per_trial_path": 36.08367499999682,
+   "status": "PASS",
+   "seconds": 11.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0169",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06678066667518578,
+   "D12_ms_per_trial_path": 1.7052096666642076,
+   "D16_ms_per_trial_path": 36.29451100000248,
+   "status": "PASS",
+   "seconds": 11.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0170",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04756199999974342,
+   "D12_ms_per_trial_path": 1.1513113333300378,
+   "D16_ms_per_trial_path": 36.54480733332699,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0171",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04795233333425131,
+   "D12_ms_per_trial_path": 1.1426173333408467,
+   "D16_ms_per_trial_path": 36.257269000003966,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0172",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.13833833333289172,
+   "D12_ms_per_trial_path": 1.4550489999965066,
+   "D16_ms_per_trial_path": 36.27886400000231,
+   "status": "PASS",
+   "seconds": 11.6,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0173",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04883333333661236,
+   "D12_ms_per_trial_path": 1.179562000009658,
+   "D16_ms_per_trial_path": 36.44616766666635,
+   "status": "PASS",
+   "seconds": 11.5,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0174",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06360333334062791,
+   "D12_ms_per_trial_path": 1.5699603333390162,
+   "D16_ms_per_trial_path": 36.836499000006974,
+   "status": "PASS",
+   "seconds": 11.8,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0175",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05795466666313587,
+   "D12_ms_per_trial_path": 1.5627423333353363,
+   "D16_ms_per_trial_path": 37.00143666666312,
+   "status": "PASS",
+   "seconds": 11.8,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0176",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03396566666197032,
+   "D12_ms_per_trial_path": 1.1952390000078594,
+   "D16_ms_per_trial_path": 39.29360533333238,
+   "status": "PASS",
+   "seconds": 12.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0177",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09252433332828029,
+   "D12_ms_per_trial_path": 1.627066000000923,
+   "D16_ms_per_trial_path": 38.207662333334156,
+   "status": "PASS",
+   "seconds": 12.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0178",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04585266666254029,
+   "D12_ms_per_trial_path": 1.7072866666664293,
+   "D16_ms_per_trial_path": 39.29279400000572,
+   "status": "PASS",
+   "seconds": 12.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0179",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.17641533333517145,
+   "D12_ms_per_trial_path": 1.1880063333228463,
+   "D16_ms_per_trial_path": 38.88163566666966,
+   "status": "PASS",
+   "seconds": 12.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0180",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04490633333868269,
+   "D12_ms_per_trial_path": 1.6482280000006237,
+   "D16_ms_per_trial_path": 39.08144033333277,
+   "status": "PASS",
+   "seconds": 12.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0181",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06898500001019177,
+   "D12_ms_per_trial_path": 1.75565100000919,
+   "D16_ms_per_trial_path": 38.19013633333574,
+   "status": "PASS",
+   "seconds": 12.2,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0182",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0691256666686968,
+   "D12_ms_per_trial_path": 2.661605333329741,
+   "D16_ms_per_trial_path": 37.866626666667194,
+   "status": "PASS",
+   "seconds": 12.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0183",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.20954333333065733,
+   "D12_ms_per_trial_path": 1.672011333333406,
+   "D16_ms_per_trial_path": 37.04805666666895,
+   "status": "PASS",
+   "seconds": 11.9,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0184",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05081166666059289,
+   "D12_ms_per_trial_path": 1.255954666667094,
+   "D16_ms_per_trial_path": 39.39580700000079,
+   "status": "PASS",
+   "seconds": 12.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0185",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09069433332721626,
+   "D12_ms_per_trial_path": 1.679266000004039,
+   "D16_ms_per_trial_path": 39.23941766667364,
+   "status": "PASS",
+   "seconds": 12.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0186",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.049079666666026846,
+   "D12_ms_per_trial_path": 1.6125446666652958,
+   "D16_ms_per_trial_path": 39.171798000000614,
+   "status": "PASS",
+   "seconds": 12.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0187",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05039033333256763,
+   "D12_ms_per_trial_path": 1.2312336666582269,
+   "D16_ms_per_trial_path": 40.412808999996436,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0188",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05117400000017369,
+   "D12_ms_per_trial_path": 1.5886063333285467,
+   "D16_ms_per_trial_path": 39.66983466667443,
+   "status": "PASS",
+   "seconds": 12.6,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0189",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07489066666797346,
+   "D12_ms_per_trial_path": 1.8876906666628201,
+   "D16_ms_per_trial_path": 39.649426666668056,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0190",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06420533332857303,
+   "D12_ms_per_trial_path": 1.6733203333327158,
+   "D16_ms_per_trial_path": 39.761267000006534,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0191",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.047191333324008156,
+   "D12_ms_per_trial_path": 1.6816413333435776,
+   "D16_ms_per_trial_path": 40.072234666658915,
+   "status": "PASS",
+   "seconds": 12.8,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0192",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.051661999993181475,
+   "D12_ms_per_trial_path": 1.533792999992632,
+   "D16_ms_per_trial_path": 40.31397166666769,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0193",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07523666667111684,
+   "D12_ms_per_trial_path": 1.2867873333379976,
+   "D16_ms_per_trial_path": 38.800965000009455,
+   "status": "PASS",
+   "seconds": 12.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0194",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07301000000249284,
+   "D12_ms_per_trial_path": 1.530846000011176,
+   "D16_ms_per_trial_path": 39.77450466667506,
+   "status": "PASS",
+   "seconds": 12.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0195",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06739633333684954,
+   "D12_ms_per_trial_path": 1.6485943333342827,
+   "D16_ms_per_trial_path": 40.69932799999757,
+   "status": "PASS",
+   "seconds": 12.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0196",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07825866666583654,
+   "D12_ms_per_trial_path": 1.4670949999951215,
+   "D16_ms_per_trial_path": 41.45868599999327,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0197",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05602933333041923,
+   "D12_ms_per_trial_path": 1.8842193333330215,
+   "D16_ms_per_trial_path": 40.43408100000912,
+   "status": "PASS",
+   "seconds": 13.0,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0198",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05289966667381426,
+   "D12_ms_per_trial_path": 1.9539566666693038,
+   "D16_ms_per_trial_path": 41.5457476666658,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0199",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06742066666144335,
+   "D12_ms_per_trial_path": 2.3214903333306816,
+   "D16_ms_per_trial_path": 41.23042733333326,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0200",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08618233333739529,
+   "D12_ms_per_trial_path": 1.1741630000081689,
+   "D16_ms_per_trial_path": 41.204203333327314,
+   "status": "PASS",
+   "seconds": 13.0,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0201",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04507833333870318,
+   "D12_ms_per_trial_path": 1.3237380000039896,
+   "D16_ms_per_trial_path": 41.398603999999374,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0202",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04140900000493275,
+   "D12_ms_per_trial_path": 1.783169999992727,
+   "D16_ms_per_trial_path": 39.81676799999453,
+   "status": "PASS",
+   "seconds": 12.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0203",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.046359333330959394,
+   "D12_ms_per_trial_path": 1.0575186666634788,
+   "D16_ms_per_trial_path": 39.99468366666406,
+   "status": "PASS",
+   "seconds": 12.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0204",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07022366666205926,
+   "D12_ms_per_trial_path": 1.960945666663368,
+   "D16_ms_per_trial_path": 40.48499433333442,
+   "status": "PASS",
+   "seconds": 12.9,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0205",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.13710833332879702,
+   "D12_ms_per_trial_path": 2.038571666671487,
+   "D16_ms_per_trial_path": 41.92527999999584,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0206",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07751666666687622,
+   "D12_ms_per_trial_path": 1.8319743333389245,
+   "D16_ms_per_trial_path": 39.59314766667376,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0207",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06484066666113601,
+   "D12_ms_per_trial_path": 1.822262666670819,
+   "D16_ms_per_trial_path": 41.037867333325266,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0208",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.058300666666279234,
+   "D12_ms_per_trial_path": 1.1521153333281593,
+   "D16_ms_per_trial_path": 42.05066666666729,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0209",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09367500000128832,
+   "D12_ms_per_trial_path": 1.6742566666653147,
+   "D16_ms_per_trial_path": 43.0421356666678,
+   "status": "PASS",
+   "seconds": 13.7,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0210",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05130266666431756,
+   "D12_ms_per_trial_path": 1.3480683333303507,
+   "D16_ms_per_trial_path": 43.910494333334405,
+   "status": "PASS",
+   "seconds": 13.8,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0211",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0595693333283028,
+   "D12_ms_per_trial_path": 1.6886723333300324,
+   "D16_ms_per_trial_path": 42.71116500000062,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0212",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10683866666416482,
+   "D12_ms_per_trial_path": 1.6409206666624716,
+   "D16_ms_per_trial_path": 44.73375400000805,
+   "status": "PASS",
+   "seconds": 14.2,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0213",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06627800000084487,
+   "D12_ms_per_trial_path": 1.882084666673715,
+   "D16_ms_per_trial_path": 44.734885999993516,
+   "status": "PASS",
+   "seconds": 14.2,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0214",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07683766666256513,
+   "D12_ms_per_trial_path": 2.095678333341008,
+   "D16_ms_per_trial_path": 44.852102333328126,
+   "status": "PASS",
+   "seconds": 14.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0215",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08024166666776485,
+   "D12_ms_per_trial_path": 2.239822333334208,
+   "D16_ms_per_trial_path": 43.24977633333523,
+   "status": "PASS",
+   "seconds": 14.0,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0216",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06735599999956321,
+   "D12_ms_per_trial_path": 1.4867226666683564,
+   "D16_ms_per_trial_path": 43.01608800000395,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0217",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05583066666683104,
+   "D12_ms_per_trial_path": 2.216233333335064,
+   "D16_ms_per_trial_path": 42.193412333338834,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0218",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08150599999983872,
+   "D12_ms_per_trial_path": 1.8425406666574418,
+   "D16_ms_per_trial_path": 42.297491666662005,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0219",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06623566667258274,
+   "D12_ms_per_trial_path": 1.958335000005415,
+   "D16_ms_per_trial_path": 42.06246233333028,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0220",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.054085666670289356,
+   "D12_ms_per_trial_path": 1.8839313333349612,
+   "D16_ms_per_trial_path": 41.86143133333341,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0221",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10782066665948757,
+   "D12_ms_per_trial_path": 1.6368279999975737,
+   "D16_ms_per_trial_path": 42.391251333331944,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0222",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09655099999993884,
+   "D12_ms_per_trial_path": 2.2502499999973224,
+   "D16_ms_per_trial_path": 40.58893299999909,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0223",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0675269999919692,
+   "D12_ms_per_trial_path": 2.806048666667872,
+   "D16_ms_per_trial_path": 40.7465223333323,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0224",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03636966666817898,
+   "D12_ms_per_trial_path": 1.2958086666670472,
+   "D16_ms_per_trial_path": 42.09291633332517,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0225",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08208600000216393,
+   "D12_ms_per_trial_path": 1.7254073333363824,
+   "D16_ms_per_trial_path": 40.763009333337926,
+   "status": "PASS",
+   "seconds": 13.0,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0226",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04868900000777406,
+   "D12_ms_per_trial_path": 1.2538753333380253,
+   "D16_ms_per_trial_path": 42.493946666666794,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0227",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06281699999817647,
+   "D12_ms_per_trial_path": 1.993475666664987,
+   "D16_ms_per_trial_path": 40.46554066666431,
+   "status": "PASS",
+   "seconds": 13.0,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0228",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07027133332788556,
+   "D12_ms_per_trial_path": 1.5283409999998792,
+   "D16_ms_per_trial_path": 39.992177999993146,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0229",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05943433334323345,
+   "D12_ms_per_trial_path": 1.7631940000016282,
+   "D16_ms_per_trial_path": 41.75816233332929,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0230",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08605700000771321,
+   "D12_ms_per_trial_path": 1.9040063333280461,
+   "D16_ms_per_trial_path": 43.543985666668355,
+   "status": "PASS",
+   "seconds": 13.9,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0231",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08912066665895206,
+   "D12_ms_per_trial_path": 2.185022999995757,
+   "D16_ms_per_trial_path": 41.74853266666711,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0232",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06313300000329036,
+   "D12_ms_per_trial_path": 1.2588116666665883,
+   "D16_ms_per_trial_path": 43.939887333326624,
+   "status": "PASS",
+   "seconds": 13.8,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0233",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05769833333033603,
+   "D12_ms_per_trial_path": 1.679621333326698,
+   "D16_ms_per_trial_path": 41.661573666666904,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0234",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10237533333565807,
+   "D12_ms_per_trial_path": 2.039662000000438,
+   "D16_ms_per_trial_path": 42.707714666660955,
+   "status": "PASS",
+   "seconds": 13.7,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0235",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06246866666818581,
+   "D12_ms_per_trial_path": 1.6983913333388045,
+   "D16_ms_per_trial_path": 42.338633999994876,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0236",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05679266666750967,
+   "D12_ms_per_trial_path": 1.4109243333223276,
+   "D16_ms_per_trial_path": 40.6059013333288,
+   "status": "PASS",
+   "seconds": 12.9,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0237",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06590299999515992,
+   "D12_ms_per_trial_path": 1.6566169999957008,
+   "D16_ms_per_trial_path": 43.55631133332887,
+   "status": "PASS",
+   "seconds": 13.8,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0238",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.052175333330524154,
+   "D12_ms_per_trial_path": 2.082087666664544,
+   "D16_ms_per_trial_path": 42.068609000004166,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0239",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.13267666666555064,
+   "D12_ms_per_trial_path": 2.425368999999288,
+   "D16_ms_per_trial_path": 40.94115066667049,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0240",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07443633333120185,
+   "D12_ms_per_trial_path": 1.481125333327024,
+   "D16_ms_per_trial_path": 42.31209633333492,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0241",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06988799999817275,
+   "D12_ms_per_trial_path": 1.4117306666715497,
+   "D16_ms_per_trial_path": 41.807574666672735,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0242",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.043657666671303254,
+   "D12_ms_per_trial_path": 1.2347749999995965,
+   "D16_ms_per_trial_path": 42.99725433332545,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0243",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.096318333344243,
+   "D12_ms_per_trial_path": 1.1582566666644805,
+   "D16_ms_per_trial_path": 43.031604000001,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0244",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.19622399999207119,
+   "D12_ms_per_trial_path": 1.9514813333322916,
+   "D16_ms_per_trial_path": 42.37750633333538,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0245",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0437683333317788,
+   "D12_ms_per_trial_path": 1.565176999999191,
+   "D16_ms_per_trial_path": 46.20100800000122,
+   "status": "PASS",
+   "seconds": 14.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0246",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03998533333894253,
+   "D12_ms_per_trial_path": 1.5968229999998584,
+   "D16_ms_per_trial_path": 44.02443899999829,
+   "status": "PASS",
+   "seconds": 13.9,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0247",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07918800000576691,
+   "D12_ms_per_trial_path": 2.5323313333380306,
+   "D16_ms_per_trial_path": 44.874351666658185,
+   "status": "PASS",
+   "seconds": 14.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0248",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.033245999996627994,
+   "D12_ms_per_trial_path": 1.5825536666670814,
+   "D16_ms_per_trial_path": 46.55694600000667,
+   "status": "PASS",
+   "seconds": 14.7,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0249",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08696000000782078,
+   "D12_ms_per_trial_path": 1.3946436666689503,
+   "D16_ms_per_trial_path": 46.88478633333337,
+   "status": "PASS",
+   "seconds": 14.7,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0250",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07446333333064103,
+   "D12_ms_per_trial_path": 2.036847666665077,
+   "D16_ms_per_trial_path": 45.40902233333327,
+   "status": "PASS",
+   "seconds": 14.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0251",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08895300000100785,
+   "D12_ms_per_trial_path": 2.0857413333336203,
+   "D16_ms_per_trial_path": 44.85586766666529,
+   "status": "PASS",
+   "seconds": 14.3,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0252",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05312933333091981,
+   "D12_ms_per_trial_path": 1.6114813333236573,
+   "D16_ms_per_trial_path": 45.28856533333359,
+   "status": "PASS",
+   "seconds": 14.4,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0253",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08556400000088615,
+   "D12_ms_per_trial_path": 1.6593783333276708,
+   "D16_ms_per_trial_path": 45.132524666660174,
+   "status": "PASS",
+   "seconds": 14.3,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0254",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05559466666454682,
+   "D12_ms_per_trial_path": 2.103658333326166,
+   "D16_ms_per_trial_path": 45.94051500000205,
+   "status": "PASS",
+   "seconds": 14.7,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0255",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.11640999999751027,
+   "D12_ms_per_trial_path": 1.782857999993818,
+   "D16_ms_per_trial_path": 45.669720333329074,
+   "status": "PASS",
+   "seconds": 14.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0256",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.1127253333349169,
+   "D12_ms_per_trial_path": 2.085323999999673,
+   "D16_ms_per_trial_path": 45.25187833334106,
+   "status": "PASS",
+   "seconds": 14.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0257",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07375833332237865,
+   "D12_ms_per_trial_path": 1.876495333344792,
+   "D16_ms_per_trial_path": 45.68758399999448,
+   "status": "PASS",
+   "seconds": 14.5,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0258",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06446033333001348,
+   "D12_ms_per_trial_path": 1.4950946666673797,
+   "D16_ms_per_trial_path": 46.13031333333007,
+   "status": "PASS",
+   "seconds": 14.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0259",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06524466666936253,
+   "D12_ms_per_trial_path": 2.393792333326322,
+   "D16_ms_per_trial_path": 44.82385666667445,
+   "status": "PASS",
+   "seconds": 14.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0260",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.31274700000115746,
+   "D12_ms_per_trial_path": 1.892563999996734,
+   "D16_ms_per_trial_path": 43.536276333337206,
+   "status": "PASS",
+   "seconds": 14.1,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0261",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07937833333320062,
+   "D12_ms_per_trial_path": 1.6861506666706798,
+   "D16_ms_per_trial_path": 43.165879666667024,
+   "status": "PASS",
+   "seconds": 13.7,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0262",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10793599999791088,
+   "D12_ms_per_trial_path": 2.108024666667916,
+   "D16_ms_per_trial_path": 45.3487373333337,
+   "status": "PASS",
+   "seconds": 14.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0263",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.11333400000391218,
+   "D12_ms_per_trial_path": 1.865855666655989,
+   "D16_ms_per_trial_path": 45.2931110000039,
+   "status": "PASS",
+   "seconds": 14.5,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0264",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08501666667143581,
+   "D12_ms_per_trial_path": 2.4635843333332255,
+   "D16_ms_per_trial_path": 46.65172066665642,
+   "status": "PASS",
+   "seconds": 15.0,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0265",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09899666667479323,
+   "D12_ms_per_trial_path": 2.0694766666686824,
+   "D16_ms_per_trial_path": 45.69577499999772,
+   "status": "PASS",
+   "seconds": 14.6,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0266",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0508333333345945,
+   "D12_ms_per_trial_path": 1.6425959999954405,
+   "D16_ms_per_trial_path": 46.80406966666245,
+   "status": "PASS",
+   "seconds": 14.8,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0267",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07928733333149769,
+   "D12_ms_per_trial_path": 1.6416676666631247,
+   "D16_ms_per_trial_path": 46.687273000000765,
+   "status": "PASS",
+   "seconds": 14.7,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0268",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0867126666707918,
+   "D12_ms_per_trial_path": 1.726273666669537,
+   "D16_ms_per_trial_path": 46.54244100000748,
+   "status": "PASS",
+   "seconds": 14.7,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0269",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06334700000782807,
+   "D12_ms_per_trial_path": 1.8712086666710093,
+   "D16_ms_per_trial_path": 45.75950799999797,
+   "status": "PASS",
+   "seconds": 14.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0270",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04799333333115404,
+   "D12_ms_per_trial_path": 2.9831833333325144,
+   "D16_ms_per_trial_path": 44.868507999999565,
+   "status": "PASS",
+   "seconds": 14.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0271",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06655766667487721,
+   "D12_ms_per_trial_path": 2.402141999991727,
+   "D16_ms_per_trial_path": 45.49725666666442,
+   "status": "PASS",
+   "seconds": 14.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0272",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.045655666666183,
+   "D12_ms_per_trial_path": 1.7186479999994237,
+   "D16_ms_per_trial_path": 42.34594266666439,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0273",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09190133333807655,
+   "D12_ms_per_trial_path": 2.253972333334483,
+   "D16_ms_per_trial_path": 43.62595299999763,
+   "status": "PASS",
+   "seconds": 14.1,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0274",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.050121666657408546,
+   "D12_ms_per_trial_path": 1.282259666659229,
+   "D16_ms_per_trial_path": 43.12126666666396,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0275",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.048826333331817295,
+   "D12_ms_per_trial_path": 1.469641999998809,
+   "D16_ms_per_trial_path": 43.57235933332655,
+   "status": "PASS",
+   "seconds": 13.7,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0276",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08731666667396591,
+   "D12_ms_per_trial_path": 1.7999513333294697,
+   "D16_ms_per_trial_path": 43.68779166667082,
+   "status": "PASS",
+   "seconds": 13.9,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0277",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.061393666668057754,
+   "D12_ms_per_trial_path": 1.2966979999934363,
+   "D16_ms_per_trial_path": 41.742946000000906,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0278",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.039178999989720374,
+   "D12_ms_per_trial_path": 1.898780333334192,
+   "D16_ms_per_trial_path": 44.24080266665745,
+   "status": "PASS",
+   "seconds": 14.0,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0279",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04834366666424709,
+   "D12_ms_per_trial_path": 2.888536333339289,
+   "D16_ms_per_trial_path": 43.11048433333781,
+   "status": "PASS",
+   "seconds": 14.0,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0280",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.17306133333477192,
+   "D12_ms_per_trial_path": 1.2411149999995057,
+   "D16_ms_per_trial_path": 42.120704333331865,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0281",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.12657333332754206,
+   "D12_ms_per_trial_path": 1.5616153333273057,
+   "D16_ms_per_trial_path": 43.63828166666887,
+   "status": "PASS",
+   "seconds": 13.9,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0282",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.11264666666344662,
+   "D12_ms_per_trial_path": 1.2790416666757665,
+   "D16_ms_per_trial_path": 41.46790366665906,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0283",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05089600000549884,
+   "D12_ms_per_trial_path": 1.2452136666737108,
+   "D16_ms_per_trial_path": 41.57361099999738,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0284",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06949766667579145,
+   "D12_ms_per_trial_path": 1.4288846666628767,
+   "D16_ms_per_trial_path": 41.57598833332789,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0285",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.0580436666617364,
+   "D12_ms_per_trial_path": 1.9392959999944044,
+   "D16_ms_per_trial_path": 42.51138533333384,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0286",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07523133333355266,
+   "D12_ms_per_trial_path": 1.5944133333323407,
+   "D16_ms_per_trial_path": 40.42735200000607,
+   "status": "PASS",
+   "seconds": 12.9,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0287",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05590666667558253,
+   "D12_ms_per_trial_path": 1.9618783333377603,
+   "D16_ms_per_trial_path": 42.63026933332488,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0288",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.03710166666375395,
+   "D12_ms_per_trial_path": 1.3700243333369144,
+   "D16_ms_per_trial_path": 42.45182833332365,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0289",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.042861999997209445,
+   "D12_ms_per_trial_path": 1.676888666661398,
+   "D16_ms_per_trial_path": 41.31570466666744,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0290",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.04002599999997377,
+   "D12_ms_per_trial_path": 1.6895650000030098,
+   "D16_ms_per_trial_path": 40.98028433333335,
+   "status": "PASS",
+   "seconds": 13.0,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0291",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.073649333329134,
+   "D12_ms_per_trial_path": 1.7345320000094944,
+   "D16_ms_per_trial_path": 41.39290566666508,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0292",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06671699999666696,
+   "D12_ms_per_trial_path": 1.799349000005653,
+   "D16_ms_per_trial_path": 42.44717366667222,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0293",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.16721366666994678,
+   "D12_ms_per_trial_path": 1.966692333323105,
+   "D16_ms_per_trial_path": 42.28577966666004,
+   "status": "PASS",
+   "seconds": 13.6,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0294",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08624633333965903,
+   "D12_ms_per_trial_path": 2.2122280000015357,
+   "D16_ms_per_trial_path": 40.80831199999617,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0295",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09305666666477919,
+   "D12_ms_per_trial_path": 2.0235036666660258,
+   "D16_ms_per_trial_path": 40.570230666671705,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0296",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.052208666663015414,
+   "D12_ms_per_trial_path": 1.420654000006228,
+   "D16_ms_per_trial_path": 42.10018466666952,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0297",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06504166666369808,
+   "D12_ms_per_trial_path": 1.7301623333332827,
+   "D16_ms_per_trial_path": 41.680004999992285,
+   "status": "PASS",
+   "seconds": 13.2,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0298",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06019433333373551,
+   "D12_ms_per_trial_path": 1.6784790000019711,
+   "D16_ms_per_trial_path": 42.202383333339334,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0299",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07992599999852246,
+   "D12_ms_per_trial_path": 2.038358000002821,
+   "D16_ms_per_trial_path": 41.88087866665834,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0300",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09473933333841462,
+   "D12_ms_per_trial_path": 1.5837519999937892,
+   "D16_ms_per_trial_path": 42.39044133332451,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0301",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.11887633332662517,
+   "D12_ms_per_trial_path": 1.6599649999989197,
+   "D16_ms_per_trial_path": 41.85339499999827,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0302",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06251299999955033,
+   "D12_ms_per_trial_path": 2.2283576666692775,
+   "D16_ms_per_trial_path": 41.218438666667986,
+   "status": "PASS",
+   "seconds": 13.3,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0303",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05569833334448049,
+   "D12_ms_per_trial_path": 1.8455703333408262,
+   "D16_ms_per_trial_path": 40.29912833332977,
+   "status": "PASS",
+   "seconds": 13.1,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0304",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.09308300000460197,
+   "D12_ms_per_trial_path": 1.6430056666649762,
+   "D16_ms_per_trial_path": 43.460923333332175,
+   "status": "PASS",
+   "seconds": 13.7,
+   "peak_mem_mb": 470
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0305",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06187533332801346,
+   "D12_ms_per_trial_path": 1.7545639999904477,
+   "D16_ms_per_trial_path": 42.444679666659795,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0306",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05623799999739276,
+   "D12_ms_per_trial_path": 1.4660983333305921,
+   "D16_ms_per_trial_path": 43.631810333342095,
+   "status": "PASS",
+   "seconds": 13.8,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0307",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.05816633332869969,
+   "D12_ms_per_trial_path": 1.2992553333363805,
+   "D16_ms_per_trial_path": 42.84403466666845,
+   "status": "PASS",
+   "seconds": 13.5,
+   "peak_mem_mb": 471
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0308",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.10252133333172726,
+   "D12_ms_per_trial_path": 1.733644999997826,
+   "D16_ms_per_trial_path": 42.00579699999556,
+   "status": "PASS",
+   "seconds": 13.4,
+   "peak_mem_mb": 468
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0309",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.08003366667253431,
+   "D12_ms_per_trial_path": 1.7704620000101083,
+   "D16_ms_per_trial_path": 39.78844533333662,
+   "status": "PASS",
+   "seconds": 12.7,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0310",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.07017699999172085,
+   "D12_ms_per_trial_path": 1.589855000008053,
+   "D16_ms_per_trial_path": 36.43387799998891,
+   "status": "PASS",
+   "seconds": 11.7,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0311",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.17128866666704803,
+   "D12_ms_per_trial_path": 2.8833410000030804,
+   "D16_ms_per_trial_path": 34.10161966666541,
+   "status": "PASS",
+   "seconds": 11.4,
+   "peak_mem_mb": 469
+  },
+  {
+   "shard_id": "w4-4-4-4-4-4-4-4_c0312",
+   "mismatched": [],
+   "D8_ms_per_trial_path": 0.06583703705271343,
+   "D12_ms_per_trial_path": 1.2845824074045393,
+   "D16_ms_per_trial_path": 27.048087962948895,
+   "status": "PASS",
+   "seconds": 3.2,
+   "peak_mem_mb": 470
+  }
+ ]
+}
