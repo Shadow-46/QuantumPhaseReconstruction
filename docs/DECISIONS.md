@@ -1018,3 +1018,12 @@ Labels as in D-037. The dev pool has NOT been run.
 - D-056 Gate 1(b) result: trellis_gate1b_EXPLORATORY.json. D=16 agrees 100% with exhaustive GL128 cell-MAP (n=8: 300 trials; n=12: 60); D=12: 100%/98.3%; D=8: 98.0%/96.7%; GL64=GL128 100%; Viterbi agrees 99.3%/98.3% and has lower success.
 - **D-056 amendment 4 (2026-10-13, declared before running).** Cross-implementation check: trellis cell-MAP (D=16) on the frozen ES1 n=12 records, against D-055's midpoint R8 winners (static_mid8, shots_mid8) on all 313 shards. Report cell agreement and success difference for both arms. Validation only; no new estimand.
 - **D-056 amendment 4 result.** Trellis D=16 versus D-055 midpoint R8 on all 46,854 ES1 n=12 trials: STATIC 100.000% cell agreement; SHOTS 99.998% (1 trial). Success 0.8122/0.8122 (STATIC) and 0.8167/0.8167 (SHOTS). Two independent Bayes implementations agree. trellis_es1_n12_crosscheck_EXPLORATORY.json (sha256 0aa006ca3061ce23...); 140 s on 8 workers.
+
+### D-058 (2026-10-14): independent audit of D-054 to D-057 (read-only; docs/TRELLIS_AUDIT_2026-10-14.md)
+- **Verdict: PASS WITH CAVEATS.** All 20 fingerprints, shard counts, summary hashes and the 255 tests verify. The n=32 populations, metric and costs match the frozen ES1 columns exactly. No frozen data, configuration, approved asset or manuscript changed.
+- **Errata, appended; earlier entries are left as written.**
+  - (1) D-056 Gate 3 "better on the cheaper comparator data" and D-057 "cheaper-for-overlap comparator" reverse the cost direction: the SHOTS arm uses 1.41x the STATIC U-queries. Correct reading: trellis(SHOTS) - awqpe_bl(STATIC) = +4.84 pp is on the *more expensive* data; the cost-free decoder comparison is trellis(STATIC) - awqpe_bl(STATIC) = +6.50 pp on identical data.
+  - (2) The trellis report's "O(2^D) working memory per trial" is wrong for this implementation: it is O(n*2^D) per trial plus O(n*2^D*M) cached tables (table construction O(2^D*M^2) per level and width, once).
+  - (3) The missing Gate 1b summary hash: trellis_gate1b_EXPLORATORY.json sha256 ececd025f9d0366f...
+  - (4) The D16-versus-D20 check covers S1 and S2 shards only.
+- **New descriptive finding from the audit.** At n=32, P1 = trellis(STATIC) - trellis(SHOTS) is stratum-heterogeneous: S1 -0.04 [-0.73, 0.65]; S2 +3.24 [2.78, 3.71]; S4 +1.77 [1.37, 2.19]. It is stable across replicates (1.59-1.70).
