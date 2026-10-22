@@ -1172,3 +1172,7 @@ The user chose the decoder gain as the confirmatory question (2026-10-22); overl
 - Frozen code hashes are listed in `research/overlap/configs/stage3_frozen_hashes.json` (sha256 08d6c7dfbb6c7a5b…): arms, run_stage2, trellis, likelihood, allocate, stitch, sim, geometry, chernoff, run_stage3 and summarize_stage3 at commit 209f317.
 - summarize_stage3.py refuses any other config hash, any other code hash, or a run launched from a dirty tree.
 
+- **D-061 pipeline check (2026-10-22; development seed 20261025; pipeline only, not a result).**
+  - Run: research/results/overlap_stage3/20261022T102727Z_pipeline; 10 + 1 (D = 20) shards PASS, 404 trials; launched from a clean tree at 384d1a9; fingerprint 048565e9b89c248d73448ab75edd7a802d645c83433b7ddfa79d8166da784c69.
+  - summarize_stage3.py accepted the frozen config and code hashes and produced every primary, secondary and D = 20 output (D = 16 = D = 20 on 50/50). No design or sizing change.
+  - **The test run (seed 20261024) has NOT been started; it waits for the user's go-ahead.**

@@ -1,0 +1,167 @@
+{
+ "design": "docs/DECISIONS.md D-061",
+ "label": "PIPELINE CHECK (dev seed; D-061)",
+ "run_id": "20261022T102727Z_pipeline",
+ "mode": "pipeline",
+ "split": "dev",
+ "seed": 20261025,
+ "config": {
+  "experiment_id": "overlap_stage3_test",
+  "status": "CONFIRMATORY (DECISIONS D-061). Single look on the held-out test pool; no tuning; no interim analysis.",
+  "design": "docs/DECISIONS.md D-061",
+  "master_seed": 20261024,
+  "pipeline_master_seed": 20261025,
+  "split": "test",
+  "strata": [
+   "S1_final_half",
+   "S2_boundary",
+   "S4_uniform"
+  ],
+  "replicates": 1,
+  "phases_per_shard": 50,
+  "cells": [
+   {
+    "m": 4,
+    "n": 12,
+    "per_stratum": 1000,
+    "role": "primary"
+   },
+   {
+    "m": 4,
+    "n": 24,
+    "per_stratum": 1000,
+    "role": "primary"
+   },
+   {
+    "m": 4,
+    "n": 40,
+    "per_stratum": 1000,
+    "role": "primary"
+   },
+   {
+    "m": 2,
+    "n": 40,
+    "per_stratum": 334,
+    "role": "secondary"
+   },
+   {
+    "m": 6,
+    "n": 36,
+    "per_stratum": 334,
+    "role": "secondary"
+   }
+  ],
+  "chunk_shots": 8,
+  "batch": 4,
+  "D_decode": 16,
+  "D_alloc": 12,
+  "informed_cap_per_chunk": 8,
+  "d20_cells": [
+   [
+    4,
+    24
+   ]
+  ],
+  "analysis": {
+   "flips": 20000,
+   "boot": 5000,
+   "alpha": 0.05,
+   "margin_pp": 1.0,
+   "primary": [
+    "G_bl(n) = trellis - awqpe_bl(eps 0.9) on EXT",
+    "G_f(n, eps) = trellis - faithful(eps) on SHOTS-RR at the upper match, eps in {0.9, eps_safe}"
+   ]
+  }
+ },
+ "config_hash": "6114e1b863a61687",
+ "code_sha256_16": {
+  "research/overlap/arms.py": "4f03a40cca56f4e8",
+  "research/overlap/run_stage2.py": "e3c4766dcc22a7c9",
+  "research/overlap/trellis.py": "cc576c110456d357",
+  "research/overlap/likelihood.py": "f373906f8c187d28",
+  "research/overlap/allocate.py": "da59172227ca26ef",
+  "research/overlap/stitch.py": "dd3daf9ade1410f2",
+  "research/overlap/sim.py": "352e2f676b4816dc",
+  "research/overlap/geometry.py": "ecc4c41b0f70c56e",
+  "research/overlap/chernoff.py": "9f14c4f5b4379f40",
+  "research/overlap/run_stage3.py": "31e1fd36e928b4db",
+  "research/analysis/scripts/summarize_stage3.py": "f4a4cae6eff07ece"
+ },
+ "git_commit": "384d1a9",
+ "code_tree_dirty": false,
+ "workers": 5,
+ "wall_seconds": 1057.0,
+ "cpu_seconds_sum_of_shards": 1785.9,
+ "shards_pass": 11,
+ "shards_total": 11,
+ "failures": [],
+ "finished_utc": "2026-10-22T10:45:04.286105+00:00",
+ "checks": [
+  {
+   "shard_id": "m2_n40_c000",
+   "status": "PASS",
+   "seconds": 289.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c020",
+   "status": "PASS",
+   "seconds": 21.3,
+   "trials": 2
+  },
+  {
+   "shard_id": "m4_n12_c000",
+   "status": "PASS",
+   "seconds": 33.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c059",
+   "status": "PASS",
+   "seconds": 21.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c000",
+   "status": "PASS",
+   "seconds": 85.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c000",
+   "status": "PASS",
+   "seconds": 442.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c059",
+   "status": "PASS",
+   "seconds": 48.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c000",
+   "status": "PASS",
+   "seconds": 152.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c059",
+   "status": "PASS",
+   "seconds": 83.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c000",
+   "status": "PASS",
+   "seconds": 604.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c020",
+   "status": "PASS",
+   "seconds": 3.5,
+   "trials": 2
+  }
+ ]
+}
