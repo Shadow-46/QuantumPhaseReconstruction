@@ -99,8 +99,14 @@ def main(argv=None):
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--run-id", default=None)
+    ap.add_argument("--per-stratum", type=int, default=None,
+                    help="D-060 contingency: phases per stratum when the pilot projects more than 10 CPU-h (200)")
     args = ap.parse_args(argv)
     cfg, chash = load_config()
+    if args.per_stratum is not None:
+        if args.per_stratum != 200:
+            raise SystemExit("only the pre-declared D-060 contingency (200 per stratum) is allowed")
+        cfg = dict(cfg, per_stratum=200, per_stratum_override="200 (D-060 contingency; pilot projected > 10 CPU-h)")
     run_id = args.run_id or (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ("_pilot" if args.pilot else ""))
     out_dir = OUT_ROOT / run_id
     (out_dir / "shards").mkdir(parents=True, exist_ok=True)

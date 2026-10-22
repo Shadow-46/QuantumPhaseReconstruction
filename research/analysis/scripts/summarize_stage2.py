@@ -146,7 +146,8 @@ def main(argv=None):
                                      "EXT_success_D16_D20": [float((d.EXT_D16 == d.best).mean()), float((d.EXT_D20 == d.best).mean())]}
     parts = man.get("parts", [])
     out = {"label": "DEV ONLY; exploratory (Stage 2, D-060)", "design": "docs/DECISIONS.md D-060", "date": date.today().isoformat(),
-           "run_id": man["run_id"], "config_hash": man["config_hash"], "trials": int(len(df)), "shard_files": int(df.shard_id.nunique()),
+           "run_id": man["run_id"], "config_hash": man["config_hash"], "per_stratum": man["config"]["per_stratum"],
+           "per_stratum_override": man["config"].get("per_stratum_override"), "trials": int(len(df)), "shard_files": int(df.shard_id.nunique()),
            "cells": cells, "theory": theory(ideal, noise), "d20": d20,
            "runtime": {"cpu_seconds_sum_of_shards": sum(p["cpu_seconds_sum_of_shards"] for p in parts),
                        "wall_seconds": sum(p["wall_seconds"] for p in parts),
