@@ -1,0 +1,32 @@
+experiment_id: overlap_stage2_dev
+status: DEV ONLY (DECISIONS D-060). Exploratory development study; no confirmatory test.
+design: docs/DECISIONS.md D-060
+master_seed: 20261023
+split: dev
+strata: [S1_final_half, S2_boundary, S4_uniform]
+per_stratum: 300
+replicates: 1
+phases_per_shard: 50
+grid:                       # m -> register sizes n (partitions [m]^B)
+  2: [12, 24, 40]
+  3: [12, 24, 39]
+  4: [12, 24, 40]
+  5: [10, 20, 40]
+  6: [12, 24, 36]
+chunk_shots: 8
+batch: 4
+D_decode: 16
+D_alloc: 12
+informed_cap_per_chunk: 8   # at most 8B informed decisions per trial, then round-robin
+noise_cells:                # m -> register sizes for the noise sub-grid
+  3: [12, 24]
+  4: [12, 24]
+  5: [10, 20]
+noise_settings:
+  readout_1: {readout: 0.01}
+  readout_3: {readout: 0.03}
+  jitter_01: {jitter: 0.01}
+  jitter_02: {jitter: 0.02}
+  depol_05: {depol_lambda_top: 0.05}
+  depol_20: {depol_lambda_top: 0.20}
+d20_cells: [[3, 24], [4, 24]]  # D = 20 check: one shard per stratum, EXT and SHOTS-INF@EXT
