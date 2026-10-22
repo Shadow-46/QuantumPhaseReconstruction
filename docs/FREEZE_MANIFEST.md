@@ -114,3 +114,12 @@ These runs were added after the freeze tag under their own decision records. The
 | d1_decoder_ceiling_EXPLORATORY.json | `9516f31adb3f1986f0ed6bd90de128f160d349bc27cc4cead8e85fbbc2102550` | exploratory |
 
 Further outputs (`research/analysis/tables/`): es1_audit_D053.json, es_profile_D053.json (validation, D-053); d1r_ceiling_convergence_EXPLORATORY.json, d1r_gl_check_EXPLORATORY.json (exploratory, D-052/D-054). Their sha256 values are recorded in Paper/C/generated_ext/ASSETS_EXT_PROVENANCE.json. The aborted first D1-R launch (20261011T125844Z_ABORTED_no_winner_columns) and the D1-R pilot are not analysed.
+
+## Addendum (2026-10-22): Stage 2 development runs (D-060)
+
+| Run | Path (`research/results/...`) | Launch commit | Config hash | Shards | Raw fingerprint (sha256) | Evidence class |
+|---|---|---|---|---|---|---|
+| Stage 2 pilot (D-060) | overlap_stage2_dev/20261022T064458Z_pilot | 557ccc4 code | 1fc2f3f08a1eb2ad | 102 | 063718f6b68ace51efe59665156c1a63c719f21ed57c535a00dc8dee7e9558a0 | development (pipeline check) |
+| Stage 2 full (D-060) | overlap_stage2_dev/20261022_full | 2535ce6 | 1fc2f3f08a1eb2ad (200 per stratum override) | 612 + 6 (d20) | f010230902cc4ce4be9d9064b15de2e2df39e2bac3c3ec02ee6820de195aaff1 | development |
+
+The 20 runs listed above are unchanged. The d20/ parquets are deliberately left untracked, like the raw shards; the fingerprint covers them.

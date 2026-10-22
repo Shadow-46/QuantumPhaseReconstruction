@@ -1,0 +1,839 @@
+{
+ "parts": [
+  {
+   "part": "all",
+   "pilot": true,
+   "workers": 5,
+   "wall_seconds": 1610.4,
+   "cpu_seconds_sum_of_shards": 7936.1,
+   "shards_pass": 102,
+   "shards_total": 102,
+   "failures": [],
+   "git_commit": "70e5f62",
+   "overlap_tree_dirty": false,
+   "finished_utc": "2026-10-22T07:11:48.396869+00:00",
+   "checks": [
+    {
+     "shard_id": "m2_n12_ideal_c00",
+     "status": "PASS",
+     "seconds": 49.8,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m2_n12_ideal_c17",
+     "status": "PASS",
+     "seconds": 49.0,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m2_n24_ideal_c00",
+     "status": "PASS",
+     "seconds": 121.7,
+     "trials": 50,
+     "peak_mem_mb": 636
+    },
+    {
+     "shard_id": "m2_n24_ideal_c17",
+     "status": "PASS",
+     "seconds": 119.5,
+     "trials": 50,
+     "peak_mem_mb": 636
+    },
+    {
+     "shard_id": "m2_n40_ideal_c00",
+     "status": "PASS",
+     "seconds": 263.6,
+     "trials": 50,
+     "peak_mem_mb": 500
+    },
+    {
+     "shard_id": "m2_n40_ideal_c17",
+     "status": "PASS",
+     "seconds": 304.1,
+     "trials": 50,
+     "peak_mem_mb": 500
+    },
+    {
+     "shard_id": "m3_n12_depol_05_c00",
+     "status": "PASS",
+     "seconds": 37.6,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m3_n12_depol_05_c17",
+     "status": "PASS",
+     "seconds": 33.0,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m3_n12_depol_20_c00",
+     "status": "PASS",
+     "seconds": 38.3,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m3_n12_depol_20_c17",
+     "status": "PASS",
+     "seconds": 32.2,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m3_n12_ideal_c00",
+     "status": "PASS",
+     "seconds": 36.0,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m3_n12_ideal_c17",
+     "status": "PASS",
+     "seconds": 30.9,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m3_n12_jitter_01_c00",
+     "status": "PASS",
+     "seconds": 36.8,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m3_n12_jitter_01_c17",
+     "status": "PASS",
+     "seconds": 33.0,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m3_n12_jitter_02_c00",
+     "status": "PASS",
+     "seconds": 37.0,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m3_n12_jitter_02_c17",
+     "status": "PASS",
+     "seconds": 32.8,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m3_n12_readout_1_c00",
+     "status": "PASS",
+     "seconds": 38.8,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m3_n12_readout_1_c17",
+     "status": "PASS",
+     "seconds": 32.8,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m3_n12_readout_3_c00",
+     "status": "PASS",
+     "seconds": 39.7,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m3_n12_readout_3_c17",
+     "status": "PASS",
+     "seconds": 32.9,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m3_n24_depol_05_c00",
+     "status": "PASS",
+     "seconds": 93.8,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m3_n24_depol_05_c17",
+     "status": "PASS",
+     "seconds": 89.2,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m3_n24_depol_20_c00",
+     "status": "PASS",
+     "seconds": 93.7,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m3_n24_depol_20_c17",
+     "status": "PASS",
+     "seconds": 87.9,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m3_n24_ideal_c00",
+     "status": "PASS",
+     "seconds": 96.7,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m3_n24_ideal_c17",
+     "status": "PASS",
+     "seconds": 89.0,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m3_n24_jitter_01_c00",
+     "status": "PASS",
+     "seconds": 95.6,
+     "trials": 50,
+     "peak_mem_mb": 500
+    },
+    {
+     "shard_id": "m3_n24_jitter_01_c17",
+     "status": "PASS",
+     "seconds": 84.8,
+     "trials": 50,
+     "peak_mem_mb": 500
+    },
+    {
+     "shard_id": "m3_n24_jitter_02_c00",
+     "status": "PASS",
+     "seconds": 93.5,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m3_n24_jitter_02_c17",
+     "status": "PASS",
+     "seconds": 85.1,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m3_n24_readout_1_c00",
+     "status": "PASS",
+     "seconds": 97.7,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m3_n24_readout_1_c17",
+     "status": "PASS",
+     "seconds": 93.6,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m3_n24_readout_3_c00",
+     "status": "PASS",
+     "seconds": 101.5,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m3_n24_readout_3_c17",
+     "status": "PASS",
+     "seconds": 94.9,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m3_n39_ideal_c00",
+     "status": "PASS",
+     "seconds": 161.3,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m3_n39_ideal_c17",
+     "status": "PASS",
+     "seconds": 156.9,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m4_n12_depol_05_c00",
+     "status": "PASS",
+     "seconds": 37.8,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m4_n12_depol_05_c17",
+     "status": "PASS",
+     "seconds": 20.0,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m4_n12_depol_20_c00",
+     "status": "PASS",
+     "seconds": 35.8,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m4_n12_depol_20_c17",
+     "status": "PASS",
+     "seconds": 21.0,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m4_n12_ideal_c00",
+     "status": "PASS",
+     "seconds": 34.3,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m4_n12_ideal_c17",
+     "status": "PASS",
+     "seconds": 19.3,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m4_n12_jitter_01_c00",
+     "status": "PASS",
+     "seconds": 35.9,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m4_n12_jitter_01_c17",
+     "status": "PASS",
+     "seconds": 21.4,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m4_n12_jitter_02_c00",
+     "status": "PASS",
+     "seconds": 37.0,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m4_n12_jitter_02_c17",
+     "status": "PASS",
+     "seconds": 20.9,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m4_n12_readout_1_c00",
+     "status": "PASS",
+     "seconds": 37.8,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m4_n12_readout_1_c17",
+     "status": "PASS",
+     "seconds": 21.5,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m4_n12_readout_3_c00",
+     "status": "PASS",
+     "seconds": 37.9,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m4_n12_readout_3_c17",
+     "status": "PASS",
+     "seconds": 21.7,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m4_n24_depol_05_c00",
+     "status": "PASS",
+     "seconds": 87.4,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m4_n24_depol_05_c17",
+     "status": "PASS",
+     "seconds": 47.8,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m4_n24_depol_20_c00",
+     "status": "PASS",
+     "seconds": 88.4,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m4_n24_depol_20_c17",
+     "status": "PASS",
+     "seconds": 44.9,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m4_n24_ideal_c00",
+     "status": "PASS",
+     "seconds": 82.1,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m4_n24_ideal_c17",
+     "status": "PASS",
+     "seconds": 45.5,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m4_n24_jitter_01_c00",
+     "status": "PASS",
+     "seconds": 86.1,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m4_n24_jitter_01_c17",
+     "status": "PASS",
+     "seconds": 46.8,
+     "trials": 50,
+     "peak_mem_mb": 527
+    },
+    {
+     "shard_id": "m4_n24_jitter_02_c00",
+     "status": "PASS",
+     "seconds": 85.7,
+     "trials": 50,
+     "peak_mem_mb": 500
+    },
+    {
+     "shard_id": "m4_n24_jitter_02_c17",
+     "status": "PASS",
+     "seconds": 47.6,
+     "trials": 50,
+     "peak_mem_mb": 500
+    },
+    {
+     "shard_id": "m4_n24_readout_1_c00",
+     "status": "PASS",
+     "seconds": 90.7,
+     "trials": 50,
+     "peak_mem_mb": 500
+    },
+    {
+     "shard_id": "m4_n24_readout_1_c17",
+     "status": "PASS",
+     "seconds": 48.4,
+     "trials": 50,
+     "peak_mem_mb": 500
+    },
+    {
+     "shard_id": "m4_n24_readout_3_c00",
+     "status": "PASS",
+     "seconds": 92.3,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m4_n24_readout_3_c17",
+     "status": "PASS",
+     "seconds": 50.0,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m4_n40_ideal_c00",
+     "status": "PASS",
+     "seconds": 141.5,
+     "trials": 50,
+     "peak_mem_mb": 636
+    },
+    {
+     "shard_id": "m4_n40_ideal_c17",
+     "status": "PASS",
+     "seconds": 96.3,
+     "trials": 50,
+     "peak_mem_mb": 636
+    },
+    {
+     "shard_id": "m5_n10_depol_05_c00",
+     "status": "PASS",
+     "seconds": 44.3,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m5_n10_depol_05_c17",
+     "status": "PASS",
+     "seconds": 11.6,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m5_n10_depol_20_c00",
+     "status": "PASS",
+     "seconds": 44.2,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m5_n10_depol_20_c17",
+     "status": "PASS",
+     "seconds": 11.3,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m5_n10_ideal_c00",
+     "status": "PASS",
+     "seconds": 45.1,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m5_n10_ideal_c17",
+     "status": "PASS",
+     "seconds": 12.6,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m5_n10_jitter_01_c00",
+     "status": "PASS",
+     "seconds": 46.8,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m5_n10_jitter_01_c17",
+     "status": "PASS",
+     "seconds": 12.1,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m5_n10_jitter_02_c00",
+     "status": "PASS",
+     "seconds": 44.9,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m5_n10_jitter_02_c17",
+     "status": "PASS",
+     "seconds": 12.4,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m5_n10_readout_1_c00",
+     "status": "PASS",
+     "seconds": 47.8,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m5_n10_readout_1_c17",
+     "status": "PASS",
+     "seconds": 13.1,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m5_n10_readout_3_c00",
+     "status": "PASS",
+     "seconds": 48.8,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m5_n10_readout_3_c17",
+     "status": "PASS",
+     "seconds": 12.5,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m5_n20_depol_05_c00",
+     "status": "PASS",
+     "seconds": 138.7,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m5_n20_depol_05_c17",
+     "status": "PASS",
+     "seconds": 45.0,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m5_n20_depol_20_c00",
+     "status": "PASS",
+     "seconds": 137.1,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m5_n20_depol_20_c17",
+     "status": "PASS",
+     "seconds": 44.3,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m5_n20_ideal_c00",
+     "status": "PASS",
+     "seconds": 132.8,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m5_n20_ideal_c17",
+     "status": "PASS",
+     "seconds": 44.5,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m5_n20_jitter_01_c00",
+     "status": "PASS",
+     "seconds": 129.0,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m5_n20_jitter_01_c17",
+     "status": "PASS",
+     "seconds": 42.8,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m5_n20_jitter_02_c00",
+     "status": "PASS",
+     "seconds": 134.6,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m5_n20_jitter_02_c17",
+     "status": "PASS",
+     "seconds": 42.3,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m5_n20_readout_1_c00",
+     "status": "PASS",
+     "seconds": 137.2,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m5_n20_readout_1_c17",
+     "status": "PASS",
+     "seconds": 44.6,
+     "trials": 50,
+     "peak_mem_mb": 542
+    },
+    {
+     "shard_id": "m5_n20_readout_3_c00",
+     "status": "PASS",
+     "seconds": 137.1,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m5_n20_readout_3_c17",
+     "status": "PASS",
+     "seconds": 45.3,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m5_n40_ideal_c00",
+     "status": "PASS",
+     "seconds": 276.2,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m5_n40_ideal_c17",
+     "status": "PASS",
+     "seconds": 81.5,
+     "trials": 50,
+     "peak_mem_mb": 888
+    },
+    {
+     "shard_id": "m6_n12_ideal_c00",
+     "status": "PASS",
+     "seconds": 148.8,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m6_n12_ideal_c17",
+     "status": "PASS",
+     "seconds": 13.4,
+     "trials": 50,
+     "peak_mem_mb": 554
+    },
+    {
+     "shard_id": "m6_n24_ideal_c00",
+     "status": "PASS",
+     "seconds": 408.1,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m6_n24_ideal_c17",
+     "status": "PASS",
+     "seconds": 37.3,
+     "trials": 50,
+     "peak_mem_mb": 877
+    },
+    {
+     "shard_id": "m6_n36_ideal_c00",
+     "status": "PASS",
+     "seconds": 649.6,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    },
+    {
+     "shard_id": "m6_n36_ideal_c17",
+     "status": "PASS",
+     "seconds": 59.9,
+     "trials": 50,
+     "peak_mem_mb": 1235
+    }
+   ]
+  }
+ ],
+ "design": "docs/DECISIONS.md D-060",
+ "label": "DEV ONLY; exploratory (Stage 2)",
+ "run_id": "20261022T064458Z_pilot",
+ "config": {
+  "experiment_id": "overlap_stage2_dev",
+  "status": "DEV ONLY (DECISIONS D-060). Exploratory development study; no confirmatory test.",
+  "design": "docs/DECISIONS.md D-060",
+  "master_seed": 20261023,
+  "split": "dev",
+  "strata": [
+   "S1_final_half",
+   "S2_boundary",
+   "S4_uniform"
+  ],
+  "per_stratum": 300,
+  "replicates": 1,
+  "phases_per_shard": 50,
+  "grid": {
+   "2": [
+    12,
+    24,
+    40
+   ],
+   "3": [
+    12,
+    24,
+    39
+   ],
+   "4": [
+    12,
+    24,
+    40
+   ],
+   "5": [
+    10,
+    20,
+    40
+   ],
+   "6": [
+    12,
+    24,
+    36
+   ]
+  },
+  "chunk_shots": 8,
+  "batch": 4,
+  "D_decode": 16,
+  "D_alloc": 12,
+  "informed_cap_per_chunk": 8,
+  "noise_cells": {
+   "3": [
+    12,
+    24
+   ],
+   "4": [
+    12,
+    24
+   ],
+   "5": [
+    10,
+    20
+   ]
+  },
+  "noise_settings": {
+   "readout_1": {
+    "readout": 0.01
+   },
+   "readout_3": {
+    "readout": 0.03
+   },
+   "jitter_01": {
+    "jitter": 0.01
+   },
+   "jitter_02": {
+    "jitter": 0.02
+   },
+   "depol_05": {
+    "depol_lambda_top": 0.05
+   },
+   "depol_20": {
+    "depol_lambda_top": 0.2
+   }
+  },
+  "d20_cells": [
+   [
+    3,
+    24
+   ],
+   [
+    4,
+    24
+   ]
+  ]
+ },
+ "config_hash": "1fc2f3f08a1eb2ad",
+ "code_sha256_16": {
+  "research/overlap/arms.py": "4f03a40cca56f4e8",
+  "research/overlap/run_stage2.py": "c63d485994fa3a69",
+  "research/overlap/trellis.py": "cc576c110456d357",
+  "research/overlap/likelihood.py": "f373906f8c187d28",
+  "research/overlap/allocate.py": "da59172227ca26ef",
+  "research/overlap/stitch.py": "dd3daf9ade1410f2",
+  "research/overlap/sim.py": "777db575e3a4c14f",
+  "research/overlap/geometry.py": "ecc4c41b0f70c56e",
+  "research/overlap/chernoff.py": "9f14c4f5b4379f40"
+ }
+}

@@ -860,3 +860,6 @@ Committed summaries now exist (see the docs/FREEZE_MANIFEST.md addendum). Correc
 - **P10a pooled analysis** covers 144 clusters, not 132: awqpe +0.25 [-1.06, 1.60], p 0.73.
 - **The "200k-shot high-power check"** is not in any frozen artefact and is UNAVAILABLE.
 - No conclusion changes.
+
+## 2026-10-22: Stage 2 overlap development study (D-060). DEV ONLY; exploratory
+- Equal cost: fixed overlap ties informed shot allocation under trellis decoding (-0.5 to +1.0 pts, 15 ideal cells, m = 2-6, n <= 40). Overlap beats round-robin shots (+2.3 to +8.2 pts lower bracket at m = 2, growing with n). Decoder gains dominate (trellis - awqpe_bl up to +60 pts). Not confirmatory; see docs/STAGE2_REPORT.md.
