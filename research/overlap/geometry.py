@@ -41,6 +41,8 @@ class Design:
     shots: tuple = field(default=())
 
     def __post_init__(self) -> None:
+        if self.shots and len(self.shots) != len(self.windows):
+            raise ValueError("one non-negative shot count per window is required")
         order = sorted(range(len(self.windows)), key=lambda i: (self.windows[i].offset, self.windows[i].width, self.windows[i].role))
         wins = tuple(self.windows[i] for i in order)
         shots = tuple(int(self.shots[i]) for i in order) if self.shots else (0,) * len(wins)
