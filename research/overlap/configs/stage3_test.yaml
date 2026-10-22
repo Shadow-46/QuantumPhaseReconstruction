@@ -1,0 +1,27 @@
+experiment_id: overlap_stage3_test
+status: CONFIRMATORY (DECISIONS D-061). Single look on the held-out test pool; no tuning; no interim analysis.
+design: docs/DECISIONS.md D-061
+master_seed: 20261024          # held-out test pool
+pipeline_master_seed: 20261025  # development pipeline check only
+split: test
+strata: [S1_final_half, S2_boundary, S4_uniform]
+replicates: 1
+phases_per_shard: 50
+cells:                          # primary: [4]^B; secondary: window-size generality
+  - {m: 4, n: 12, per_stratum: 1000, role: primary}
+  - {m: 4, n: 24, per_stratum: 1000, role: primary}
+  - {m: 4, n: 40, per_stratum: 1000, role: primary}
+  - {m: 2, n: 40, per_stratum: 334, role: secondary}
+  - {m: 6, n: 36, per_stratum: 334, role: secondary}
+chunk_shots: 8
+batch: 4
+D_decode: 16
+D_alloc: 12
+informed_cap_per_chunk: 8
+d20_cells: [[4, 24]]            # one shard per stratum, descriptive
+analysis:
+  flips: 20000
+  boot: 5000
+  alpha: 0.05
+  margin_pp: 1.0
+  primary: ["G_bl(n) = trellis - awqpe_bl(eps 0.9) on EXT", "G_f(n, eps) = trellis - faithful(eps) on SHOTS-RR at the upper match, eps in {0.9, eps_safe}"]

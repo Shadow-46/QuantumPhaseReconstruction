@@ -35,13 +35,13 @@ The user chose the decoder gain as the confirmatory question (2026-10-2x); overl
 - Faithful AWQPE at ε = 0.9 and ε_safe.
 - stitch_top2.
 
-**Primary family (6 one-sided tests, H1: Δ > 0; Holm over all 6)**
+**Primary family (9 one-sided tests, H1: Δ > 0; Holm over all 9)**
 - **G_bl(n) = P(trellis exact | EXT) − P(awqpe_bl, ε = 0.9, exact | EXT)**, n ∈ {12, 24, 40}.
   - Identical overlap data; a decoder comparison like C-B.
   - ε_safe gave identical awqpe_bl outcomes on [4]^B in development, so it is secondary and not double-counted.
-- **G_f(n) = P(trellis exact | SHOTS-RR at the upper match) − P(faithful AWQPE, ε_safe, exact | same counts)**, n ∈ {12, 24, 40}.
+- **G_f(n, ε) = P(trellis exact | SHOTS-RR at the upper match) − P(faithful AWQPE at ε, exact | same counts)**, n ∈ {12, 24, 40}, **ε ∈ {0.9, ε_safe}** (user decision, 2026-10-22).
   - Identical shots data.
-  - ε_safe is the stronger faithful baseline (smaller development gains), so the test is conservative.
+  - ε = 0.9 is the published default; ε_safe is the stronger baseline.
 - **Statistic.** The equal-weight-strata mean of paired per-cluster differences.
   - p-value: sign-flip randomisation within strata on cluster differences, 20,000 flips, seed 0, p = (b+1)/(N+1).
   - 95% CI: equal-weight phase-cluster bootstrap (clusters resampled within strata), 5,000 resamples.
@@ -50,7 +50,6 @@ The user chose the decoder gain as the confirmatory question (2026-10-2x); overl
 **Secondary (descriptive; CIs, no tests)**
 - Decoder gains:
   - G_bl at ε_safe;
-  - G_f at ε = 0.9;
   - trellis − faithful on SHOTS-INF;
   - trellis − stitch_top2 on EXT.
 - At (2, 40) and (6, 36), the same decoder gains. awqpe_bl there applies the awqpe_ext rule at non-4-bit boundaries, as frozen, and is labelled so.
@@ -64,9 +63,9 @@ The user chose the decoder gain as the confirmatory question (2026-10-2x); overl
 
 **Sizing**
 - Development cluster SDs for the primary differences are 0.30–0.36 (G_bl) and 0.45–0.50 (G_f) per stratum.
-- Development effects: G_bl = +2.5 / +4.2 / +8.8 pp and G_f = +9.5 / +16.8 / +23.0 pp at n = 12 / 24 / 40.
+- Development effects at n = 12 / 24 / 40: G_bl = +2.5 / +4.2 / +8.8 pp; G_f at ε_safe = +9.5 / +16.8 / +23.0 pp; G_f at ε = 0.9 = +14.2 / +22.7 / +32.2 pp.
 - With 3,000 clusters, SE ≈ 0.55 pp (G_bl) and ≈ 0.9 pp (G_f).
-- Power to pass at the strictest Holm level (one-sided α = 0.05/6):
+- Power to pass at the strictest Holm level (one-sided α = 0.05/9):
   - above 0.97 for every development effect;
   - for a true G_bl of 1.5 pp, about 0.6 at the strictest step to 0.85 at the last.
 - The secondary equal-cost overlap estimate has a 95% half-width of about 1.1 pp per primary cell.
@@ -99,7 +98,7 @@ The user chose the decoder gain as the confirmatory question (2026-10-2x); overl
 ---
 
 **Points for your review**
-1. **Faithful baseline ε for G_f:** ε_safe (conservative, proposed) or ε = 0.9 (the published default), or both (8 tests).
+1. **Faithful baseline ε for G_f:** RESOLVED: both ε values; 9 primary tests, Holm over 9.
 2. **Primary cells:** [4]^B at n = 12, 24, 40 only (proposed), or also (2, 40) and (6, 36). For those two, awqpe_bl is not defined as designed, so I left them secondary.
 3. **Margin:** PASS requires Δ̂ ≥ 1 pp as well as significance (the ES2-draft pattern). Keep it?
 4. **Seeds:** test 20261024; pipeline-check development seed 20261025.

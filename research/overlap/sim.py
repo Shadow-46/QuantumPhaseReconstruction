@@ -97,11 +97,17 @@ def prior_master_seeds(exclude=None) -> set[int]:
     return seeds
 
 
-def fresh_phase_pool(widths, per_stratum: int, master_seed: int, strata=DEV_STRATA, split: str = "dev", own_config=None):
-    """Phase table from research/awqpe/phases.py on the dev split under a master seed no prior pool used
-    (own_config: the launching run's config file, which is allowed to name the seed)."""
-    if split != "dev":
-        raise ValueError("Stage 1 uses the development split only")
+def fresh_phase_pool(widths, per_stratum: int, master_seed: int, strata=DEV_STRATA, split: str = "dev", own_config=None,
+                     authorisation: str | None = None):
+    """Phase table from research/awqpe/phases.py under a master seed no prior pool used (own_config: the launching
+    run's config file, which is allowed to name the seed). The held-out test split is allowed only for the D-061
+    confirmatory run: authorisation == "D-061" and own_config is research/overlap/configs/stage3_test.yaml."""
+    if split == "test":
+        cfg_name = None if own_config is None else Path(own_config).name
+        if authorisation != "D-061" or cfg_name != "stage3_test.yaml":
+            raise ValueError("the test split is reserved for the D-061 confirmatory run (stage3_test.yaml)")
+    elif split != "dev":
+        raise ValueError("split must be 'dev' or 'test'")
     if int(master_seed) in prior_master_seeds(exclude=own_config):
         raise ValueError(f"master_seed {master_seed} was used by a prior pool; choose a fresh one")
     return make_phase_table(list(widths), int(per_stratum), split, int(master_seed), strata=tuple(strata))
