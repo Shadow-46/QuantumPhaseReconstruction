@@ -1,0 +1,1451 @@
+{
+ "design": "docs/DECISIONS.md D-061",
+ "label": "CONFIRMATORY (D-061)",
+ "run_id": "20261022T173613Z",
+ "mode": "test",
+ "split": "test",
+ "seed": 20261024,
+ "config": {
+  "experiment_id": "overlap_stage3_test",
+  "status": "CONFIRMATORY (DECISIONS D-061). Single look on the held-out test pool; no tuning; no interim analysis.",
+  "design": "docs/DECISIONS.md D-061",
+  "master_seed": 20261024,
+  "pipeline_master_seed": 20261025,
+  "split": "test",
+  "strata": [
+   "S1_final_half",
+   "S2_boundary",
+   "S4_uniform"
+  ],
+  "replicates": 1,
+  "phases_per_shard": 50,
+  "cells": [
+   {
+    "m": 4,
+    "n": 12,
+    "per_stratum": 1000,
+    "role": "primary"
+   },
+   {
+    "m": 4,
+    "n": 24,
+    "per_stratum": 1000,
+    "role": "primary"
+   },
+   {
+    "m": 4,
+    "n": 40,
+    "per_stratum": 1000,
+    "role": "primary"
+   },
+   {
+    "m": 2,
+    "n": 40,
+    "per_stratum": 334,
+    "role": "secondary"
+   },
+   {
+    "m": 6,
+    "n": 36,
+    "per_stratum": 334,
+    "role": "secondary"
+   }
+  ],
+  "chunk_shots": 8,
+  "batch": 4,
+  "D_decode": 16,
+  "D_alloc": 12,
+  "informed_cap_per_chunk": 8,
+  "d20_cells": [
+   [
+    4,
+    24
+   ]
+  ],
+  "analysis": {
+   "flips": 20000,
+   "boot": 5000,
+   "alpha": 0.05,
+   "margin_pp": 1.0,
+   "primary": [
+    "G_bl(n) = trellis - awqpe_bl(eps 0.9) on EXT",
+    "G_f(n, eps) = trellis - faithful(eps) on SHOTS-RR at the upper match, eps in {0.9, eps_safe}"
+   ]
+  }
+ },
+ "config_hash": "6114e1b863a61687",
+ "code_sha256_16": {
+  "research/overlap/arms.py": "4f03a40cca56f4e8",
+  "research/overlap/run_stage2.py": "e3c4766dcc22a7c9",
+  "research/overlap/trellis.py": "cc576c110456d357",
+  "research/overlap/likelihood.py": "f373906f8c187d28",
+  "research/overlap/allocate.py": "da59172227ca26ef",
+  "research/overlap/stitch.py": "dd3daf9ade1410f2",
+  "research/overlap/sim.py": "352e2f676b4816dc",
+  "research/overlap/geometry.py": "ecc4c41b0f70c56e",
+  "research/overlap/chernoff.py": "9f14c4f5b4379f40",
+  "research/overlap/run_stage3.py": "31e1fd36e928b4db",
+  "research/analysis/scripts/summarize_stage3.py": "f4a4cae6eff07ece"
+ },
+ "git_commit": "67b90a5",
+ "code_tree_dirty": false,
+ "workers": 5,
+ "wall_seconds": 6941.2,
+ "cpu_seconds_sum_of_shards": 18227.3,
+ "shards_pass": 225,
+ "shards_total": 225,
+ "failures": [],
+ "finished_utc": "2026-10-22T19:31:54.608717+00:00",
+ "checks": [
+  {
+   "shard_id": "m2_n40_c000",
+   "status": "PASS",
+   "seconds": 271.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c001",
+   "status": "PASS",
+   "seconds": 271.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c002",
+   "status": "PASS",
+   "seconds": 262.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c003",
+   "status": "PASS",
+   "seconds": 303.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c004",
+   "status": "PASS",
+   "seconds": 305.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c005",
+   "status": "PASS",
+   "seconds": 256.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c006",
+   "status": "PASS",
+   "seconds": 304.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c007",
+   "status": "PASS",
+   "seconds": 338.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c008",
+   "status": "PASS",
+   "seconds": 321.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c009",
+   "status": "PASS",
+   "seconds": 306.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c010",
+   "status": "PASS",
+   "seconds": 294.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c011",
+   "status": "PASS",
+   "seconds": 308.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c012",
+   "status": "PASS",
+   "seconds": 236.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c013",
+   "status": "PASS",
+   "seconds": 159.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c014",
+   "status": "PASS",
+   "seconds": 323.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c015",
+   "status": "PASS",
+   "seconds": 276.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c016",
+   "status": "PASS",
+   "seconds": 267.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c017",
+   "status": "PASS",
+   "seconds": 255.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c018",
+   "status": "PASS",
+   "seconds": 271.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c019",
+   "status": "PASS",
+   "seconds": 265.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m2_n40_c020",
+   "status": "PASS",
+   "seconds": 10.0,
+   "trials": 2
+  },
+  {
+   "shard_id": "m4_n12_c000",
+   "status": "PASS",
+   "seconds": 37.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c001",
+   "status": "PASS",
+   "seconds": 20.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c002",
+   "status": "PASS",
+   "seconds": 21.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c003",
+   "status": "PASS",
+   "seconds": 20.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c004",
+   "status": "PASS",
+   "seconds": 20.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c005",
+   "status": "PASS",
+   "seconds": 21.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c006",
+   "status": "PASS",
+   "seconds": 22.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c007",
+   "status": "PASS",
+   "seconds": 21.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c008",
+   "status": "PASS",
+   "seconds": 19.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c009",
+   "status": "PASS",
+   "seconds": 20.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c010",
+   "status": "PASS",
+   "seconds": 20.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c011",
+   "status": "PASS",
+   "seconds": 20.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c012",
+   "status": "PASS",
+   "seconds": 20.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c013",
+   "status": "PASS",
+   "seconds": 19.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c014",
+   "status": "PASS",
+   "seconds": 20.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c015",
+   "status": "PASS",
+   "seconds": 19.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c016",
+   "status": "PASS",
+   "seconds": 21.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c017",
+   "status": "PASS",
+   "seconds": 20.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c018",
+   "status": "PASS",
+   "seconds": 19.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c019",
+   "status": "PASS",
+   "seconds": 20.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c020",
+   "status": "PASS",
+   "seconds": 20.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c021",
+   "status": "PASS",
+   "seconds": 20.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c022",
+   "status": "PASS",
+   "seconds": 20.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c023",
+   "status": "PASS",
+   "seconds": 20.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c024",
+   "status": "PASS",
+   "seconds": 21.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c025",
+   "status": "PASS",
+   "seconds": 13.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c026",
+   "status": "PASS",
+   "seconds": 9.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c027",
+   "status": "PASS",
+   "seconds": 19.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c028",
+   "status": "PASS",
+   "seconds": 20.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c029",
+   "status": "PASS",
+   "seconds": 20.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c030",
+   "status": "PASS",
+   "seconds": 20.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c031",
+   "status": "PASS",
+   "seconds": 21.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c032",
+   "status": "PASS",
+   "seconds": 21.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c033",
+   "status": "PASS",
+   "seconds": 22.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c034",
+   "status": "PASS",
+   "seconds": 23.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c035",
+   "status": "PASS",
+   "seconds": 21.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c036",
+   "status": "PASS",
+   "seconds": 22.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c037",
+   "status": "PASS",
+   "seconds": 23.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c038",
+   "status": "PASS",
+   "seconds": 22.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c039",
+   "status": "PASS",
+   "seconds": 22.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c040",
+   "status": "PASS",
+   "seconds": 21.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c041",
+   "status": "PASS",
+   "seconds": 21.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c042",
+   "status": "PASS",
+   "seconds": 24.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c043",
+   "status": "PASS",
+   "seconds": 22.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c044",
+   "status": "PASS",
+   "seconds": 21.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c045",
+   "status": "PASS",
+   "seconds": 27.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c046",
+   "status": "PASS",
+   "seconds": 24.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c047",
+   "status": "PASS",
+   "seconds": 22.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c048",
+   "status": "PASS",
+   "seconds": 22.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c049",
+   "status": "PASS",
+   "seconds": 21.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c050",
+   "status": "PASS",
+   "seconds": 21.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c051",
+   "status": "PASS",
+   "seconds": 21.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c052",
+   "status": "PASS",
+   "seconds": 21.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c053",
+   "status": "PASS",
+   "seconds": 21.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c054",
+   "status": "PASS",
+   "seconds": 21.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c055",
+   "status": "PASS",
+   "seconds": 21.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c056",
+   "status": "PASS",
+   "seconds": 21.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c057",
+   "status": "PASS",
+   "seconds": 22.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c058",
+   "status": "PASS",
+   "seconds": 20.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n12_c059",
+   "status": "PASS",
+   "seconds": 21.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c000",
+   "status": "PASS",
+   "seconds": 91.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c000",
+   "status": "PASS",
+   "seconds": 435.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c001",
+   "status": "PASS",
+   "seconds": 49.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c002",
+   "status": "PASS",
+   "seconds": 50.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c003",
+   "status": "PASS",
+   "seconds": 49.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c004",
+   "status": "PASS",
+   "seconds": 50.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c005",
+   "status": "PASS",
+   "seconds": 49.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c006",
+   "status": "PASS",
+   "seconds": 51.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c007",
+   "status": "PASS",
+   "seconds": 49.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c008",
+   "status": "PASS",
+   "seconds": 48.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c009",
+   "status": "PASS",
+   "seconds": 48.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c010",
+   "status": "PASS",
+   "seconds": 25.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c011",
+   "status": "PASS",
+   "seconds": 47.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c012",
+   "status": "PASS",
+   "seconds": 49.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c013",
+   "status": "PASS",
+   "seconds": 53.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c014",
+   "status": "PASS",
+   "seconds": 52.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c015",
+   "status": "PASS",
+   "seconds": 55.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c016",
+   "status": "PASS",
+   "seconds": 50.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c017",
+   "status": "PASS",
+   "seconds": 54.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c018",
+   "status": "PASS",
+   "seconds": 54.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c019",
+   "status": "PASS",
+   "seconds": 60.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c020",
+   "status": "PASS",
+   "seconds": 52.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c020",
+   "status": "PASS",
+   "seconds": 428.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c021",
+   "status": "PASS",
+   "seconds": 53.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c022",
+   "status": "PASS",
+   "seconds": 48.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c023",
+   "status": "PASS",
+   "seconds": 53.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c024",
+   "status": "PASS",
+   "seconds": 50.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c025",
+   "status": "PASS",
+   "seconds": 58.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c026",
+   "status": "PASS",
+   "seconds": 53.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c027",
+   "status": "PASS",
+   "seconds": 51.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c028",
+   "status": "PASS",
+   "seconds": 48.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c029",
+   "status": "PASS",
+   "seconds": 46.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c030",
+   "status": "PASS",
+   "seconds": 52.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c031",
+   "status": "PASS",
+   "seconds": 48.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c032",
+   "status": "PASS",
+   "seconds": 49.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c033",
+   "status": "PASS",
+   "seconds": 50.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c034",
+   "status": "PASS",
+   "seconds": 63.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c035",
+   "status": "PASS",
+   "seconds": 52.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c036",
+   "status": "PASS",
+   "seconds": 46.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c037",
+   "status": "PASS",
+   "seconds": 46.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c038",
+   "status": "PASS",
+   "seconds": 45.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c039",
+   "status": "PASS",
+   "seconds": 49.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c040",
+   "status": "PASS",
+   "seconds": 41.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c040",
+   "status": "PASS",
+   "seconds": 429.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c041",
+   "status": "PASS",
+   "seconds": 42.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c042",
+   "status": "PASS",
+   "seconds": 46.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c043",
+   "status": "PASS",
+   "seconds": 46.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c044",
+   "status": "PASS",
+   "seconds": 45.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c045",
+   "status": "PASS",
+   "seconds": 49.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c046",
+   "status": "PASS",
+   "seconds": 44.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c047",
+   "status": "PASS",
+   "seconds": 41.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c048",
+   "status": "PASS",
+   "seconds": 43.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c049",
+   "status": "PASS",
+   "seconds": 42.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c050",
+   "status": "PASS",
+   "seconds": 45.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c051",
+   "status": "PASS",
+   "seconds": 43.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c052",
+   "status": "PASS",
+   "seconds": 44.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c053",
+   "status": "PASS",
+   "seconds": 43.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c054",
+   "status": "PASS",
+   "seconds": 42.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c055",
+   "status": "PASS",
+   "seconds": 45.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c056",
+   "status": "PASS",
+   "seconds": 44.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c057",
+   "status": "PASS",
+   "seconds": 44.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c058",
+   "status": "PASS",
+   "seconds": 41.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n24_c059",
+   "status": "PASS",
+   "seconds": 46.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c000",
+   "status": "PASS",
+   "seconds": 171.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c001",
+   "status": "PASS",
+   "seconds": 105.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c002",
+   "status": "PASS",
+   "seconds": 87.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c003",
+   "status": "PASS",
+   "seconds": 100.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c004",
+   "status": "PASS",
+   "seconds": 83.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c005",
+   "status": "PASS",
+   "seconds": 74.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c006",
+   "status": "PASS",
+   "seconds": 99.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c007",
+   "status": "PASS",
+   "seconds": 94.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c008",
+   "status": "PASS",
+   "seconds": 104.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c009",
+   "status": "PASS",
+   "seconds": 110.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c010",
+   "status": "PASS",
+   "seconds": 106.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c011",
+   "status": "PASS",
+   "seconds": 92.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c012",
+   "status": "PASS",
+   "seconds": 95.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c013",
+   "status": "PASS",
+   "seconds": 92.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c014",
+   "status": "PASS",
+   "seconds": 92.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c015",
+   "status": "PASS",
+   "seconds": 84.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c016",
+   "status": "PASS",
+   "seconds": 93.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c017",
+   "status": "PASS",
+   "seconds": 91.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c018",
+   "status": "PASS",
+   "seconds": 100.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c019",
+   "status": "PASS",
+   "seconds": 88.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c020",
+   "status": "PASS",
+   "seconds": 89.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c021",
+   "status": "PASS",
+   "seconds": 96.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c022",
+   "status": "PASS",
+   "seconds": 84.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c023",
+   "status": "PASS",
+   "seconds": 91.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c024",
+   "status": "PASS",
+   "seconds": 86.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c025",
+   "status": "PASS",
+   "seconds": 94.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c026",
+   "status": "PASS",
+   "seconds": 82.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c027",
+   "status": "PASS",
+   "seconds": 85.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c028",
+   "status": "PASS",
+   "seconds": 86.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c029",
+   "status": "PASS",
+   "seconds": 93.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c030",
+   "status": "PASS",
+   "seconds": 98.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c031",
+   "status": "PASS",
+   "seconds": 85.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c032",
+   "status": "PASS",
+   "seconds": 81.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c033",
+   "status": "PASS",
+   "seconds": 86.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c034",
+   "status": "PASS",
+   "seconds": 73.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c035",
+   "status": "PASS",
+   "seconds": 70.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c036",
+   "status": "PASS",
+   "seconds": 78.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c037",
+   "status": "PASS",
+   "seconds": 80.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c038",
+   "status": "PASS",
+   "seconds": 84.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c039",
+   "status": "PASS",
+   "seconds": 85.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c040",
+   "status": "PASS",
+   "seconds": 76.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c041",
+   "status": "PASS",
+   "seconds": 31.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c042",
+   "status": "PASS",
+   "seconds": 31.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c043",
+   "status": "PASS",
+   "seconds": 66.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c044",
+   "status": "PASS",
+   "seconds": 88.5,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c045",
+   "status": "PASS",
+   "seconds": 78.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c046",
+   "status": "PASS",
+   "seconds": 94.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c047",
+   "status": "PASS",
+   "seconds": 75.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c048",
+   "status": "PASS",
+   "seconds": 85.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c049",
+   "status": "PASS",
+   "seconds": 85.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c050",
+   "status": "PASS",
+   "seconds": 77.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c051",
+   "status": "PASS",
+   "seconds": 72.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c052",
+   "status": "PASS",
+   "seconds": 87.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c053",
+   "status": "PASS",
+   "seconds": 78.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c054",
+   "status": "PASS",
+   "seconds": 83.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c055",
+   "status": "PASS",
+   "seconds": 76.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c056",
+   "status": "PASS",
+   "seconds": 96.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c057",
+   "status": "PASS",
+   "seconds": 79.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c058",
+   "status": "PASS",
+   "seconds": 81.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m4_n40_c059",
+   "status": "PASS",
+   "seconds": 84.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c000",
+   "status": "PASS",
+   "seconds": 653.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c001",
+   "status": "PASS",
+   "seconds": 58.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c002",
+   "status": "PASS",
+   "seconds": 60.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c003",
+   "status": "PASS",
+   "seconds": 53.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c004",
+   "status": "PASS",
+   "seconds": 65.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c005",
+   "status": "PASS",
+   "seconds": 55.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c006",
+   "status": "PASS",
+   "seconds": 87.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c007",
+   "status": "PASS",
+   "seconds": 64.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c008",
+   "status": "PASS",
+   "seconds": 60.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c009",
+   "status": "PASS",
+   "seconds": 63.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c010",
+   "status": "PASS",
+   "seconds": 65.1,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c011",
+   "status": "PASS",
+   "seconds": 84.7,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c012",
+   "status": "PASS",
+   "seconds": 64.2,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c013",
+   "status": "PASS",
+   "seconds": 61.9,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c014",
+   "status": "PASS",
+   "seconds": 56.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c015",
+   "status": "PASS",
+   "seconds": 56.0,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c016",
+   "status": "PASS",
+   "seconds": 59.6,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c017",
+   "status": "PASS",
+   "seconds": 55.4,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c018",
+   "status": "PASS",
+   "seconds": 56.3,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c019",
+   "status": "PASS",
+   "seconds": 97.8,
+   "trials": 50
+  },
+  {
+   "shard_id": "m6_n36_c020",
+   "status": "PASS",
+   "seconds": 3.8,
+   "trials": 2
+  }
+ ]
+}

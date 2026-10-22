@@ -1176,3 +1176,15 @@ The user chose the decoder gain as the confirmatory question (2026-10-22); overl
   - Run: research/results/overlap_stage3/20261022T102727Z_pipeline; 10 + 1 (D = 20) shards PASS, 404 trials; launched from a clean tree at 384d1a9; fingerprint 048565e9b89c248d73448ab75edd7a802d645c83433b7ddfa79d8166da784c69.
   - summarize_stage3.py accepted the frozen config and code hashes and produced every primary, secondary and D = 20 output (D = 16 = D = 20 on 50/50). No design or sizing change.
   - **The test run (seed 20261024) has NOT been started; it waits for the user's go-ahead.**
+- **D-061 result (2026-10-23). CONFIRMATORY, single look.**
+  - Run research/results/overlap_stage3/20261022T173613Z: 225/225 shards PASS; 11,004 trials; clean tree at 67b90a5; config and code hashes as frozen; 0 exclusions; fingerprint 1da8f785ec608fd2c2dba9849760d09aa2e91f0ae33b4e18e59d442addb69256.
+  - Summary overlap_stage3_CONFIRMATORY.json (sha256 34ea7340c17f192e...); report docs/STAGE3_REPORT.md.
+  - **All 9 primary tests PASS** (each p = 0.00005, the minimum at 20,000 flips; Holm 0.00045):
+
+    | n | G_bl (trellis - awqpe_bl 0.9) | G_f eps 0.9 | G_f eps_safe |
+    |---|---|---|---|
+    | 12 | +1.97 [1.13, 2.80] | +16.07 [14.67, 17.47] | +11.50 [10.23, 12.80] |
+    | 24 | +5.10 [4.03, 6.13] | +24.23 [22.60, 25.83] | +16.73 [15.27, 18.20] |
+    | 40 | +8.80 [7.63, 10.03] | +33.90 [32.10, 35.70] | +23.70 [22.00, 25.43] |
+
+  - Secondary (descriptive): at equal cost EXT - SHOTS-INF within +-0.7 pts in all 5 cells; upper bracket (shots 1.10-1.40x U) -1.3 to -2.1 pts; EXT - SHOTS-RR at equal cost +1.7 to +8.5 pts; INF/RHO/SH1 do not beat SHOTS-INF; D16 = D20 150/150.

@@ -123,3 +123,10 @@ Further outputs (`research/analysis/tables/`): es1_audit_D053.json, es_profile_D
 | Stage 2 full (D-060) | overlap_stage2_dev/20261022_full | 2535ce6 | 1fc2f3f08a1eb2ad (200 per stratum override) | 612 + 6 (d20) | f010230902cc4ce4be9d9064b15de2e2df39e2bac3c3ec02ee6820de195aaff1 | development |
 
 The 20 runs listed above are unchanged. The d20/ parquets are deliberately left untracked, like the raw shards; the fingerprint covers them.
+
+## Addendum (2026-10-23): Stage 3 runs (D-061)
+
+| Run | Path (`research/results/...`) | Launch commit | Config hash | Shards | Raw fingerprint (sha256) | Evidence class |
+|---|---|---|---|---|---|---|
+| Stage 3 pipeline check (D-061) | overlap_stage3/20261022T102727Z_pipeline | 384d1a9 | 6114e1b863a61687 | 10 + 1 (d20) | 048565e9b89c248d73448ab75edd7a802d645c83433b7ddfa79d8166da784c69 | development (pipeline check) |
+| Stage 3 confirmatory (D-061) | overlap_stage3/20261022T173613Z | 67b90a5 | 6114e1b863a61687 | 222 + 3 (d20) | 1da8f785ec608fd2c2dba9849760d09aa2e91f0ae33b4e18e59d442addb69256 | confirmatory (held-out, single look) |
