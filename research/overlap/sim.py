@@ -82,20 +82,27 @@ def to_float(A, P: int = P_DEFAULT) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------- fresh phase pools
-def prior_master_seeds() -> set[int]:
-    """Master seeds of every prior phase pool: research/configs/*.yaml and seeds embedded in analysis scripts."""
+def prior_master_seeds(exclude=None) -> set[int]:
+    """Master seeds of every prior phase pool: research/configs/*.yaml, research/overlap/configs/*.yaml and seeds
+    embedded in analysis scripts. `exclude` (a path) skips the config of the run being launched."""
     seeds = set()
     pat = re.compile(r"master_seed[\"']?\s*[:=]\s*(\d+)")
-    for p in list((REPO / "research" / "configs").glob("*.yaml")) + list((REPO / "research" / "analysis").rglob("*.py")):
+    files = (list((REPO / "research" / "configs").glob("*.yaml")) + list((REPO / "research" / "overlap" / "configs").glob("*.yaml"))
+             + list((REPO / "research" / "analysis").rglob("*.py")))
+    skip = None if exclude is None else Path(exclude).resolve()
+    for p in files:
+        if skip is not None and p.resolve() == skip:
+            continue
         seeds.update(int(s) for s in pat.findall(p.read_text(encoding="utf-8", errors="ignore")))
     return seeds
 
 
-def fresh_phase_pool(widths, per_stratum: int, master_seed: int, strata=DEV_STRATA, split: str = "dev"):
-    """Phase table from research/awqpe/phases.py on the dev split under a master seed no prior pool used."""
+def fresh_phase_pool(widths, per_stratum: int, master_seed: int, strata=DEV_STRATA, split: str = "dev", own_config=None):
+    """Phase table from research/awqpe/phases.py on the dev split under a master seed no prior pool used
+    (own_config: the launching run's config file, which is allowed to name the seed)."""
     if split != "dev":
         raise ValueError("Stage 1 uses the development split only")
-    if int(master_seed) in prior_master_seeds():
+    if int(master_seed) in prior_master_seeds(exclude=own_config):
         raise ValueError(f"master_seed {master_seed} was used by a prior pool; choose a fresh one")
     return make_phase_table(list(widths), int(per_stratum), split, int(master_seed), strata=tuple(strata))
 

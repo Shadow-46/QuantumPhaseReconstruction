@@ -142,7 +142,7 @@ def stitch_top2(design, counts, t0_rule: str = "likelihood", eps: float = 0.9, n
             else:
                 c_det, tie = np.zeros(T, dtype=np.int64), np.zeros(T, dtype=bool)
             shared = (N >> s) & ((1 << t) - 1) if t > 0 else None
-            for y, present in ((y1, np.ones(T, dtype=bool)), (y2, n2 > 0)):
+            for y, present in ((y1, n1 > 0), (y2, n2 > 0)):  # a window with no shots proposes nothing
                 for cv in (0, 1):
                     allow = present & ((c_det == cv) | tie)
                     v = (y.astype(np.int64) - cv) & ((1 << m) - 1)
