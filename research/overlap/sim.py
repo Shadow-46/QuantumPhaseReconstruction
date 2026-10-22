@@ -184,6 +184,11 @@ class Simulator:
         return np.stack([np.bincount(y[t, :S[t]], minlength=w.M) for t in range(self.T)])
 
 
+def window_readings(phi, offsets, m):
+    """Infinite-shot reading of each window: the exact rounding round(2^(k+m) phi) mod 2^m (Stage 0; truth side)."""
+    return [np.floor(np.ldexp(np.asarray(phi), k + m) + 0.5).astype(np.int64) % (1 << m) for k in offsets]
+
+
 def match_brackets(U_path: np.ndarray, target: np.ndarray):
     """Per trial on a path of cumulative costs U_path (K, T): (k_lo, k_up) = last index with U <= target and first
     index with U >= target, -1 when none (the es_shard / match_to_target semantics, with -1 for a missing lower)."""

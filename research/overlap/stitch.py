@@ -40,13 +40,9 @@ from research.overlap.likelihood import probs_from_delta
 
 
 # ---------------------------------------------------------------- Stage 0 infinite-shot rule (moved unchanged)
+# (window_readings, which needs the true phase, moved to research/overlap/sim.py)
 def round_half_up(x):
     return np.floor(np.asarray(x) + 0.5).astype(np.int64)
-
-
-def window_readings(phi, offsets, m):
-    """Infinite-shot reading of each window: the exact rounding round(2^(k+m) phi) mod 2^m."""
-    return [round_half_up(np.ldexp(phi, k + m)) % (1 << m) for k in offsets]
 
 
 def stitch(readings, offsets, m, n):

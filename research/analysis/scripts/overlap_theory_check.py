@@ -22,11 +22,12 @@ import numpy as np
 from research.awqpe.model.kernel import block_probabilities
 from research.awqpe.model.noise import NoiseSpec
 from research.overlap.chernoff import boundary_table, boundary_windows, chernoff, q_cost  # noqa: F401
-from research.overlap.stitch import round_half_up, stitch, window_readings
+from research.overlap.sim import window_readings
+from research.overlap.stitch import round_half_up, stitch
 
 
 # ---------------------------------------------------------------- 1. carry-aware stitching
-# round_half_up, window_readings and stitch now live in research/overlap/stitch.py (Stage 1, D-059).
+# round_half_up and stitch now live in research/overlap/stitch.py, window_readings in research/overlap/sim.py (Stage 1, D-059).
 
 
 def check_stitching(m, t, B, n_phase, rng):

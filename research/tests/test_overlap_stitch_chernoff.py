@@ -10,7 +10,8 @@ from research.awqpe.model.noise import NoiseSpec
 from research.overlap import geometry as G
 from research.overlap.chernoff import boundary_table, e_star, predicted_preference, rho
 from research.overlap.likelihood import window_probs
-from research.overlap.stitch import stitch, stitch_top2, window_readings
+from research.overlap.sim import window_readings
+from research.overlap.stitch import stitch, stitch_top2
 
 
 def _tie_set(N, design):
