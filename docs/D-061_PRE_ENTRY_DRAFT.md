@@ -1,4 +1,4 @@
-# D-061 pre-entry: DRAFT FOR REVIEW (not appended to DECISIONS.md, not frozen, nothing run)
+# D-061 pre-entry: review copy (APPROVED 2026-10-22; appended to DECISIONS.md, where the binding text lives)
 
 > Review copy. On your approval this text, with any changes, is appended to `docs/DECISIONS.md` as the D-061 pre-entry. The config and code are then committed and hashed, a development pipeline check runs, and the test runs once. Until then nothing below is in force.
 
