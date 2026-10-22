@@ -67,7 +67,14 @@ class Informed:
         for i in self.eligible:
             j = self.level[i]
             res = max(0, D - self.tr.a[j])
-            post = mg["states"][j].reshape(T, 1 << (D - res), 1 << res)
+            post = mg["states"][j]
+            if res == 0:
+                # the whole state is digits: I = H(Y) - sum_s post(s) H(Y | s), with H(Y | s) trial-independent
+                py = post @ self._p(i)
+                hy = -(py * np.log(np.where(py > 0, py, 1.0))).sum(axis=1)
+                out[:, i] = np.maximum(hy - post @ self._h(i), 0.0)
+                continue
+            post = post.reshape(T, 1 << (D - res), 1 << res)
             P = self._p(i).reshape(1 << (D - res), 1 << res, -1)
             q = np.einsum("tgr,grm->tgm", post, P, optimize=True)  # joint of (digit part, outcome)
             pg = q.sum(axis=2, keepdims=True)
@@ -76,6 +83,14 @@ class Informed:
                 term = np.where(q > 0, q * (np.log(q) - np.log(pg) - np.log(py)), 0.0)
             out[:, i] = np.maximum(term.sum(axis=(1, 2)), 0.0)
         return out
+
+    def _h(self, i):
+        """Outcome entropy H(Y | state s) at every state midpoint of window i's level (cached)."""
+        key = ("H", i)
+        if key not in self._ptab:
+            P = self._p(i)
+            self._ptab[key] = -(P * np.log(np.where(P > 0, P, 1.0))).sum(axis=1)
+        return self._ptab[key]
 
     def scores(self, counts) -> np.ndarray:
         return self.information(counts) / self.cost[None, :]

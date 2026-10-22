@@ -45,6 +45,26 @@ def test_informed_information_is_bounded_by_the_cell_information():
         assert np.all(I[:, i] >= -1e-12) and np.all(I[:, i] <= Ic + 1e-9)
 
 
+def test_entropy_shortcut_equals_the_general_mutual_information():
+    d = G.with_extension(16, 4)
+    rng = np.random.default_rng(1)
+    phi = rng.random(5)
+    counts = [np.stack([rng.multinomial(8 if w.role == "chunk" else 0, p) for p in window_probs(phi, w)]) for w in d.windows]
+    pol = Informed(d, D=12)
+    fast = pol.information(counts)
+    mg = pol.tr.marginals(counts, states=True)
+    assert any(pol.tr.a[pol.level[i]] >= 12 for i in pol.eligible)  # the shortcut is exercised
+    for i in pol.eligible:
+        j = pol.level[i]
+        res = max(0, 12 - pol.tr.a[j])
+        post = mg["states"][j].reshape(5, 1 << (12 - res), 1 << res)
+        q = np.einsum("tgr,grm->tgm", post, pol._p(i).reshape(1 << (12 - res), 1 << res, -1))
+        pg, py = q.sum(2, keepdims=True), q.sum(1, keepdims=True)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            ref = np.where(q > 0, q * (np.log(q) - np.log(pg) - np.log(py)), 0).sum(axis=(1, 2))
+        assert np.abs(fast[:, i] - ref).max() < 1e-12
+
+
 def test_informed_is_deterministic_given_seeds():
     d = G.with_extension(12, 4)
     phi = np.random.default_rng(4).random(6)
