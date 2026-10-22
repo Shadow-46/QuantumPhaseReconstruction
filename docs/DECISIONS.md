@@ -1027,3 +1027,17 @@ Labels as in D-037. The dev pool has NOT been run.
   - (3) The missing Gate 1b summary hash: trellis_gate1b_EXPLORATORY.json sha256 ececd025f9d0366f...
   - (4) The D16-versus-D20 check covers S1 and S2 shards only.
 - **New descriptive finding from the audit.** At n=32, P1 = trellis(STATIC) - trellis(SHOTS) is stratum-heterogeneous: S1 -0.04 [-0.73, 0.65]; S2 +3.24 [2.78, 3.71]; S4 +1.77 [1.37, 2.19]. It is stable across replicates (1.59-1.70).
+
+### D-059 pre-entry (2026-10-22): Stage 1 overlap tooling (research/overlap/); no experiment
+- **What.** Build and test a general overlap toolkit in a new package `research/overlap/` (geometry, likelihood, generalised trellis with marginals, Chernoff numbers, carry-aware top-2 stitching, common-random-number simulator with exact phase reduction, allocation policies, Aer circuit builder), plus `research/analysis/scripts/stage1_validate.py` and `docs/STAGE1_REPORT.md`. Plan: Stage 1 of the plan approved on 19 Oct (docs/OVERLAP_THEORY.md is Stage 0).
+- **Not.** No experiment, no data campaign, no claim, no new estimand. Synthetic data only at unit scale (development seeds); the frozen ES1 n=32 shards are rebuilt read-only for a backward-compatibility check only. No edit to research/awqpe/**, research/configs/**, frozen runs, Paper A/B/C sources or assets. Nothing named AWQPE except the faithful baseline.
+- **Acceptance checks (all must pass; any failure stops Stage 1 and is reported).**
+  1. Exactness: generalised trellis = brute force (<= 1e-9 log-mass, same argmax) for m = 2..6, t = 0..m-1 and O-ext, n <= 12, D in {8, 12, 16}.
+  2. Convergence: D = 16 agrees with exhaustive Gauss-Legendre cell-MAP on >= 99% of 200 synthetic trials per geometry, n <= 12.
+  3. Backward compatibility: identical cells to the 4-bit prototype on >= 10 rebuilt frozen ES1 n=32 shards (all 313 if time allows: success 0.8169 STATIC / 0.8003 SHOTS at D = 16).
+  4. Stitching: infinite-shot mode reproduces Stage 0 Theorem 1; at finite shots on [4]^B (t = 0 + O-ext) no worse than awqpe_bl on 2,000 dev-like synthetic trials (sanity check, not a claim).
+  5. Marginals sum to 1 and equal brute-force posteriors to 1e-9 on tiny n.
+  6. Allocation: informed policy never reads phi (firewall test), deterministic given seeds, per-decision runtime at n = 40, m = 4 reported and < 1 s per trial-decision.
+  7. Precision: exact-reduction simulator matches float64 to 1e-12 at n <= 30; at n = 40 differs only where float64 is known to fail.
+  8. Circuits: statevector = kernel to 1e-12 (m = 2..7, several k); Aer readout and jitter checks pass chi-square at alpha = 0.01, Holm-corrected.
+  9. Integrity: all existing tests plus new ones pass; frozen-path diff 0; all 20 FREEZE_MANIFEST fingerprints re-verify.
