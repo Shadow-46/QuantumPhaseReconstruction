@@ -18,56 +18,15 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import minimize_scalar
 
 from research.awqpe.model.kernel import block_probabilities
-from research.awqpe.model.noise import NoiseSpec, noisy_block_probabilities
+from research.awqpe.model.noise import NoiseSpec
+from research.overlap.chernoff import boundary_table, boundary_windows, chernoff, q_cost  # noqa: F401
+from research.overlap.stitch import round_half_up, stitch, window_readings
 
 
 # ---------------------------------------------------------------- 1. carry-aware stitching
-def round_half_up(x):
-    return np.floor(np.asarray(x) + 0.5).astype(np.int64)
-
-
-def window_readings(phi, offsets, m):
-    """Infinite-shot reading of each window: the exact rounding round(2^(k+m) phi) mod 2^m."""
-    return [round_half_up(np.ldexp(phi, k + m)) % (1 << m) for k in offsets]
-
-
-def stitch(readings, offsets, m, n):
-    """Carry-aware stitching from the least significant window upward.
-
-    Window i reads u_i ~ floor(N / 2^s_i) + c_i (mod 2^m), with s_i = n - k_i - m bits of N below it and
-    carry c_i = [N mod 2^s_i >= 2^(s_i - 1)] from rounding. When the known lower part is exactly 10...0 the
-    carry is ambiguous (a rounding tie): with t >= 1 shared bits the window's own low t bits select the
-    consistent carry; with t = 0 there is nothing to check and round-half-up (c = 1) is assumed.
-    Returns (N_hat, n_inconsistent) where n_inconsistent counts windows whose shared bits matched no carry.
-    """
-    T = readings[0].shape[0]
-    N = readings[-1].astype(np.int64)          # lowest window gives N mod 2^m directly (s = 0)
-    known = m                                   # number of low bits of N fixed so far
-    bad = np.zeros(T, dtype=np.int64)
-    for i in range(len(offsets) - 2, -1, -1):
-        s = n - offsets[i] - m
-        t = known - s                           # bits shared with what is already known
-        low = N & ((1 << s) - 1) if s > 0 else np.zeros(T, dtype=np.int64)
-        half = (1 << (s - 1)) if s > 0 else 0
-        c_det = (low > half).astype(np.int64) if s > 0 else np.zeros(T, dtype=np.int64)
-        tie = (low == half) if s > 0 else np.zeros(T, dtype=bool)
-        u = readings[i].astype(np.int64)
-        shared_known = (N >> s) & ((1 << t) - 1) if t > 0 else np.zeros(T, dtype=np.int64)
-        if t > 0:
-            ok0 = ((u - 0) & ((1 << t) - 1)) == shared_known
-            ok1 = ((u - 1) & ((1 << t) - 1)) == shared_known
-            c = np.where(tie, np.where(ok1 & ~ok0, 1, np.where(ok0 & ~ok1, 0, 1)), c_det)
-            consistent = np.where(c == 1, ok1, ok0)
-            bad += (~consistent).astype(np.int64)
-        else:
-            c = np.where(tie, 1, c_det)
-        upper = (u - c) & ((1 << m) - 1)        # floor(N / 2^s) mod 2^m
-        N = (N & ((1 << (s + t)) - 1)) | ((upper >> t) << (s + t))
-        known = s + m
-    return N & ((1 << n) - 1), bad
+# round_half_up, window_readings and stitch now live in research/overlap/stitch.py (Stage 1, D-059).
 
 
 def check_stitching(m, t, B, n_phase, rng):
@@ -90,53 +49,7 @@ def check_stitching(m, t, B, n_phase, rng):
 
 
 # ---------------------------------------------------------------- 2. Chernoff information per U-query
-def chernoff(p, q):
-    """C(P, Q) = -min_{s in [0,1]} log sum p^s q^(1-s); returns (C, s*, Bhattacharyya at s = 1/2)."""
-    mask = (p > 0) & (q > 0)
-    if not np.any(mask):
-        return float("inf"), 0.5, float("inf")
-
-    def f(s):
-        return float(np.log(np.sum(p[mask] ** s * q[mask] ** (1 - s))))
-
-    res = minimize_scalar(f, bounds=(0.0, 1.0), method="bounded", options={"xatol": 1e-10})
-    return -res.fun, float(res.x), -f(0.5)
-
-
-def boundary_windows(m, K):
-    """Windows that can separate phi from phi + 2^-K at a boundary with K bits above it (window offset k < K).
-    Windows at offset >= K alias the two hypotheses and carry zero information about this decision."""
-    win = [("chunk", K - m, m), ("O-ext (+1 qubit)", K - m, m + 1)]
-    for t in range(1, m):
-        win.append((f"shifted, t={t}", K - m + t, m))
-    return win
-
-
-def q_cost(k, w):
-    return (1 << k) * ((1 << w) - 1)
-
-
-def boundary_table(m, K, e_values, noise=None):
-    rows = []
-    for e in e_values:
-        # lower fraction r = frac(2^K phi) = 1/2 + e, upper digit 5 (any digit is equivalent by periodicity)
-        phi = (5 + 0.5 + e) / (1 << K)
-        phi2 = phi + 1.0 / (1 << K)
-        base = None
-        for name, k, w in boundary_windows(m, K):
-            if noise is None:
-                p, q = block_probabilities(phi, k, w), block_probabilities(phi2, k, w)
-            else:
-                p, q = noisy_block_probabilities(phi, k, w, noise), noisy_block_probabilities(phi2, k, w, noise)
-            C, s_opt, Bh = chernoff(np.asarray(p, float), np.asarray(q, float))
-            cost = q_cost(k, w)
-            rho = C / cost
-            if name == "chunk":
-                base = rho
-            rows.append({"m": m, "K": K, "e": e, "window": name, "offset": k, "width": w, "U_per_shot": cost,
-                         "chernoff": C, "s_opt": s_opt, "bhattacharyya": Bh, "rho": rho,
-                         "rho_vs_chunk": (rho / base) if base and np.isfinite(base) and base > 0 else None})
-    return rows
+# chernoff, boundary_windows, q_cost and boundary_table now live in research/overlap/chernoff.py (Stage 1, D-059).
 
 
 # ---------------------------------------------------------------- 3. Monte Carlo of the optimal binary test
