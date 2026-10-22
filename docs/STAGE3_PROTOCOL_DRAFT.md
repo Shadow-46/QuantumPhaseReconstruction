@@ -1,5 +1,7 @@
 # Stage 3 protocol: DRAFT for decision (not frozen, not authorised, not run)
 
+> **Update (2026-10-22).** The user chose the decoder gain on identical data as the Stage 3 primary, with overlap versus shots secondary. The current proposal is `docs/D-061_PRE_ENTRY_DRAFT.md`; the recommended design below is kept for the record.
+
 Status: proposal following the Stage 2 development study (D-060, `docs/STAGE2_REPORT.md`). If adopted it becomes **D-061**, frozen by config and code hash before any held-out data exist, and run once on a fresh **test** pool. It supersedes the 13 Oct `docs/ES2_PROTOCOL_DRAFT.md`, which compared only against round-robin shots.
 
 ## What Stage 2 changes
