@@ -1,7 +1,7 @@
 \begin{frontmatter}
 
-\title{Decoding, not overlap, carries the gain in windowed quantum phase estimation:\\
-held-out tests of allocation, overlap, decoding and stopping}
+\title{Decoding, Not Overlap, Carries the Gain in Windowed Quantum Phase Estimation:\\
+Held-Out Tests of Allocation, Overlap, Decoding, and Stopping}
 
 %% CONSENT PENDING (D-062, 24 Oct 2026): Dr Alok Shukla is listed as a co-author at the scholar's request, but his
 %% agreement to authorship has not yet been received. Do not submit this file until he has confirmed in writing
@@ -23,32 +23,22 @@ Amrita Vishwa Vidyapeetham, Chennai, India}
 \address[inst2]{School of Arts and Sciences, Ahmedabad University, Ahmedabad, India}
 
 %% Abstract written last, from the stable Results/Discussion wording; every number is a generated macro.
+%% AQT: at most 200 words, present tense, impersonal, no references (checked 24 Oct 2026).
 \begin{abstract}
-Windowed quantum phase estimation measures a phase in short blocks of controlled powers and combines their readings
-classically. A classical controller can adapt four things: where to spend shots, whether to add windows that straddle
-chunk boundaries, how to decode the counts, and when to stop. We ask which of these pay at controlled quantum cost.
-Each confirmatory test was pre-declared, run once on held-out phases and paired by common random numbers, in an exact
-Dirichlet-kernel model validated against circuit simulation.
-
-The largest gains we confirm come from decoding. The windowed likelihood is an exact chain in the partial phases, so a
-trellis decoder finds the most probable answer cell of a finite-precision version of the model in time linear in the
-register size. On identical measurement data, for 12- to 40-bit phases, it raises exact success over a boundary-local
-stitching decoder by $+$\SthreeGblTwelve{} to $+$\SthreeGblForty{} points and over the original adaptive windowed
-algorithm (\awqpe{}) by $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points. All nine pre-declared tests pass
-after Holm correction.
-
-Overlapping windows beat round-robin shots, but under near-Bayes decoding they gain little over shots placed by
-information gain: on held-out data the two are within \SthreeEqCostMin{} to $+$\SthreeEqCostMax{} points of each
-other at equal cost. The large overlap advantages we found earlier were measured against faithful \awqpe{} decoding
-or round-robin allocation.
-
-\awqpe{} has an infinite-shot failure floor at its suggested threshold $\varepsilon=0.9$, which we give in closed form
-and which a geometry-dependent safe threshold removes. Allocating shots by expected information about the answer cell
-beats uniform allocation ($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} points), whereas Fisher-information
-allocation is harmful. Posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots at fine
-tolerance and keeps its coverage out of sample.
-
-The scope is an ideal model with stylised noise and no hardware.
+Windowed quantum phase estimation measures a phase in short blocks of controlled powers and combines the readings
+classically, so a controller can choose where to spend shots, whether to add windows that straddle chunk boundaries,
+how to decode and when to stop. This work tests which choices pay at controlled quantum cost, in pre-declared
+experiments run once on held-out phases and paired by common random numbers, in an exact Dirichlet-kernel model
+validated against circuit simulation. The largest confirmed gains come from decoding. The windowed likelihood is an
+exact chain, so a trellis decoder finds the most probable answer cell in time linear in the
+register size. On identical data for 12- to 40-bit phases it raises exact success over a boundary-local stitching
+decoder by $+$\SthreeGblTwelve{} to $+$\SthreeGblForty{} points and over the adaptive windowed algorithm \awqpe{} by
+$+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points; all nine pre-declared tests pass after Holm correction.
+Overlapping windows beat round-robin shots but, under this decoder, gain little over information-guided shots at
+equal cost (\SthreeEqCostMin{} to $+$\SthreeEqCostMax{} points). \awqpe{} has a closed-form infinite-shot failure
+floor at its suggested threshold, which a safe threshold removes. Information-guided allocation beats uniform
+allocation, and posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots with calibrated
+coverage.
 \end{abstract}
 
 \begin{keyword}
