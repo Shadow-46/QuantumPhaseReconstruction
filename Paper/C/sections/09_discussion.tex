@@ -1,4 +1,4 @@
-%% Paper C, Section 9. No new claims; numbers only via generated macros.
+%% Paper C, Section 9. No new claims; numbers only via generated macros. D-062 revision: decoder-centred.
 \section{Discussion}\label{sec:discussion}
 
 \subsection{Where adaptivity pays}
@@ -6,7 +6,16 @@
 We asked which forms of adaptivity in windowed phase estimation give a measurable benefit at controlled cost. The
 held-out evidence gives a graded answer.
 
-\paragraph{Allocation is the most robust lever}
+\paragraph{Decoding is the largest lever}
+The same counts decoded two ways differ by more than any change of measurement we tested. On identical data the
+trellis decoder exceeds \awqpebl{} by $+$\SthreeGblTwelve{} to $+$\SthreeGblForty{} points and faithful \awqpe{} by
+$+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points for $n=12$--$40$ \CONF{} (Section~\ref{sec:d061}), and the
+gap widens with $n$. Stitching decoders commit to a reading at every boundary, and each commitment is a chance to be
+wrong; the trellis weighs every window's counts jointly and commits only once. That this is possible in linear time
+follows from the chain structure of the windowed likelihood (Eq.~\ref{eq:chain}), so the classical price of
+near-Bayes decoding no longer grows as $2^n$.
+
+\paragraph{Allocation is the most robust measurement lever}
 Directing shots by the expected information they carry about the final answer cell improved success under every
 decoder, including faithful \awqpe{} at either threshold and the likelihood decoder (Section~\ref{sec:allocation}). The
 gains are moderate, a few points at the tolerance metric. They are largest where shots are scarce, and they come for
@@ -16,38 +25,33 @@ it was strongly harmful. In a windowed estimator, the quantity that matters is t
 decisions at chunk boundaries. Fisher information measures local sensitivity, and in the ideal model it does not
 depend on the phase at all (Eq.~\ref{eq:fisher}).
 
-\paragraph{Overlap pays through its decoder}
+\paragraph{Overlap pays against weak decoding or naive allocation}
 For a stitching decoder, an overlap block resolves which side of a boundary the phase lies on, something that more
-shots on the existing windows cannot settle locally (Section~\ref{sec:overlap}). A likelihood decoder can infer the
-side from the chunk counts as well. On the E1 records, an approximate Bayes decoder showed no measurable advantage in exact
-success from overlap over equal-or-greater-cost shots, at either register (Section~\ref{sec:ladder}) \EXPLOR{}.
-How much of the available information is realised therefore depends on the decoder. A likelihood decoder
-extracts a small, consistent gain at equal quantum cost. A stitching decoder can extract a large gain, but only if its
-rule for using the overlap block is certified by information that is actually available at that boundary.
-
-The boundary-local rule supplies such a certificate. The confirmatory comparisons separate what it does:
+shots on the existing windows cannot settle locally (Sections~\ref{sec:overlap} and~\ref{sec:stage0}). The
+comparisons separate what this is worth:
 \begin{itemize}
-  \item C-B shows that, on identical overlap data, it extracts much more than the earlier extended rule
-  ($+$\CBDeltaNine{} pts at $\varepsilon=0.9$) \CONF{}. That is a statement about decoders.
-  \item E1 shows that collecting overlap and decoding it this way beats spending equal or greater quantum cost on more
-  shots decoded by faithful \awqpe{}, by $+$\EoneDeltaNine{} pts at $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at
-  $\epssafe$ \CONF{}. That is a statement about the use of resources relative to faithful decoding. It is not
-  evidence that overlap beats the best use of the controller's posterior (Section~\ref{sec:ladder}).
-  \item ES1 shows that the same pairing pays without any posterior, with overlap simply fixed at every boundary, up to
-  $n=32$: $+$\EsDeltaNthirtytwoSafe{} pts at $\epssafe$ \CONF{}. That is a statement about classical cost and scale.
-  Within the tested conditions it is the stronger practical result, for pipelines that cannot afford a posterior.
+  \item C-B shows that, on identical overlap data, the boundary-local rule extracts much more than the earlier
+  extended rule ($+$\CBDeltaNine{} pts at $\varepsilon=0.9$) \CONF{}. That is a statement about decoders.
+  \item E1 and ES1 show that collecting overlap and decoding it this way beats spending equal or greater quantum cost
+  on more shots decoded by faithful \awqpe{}, with or without a posterior \CONF{}. That is a statement about the use
+  of resources relative to faithful decoding.
+  \item With the trellis on every arm, fixed overlap and informed shots are within \StwoEqCostMin{} to
+  $+$\StwoEqCostMax{} pts at equal cost in development \DEVONLY{} and within \SthreeEqCostMin{} to
+  $+$\SthreeEqCostMax{} pts on held-out data \EXPLOR{}, and an informed allocator allowed to buy overlap does not gain
+  from it \DEVONLY{}. Overlap still beats round-robin shots \EXPLOR{}.
 \end{itemize}
-These three results answer different questions and are not to be combined. The descriptive ladder
-(Fig.~\ref{fig:F6}) shows why the decoder comparison and the resource comparison must be kept apart. The same overlap data decoded by
-the earlier extended rule are \emph{worse} than buying shots, and the boundary-local rule without overlap is faithful
-\awqpe{}. The practical gain therefore belongs to the pairing of the measurement with the decoder, not to the decoder or
-the overlap alone.
+The exponent analysis of Section~\ref{sec:stage0} explains the pattern. An overlap window is the more efficient
+measurement only for phases near a boundary tie, and an informed allocator already spends its budget on the most
+efficient chunk window. The earlier overlap gains were therefore real, but they were gains over a decoder that leaves
+information unused or over an allocation that does not seek the best window. In this scope, overlap is an alternative
+to informed allocation, not an addition to it. It may remain useful where shots cannot be allocated adaptively, a case
+we did not test.
 
 \paragraph{Placement adds nothing measurable in this scope}
 Whether overlap should be placed by a boundary-local criterion was answered at the development stage. For O-ext, the
 global information-gain rule already chooses the boundary the local criterion would choose in nearly every first
 decision. For O-bridge, the remaining disagreements changed the outcome of almost no trial (Section~\ref{sec:tracka})
-\DEVONLY{}. The boundary-local idea pays in decoding, not in placement.
+\DEVONLY{}.
 
 \paragraph{Stopping is valuable mainly for calibration}
 Credible stopping saves a large fraction of shots at fine tolerance. Its more important property is that it holds its
@@ -74,17 +78,16 @@ studied here differs in two ways:
   \item the decoder is part of the design, with failure modes that sit at chunk boundaries.
 \end{itemize}
 Our results connect the two lines. The allocation and stopping rules that worked are Bayesian experimental-design rules
-evaluated on the posterior of a likelihood decoder. The decoder-level results show that a cheap, local stitching rule
-can make good use of information that only a global likelihood would otherwise exploit.
+evaluated on the posterior of a likelihood decoder, and the largest single gain came from making that likelihood
+decodable at scale. The trellis is a forward recursion with a mixed sum--max elimination order, of the kind familiar
+from hidden Markov models. What is specific to windowed QPE is that the partial phases form an exact chain, so only
+the emissions, not the transitions, need to be approximated.
 
-Faithful \awqpe{} remains attractive because it is simple, local and inexpensive to run classically. That matters most
-at the register sizes windowing is meant for, where a grid posterior is infeasible (Section~\ref{sec:resources}). Where we compared
-it with likelihood decoding on identical counts, likelihood decoding scored higher. This held in every cell of the
-analytic-noise family (Section~\ref{sec:p9}) and on the descriptive rungs of Fig.~\ref{fig:F6}. The boundary-local rule
-is one way to keep a stitching decoder's simplicity while closing part of that gap. On the E1 records it closes most
-of it but not all: relative to an approximate Bayes decoder on the same overlap data it scores \DrQtwoNtwelve{} pts at
-$n=12$ and \DrQtwoNsixteen{} pts at $n=16$ (Section~\ref{sec:ladder}) \EXPLOR{}. This suggests that a posterior, where
-affordable, should be used for decoding, and that the boundary-local rule belongs to registers where it is not.
+Faithful \awqpe{} remains attractive because it is simple and local, and its per-block flag is easy to interpret. Where
+we compared it with likelihood decoding on identical counts, likelihood decoding scored higher: in every cell of the
+analytic-noise family (Section~\ref{sec:p9}), on the descriptive rungs of Fig.~\ref{fig:F6} and in every D-061 test.
+With the trellis, near-Bayes decoding is available at the register sizes windowing is meant for. A stitching decoder
+is then best seen as a fast first pass or a cross-check, not as the final decoder.
 
 \subsection{Methodological lessons}
 
@@ -97,6 +100,9 @@ history shows why these choices matter:
   \item an early rescue rate for overlap placement turned out to be conditional on the same predicate that selected the
   cases, and was withdrawn as evidence;
   \item two analysis defects keyed by shard-local trial indices were found and corrected without changing any held-out
-  result (\SI{}).
+  result (\SI{});
+  \item the overlap results, each correct for its own comparator, looked like a resource advantage until every arm was
+  decoded near-optimally.
 \end{itemize}
-We report development-stage stops, such as Track A, as stops rather than as equivalence results.
+The last point is the lesson we would carry to other modular estimators: fix the decoder before comparing
+measurements. We report development-stage stops, such as Track A, as stops rather than as equivalence results.

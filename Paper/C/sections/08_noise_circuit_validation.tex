@@ -71,6 +71,14 @@ distribution unexplained. The fitted depolarising weight also tracks a block's l
 total U-cost. For example, the blocks $(k,m)=(3,2)$ and $(1,4)$ share the largest power $2^4$ but differ in total cost,
 and they have nearly equal weights (\PtenbLambdaThreeTwo{} and \PtenbLambdaOneFour{}) \VALID{}.
 
+\paragraph{Overlap and shifted windows}
+The trellis study of Section~\ref{sec:trellis} uses windows of widths $2$--$6$, including O-ext and shifted overlap
+windows, so the readout and jitter laws were checked on those shapes as well \VALID{}. None of \AerTwoTests{}
+goodness-of-fit tests on chunk, O-ext and shifted windows was rejected after Holm correction at level $0.01$
+(\AerTwoRejected{} rejections; smallest raw $p=\AerTwoMinP$). Under gate-level depolarisation the global form fitted
+less well as the largest controlled power grew (maximum total-variation distance \AerTwoDepolMaxTV{} over
+\AerTwoDepolWindows{} windows), whether or not the window was an overlap window.
+
 \paragraph{Consequence}
 The qualitative depolarisation conclusions of Section~\ref{sec:p9} rest on features that circuit noise shares:
 low-order blocks become exponentially noisier, and a misspecified posterior under-covers. The exact depolarisation

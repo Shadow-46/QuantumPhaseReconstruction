@@ -10,6 +10,9 @@
 % Extension assets of the research phase (ES1, D1, uniform-phase sensitivity, Prop. 2), from committed summaries
 % (research/analysis/scripts/make_paper_c_assets_ext.py); the approved assets above are unchanged.
 \InputIfFileExists{C/generated_ext/numbers_ext}{}{}
+% Stage 0-3 assets (D-059..D-062: trellis toolkit validation, development study, held-out decoder test D-061), from
+% committed summaries (research/analysis/scripts/make_paper_c_assets_s3.py); the layers above are unchanged.
+\InputIfFileExists{C/generated_s3/numbers_s3}{}{}
 
 \begin{document}
 
@@ -21,6 +24,7 @@
 \input{C/sections/04_shot_allocation}
 \input{C/sections/05_overlap_vs_shots}
 \input{C/sections/06_boundary_local_decoding}
+\input{C/sections/06b_trellis_decoding}
 \input{C/sections/07_stopping_unified}
 \input{C/sections/08_noise_circuit_validation}
 \input{C/sections/09_discussion}

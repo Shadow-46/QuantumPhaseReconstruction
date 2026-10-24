@@ -245,6 +245,7 @@ def figure(rows, out_fig: Path):
         ax.errorbar(x, y, yerr=err, fmt=mk + "-", color=COLOURS[col], ms=3.5, lw=1, capsize=2, label=label)
     ax.axhline(0, color=COLOURS["base"], lw=0.6)
     ax.set_xticks([12, 24, 40])
+    ax.set_ylim(0, 1.4 * max(r["ci95_pts"][1] for r in rows))  # headroom so the legend clears the data
     ax.set_xlabel("register size n (bits)")
     ax.set_ylabel("trellis gain (percentage points)")
     ax.legend(frameon=False, fontsize=6, loc="upper left")

@@ -25,7 +25,9 @@ All four frozen comparisons favoured overlap on the held-out test (Table~\ref{ta
   [\PsixExtSafeCILo, \PsixExtSafeCIHi] at $\epssafe$, both at Holm $p=\PsixExtNineHolm$. These are effects of a new
   decoder fed with overlap. They are not an improvement of \awqpe{} itself, which cannot read overlap blocks.
   \item \emph{Claim C, resource allocation.} In every frozen configuration overlap is the better use of U-queries than
-  more shots on the same windows. The margin is small for \Dtwo{} and substantial for the extended decoder.
+  more shots on the same windows. The margin is small for \Dtwo{} and substantial for the extended decoder, whose
+  shots comparator is decoded by faithful \awqpe{}. Section~\ref{sec:trellis} revisits this comparison with a
+  near-Bayes decoder on every arm, where the margin over informed shots largely disappears.
 \end{itemize}
 
 \PCwide{C/generated/tab_T3}

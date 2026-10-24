@@ -1,11 +1,12 @@
 %% Paper C, Section 1. Written last, from the stable Results/Discussion wording. Numbers only via generated macros.
+%% D-062 revision (24 Oct 2026): decoder-centred framing; Stage 0-3 numbers from C/generated_s3.
 \section{Introduction}\label{sec:intro}
 
 \paragraph{Windowed phase estimation}
 Quantum phase estimation \cite{kitaev1995,cleve1998,nielsenchuang} underlies quantum algorithms from factoring
 \cite{shor1997} to the estimation of energies and system parameters. On devices with few qubits and limited coherence,
 it is attractive to measure the phase not with one large register but in \emph{windows}: short blocks of controlled
-powers of $U$, each resolving a few bits, whose readings are stitched into the full answer. The adaptive windowed QPE
+powers of $U$, each resolving a few bits, whose readings are combined into the full answer. The adaptive windowed QPE
 algorithm (\awqpe{}) of Shukla and Vedula \cite{wqpe2025} is a recent example, and its modular structure has also been
 used for factoring \cite{modularshor2025}.
 
@@ -36,8 +37,24 @@ analytically exact simulation model, validated against circuit-level simulation.
 Every result falls into one of four evidence classes (confirmatory, validation, development stage, exploratory), and
 only confirmatory results carry claims.
 
+\paragraph{The answer in brief}
+The programme began with overlap, windows that straddle chunk boundaries, as its main candidate for a practical gain,
+and several held-out tests found one. Those tests compared overlap with extra shots that were decoded by faithful
+\awqpe{} or allocated round-robin, or, in the one test with a likelihood decoder, found only a small gain. A later
+development study and a held-out test that decode every arm with a near-Bayes decoder change the picture. Against
+shots placed by information gain, overlap gains little at equal cost. On identical data, the decoder alone gains a
+great deal. The paper is organised around that finding.
+
 \paragraph{Contributions}
 \begin{enumerate}
+  \item \emph{Linear-time near-Bayes decoding.} The windowed likelihood is an exact chain in the partial phases. A
+  trellis decoder exploits this to find the most probable answer cell of a finite-precision version of the model, in
+  time linear in the register size $n$, for any window widths and overlaps. It matches brute-force enumeration and
+  quadrature to numerical precision \VALID{}. In a held-out test of nine pre-declared comparisons on identical
+  measurement data (D-061), it raises exact success over the boundary-local stitching decoder \awqpebl{} by
+  $+$\SthreeGblTwelve{}, $+$\SthreeGblTwentyFour{} and $+$\SthreeGblForty{} points at $n=12$, $24$ and $40$, and over
+  faithful \awqpe{} by $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points. All nine tests pass after Holm
+  correction \CONF{} (Section~\ref{sec:trellis}).
   \item \emph{A failure floor and a safe threshold.} We show that faithful \awqpe{}, as implemented from the arXiv
   text, has an exactly characterised infinite-shot failure floor at the suggested ambiguity threshold
   $\varepsilon=0.9$, and give its size in closed form (Proposition~\ref{prop:floor}). We derive an a priori safe
@@ -46,28 +63,19 @@ only confirmatory results carry claims.
   answer cell beats uniform allocation under every decoder ($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} pts).
   Fisher-information allocation is harmful (\PfiveFisherDeltaNine{} to \PfiveFisherDeltaDtwo{} pts), as the phase
   independence of the ideal Fisher information predicts \CONF{} (Section~\ref{sec:allocation}).
-  \item \emph{Overlap as a complementary resource.} Windows that straddle a boundary beat additional shots at equal or
-  greater quantum cost. The size of the benefit is set by the decoder: small for a likelihood decoder, larger for a
-  stitching decoder that can read overlap \CONF{} (Section~\ref{sec:overlap}).
-  \item \emph{Boundary-local decoding.} We derive a stitching rule that uses an overlap block only when a locally
-  available certificate supports the substitution. The certificate is exact in the infinite-shot limit, where we
-  verify the rule exhaustively \VALID{}; at finite shots it can be falsely satisfied.
-  On identical overlap data it extracts substantially more than the earlier extended rule. This is a decoder
-  comparison: $+$\CBDeltaNine{} pts \CONF{}, labelled C-B (Section~\ref{sec:cb}).
-  \item \emph{The equal-cost test.} In a separate held-out experiment, E1, collecting overlap and decoding it with the
-  boundary-local rule beats spending equal or greater quantum cost on additional shots decoded by faithful \awqpe{}:
-  $+$\EoneDeltaNine{} pts at $\varepsilon=0.9$ and $+$\EoneDeltaSafe{} pts at $\epssafe$ \CONF{}
-  (Section~\ref{sec:e1}). The gain comes from the pairing of the overlap measurement with a decoder that can certify
-  its use, not from either alone. It is a gain over faithful decoding. A post hoc replay of the E1 records finds no
-  measurable advantage of overlap in exact success under an approximate Bayes decoder, and that decoder applied to the
-  shots alone does better still \EXPLOR{} (Section~\ref{sec:ladder}). E1 is therefore not evidence that overlap beats the
-  best use of its controller's posterior.
-  \item \emph{Without a posterior, at larger registers.} E1's overlap is placed by a controller whose classical cost is
-  exponential in $n$. In a further held-out test, ES1, overlap fixed at every boundary and decoded by the
-  boundary-local rule beats equal-or-greater-cost extra shots decoded by faithful \awqpe{} at $n=12$ and $n=32$, for
-  example $+$\EsDeltaNthirtytwoSafe{} pts at $n=32$ and $\epssafe$ \CONF{}. Neither arm uses a posterior, and their
-  classical decoding is linear in $n$ (Section~\ref{sec:es1}). Within the tested conditions, this is the paper's
-  stronger practical result, for pipelines that cannot afford a posterior.
+  \item \emph{What overlap is worth.} Several held-out tests found overlap better than extra shots, by an amount set by
+  the decoder \CONF{} (Sections~\ref{sec:overlap}--\ref{sec:blao}). With a likelihood decoder the gain was small. With a
+  boundary-local stitching rule that we derive, it was larger: $+$\EoneDeltaNine{} pts over extra shots decoded by
+  faithful \awqpe{} (E1), and $+$\EsDeltaNthirtytwoSafe{} pts at $n=32$ over round-robin shots decoded by faithful
+  \awqpe{}, with no posterior anywhere (ES1). On identical overlap data the same rule exceeds an earlier extended
+  stitcher by $+$\CBDeltaNine{} pts (C-B, a decoder comparison). Under near-Bayes decoding of every arm, however,
+  overlap's advantage over well-allocated shots disappears. In a development study over window widths $2$--$6$ and
+  $n\le40$, fixed overlap and informed shot allocation are within \StwoEqCostMin{} to $+$\StwoEqCostMax{} pts at equal
+  cost \DEVONLY{}, and the held-out D-061 data give the same picture (\SthreeEqCostMin{} to $+$\SthreeEqCostMax{} pts)
+  \EXPLOR{}. Overlap still beats round-robin shots, by $+$\SthreeVsRRMin{} to $+$\SthreeVsRRMax{} pts \EXPLOR{}. A
+  Chernoff analysis explains the pattern: per unit of quantum cost an overlap window beats the best single chunk window
+  only for phases close to a boundary tie, and an informed allocator already finds the best chunk window
+  (Section~\ref{sec:trellis}).
   \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
   information-gain placement. This is a development-stage stop \DEVONLY{} (Section~\ref{sec:tracka}).
   \item \emph{Credible stopping.} A posterior-credible stopping rule saves \PeightSavingMin--\PeightSavingMax\% of
@@ -79,13 +87,14 @@ only confirmatory results carry claims.
 
 \paragraph{Scope}
 All of this is established in an ideal kernel model, validated against circuit simulation, with stylised noise and
-without hardware. The boundary-local results cover 4-bit windows, one shot budget per experiment and $n\le32$. We make
-no claim of
-universality beyond the tested scope (Section~\ref{sec:limitations}).
+without hardware. The decoder test covers 4-bit windows and $n\le40$, with 2- and 6-bit windows reported
+descriptively; the boundary-local tests cover 4-bit windows and $n\le32$. Each test uses one shot budget. We make no
+claim of universality beyond the tested scope (Section~\ref{sec:limitations}).
 
 \paragraph{Outline}
 Section~\ref{sec:background} sets out the model and faithful \awqpe{}, and Section~\ref{sec:methods} the adaptive
 actions, decoders and protocol. The results follow in the order allocation (Section~\ref{sec:allocation}), overlap
-(Section~\ref{sec:overlap}), boundary-local decoding (Section~\ref{sec:blao}), stopping (Section~\ref{sec:stopping}),
-and noise and circuit validation (Section~\ref{sec:noise}).
-Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss, qualify and summarise them.
+(Section~\ref{sec:overlap}), boundary-local decoding (Section~\ref{sec:blao}), near-Bayes decoding and the
+overlap-versus-shots question under it (Section~\ref{sec:trellis}), stopping (Section~\ref{sec:stopping}), and noise
+and circuit validation (Section~\ref{sec:noise}). Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss,
+qualify and summarise them.

@@ -1,54 +1,59 @@
 \begin{frontmatter}
 
-\title{Where does adaptivity pay in windowed quantum phase estimation?\\
-Held-out tests of information-guided allocation, overlap, boundary-local decoding and credible stopping}
+\title{Decoding, not overlap, carries the gain in windowed quantum phase estimation:\\
+held-out tests of allocation, overlap, decoding and stopping}
 
+%% CONSENT PENDING (D-062, 24 Oct 2026): Dr Alok Shukla is listed as a co-author at the scholar's request, but his
+%% agreement to authorship has not yet been received. Do not submit this file until he has confirmed in writing
+%% (name form, affiliation and CRediT roles). If he declines, remove his author and address lines and the CRediT entry.
 \author[inst1]{Sanjay Lakshmanan R}
 \ead{rajasanjay21@gmail.com}
 \ead[url]{https://orcid.org/0009-0006-9042-254X}
 
+\author[inst1]{S. Sountharrajan\corref{cor1}}
+\ead{s_sountharrajan@ch.amrita.edu}
+\ead[url]{https://orcid.org/0000-0003-4248-3875}
+
+\author[inst2]{Alok Shukla}
+
+\cortext[cor1]{Corresponding author.}
+
 \address[inst1]{Department of Computer Science and Engineering,
 Amrita Vishwa Vidyapeetham, Chennai, India}
+\address[inst2]{School of Arts and Sciences, Ahmedabad University, Ahmedabad, India}
 
 %% Abstract written last, from the stable Results/Discussion wording; every number is a generated macro.
 \begin{abstract}
-Windowed quantum phase estimation measures a phase in short blocks of controlled powers and stitches their readings
-together. It exposes several decisions a classical controller could adapt: where to spend shots, whether to add
-windows that straddle chunk boundaries, how to decode the counts, and when to stop. We ask which of these pay at
-controlled cost. Each confirmatory test was pre-declared and run once on held-out phases. The tests are paired by common
-random numbers and matched in quantum cost (U-queries) so as to favour the comparator. They use an analytically exact
+Windowed quantum phase estimation measures a phase in short blocks of controlled powers and combines their readings
+classically. A classical controller can adapt four things: where to spend shots, whether to add windows that straddle
+chunk boundaries, how to decode the counts, and when to stop. We ask which of these pay at controlled quantum cost.
+Each confirmatory test was pre-declared, run once on held-out phases and paired by common random numbers, in an exact
 Dirichlet-kernel model validated against circuit simulation.
 
-The adaptive windowed algorithm \awqpe{} has an infinite-shot failure floor at its suggested threshold
-$\varepsilon=0.9$, whose size we give in closed form. A geometry-dependent safe threshold removes it.
+The largest gains we confirm come from decoding. The windowed likelihood is an exact chain in the partial phases, so a
+trellis decoder finds the most probable answer cell of a finite-precision version of the model in time linear in the
+register size. On identical measurement data, for 12- to 40-bit phases, it raises exact success over a boundary-local
+stitching decoder by $+$\SthreeGblTwelve{} to $+$\SthreeGblForty{} points and over the original adaptive windowed
+algorithm (\awqpe{}) by $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points. All nine pre-declared tests pass
+after Holm correction.
 
-Allocating shots by expected information gain about the answer cell beats uniform allocation under every decoder
-($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} points). Fisher-information allocation is harmful.
+Overlapping windows beat round-robin shots, but under near-Bayes decoding they gain little over shots placed by
+information gain: on held-out data the two are within \SthreeEqCostMin{} to $+$\SthreeEqCostMax{} points of each
+other at equal cost. The large overlap advantages we found earlier were measured against faithful \awqpe{} decoding
+or round-robin allocation.
 
-Windows straddling a boundary beat additional shots at equal or greater quantum cost, by an amount set by the decoder.
-We derive a boundary-local decoding rule that uses such a window only when a local certificate, exact in the
-infinite-shot limit, supports the substitution. Collecting overlap and decoding it with this rule beats spending equal or greater quantum cost on
-additional shots decoded by faithful \awqpe{}: $+$\EoneDeltaNine{} points [\EoneCILoNine, \EoneCIHiNine] at
-$\varepsilon=0.9$ and $+$\EoneDeltaSafe{} [\EoneCILoSafe, \EoneCIHiSafe] at the safe threshold. A post hoc replay of
-these records indicates that the advantage is over faithful decoding: an approximate Bayes decoder achieves higher
-exact success from the extra shots alone. Separately, as a
-decoder comparison on identical overlap data, the rule exceeds an earlier extended decoder by $+$\CBDeltaNine{} points.
-Placing overlap by a boundary-local criterion adds nothing measurable beyond global information-gain placement. In a
-further held-out test that uses no posterior at all, overlap fixed at every boundary and decoded by the same rule beats
-equal-or-greater-cost extra shots at $n=12$ and $n=32$ ($+$\EsDeltaNthirtytwoSafe{} points at $n=32$ and the safe
-threshold), with classical decoding linear in $n$.
+\awqpe{} has an infinite-shot failure floor at its suggested threshold $\varepsilon=0.9$, which we give in closed form
+and which a geometry-dependent safe threshold removes. Allocating shots by expected information about the answer cell
+beats uniform allocation ($+$\PfiveEigDeltaDtwo{} to $+$\PfiveEigDeltaSafe{} points), whereas Fisher-information
+allocation is harmful. Posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots at fine
+tolerance and keeps its coverage out of sample.
 
-Posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots at fine tolerance and keeps its
-coverage out of sample, as prior calibration predicts. Under noise it stays calibrated only if its likelihood models the
-noise.
-
-The scope is an ideal model with stylised noise and no hardware. The boundary-local results cover 4-bit windows, one
-shot budget per experiment and $n\le32$, and their overlap windows use one more control qubit than the chunks.
+The scope is an ideal model with stylised noise and no hardware.
 \end{abstract}
 
 \begin{keyword}
-quantum phase estimation \sep windowed QPE \sep adaptive measurement
-\sep Bayesian experimental design \sep decoding \sep held-out evaluation
+quantum phase estimation \sep windowed QPE \sep decoding \sep trellis \sep adaptive measurement
+\sep Bayesian experimental design \sep held-out evaluation
 \end{keyword}
 
 \end{frontmatter}

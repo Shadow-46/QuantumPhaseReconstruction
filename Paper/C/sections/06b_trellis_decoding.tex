@@ -1,0 +1,171 @@
+%% Paper C, Section 7 (D-062 revision): near-Bayes trellis decoding (Stage 1 tooling, D-059), the overlap-versus-shots
+%% question under it (Stage 0 theory; Stage 2 development, D-060) and the held-out decoder test D-061.
+%% Numbers only via generated macros: C/generated_s3 (make_paper_c_assets_s3.py).
+\section{Near-Bayes decoding and what overlap is worth under it}\label{sec:trellis}
+
+Sections~\ref{sec:overlap}--\ref{sec:blao} found that the value of overlap depends on the decoder, and the post hoc
+replay of Section~\ref{sec:ladder} suggested that a decoder close to Bayes-optimal would change the comparison. This
+section makes such a decoder practical at large $n$ and asks two questions with it. How much does decoding alone
+gain on identical measurement data? And once every arm is decoded this way, is overlap still worth more than shots?
+
+\subsection{A linear-time trellis decoder}\label{sec:trellismethod}
+
+\paragraph{Target}
+Under a uniform prior the Bayes decision for \exactmetric{} is cell-MAP (Proposition~\ref{prop:bayes}): return the
+cell that maximises the likelihood integrated over the cell. Earlier we approximated it by quadrature over candidate
+cells, at a cost that grows as $2^n$ (Section~\ref{sec:ladder}).
+
+\paragraph{Chain structure}
+Shift the phase by half a cell, $\psi=\varphi+2^{-(n+1)} \bmod 1$, so that the answer $N^\ast$ is the floor cell
+$c=\lfloor 2^n\psi\rfloor$ and the wraparound at $\varphi\approx0$ disappears. Write $v=\mathrm{frac}(2^n\psi)$ for the
+position inside the cell and let $d_i$ be the digit of $c$ in chunk $i$. For each chunk define the \emph{partial
+phase} $r_i=\mathrm{frac}(2^{k_i}\psi)$, the value of the bits at and below chunk $i$. Then, exactly,
+\begin{equation}
+  r_{B-1}=\frac{d_{B-1}+v}{M_{B-1}},\qquad r_i=\frac{d_i+r_{i+1}}{M_i},\qquad
+  \delta_i=r_i-2^{\,k_i-n-1}\pmod 1 .
+  \label{eq:chain}
+\end{equation}
+A block at offset $k_i$ therefore sees the phase only through $r_i$, and an overlap block that starts at the same
+offset sees the same $r_i$ at a finer resolution. The likelihood of all counts factorises into a chain
+$L(c,v)=\prod_i E_i(r_i)$, where $E_i$ is the product of the kernel terms of every block at that offset.
+
+\paragraph{Finite-precision state}
+The decoder carries the state $s_i=\lfloor 2^D r_i\rfloor$ with $D$ bits. The transition from one chunk to the next is
+exact: prepend the new digit and drop the lowest bits. Two approximations remain:
+\begin{itemize}
+  \item each emission $E_i$ is evaluated at the midpoint of its state bin, an error of at most $2^{-(D+1)}$ in $r_i$
+  at every level, independent of $n$;
+  \item the within-cell position $v$ is integrated by a $2^{D-m_{B-1}}$-bin rule.
+\end{itemize}
+In the state, the low bits always hold $v$ and the high bits hold digits, so the bits dropped at each transition are
+either position bits, which are summed, or digits, which are maximised with a backpointer. All position bits leave
+the state before any digit does, so every summation happens inside every maximisation. The recursion therefore
+returns the exact cell-MAP of the truncated model, $\arg\max_c \sum_v L_D(c,v)$, not the joint maximum over $c$ and
+$v$ that a Viterbi recursion would give. For windows of different widths a step is split into at most two
+sub-steps, position bits first, so the rule is exact for any widths and overlaps once $D$ covers the lowest chunk.
+
+\paragraph{Cost}
+Per trial the decoder takes $O\bigl(B\,2^D\bar M\bigr)$ time, where $\bar M$ is the mean number of outcomes per block,
+and $O(B\,2^D)$ memory, plus kernel tables of size $2^D\times M$ that are computed once per window shape. With $D$ and
+the window widths fixed, the cost is linear in $n$. We use $D=16$ throughout.
+
+\paragraph{Validation}
+Before any experiment the decoder passed the following checks \VALID{}:
+\begin{itemize}
+  \item it equals brute-force enumeration of the truncated model in all \SoneExactCases{} test cases (window widths
+  $2$--$6$, shifted and O-ext overlaps, several $D$, ideal and noisy kernels), to rounding error in log-mass and with
+  the same argmax;
+  \item at $D=16$ its cell agrees with exhaustive 128-node Gauss--Legendre cell-MAP on the exact model in a fraction
+  \SoneGLAgree{} of synthetic trials, in every geometry tested;
+  \item it reproduces the decoded cells of an earlier, independently written prototype on all \SoneESOneTrials{} frozen
+  ES1 trials at $n=32$;
+  \item on held-out data at $n=24$, $D=16$ and $D=20$ choose the same cell in a fraction \SthreeDtwentyAgree{} of
+  \SthreeDtwentyTrials{} trials.
+\end{itemize}
+All \SonePass{} of \SoneChecks{} pre-declared acceptance checks of the toolkit passed, including the recomputation of
+all \SoneFingerprints{} raw-data fingerprints of the frozen record (\SI{}). We call the decoder \emph{near-Bayes}: it
+is exact for the truncated model, and the truncation is checked, not certified. It is not \awqpe{} and not a
+modification of it.
+
+\subsection{Why overlap should gain little against informed shots}\label{sec:stage0}
+
+Two results from the model frame the question \VALID{}.
+
+\paragraph{Stitching with overlap}
+Consider a decoder that stitches the most frequent reading of each window, with infinitely many shots. If every pair
+of adjacent windows shares at least one bit, stitching reconstructs $N^\ast$ for every phase except a set of measure
+zero. If adjacent windows share no bit, it fails on exactly half of the exact ties at each boundary, so the failure
+probability for a uniform phase is $\sum_i 2^{-(s_i+1)}$, where $s_i$ is the number of bits below boundary $i$. This is
+the tie mechanism behind the $\varepsilon=0.9$ floor of Proposition~\ref{prop:floor}. Simulation matches both
+statements for window widths $2$--$6$ (\SI{}). Overlap therefore matters most to a decoder that reads only the top
+outcome of each window.
+
+\paragraph{Exponents}
+For a likelihood decoder, the error of deciding between two cells on either side of a boundary falls as
+$\exp(-\sum_W S_W C_W)$, where $S_W$ is the number of shots of window $W$ and $C_W$ its Chernoff information for that
+pair. Maximising the exponent for a fixed extra budget in U-queries puts the whole budget on the window with the
+largest $C_W/q(W)$. Evaluating $C_W$ numerically shows that an overlap window has the larger exponent per U-query only
+when the boundary remainder is close to one half, that is, for phases near a boundary tie, and that a one-bit overlap
+is generally more efficient than a wider one. Against round-robin shots, which do not seek the best window, overlap
+should therefore gain. Against an allocator that already places shots on the most informative chunk window, it
+should gain little.
+
+\subsection{Development study: overlap against informed shots}\label{sec:stage2}
+
+A development study tested these predictions with every arm decoded by the trellis \DEVONLY{}. It used
+\StwoTrials{} trials over \StwoCells{} cells: window widths $m=2$--$6$, registers up to $n=40$, and analytic readout,
+jitter and depolarising noise. All arms start from the same base of 8 shots per chunk and add 4-shot batches:
+\begin{itemize}
+  \item EXT: one O-ext batch at every boundary;
+  \item SI: informed shots, a greedy allocator that gives the next chunk batch to the window with the largest expected
+  information about its digit per U-query;
+  \item RR: round-robin chunk batches;
+  \item INF: the informed allocator, also allowed to choose overlap windows.
+\end{itemize}
+Shot arms are matched to EXT at the last point that costs no more U-queries (lower bracket, equal or lower cost) and
+at the first point that costs at least as many (upper bracket).
+
+In the \StwoIdealCells{} noiseless cells (\SI{}):
+\begin{itemize}
+  \item EXT and SI differ by \StwoEqCostMin{} to $+$\StwoEqCostMax{} pts at the lower bracket, with every 95\% interval
+  including zero, and by \StwoEqCostUpperMin{} to $+$\StwoEqCostUpperMax{} pts at the upper bracket;
+  \item EXT beats RR by $+$\StwoVsRRMin{} to $+$\StwoVsRRMax{} pts at the lower bracket, most at narrow windows and
+  large $n$;
+  \item letting the informed allocator choose overlap (INF) changes success by \StwoInfMin{} to $+$\StwoInfMax{} pts;
+  \item on identical data, the trellis exceeds \awqpebl{} and faithful \awqpe{} in every cell.
+\end{itemize}
+Readout and depolarising noise left this picture unchanged. Strong control-phase jitter made overlap worse even at
+equal cost, as the exponent analysis predicts for a channel that blurs fine windows most. Because the decoder effect
+was large and stable while the overlap effect was not, the confirmatory test that followed was designed around the
+decoder.
+
+\subsection{Held-out test of the decoder gain (D-061)}\label{sec:d061}
+
+\paragraph{Design}
+The test was declared, with its configuration and code hashes, before any test-split data existed. It used $[4]^B$
+windows at $n=12$, $24$ and $40$, with \SthreeClusters{} phase clusters per register drawn equally from three strata
+(final-half, boundary-hard and uniform), \SthreeTrials{} trials in all, and a single look. It compares decoders on
+identical counts:
+\begin{itemize}
+  \item $G_{\mathrm{bl}}(n)$: the trellis against \awqpebl{} at $\varepsilon=0.9$, both reading the overlap arm EXT;
+  \item $G_{\mathrm{f}}(n,\varepsilon)$: the trellis against faithful \awqpe{} at $\varepsilon\in\{0.9,\epssafe\}$, both
+  reading round-robin chunk shots at the upper match to EXT.
+\end{itemize}
+Each of the nine comparisons is a one-sided sign-flip test within strata ($20{,}000$ flips, $p=(b+1)/(N+1)$), with
+Holm correction over the nine. A test passes if the adjusted $p<0.05$ and the estimate is at least one point.
+
+\paragraph{Result}
+All \SthreePass{} of \SthreeTests{} tests passed, with \SthreeExcluded{} exclusions (Table~\ref{tab:T8},
+Fig.~\ref{fig:F9}) \CONF{}. Each has one-sided $p=\SthreeP$, the smallest value the test can return, and Holm-adjusted
+$p=\SthreeHolm$.
+\begin{itemize}
+  \item Against \awqpebl{} on the same overlap data the gain is $+$\SthreeGblTwelve{} pts
+  [\SthreeGblTwelveCILo, \SthreeGblTwelveCIHi] at $n=12$, $+$\SthreeGblTwentyFour{} pts
+  [\SthreeGblTwentyFourCILo, \SthreeGblTwentyFourCIHi] at $n=24$ and $+$\SthreeGblForty{} pts
+  [\SthreeGblFortyCILo, \SthreeGblFortyCIHi] at $n=40$.
+  \item Against faithful \awqpe{} on the same shots data it is $+$\SthreeGfNineTwelve{}, $+$\SthreeGfNineTwentyFour{}
+  and $+$\SthreeGfNineForty{} pts at $\varepsilon=0.9$, and $+$\SthreeGfSafeTwelve{}, $+$\SthreeGfSafeTwentyFour{}
+  and $+$\SthreeGfSafeForty{} pts at $\epssafe$.
+\end{itemize}
+In all three families the gain grows with $n$. Each boundary is one more place where a stitching decoder can commit
+to a wrong reading, while the trellis weighs every window's counts jointly.
+
+\PCwide{C/generated_s3/tab_T8_decoder_gain}
+\input{C/figures_s3/F9_decoder_gain}
+
+\paragraph{Overlap against shots on the held-out data}
+The same run recorded, without tests, the overlap-versus-shots quantities of the development study at
+\SthreeSecCells{} geometries (\SI{}) \EXPLOR{}. Decoded by the trellis, EXT and informed
+shots are within \SthreeEqCostMin{} to $+$\SthreeEqCostMax{} pts at equal or lower cost, and informed shots are ahead
+at the upper bracket, where they receive more U-queries. EXT beats round-robin shots at equal or lower cost by
+$+$\SthreeVsRRMin{} to $+$\SthreeVsRRMax{} pts. These held-out estimates reproduce the development pattern, but they
+are descriptive and carry no claim.
+
+\paragraph{Reading}
+D-061 is a decoder comparison. It fixes the measurement data and changes only the decoder, so on its own it says
+nothing about which resource to buy. Its consequence for the earlier results is direct. The E1 and ES1 advantages
+were measured against shots decoded by faithful \awqpe{}, which on the same counts leaves between
+\SthreeGfSafeTwelve{} and \SthreeGfNineForty{} points of exact success unused. With a near-Bayes decoder on every arm,
+fixed overlap is roughly equivalent to informed shot allocation and better than round-robin allocation. Within this
+scope, a windowed estimator gains most by decoding well, and then by informed allocation; overlap is an alternative
+to informed allocation rather than an addition to it.

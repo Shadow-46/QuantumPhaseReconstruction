@@ -4,19 +4,25 @@
 \input{C/preamble}
 \InputIfFileExists{C/generated/numbers}{}{}
 \InputIfFileExists{C/generated_ext/numbers_ext}{}{}
+\InputIfFileExists{C/generated_s3/numbers_s3}{}{}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
 
 \begin{document}
 \begin{frontmatter}
-\title{Supplementary Information: Where does adaptivity pay in windowed quantum phase estimation?}
+\title{Supplementary Information: Decoding, not overlap, carries the gain in windowed quantum phase estimation}
+%% CONSENT PENDING for author 3 (see C/frontmatter.tex).
 \author[inst1]{Sanjay Lakshmanan R}
+\author[inst1]{S. Sountharrajan}
+\author[inst2]{Alok Shukla}
 \address[inst1]{Department of Computer Science and Engineering,
 Amrita Vishwa Vidyapeetham, Chennai, India}
+\address[inst2]{School of Arts and Sciences, Ahmedabad University, Ahmedabad, India}
 \begin{abstract}
 This supplement documents the implementation choices for faithful \awqpe{}, the development-stage and validation
 phases, the cell-level unified-controller results, the BLAO pilot, development run and V7 map, the P10 provenance
-status, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labelled as in
+status, the trellis toolkit validation, the overlap development study and the secondary quantities of the held-out
+decoder test D-061, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labelled as in
 the main text.
 \end{abstract}
 \end{frontmatter}
@@ -196,6 +202,41 @@ replication analysis is reported on the 144 clusters the frozen runs contain.
 
 \PCwide{C/generated/tab_S_Pten}
 
+\section{Trellis toolkit validation (Stage 1)}\label{si:stage1}
+
+The trellis decoder, the simulator for arbitrary window widths and overlaps, the informed allocator and the circuit
+checks were built as one toolkit and accepted against \SoneChecks{} checks declared before any experiment (decision
+record D-059) \VALID{}. All \SonePass{} passed:
+\begin{itemize}
+  \item exactness against brute-force enumeration of the truncated model in \SoneExactCases{} cases;
+  \item convergence of the $D=16$ cell to exhaustive Gauss--Legendre cell-MAP, agreement \SoneGLAgree{};
+  \item backward compatibility: identical decoded cells to the earlier prototype on all \SoneESOneTrials{} frozen
+  ES1 trials at $n=32$;
+  \item infinite-shot stitching: with at least one shared bit, no failures except exact ties for widths $2$--$6$; with
+  none, failure rates matching $\sum_i 2^{-(s_i+1)}$;
+  \item forward--backward marginals equal to brute-force posteriors; deterministic, firewalled allocation; exact
+  integer phase reduction up to $n=40$;
+  \item statevector circuits equal to the kernel, with no Holm-rejected readout or jitter test;
+  \item recomputation of all \SoneFingerprints{} raw-data fingerprints of the frozen record, unchanged.
+\end{itemize}
+
+\section{Overlap development study (D-060)}\label{si:stage2}
+
+Table~\ref{tab:SStageTwo} gives the noiseless cells of the development study described in
+main text, Section~7.3 \DEVONLY{}. Noise cells (readout, depolarising and jitter) are in the
+repository summary. The informed allocator makes a fixed maximum number of decisions per trial and then continues
+round-robin; the summary records how often this fallback was used. Development data, one sample per cell and many
+estimands mean that single intervals excluding zero are expected by chance.
+
+\PCwide{C/generated_s3/tab_S_Stage2}
+
+\section{Held-out decoder test D-061: secondary quantities}\label{si:stage3}
+
+Table~\ref{tab:SStageThree} gives the overlap-versus-shots quantities recorded in the D-061 run \EXPLOR{}. They were
+declared as secondary and descriptive before the run and are not tested.
+
+\PCwide{C/generated_s3/tab_S_Stage3_secondary}
+
 \section{Errata and analysis corrections}\label{si:errata}
 
 \begin{itemize}
@@ -231,7 +272,7 @@ sha256 of its source.
 \begin{widetable}
 \centering\small
 \caption{Frozen runs used in this paper. Rows below the second rule were added after the freeze tag under decision
-records D-047 to D-054. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
+records D-047 to D-054, and rows below the third rule under D-060 and D-061. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
 the ES1 freeze. The D1 replay re-executes the frozen E1 configuration, whose hash it shows.}\label{tab:Sfreeze}
 \begin{tabular}{llllll}
 \toprule
@@ -253,6 +294,9 @@ ES dev & \texttt{es\_dev\_pilot/20261009T193556Z} & c6aa863 & 7f44e4b5eebff88e &
 ES1 & \texttt{es\_confirm/20261009T194024Z} & c6b7672 & b33d6b4c224cc407 & ed7714315544f083 & \CONF{} \\
 D1 replay & \texttt{d1\_replay\_e1/20261009T193140Z} & 87d9128 & 0ae998392538c646 & b45dd2fe5360e4fa & \EXPLOR{} \\
 D1 refined & \texttt{d1r\_refine\_e1/20261011T131217Z} & a63ffcd & 0ae998392538c646 & 880278731d322629 & \EXPLOR{} \\
+\midrule
+Stage 2 & \texttt{overlap\_stage2\_dev/20261022\_full} & 2535ce6 & 1fc2f3f08a1eb2ad & f010230902cc4ce4 & \DEVONLY{} \\
+D-061 & \texttt{overlap\_stage3/20261022T173613Z} & 67b90a5 & 6114e1b863a61687 & 1da8f785ec608fd2 & \CONF{} \\
 \bottomrule
 \end{tabular}
 \end{widetable}

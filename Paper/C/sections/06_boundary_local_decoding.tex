@@ -127,9 +127,10 @@ difference is smaller, $+$\UniEoneNine{} pts at $\varepsilon=0.9$ and $+$\UniEon
 (descriptive) \EXPLOR{}.
 
 \paragraph{Interpretation}
-E1 is the paper's practical result. Within the stated scope, overlap collected by the frozen global controller and
-decoded by the boundary-local rule beats spending equal or greater quantum cost on additional shots decoded by faithful
-\awqpe{}, at both thresholds.
+Within the stated scope, overlap collected by the frozen global controller and decoded by the boundary-local rule
+beats spending equal or greater quantum cost on additional shots decoded by faithful \awqpe{}, at both thresholds. The
+comparator's decoder matters: the analysis below and Section~\ref{sec:trellis} show that a near-Bayes decoder applied
+to the shots alone closes the gap.
 
 The E1 effect is smaller than the C-B effect, and that is expected. The two estimands have different comparators: a
 weak extended decoder on the same data in C-B, and a budget-matched shots-only faithful decoder in E1. The two numbers
@@ -197,6 +198,7 @@ not reflect a measurable advantage of the overlap in exact-success probability. 
 full. E1's controller already holds a grid posterior, and on this evidence decoding the shots with it would do better. The practical case for
 \awqpebl{} lies where no posterior is affordable (Section~\ref{sec:es1}). An earlier analysis that used the frozen grid
 alone suggested that \awqpebl{} was close to the Bayes decoder at $n=12$. That reading is withdrawn (\SI{}).
+Section~\ref{sec:trellis} replaces this post hoc comparison with a linear-time decoder and a held-out test.
 
 \subsection{Overlap without a posterior, at larger registers (ES1)}\label{sec:es1}
 
@@ -234,7 +236,10 @@ replayed all \EsReplayShards{} ES1 shards bit for bit and rebuilt every cost fro
 \paragraph{Reading}
 The advantage is larger at $n=32$ than at $n=12$. That is consistent with each boundary being a chance for the faithful
 stitcher to fail and for the certified substitution to repair it, although two cells do not establish a trend. ES1 does not replace E1, which tests overlap placed by the information-gain
-controller. It shows that a classically cheap version of the same pairing works at $n=32$.
+controller. It shows that a classically cheap version of the same pairing beats faithful decoding of round-robin
+shots at $n=32$. It does not show that the pairing beats the best posterior-free option: the trellis decoder of
+Section~\ref{sec:trellis} also needs no grid posterior, its cost is linear in $n$, and on identical data it exceeds
+\awqpebl{} at every register size tested.
 
 The scope is narrow:
 \begin{itemize}

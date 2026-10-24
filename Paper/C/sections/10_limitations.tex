@@ -33,6 +33,16 @@ width. Width-3 boundaries would need a separate
 certificate. Other budgets, widths and noise were not tested. These results therefore do not establish that the
 boundary-local rule helps universally, under noise or on hardware.
 
+\paragraph{Scope of the decoder results}
+The trellis decoder is exact for a truncated model with $D=16$ bits of state. Its agreement with exact cell-MAP is
+checked, not certified, and a different $D$ could matter at registers larger than those tested. D-061 covers 4-bit
+windows at $n\in\{12,24,40\}$, one shot budget and the ideal model; 2- and 6-bit windows and noise appear only in the
+development study and descriptive quantities. D-061 compares decoders on fixed data. Its secondary overlap-versus-shots
+quantities are descriptive, so the statement that overlap gains little over informed allocation rests on development
+and descriptive evidence, not on a confirmatory test. The informed allocator is greedy with a one-step look-ahead and
+falls back to round-robin after a fixed number of decisions; a stronger allocator could change the comparison in
+either direction.
+
 \paragraph{Comparators and metrics}
 \begin{itemize}
   \item The E1 comparator is an information-guided shots-only path, and the ES1 comparator a round-robin one. Both are
@@ -55,12 +65,17 @@ Section~\ref{sec:p10} shows that single-run phase-cluster intervals for small ef
 
 \paragraph{Classical cost}
 Classical cost is analysed asymptotically (Section~\ref{sec:resources}), not benchmarked. The allocation, stopping and
-E1 placement rules need a grid posterior whose cost grows as $2^n$. Only ES1 and the stitching decoders avoid it.
+E1 placement rules of the original programme need a grid posterior whose cost grows as $2^n$. The stitching decoders,
+ES1 and the trellis decoder avoid it. The trellis's linear scaling is in time per trial for fixed $D$ and window
+widths; its kernel tables are large at $D=16$ and are built once per window shape.
 
 \paragraph{Post-freeze additions}
 ES1 and the Bayes-decoder replays were added after the original experimental programme was frozen, in a separate
 research phase. ES1 has its own development pilot and was frozen before its held-out run. The replay reproduces the
-frozen E1 records exactly and is labelled exploratory. Neither changes any earlier result.
+frozen E1 records exactly and is labelled exploratory. Neither changes any earlier result. The trellis toolkit, the
+development study and D-061 were added later still, each with its own decision record; D-061 was frozen by
+configuration and code hash before its single run on a fresh test pool. They change the interpretation of the
+earlier overlap results, as stated in Section~\ref{sec:trellis}, but not the results themselves.
 
 \paragraph{Provenance}
 The allocation-to-circuit experiments (P5--P10) record their code provenance by launch commit. The boundary-local
