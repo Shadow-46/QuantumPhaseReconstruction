@@ -86,7 +86,7 @@ not an improvement of \awqpe{}, since neither decoder is \awqpe{}.
 
 The comparator is also weak in a specific sense. \awqpeext{} on ungated, information-gain-placed overlap is the pairing
 that the overlap experiments had found unhelpful (Section~\ref{sec:overlap}). In the E1 run below, it scores
-\emph{below} the shots-only comparator (Fig.~\ref{fig:F6}). The size of $\Delta_{\mathrm{B}}$ therefore partly
+\emph{below} the shots-only comparator (Section~\ref{sec:ladder}). The size of $\Delta_{\mathrm{B}}$ therefore partly
 reflects how poorly \awqpeext{} uses this overlap, and C-B alone cannot establish that the combination is worth its
 cost. That is what E1 tests.
 
@@ -136,69 +136,20 @@ The E1 effect is smaller than the C-B effect, and that is expected. The two esti
 weak extended decoder on the same data in C-B, and a budget-matched shots-only faithful decoder in E1. The two numbers
 answer different questions and are not to be combined or substituted for one another.
 
-\PCwide{C/figures/F6_ladder}
-
 \subsection{Where the E1 gain comes from}\label{sec:ladder}
 
-Figure~\ref{fig:F6} places the arms recorded in the E1 run on one exact-success scale. Only the E1 arrow is a
-confirmatory comparison. The other rungs are descriptive or exploratory, and the C-B annotation refers to the separate
-C-B run. Three patterns stand out \EXPLOR{}.
+A descriptive ladder of every arm recorded in the E1 run, and a post hoc replay of the E1 records with an approximate
+Bayes decoder, are given in the \SI{} \EXPLOR{}. Two findings matter here.
 \begin{itemize}
-  \item The same overlap data decoded by \awqpeext{} scored \EonePextNine{} at $\varepsilon=0.9$. That is below the
-  shots-only comparator, so the F-ext overlap pays only when it is decoded by a rule that can certify a substitution
-  locally.
-  \item The gated trajectories decoded by \awqpeext{} scored \EonePgextGNine{}, against \EonePshotsGNine{} for their own
-  shots-only match. This is a smaller margin than \awqpebl{} achieves on ungated overlap.
-  \item With \Dtwo{} decoding, the F-ext overlap and the shots-only comparator gave nearly equal exact success
-  (\EonePdtwoFNine{} and \EonePdtwoShotsNine{}).
+  \item The same overlap data decoded by \awqpeext{} scored \EonePextNine{} at $\varepsilon=0.9$, below the shots-only
+  comparator's \EonePshotsNine{}. The E1 gain belongs to the pairing of overlap with a decoder that can certify its use.
+  \item Under the approximate Bayes decoder, overlap shows no measurable advantage in exact success over the
+  equal-or-greater-cost shots (\DrQoneNtwelve{} pts at $n=12$ and \DrQoneNsixteen{} pts at $n=16$). \awqpebl{} on the
+  overlap data minus that decoder on the shots alone is \DrQfourNtwelve{} and \DrQfourNsixteen{} pts.
 \end{itemize}
-The last point fits the small \Dtwo{} overlap effect of Section~\ref{sec:overlap}. A likelihood decoder already extracts
-most of the available information from either resource.
-
-The E1 gain is therefore an interaction between the overlap measurement and the decoder that reads it. Neither
-overlap alone nor the decoder alone produces it.
-
-\paragraph{\awqpebl{} against \Dtwo{} (exploratory)}
-On the identical C-B trajectories, \awqpebl{} exceeded the frozen \Dtwo{} decoder by $+$\CBDtwoDeltaNine{} pts
-[\CBDtwoCILoNine, \CBDtwoCIHiNine] at $\varepsilon=0.9$ (\CBPblNine{} against \CBPdtwoNine{}) \EXPLOR{}. This is
-descriptive only and has a caveat. \Dtwo{} is a grid point-MAP decoder, rounded to $n$ bits. It is not a rule that
-maximises the posterior mass of each $n$-bit numerator, and a numerator-MAP decoder could behave differently on this
-metric. We make no claim that \awqpebl{} outperforms likelihood decoding in general.
-
-\paragraph{Comparison with an approximate Bayes decoder (exploratory)}
-Because every E1 trajectory is generated from recorded seeds, we replayed the frozen run and reproduced every stored
-column of all \DrShards{} shards exactly. We then applied a numerical approximation to the cell-MAP decoder of
-Proposition~\ref{prop:bayes} to the same records (post hoc; \SI{}) \EXPLOR{}. The cell masses have to be computed
-accurately. The frozen likelihood grid (Section~\ref{sec:eigmethod}) gives a first-order quadrature with
-$2^{\DoneRefineNtwelve}$ points per cell at $n=12$ and $2^{\DoneRefineNsixteen}$ at $n=16$, and it understates cell-MAP
-success by several points. We therefore recomputed the masses with up to $2^{\DrTopNsixteen}$ points per cell. With the
-midpoint rule, the chosen cell differed from the finest-level choice in at most \DrMidChangesMax{} of \DrTrialsValid{}
-trials per register and path, and the success rates did not change at the reported precision. In every sampled trial
-its choices matched 128-node Gauss--Legendre quadrature. A pre-declared criterion, that the grid and midpoint rules
-choose the same cell in at least 99.9\% of trials, was not met: agreement reached \DrGridAgreeNtwelve\% and
-\DrGridAgreeNsixteen\% at the finest level, because the first-order rule converges slowly at near-tie phases. We
-therefore treat the midpoint values as an accurate approximation to the uniform-prior Bayes decoder, not as a certified
-optimum.
-\begin{itemize}
-  \item \emph{No measurable advantage of overlap in exact success.} Approximate-Bayes success on F-ext minus
-  approximate-Bayes success on the equal-or-greater-cost shots path is \DrQoneNtwelve{} pts [\DrQoneCILoNtwelve,
-  \DrQoneCIHiNtwelve] at $n=12$ and \DrQoneNsixteen{} pts [\DrQoneCILoNsixteen, \DrQoneCIHiNsixteen] at $n=16$. This
-  concerns one decision metric. It does not show that the overlap block carries no additional information of any kind.
-  \item \emph{\awqpebl{} falls below the approximate Bayes decoder.} On the same overlap data it scores
-  \DrQtwoNtwelve{} pts [\DrQtwoCILoNtwelve, \DrQtwoCIHiNtwelve] at $n=12$ and \DrQtwoNsixteen{} pts
-  [\DrQtwoCILoNsixteen, \DrQtwoCIHiNsixteen] at $n=16$ relative to it (\DrQtwoSFourNtwelve{} and \DrQtwoSFourNsixteen{} on
-  uniformly drawn phases).
-  \item \emph{The approximate Bayes decoder applied to the shots alone does better still.} \awqpebl{} on F-ext minus
-  that decoder on the shots-only path is \DrQfourNtwelve{} pts [\DrQfourCILoNtwelve, \DrQfourCIHiNtwelve] at $n=12$ and
-  \DrQfourNsixteen{} pts [\DrQfourCILoNsixteen, \DrQfourCIHiNsixteen] at $n=16$.
-\end{itemize}
-All intervals are post hoc phase-cluster bootstrap intervals, without multiplicity control. The E1 gain therefore does
-not reflect a measurable advantage of the overlap in exact-success probability. It reflects information that faithful
-\awqpe{} leaves unused on the shots path and that \awqpebl{}, reading the overlap, recovers in large part but not in
-full. E1's controller already holds a grid posterior, and on this evidence decoding the shots with it would do better. The practical case for
-\awqpebl{} lies where no posterior is affordable (Section~\ref{sec:es1}). An earlier analysis that used the frozen grid
-alone suggested that \awqpebl{} was close to the Bayes decoder at $n=12$. That reading is withdrawn (\SI{}).
-Section~\ref{sec:trellis} replaces this post hoc comparison with a linear-time decoder and a held-out test.
+The E1 gain is therefore a gain over faithful decoding of the shots path, not over the best use of the posterior that
+E1's controller computes. Section~\ref{sec:trellis} replaces this post hoc comparison with a linear-time decoder and a
+held-out test.
 
 \subsection{Overlap without a posterior, at larger registers (ES1)}\label{sec:es1}
 

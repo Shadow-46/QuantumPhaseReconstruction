@@ -21,11 +21,10 @@
 - [ ] **Table of Contents image**, 55 × 50 mm (see `TOC_ENTRY.md`).
 
 ## Recommended
-- [ ] **Length.** About 19,700 words with 17 display items, against a typical 3,000–8,000 words. Decide whether to move:
-  - the P7 unified controller;
-  - the P9/P10 noise detail;
-  - the E1 ladder or the C-B/E1 detail;
-  to the SI.
+- [x] **Length, first trim (24 Oct).** The E1 ladder, the P7 detail and the P9/P10 detail moved verbatim to the SI; short summaries with the key numbers (all generated macros) stay in the main text.
+  - Main text: 25 → 23 pages, about 19,700 → 18,000 words of PDF text (including references and table text), 17 → 14 display items.
+  - SI: 7 → 10 pages.
+- [ ] **Length, further.** Still above AQT's typical 3,000–8,000 words. The largest remaining block is Section 3 (methods, about 4,300 words source), which could move largely to the SI. Author decision.
 - [ ] **Preprint.** Decide whether to post the submitted version on arXiv (AQT allows it).
 - [ ] **Code DOI.** Code is local only (no push, per the 24 Oct decision). The code-availability text promises release before publication; keep that promise or change the text.
 - [ ] **Suggested reviewers**, if the submission system asks: chosen by the authors.

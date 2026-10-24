@@ -145,6 +145,181 @@ After the result was recorded, a separate audit checked the run without changing
   simulator's fidelity above about $n=40$. Neither limit affects $n\le32$.
 \end{itemize}
 
+%% D-062 trim: moved verbatim from main-text Section 6.5 (summary and label remain there).
+\section{Where the E1 gain comes from (detail of main text, Section~6.5)}\label{si:ladder}
+
+\PCwide{C/figures/F6_ladder}
+
+Figure~\ref{fig:F6} places the arms recorded in the E1 run on one exact-success scale. Only the E1 arrow is a
+confirmatory comparison. The other rungs are descriptive or exploratory, and the C-B annotation refers to the separate
+C-B run. Three patterns stand out \EXPLOR{}.
+\begin{itemize}
+  \item The same overlap data decoded by \awqpeext{} scored \EonePextNine{} at $\varepsilon=0.9$. That is below the
+  shots-only comparator, so the F-ext overlap pays only when it is decoded by a rule that can certify a substitution
+  locally.
+  \item The gated trajectories decoded by \awqpeext{} scored \EonePgextGNine{}, against \EonePshotsGNine{} for their own
+  shots-only match. This is a smaller margin than \awqpebl{} achieves on ungated overlap.
+  \item With \Dtwo{} decoding, the F-ext overlap and the shots-only comparator gave nearly equal exact success
+  (\EonePdtwoFNine{} and \EonePdtwoShotsNine{}).
+\end{itemize}
+The last point fits the small \Dtwo{} overlap effect of main text, Section~5. A likelihood decoder already extracts
+most of the available information from either resource.
+
+The E1 gain is therefore an interaction between the overlap measurement and the decoder that reads it. Neither
+overlap alone nor the decoder alone produces it.
+
+\paragraph{\awqpebl{} against \Dtwo{} (exploratory)}
+On the identical C-B trajectories, \awqpebl{} exceeded the frozen \Dtwo{} decoder by $+$\CBDtwoDeltaNine{} pts
+[\CBDtwoCILoNine, \CBDtwoCIHiNine] at $\varepsilon=0.9$ (\CBPblNine{} against \CBPdtwoNine{}) \EXPLOR{}. This is
+descriptive only and has a caveat. \Dtwo{} is a grid point-MAP decoder, rounded to $n$ bits. It is not a rule that
+maximises the posterior mass of each $n$-bit numerator, and a numerator-MAP decoder could behave differently on this
+metric. We make no claim that \awqpebl{} outperforms likelihood decoding in general.
+
+\paragraph{Comparison with an approximate Bayes decoder (exploratory)}
+Because every E1 trajectory is generated from recorded seeds, we replayed the frozen run and reproduced every stored
+column of all \DrShards{} shards exactly. We then applied a numerical approximation to the cell-MAP decoder of
+Proposition~2 of the main text to the same records (post hoc; Section~\ref{si:d1}) \EXPLOR{}. The cell masses have to be computed
+accurately. The frozen likelihood grid (main text, Section~3.2) gives a first-order quadrature with
+$2^{\DoneRefineNtwelve}$ points per cell at $n=12$ and $2^{\DoneRefineNsixteen}$ at $n=16$, and it understates cell-MAP
+success by several points. We therefore recomputed the masses with up to $2^{\DrTopNsixteen}$ points per cell. With the
+midpoint rule, the chosen cell differed from the finest-level choice in at most \DrMidChangesMax{} of \DrTrialsValid{}
+trials per register and path, and the success rates did not change at the reported precision. In every sampled trial
+its choices matched 128-node Gauss--Legendre quadrature. A pre-declared criterion, that the grid and midpoint rules
+choose the same cell in at least 99.9\% of trials, was not met: agreement reached \DrGridAgreeNtwelve\% and
+\DrGridAgreeNsixteen\% at the finest level, because the first-order rule converges slowly at near-tie phases. We
+therefore treat the midpoint values as an accurate approximation to the uniform-prior Bayes decoder, not as a certified
+optimum.
+\begin{itemize}
+  \item \emph{No measurable advantage of overlap in exact success.} Approximate-Bayes success on F-ext minus
+  approximate-Bayes success on the equal-or-greater-cost shots path is \DrQoneNtwelve{} pts [\DrQoneCILoNtwelve,
+  \DrQoneCIHiNtwelve] at $n=12$ and \DrQoneNsixteen{} pts [\DrQoneCILoNsixteen, \DrQoneCIHiNsixteen] at $n=16$. This
+  concerns one decision metric. It does not show that the overlap block carries no additional information of any kind.
+  \item \emph{\awqpebl{} falls below the approximate Bayes decoder.} On the same overlap data it scores
+  \DrQtwoNtwelve{} pts [\DrQtwoCILoNtwelve, \DrQtwoCIHiNtwelve] at $n=12$ and \DrQtwoNsixteen{} pts
+  [\DrQtwoCILoNsixteen, \DrQtwoCIHiNsixteen] at $n=16$ relative to it (\DrQtwoSFourNtwelve{} and \DrQtwoSFourNsixteen{} on
+  uniformly drawn phases).
+  \item \emph{The approximate Bayes decoder applied to the shots alone does better still.} \awqpebl{} on F-ext minus
+  that decoder on the shots-only path is \DrQfourNtwelve{} pts [\DrQfourCILoNtwelve, \DrQfourCIHiNtwelve] at $n=12$ and
+  \DrQfourNsixteen{} pts [\DrQfourCILoNsixteen, \DrQfourCIHiNsixteen] at $n=16$.
+\end{itemize}
+All intervals are post hoc phase-cluster bootstrap intervals, without multiplicity control. The E1 gain therefore does
+not reflect a measurable advantage of the overlap in exact-success probability. It reflects information that faithful
+\awqpe{} leaves unused on the shots path and that \awqpebl{}, reading the overlap, recovers in large part but not in
+full. E1's controller already holds a grid posterior, and on this evidence decoding the shots with it would do better. The practical case for
+\awqpebl{} lies where no posterior is affordable (main text, Section~6.6). An earlier analysis that used the frozen grid
+alone suggested that \awqpebl{} was close to the Bayes decoder at $n=12$. That reading is withdrawn (Section~\ref{si:d1}).
+main text, Section~7 replaces this post hoc comparison with a linear-time decoder and a held-out test.
+
+%% D-062 trim: moved verbatim from main-text Section 8.2.
+\section{Unified controller (detail of main text, Section~8.2)}\label{si:p7detail}
+
+The unified controller chooses, at each step, among stopping, a chunk shot batch and an overlap batch (P6 \Dtwo{}
+mechanisms, frozen). It is compared with the identical controller without overlap, so overlap is the only difference.
+
+\paragraph{Result}
+Overlap saved shots, with coverage of at least $0.95$, in \PsevenPositive{} of \PsevenCells{} primary cells
+\CONF{} (cell-level table in Section~\ref{si:p7}). The savings are small, \PsevenSavingMin--\PsevenSavingMax\% of shots, and
+largest at the finest tolerance.
+
+Of the positive cells, \PsevenBorderline{} are borderline: significant at $0.05$ but not at $0.01$ after Holm
+correction. We report them as such. The replication study of main text, Section~9.2 shows that single-run
+phase-cluster intervals for small effects can be optimistic.
+
+\paragraph{Cost and decomposition}
+In U-queries, the two mechanisms behave differently (descriptive). O-ext was roughly cost-neutral. O-bridge used more
+U-queries than the shots it replaced.
+
+Most of the gain of the full adaptive stack over uniform allocation with stopping comes from allocation. Overlap adds a
+smaller, consistent increment on top.
+
+\paragraph{Reading}
+Composed with allocation and stopping, and decoded by \Dtwo{}, overlap remains positive but secondary in magnitude.
+That matches the small \Dtwo{} effect of main text, Section~5.
+
+%% D-062 trim: moved verbatim from main-text Section 9.1.
+\section{Analytic noise channels (detail of main text, Section~9.1)}\label{si:p9}
+
+The four primary noise settings (main text, Section~3.7) are stylised analytic channels. The results below
+concern decoders and stopping under those channels.
+
+\paragraph{F1: noise-aware decoding against faithful AWQPE}
+At a fixed 16 shots per block, noise-aware \Dtwo{} beat faithful \awqpe{} at $\epssafe$ in \PnineFoneSig{} of
+\PnineCells{} cells (Table~\ref{tab:T6}, Fig.~\ref{fig:F8}) \CONF{}. The gains ranged from \PnineFoneMin{} to
+\PnineFoneMax{} pts. The largest was under combined noise at $n=16$, with \PnineCombSixteenAware\% against
+\PnineCombSixteenSafe\%.
+
+\paragraph{F2: the value of modelling the noise}
+Modelling the noise in the likelihood mattered for point accuracy in only \PnineFtwoSig{} of 12 cells (F2) \CONF{}.
+Under a single weak or moderate channel, a likelihood decoder that ignores the noise loses little.
+
+\paragraph{F3: stopping coverage}
+Modelling the noise mattered most for stopping.
+\begin{itemize}
+  \item The ideal-model posterior under-covered (coverage below $0.95$) in \PnineIdealBelow{} of
+  \PninePrimaryStopCells{} primary cells.
+  \item The noise-aware posterior under-covered in \PnineAwareBelow{}, with minimum coverage \PnineAwareMinCoverage{}.
+  \item The difference was significant in \PnineFthreeSig{} cells (F3) \CONF{}.
+\end{itemize}
+The failure is sharpest under strong jitter (a secondary setting, $\sigma=0.04$, $n=16$), where the ideal posterior
+covered only \PnineStrongJitterIdeal{} against \PnineStrongJitterAware{} for the noise-aware one \EXPLOR{}.
+
+\paragraph{Reading}
+A misspecified posterior becomes overconfident and stops early. A calibrated stopping rule therefore needs a likelihood
+that models the noise, even where point accuracy hardly depends on it.
+
+\input{C/generated/tab_T6}
+\PCwide{C/figures/F8_noise_validation}
+
+%% D-062 trim: moved verbatim from main-text Section 9.2.
+\section{Circuit-level validation (detail of main text, Section~9.2)}\label{si:p10detail}
+
+\paragraph{Ideal sampling (P10a)}
+The kernel model of Eq.~(1) of the main text reproduces circuit-level sampling \VALID{}.
+\begin{itemize}
+  \item Over \PtenaBlocks{} Aer-sampled blocks, the mean total-variation distance from the kernel distribution was
+  \PtenaMeanTV{} (maximum \PtenaMaxTV{}), consistent with sampling noise.
+  \item A fraction \PtenaFracPfive{} of the goodness-of-fit tests had $p<0.05$, close to the nominal rate.
+  \item Decoding Aer counts end to end agreed with decoding kernel-sampled counts within sampling error in every decoder
+  and shot cell (maximum $|z|=\PtenaEtoEMaxAbsZ$).
+\end{itemize}
+
+\paragraph{Replication of a post hoc pattern}
+A post hoc paired analysis of the first run suggested that Aer counts decoded slightly better: $+$\PtenaOriginalDelta{}
+pts over \PtenaOriginalClusters{} clusters, $p=\PtenaOriginalP$ \EXPLOR{}. A replication with fresh phases and shots,
+declared before it was run, did not reproduce this: \PtenaReplicationDelta{} pts, $p=\PtenaReplicationP$ \VALID{}.
+Recomputed from the frozen runs on all \PtenaPooledClusters{} clusters, the pooled difference is $+$\PtenaPooledDelta{}
+pts ($p=\PtenaPooledP$).
+
+We record the original pattern as a chance finding. The episode is also a caution: single-run phase-cluster intervals
+for small effects can be optimistic.
+
+\paragraph{Circuit-level noise (P10b)}
+Two of the analytic channels transfer directly to circuit-level noise \VALID{}.
+\begin{itemize}
+  \item Readout error: \PtenbReadoutSig{} of \PtenbReadoutTests{} goodness-of-fit tests had $p<0.05$, with maximum
+  total-variation distance \PtenbReadoutMaxTV{}.
+  \item Control-phase jitter: the maximum bin-wise $|z|$ was \PtenbJitterMaxZ{} and the maximum total-variation distance
+  \PtenbJitterMaxTV{}.
+\end{itemize}
+Gate-level depolarisation is a different matter, because it is only approximately global. The best-fitting global
+white-noise form leaves \PtenbDepolUnexplainedMin--\PtenbDepolUnexplainedMax\% of the circuit's deviation from the ideal
+distribution unexplained. The fitted depolarising weight also tracks a block's largest controlled power better than its
+total U-cost. For example, the blocks $(k,m)=(3,2)$ and $(1,4)$ share the largest power $2^4$ but differ in total cost,
+and they have nearly equal weights (\PtenbLambdaThreeTwo{} and \PtenbLambdaOneFour{}) \VALID{}.
+
+\paragraph{Overlap and shifted windows}
+The trellis study of main text, Section~7 uses windows of widths $2$--$6$, including O-ext and shifted overlap
+windows, so the readout and jitter laws were checked on those shapes as well \VALID{}. None of \AerTwoTests{}
+goodness-of-fit tests on chunk, O-ext and shifted windows was rejected after Holm correction at level $0.01$
+(\AerTwoRejected{} rejections; smallest raw $p=\AerTwoMinP$). Under gate-level depolarisation the global form fitted
+less well as the largest controlled power grew (maximum total-variation distance \AerTwoDepolMaxTV{} over
+\AerTwoDepolWindows{} windows), whether or not the window was an overlap window.
+
+\paragraph{Consequence}
+The qualitative depolarisation conclusions of Section~\ref{si:p9} rest on features that circuit noise shares:
+low-order blocks become exponentially noisier, and a misspecified posterior under-covers. The exact depolarisation
+numbers should not be read as circuit-level predictions.
+
 \section{Approximate Bayes decoder on the E1 data}\label{si:d1}
 
 The frozen E1 shards store outcome flags, not per-block counts. Because every trajectory is generated from recorded

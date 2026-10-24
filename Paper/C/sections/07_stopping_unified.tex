@@ -33,25 +33,7 @@ drawn phases (stratum S4), the lowest stopping coverage was \UniPeightMinCov{} (
 
 \subsection{The unified controller}\label{sec:p7}
 
-The unified controller chooses, at each step, among stopping, a chunk shot batch and an overlap batch (P6 \Dtwo{}
-mechanisms, frozen). It is compared with the identical controller without overlap, so overlap is the only difference.
-
-\paragraph{Result}
-Overlap saved shots, with coverage of at least $0.95$, in \PsevenPositive{} of \PsevenCells{} primary cells
-\CONF{} (cell-level table in the \SI{}). The savings are small, \PsevenSavingMin--\PsevenSavingMax\% of shots, and
-largest at the finest tolerance.
-
-Of the positive cells, \PsevenBorderline{} are borderline: significant at $0.05$ but not at $0.01$ after Holm
-correction. We report them as such. The replication study of Section~\ref{sec:p10} shows that single-run
-phase-cluster intervals for small effects can be optimistic.
-
-\paragraph{Cost and decomposition}
-In U-queries, the two mechanisms behave differently (descriptive). O-ext was roughly cost-neutral. O-bridge used more
-U-queries than the shots it replaced.
-
-Most of the gain of the full adaptive stack over uniform allocation with stopping comes from allocation. Overlap adds a
-smaller, consistent increment on top.
-
-\paragraph{Reading}
-Composed with allocation and stopping, and decoded by \Dtwo{}, overlap remains positive but secondary in magnitude.
-That matches the small \Dtwo{} effect of Section~\ref{sec:overlap}.
+A unified controller that chooses at each step among stopping, a chunk batch and an overlap batch was compared with
+the identical controller without overlap. Overlap saved \PsevenSavingMin--\PsevenSavingMax\% of shots, with coverage
+of at least $0.95$, in \PsevenPositive{} of \PsevenCells{} primary cells \CONF{}, of which \PsevenBorderline{} are
+borderline after Holm correction. Most of the gain of the full adaptive stack comes from allocation (\SI{}).
