@@ -1,0 +1,20 @@
+% GENERATED (tab_T8_decoder_gain); sources: overlap_stage3_CONFIRMATORY.json; evidence: CONF
+\begin{widetable}
+\centering\small
+\caption{Decoder gain on identical measurement data \CONF{} (D-061: held-out phases, single look, configuration and code hashes frozen before any test data; 3{,}000 phase clusters per register size, 11{,}004 trials in all, 0 exclusions). Metric: \exactmetric{}, in points. Each row compares two decoders on the same counts: the trellis cell-MAP decoder ($D=16$) against \awqpebl{} on $[4]^{B}$ windows plus one O-ext batch per boundary, and against faithful \awqpe{} on round-robin chunk shots at the first point with $U\ge U(\text{overlap})$. One-sided sign-flip test within strata ($20{,}000$ flips, $p=(b+1)/(N+1)$), Holm over the nine tests; PASS requires adjusted $p<0.05$ and $\Delta\ge1$ point.}\label{tab:T8}
+\begin{tabular}{p{0.30\linewidth}lrrlll}
+\toprule
+Comparison & $\varepsilon$ & $n$ & $\Delta$ & 95\% CI & Adjusted $p$ & Decision \\
+\midrule
+Trellis $-$ \awqpebl{}, overlap data & $0.9$ & $12$ & 1.97 & [1.13, 2.80] & $4.5\times10^{-4}$ & PASS \\
+Trellis $-$ \awqpebl{}, overlap data & $0.9$ & $24$ & 5.10 & [4.03, 6.13] & $4.5\times10^{-4}$ & PASS \\
+Trellis $-$ \awqpebl{}, overlap data & $0.9$ & $40$ & 8.80 & [7.63, 10.03] & $4.5\times10^{-4}$ & PASS \\
+Trellis $-$ faithful \awqpe{}, shots data & $0.9$ & $12$ & 16.07 & [14.67, 17.47] & $4.5\times10^{-4}$ & PASS \\
+Trellis $-$ faithful \awqpe{}, shots data & $0.9$ & $24$ & 24.23 & [22.60, 25.83] & $4.5\times10^{-4}$ & PASS \\
+Trellis $-$ faithful \awqpe{}, shots data & $0.9$ & $40$ & 33.90 & [32.10, 35.70] & $4.5\times10^{-4}$ & PASS \\
+Trellis $-$ faithful \awqpe{}, shots data & $\epssafe$ & $12$ & 11.50 & [10.23, 12.80] & $4.5\times10^{-4}$ & PASS \\
+Trellis $-$ faithful \awqpe{}, shots data & $\epssafe$ & $24$ & 16.73 & [15.27, 18.20] & $4.5\times10^{-4}$ & PASS \\
+Trellis $-$ faithful \awqpe{}, shots data & $\epssafe$ & $40$ & 23.70 & [22.00, 25.43] & $4.5\times10^{-4}$ & PASS \\
+\bottomrule
+\end{tabular}
+\end{widetable}

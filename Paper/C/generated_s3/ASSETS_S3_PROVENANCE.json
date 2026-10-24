@@ -1,0 +1,555 @@
+{
+ "generator": "research/analysis/scripts/make_paper_c_assets_s3.py",
+ "design": "docs/DECISIONS.md D-062",
+ "p_value_convention": "(b+1)/(N+1), N = 20000 sign flips",
+ "sources_sha256": {
+  "overlap_stage2_DEV.json": "28bfcd36ddfce29961bf0af6636d46922ff7cd75912285f6b83bc09a07ed1b43",
+  "overlap_stage2_aer_DEV.json": "450a544dbf0bf42f19d8ad1859c4a8e419564ce02d69ffd7f152326ca13f59d3",
+  "overlap_stage3_CONFIRMATORY.json": "34ea7340c17f192e6cedff4e8628bc5bb9873e80e6ab66df56d60b9178312b2c",
+  "stage1_validation.json": "2f9e31c3bf07175b2b74770b05221656adff39e735bcbc9284d3a57ff3d265ef"
+ },
+ "macros": {
+  "AerTwoDepolMaxTV": {
+   "text": "0.091",
+   "raw": 0.09073601307308402,
+   "source": "overlap_stage2_aer_DEV.json",
+   "selector": "depol_summary.max_fit_tv",
+   "evidence": "VALID"
+  },
+  "AerTwoDepolWindows": {
+   "text": "15",
+   "raw": 15,
+   "source": "overlap_stage2_aer_DEV.json",
+   "selector": "depol_summary.windows",
+   "evidence": "VALID"
+  },
+  "AerTwoMinP": {
+   "text": "0.029",
+   "raw": 0.028876538898729293,
+   "source": "overlap_stage2_aer_DEV.json",
+   "selector": "min_raw_p",
+   "evidence": "VALID"
+  },
+  "AerTwoRejected": {
+   "text": "0",
+   "raw": 0,
+   "source": "overlap_stage2_aer_DEV.json",
+   "selector": "window_tests_rejected_holm_0.01",
+   "evidence": "VALID"
+  },
+  "AerTwoTests": {
+   "text": "58",
+   "raw": 58,
+   "source": "overlap_stage2_aer_DEV.json",
+   "selector": "window_tests_family",
+   "evidence": "VALID"
+  },
+  "SoneChecks": {
+   "text": "9",
+   "raw": 9,
+   "source": "stage1_validation.json",
+   "selector": "len(checks)",
+   "evidence": "VALID"
+  },
+  "SoneESOneTrials": {
+   "text": "46{,}854",
+   "raw": 46854,
+   "source": "stage1_validation.json",
+   "selector": "checks.3.trials",
+   "evidence": "VALID"
+  },
+  "SoneExactCases": {
+   "text": "90",
+   "raw": 90,
+   "source": "stage1_validation.json",
+   "selector": "checks.1.cases",
+   "evidence": "VALID"
+  },
+  "SoneFingerprints": {
+   "text": "20",
+   "raw": 20,
+   "source": "stage1_validation.json",
+   "selector": "checks.9.fingerprints_checked",
+   "evidence": "VALID"
+  },
+  "SoneGLAgree": {
+   "text": "1.000",
+   "raw": 1.0,
+   "source": "stage1_validation.json",
+   "selector": "checks.2.min_D16_agreement",
+   "evidence": "VALID"
+  },
+  "SonePass": {
+   "text": "9",
+   "raw": 9,
+   "source": "stage1_validation.json",
+   "selector": "count(checks[*].pass)",
+   "evidence": "VALID"
+  },
+  "SthreeClusters": {
+   "text": "3{,}000",
+   "raw": 3000,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[*].clusters (common)",
+   "evidence": "CONF"
+  },
+  "SthreeDtwentyAgree": {
+   "text": "1.000",
+   "raw": 1.0,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "min over d20 strata and arms of agreement",
+   "evidence": "VALID"
+  },
+  "SthreeDtwentyTrials": {
+   "text": "150",
+   "raw": 150,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "sum d20[*].trials",
+   "evidence": "VALID"
+  },
+  "SthreeEqCostMFourNForty": {
+   "text": "$-$0.27",
+   "raw": -0.26666666666666666,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m4_n40.secondary.EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeEqCostMFourNTwelve": {
+   "text": "0.67",
+   "raw": 0.6666666666666667,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m4_n12.secondary.EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeEqCostMFourNTwentyFour": {
+   "text": "0.40",
+   "raw": 0.4,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m4_n24.secondary.EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeEqCostMSixNThirtySix": {
+   "text": "0.10",
+   "raw": 0.09980039920159682,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m6_n36.secondary.EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeEqCostMTwoNForty": {
+   "text": "0.20",
+   "raw": 0.19960079840319364,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m2_n40.secondary.EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeEqCostMax": {
+   "text": "0.67",
+   "raw": 0.6666666666666667,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "max over cells of EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeEqCostMin": {
+   "text": "$-$0.27",
+   "raw": -0.26666666666666666,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "min over cells of EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeExcluded": {
+   "text": "0",
+   "raw": 0,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "sum primary[*].excluded_unreachable",
+   "evidence": "CONF"
+  },
+  "SthreeGblForty": {
+   "text": "8.80",
+   "raw": 8.8,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=40,eps=None].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGblFortyCIHi": {
+   "text": "10.03",
+   "raw": 10.033333333333333,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=40,eps=None].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGblFortyCILo": {
+   "text": "7.63",
+   "raw": 7.633333333333334,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=40,eps=None].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeGblTwelve": {
+   "text": "1.97",
+   "raw": 1.9666666666666666,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=12,eps=None].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGblTwelveCIHi": {
+   "text": "2.80",
+   "raw": 2.8000000000000003,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=12,eps=None].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGblTwelveCILo": {
+   "text": "1.13",
+   "raw": 1.1333333333333333,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=12,eps=None].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeGblTwentyFour": {
+   "text": "5.10",
+   "raw": 5.1,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=24,eps=None].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGblTwentyFourCIHi": {
+   "text": "6.13",
+   "raw": 6.133333333333333,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=24,eps=None].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGblTwentyFourCILo": {
+   "text": "4.03",
+   "raw": 4.033333333333333,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_bl,n=24,eps=None].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineForty": {
+   "text": "33.90",
+   "raw": 33.900000000000006,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=40,eps=0.9].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineFortyCIHi": {
+   "text": "35.70",
+   "raw": 35.699999999999996,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=40,eps=0.9].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineFortyCILo": {
+   "text": "32.10",
+   "raw": 32.09916666666667,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=40,eps=0.9].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineTwelve": {
+   "text": "16.07",
+   "raw": 16.066666666666666,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=12,eps=0.9].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineTwelveCIHi": {
+   "text": "17.47",
+   "raw": 17.466666666666665,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=12,eps=0.9].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineTwelveCILo": {
+   "text": "14.67",
+   "raw": 14.666666666666666,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=12,eps=0.9].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineTwentyFour": {
+   "text": "24.23",
+   "raw": 24.233333333333338,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=24,eps=0.9].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineTwentyFourCIHi": {
+   "text": "25.83",
+   "raw": 25.833333333333336,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=24,eps=0.9].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGfNineTwentyFourCILo": {
+   "text": "22.60",
+   "raw": 22.6,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=24,eps=0.9].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeForty": {
+   "text": "23.70",
+   "raw": 23.7,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=40,eps=eps_safe].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeFortyCIHi": {
+   "text": "25.43",
+   "raw": 25.433333333333337,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=40,eps=eps_safe].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeFortyCILo": {
+   "text": "22.00",
+   "raw": 21.999999999999996,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=40,eps=eps_safe].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeTwelve": {
+   "text": "11.50",
+   "raw": 11.5,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=12,eps=eps_safe].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeTwelveCIHi": {
+   "text": "12.80",
+   "raw": 12.8,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=12,eps=eps_safe].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeTwelveCILo": {
+   "text": "10.23",
+   "raw": 10.2325,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=12,eps=eps_safe].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeTwentyFour": {
+   "text": "16.73",
+   "raw": 16.733333333333334,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=24,eps=eps_safe].est_pts",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeTwentyFourCIHi": {
+   "text": "18.20",
+   "raw": 18.200000000000003,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=24,eps=eps_safe].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "SthreeGfSafeTwentyFourCILo": {
+   "text": "15.27",
+   "raw": 15.266666666666664,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[test=G_f,n=24,eps=eps_safe].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "SthreeHolm": {
+   "text": "4.5\\times10^{-4}",
+   "raw": 0.00044997750112494374,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[*].p_holm (common)",
+   "evidence": "CONF"
+  },
+  "SthreeP": {
+   "text": "5.0\\times10^{-5}",
+   "raw": 4.999750012499375e-05,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "primary[*].p_one_sided (common)",
+   "evidence": "CONF"
+  },
+  "SthreePass": {
+   "text": "9",
+   "raw": 9,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "count(primary.decision == PASS)",
+   "evidence": "CONF"
+  },
+  "SthreeSecCells": {
+   "text": "5",
+   "raw": 5,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "len(secondary)",
+   "evidence": "DESCR"
+  },
+  "SthreeTests": {
+   "text": "9",
+   "raw": 9,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "len(primary)",
+   "evidence": "CONF"
+  },
+  "SthreeTrials": {
+   "text": "11{,}004",
+   "raw": 11004,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "trials",
+   "evidence": "CONF"
+  },
+  "SthreeVsRRMFourNForty": {
+   "text": "3.33",
+   "raw": 3.3333333333333335,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m4_n40.secondary.EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeVsRRMFourNTwelve": {
+   "text": "1.67",
+   "raw": 1.6666666666666667,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m4_n12.secondary.EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeVsRRMFourNTwentyFour": {
+   "text": "2.63",
+   "raw": 2.633333333333333,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m4_n24.secondary.EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeVsRRMSixNThirtySix": {
+   "text": "2.40",
+   "raw": 2.395209580838324,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m6_n36.secondary.EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeVsRRMTwoNForty": {
+   "text": "8.48",
+   "raw": 8.48303393213573,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "secondary.m2_n40.secondary.EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeVsRRMax": {
+   "text": "8.48",
+   "raw": 8.48303393213573,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "max over cells of EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "SthreeVsRRMin": {
+   "text": "1.67",
+   "raw": 1.6666666666666667,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "min over cells of EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DESCR"
+  },
+  "StwoCells": {
+   "text": "51",
+   "raw": 51,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "len(cells)",
+   "evidence": "DEV"
+  },
+  "StwoEqCostMax": {
+   "text": "1.00",
+   "raw": 1.0,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "max over ideal cells of secondary.EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DEV"
+  },
+  "StwoEqCostMin": {
+   "text": "$-$0.50",
+   "raw": -0.5,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "min over ideal cells of secondary.EXT_vs_SI_lower_bracket.est_pts",
+   "evidence": "DEV"
+  },
+  "StwoEqCostUpperMax": {
+   "text": "0.67",
+   "raw": 0.6666666666666667,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "max over ideal cells of primary.EXT_vs_SI.est_pts",
+   "evidence": "DEV"
+  },
+  "StwoEqCostUpperMin": {
+   "text": "$-$2.67",
+   "raw": -2.666666666666667,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "min over ideal cells of primary.EXT_vs_SI.est_pts",
+   "evidence": "DEV"
+  },
+  "StwoIdealCells": {
+   "text": "15",
+   "raw": 15,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "count of *_ideal cells",
+   "evidence": "DEV"
+  },
+  "StwoInfMax": {
+   "text": "0.67",
+   "raw": 0.6666666666666667,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "max over ideal cells of primary.INF_vs_SI.est_pts",
+   "evidence": "DEV"
+  },
+  "StwoInfMin": {
+   "text": "$-$2.83",
+   "raw": -2.8333333333333335,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "min over ideal cells of primary.INF_vs_SI.est_pts",
+   "evidence": "DEV"
+  },
+  "StwoTrials": {
+   "text": "30{,}600",
+   "raw": 30600,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "trials",
+   "evidence": "DEV"
+  },
+  "StwoVsRRMax": {
+   "text": "8.17",
+   "raw": 8.166666666666666,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "max over ideal cells of secondary.EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DEV"
+  },
+  "StwoVsRRMin": {
+   "text": "0.50",
+   "raw": 0.5,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "min over ideal cells of secondary.EXT_vs_RR_lower_bracket.est_pts",
+   "evidence": "DEV"
+  }
+ },
+ "tables": {
+  "tab_T8_decoder_gain": {
+   "sources": [
+    "overlap_stage3_CONFIRMATORY.json"
+   ],
+   "evidence": "CONF"
+  },
+  "tab_S_Stage3_secondary": {
+   "sources": [
+    "overlap_stage3_CONFIRMATORY.json"
+   ],
+   "evidence": "DESCR"
+  },
+  "tab_S_Stage2": {
+   "sources": [
+    "overlap_stage2_DEV.json"
+   ],
+   "evidence": "DEV"
+  }
+ },
+ "figures": {
+  "F9_decoder_gain": {
+   "path": "Paper/C/figures_s3/F9_decoder_gain.pdf",
+   "sources": [
+    "overlap_stage3_CONFIRMATORY.json"
+   ],
+   "evidence": "CONF",
+   "matplotlib": "3.11.0",
+   "sha256": "b0bcc103ba3db6751b2e1dd64ed44fb11c0e6c555e416369a48c52ed5960b05d"
+  }
+ }
+}
