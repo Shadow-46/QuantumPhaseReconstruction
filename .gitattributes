@@ -7,3 +7,7 @@ research/analysis/scripts/make_paper_c_assets.py text eol=lf
 research/analysis/scripts/make_paper_c_figures.py text eol=lf
 Paper/C/generated_ext/* text eol=lf
 research/analysis/scripts/make_paper_c_assets_ext.py text eol=lf
+Paper/C/generated_s3/* text eol=lf
+Paper/C/figures_s3/*.tex text eol=lf
+Paper/C/figures_s3/*.pdf binary
+research/analysis/scripts/make_paper_c_assets_s3.py text eol=lf
