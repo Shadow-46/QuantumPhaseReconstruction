@@ -12,7 +12,7 @@
 |---|---|---|
 | Free-format first submission: one PDF from LaTeX (or Word) with text, figures and tables; any consistent reference style | `C_master.pdf` (elsarticle two-column, numbered references) | OK for a first submission |
 | Research Article: introduction, main text, conclusion, optional methods | Sections 1–12 | OK |
-| Typical length 3,000–8,000 words with 3–8 display items; any length accepted, "but the scientific contents should justify the length" | After the first trim (24 Oct): about 18,000 words of PDF text including references and table text; 7 figures and 7 tables | **Still long.** E1 ladder, P7 and P9/P10 detail already moved to the SI; Section 3 (methods) is the next candidate (author decision) |
+| Typical length 3,000–8,000 words with 3–8 display items; any length accepted, "but the scientific contents should justify the length" | After two trims (24–25 Oct): about 15,300 words of PDF text including references and table text; 7 figures and 7 tables; 19 pages | **Long but allowed.** E1 ladder, P7, P9/P10 detail and the full methods are in the SI; further trimming is an author decision |
 | Abstract at most 200 words, present tense, impersonal (no "we"), no references, abbreviations defined | Rewritten 24 Oct: 200 words, no "we", no citations | OK; recount if any number changes |
 | 3–7 keywords | 7 | OK |
 | Title in title case; descriptive; no formulae or references | "Decoding, Not Overlap, Carries the Gain in Windowed Quantum Phase Estimation: Held-Out Tests of Allocation, Overlap, Decoding, and Stopping" | OK |

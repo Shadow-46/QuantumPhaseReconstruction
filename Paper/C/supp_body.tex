@@ -27,6 +27,510 @@ the main text.
 \end{abstract}
 \end{frontmatter}
 
+%% D-062 trim: the full methods, moved verbatim from main-text Section 3 (a compact version with every label
+%% remains there). References outside Section 3 are rewritten as main-text numbers.
+\section{Detailed methods (main text, Section~3)}\label{si:methods}
+
+This section gives the full methods summarised in Section~3 of the main text, with every design constant. Its
+subsections follow the main-text order.
+
+\subsection{Experimental architecture}\label{sec:architecture}
+
+Every experiment runs the same closed loop on one trial, that is, one phase and one replicate. A controller
+observes only the counts of every block measured so far, together with the shot and U-query ledger. From these it
+chooses the next action:
+\begin{itemize}
+  \item a batch of shots on an existing chunk block;
+  \item a batch on an overlap block (Section~\ref{sec:overlapmech});
+  \item stopping (Section~\ref{sec:stoppingmethod}).
+\end{itemize}
+A decoder then maps the final counts to an estimate. The true phase is used only to score the estimate. A
+leakage firewall enforces this: the allocation, overlap, stopping and controller modules are forbidden from importing
+the evaluator or the simulator's truth accessors, and an abstract-syntax-tree test checks the rule.
+
+Four decoders appear in this paper (Table~1 of the main text). Only the first is \awqpe{}.
+\begin{itemize}
+  \item \emph{Faithful \awqpe{}} (Section~2.2 of the main text), at $\varepsilon=0.9$ and at $\epssafe$.
+  \item \emph{\Dtwo{}}, a grid likelihood decoder. It forms the posterior over $\varphi$ on a fine uniform grid from the
+  counts of all blocks, under Eq.~(1) of the main text and a uniform prior, and reports the rounded maximum a posteriori
+  (MAP) point. \Dtwo{} is the natural way to fuse blocks that overlap. It is not \awqpe{}, and every allocation or
+  overlap effect is reported within each decoder, so that a gain from better decoding is never attributed to
+  adaptivity.
+  \item \emph{\awqpeext{}}, an extended decoder that lets an \awqpe{}-type stitcher use one kind of overlap block
+  (Section~\ref{sec:overlapmech}).
+  \item \emph{\awqpebl{}}, the boundary-local decoder introduced here (Section~\ref{sec:blmethod}).
+\end{itemize}
+\awqpeext{} and \awqpebl{} are new decoders. Neither is the algorithm of Ref.~\cite{wqpe2025}, and neither is called
+\awqpe{}.
+
+
+\paragraph{A decoder-independent yardstick}
+How much information a measurement record carries should not be judged through one particular decoder. Decision
+theory gives the right yardstick.
+
+Proposition~2 of the main text states this result and its proof.
+
+Three consequences matter here.
+\begin{itemize}
+  \item \Dtwo{} reports the rounded MAP \emph{point}, which is not the cell-MAP decoder.
+  \item The right-hand side of Eq.~(7) of the main text bounds every decoder, including \awqpebl{}, on the same data.
+  \item The optimality holds for the prior $p$. Under the uniform prior it applies to uniformly drawn phases, not to
+  the enriched strata of our test pools.
+  \item $\pi(c\mid D)$ is an integral over the cell. The likelihood grid evaluates it with $2^r$ points per cell, a
+  first-order rule that is exact only for a uniform prior on the grid. Section~6.5 of the main text therefore uses a
+  midpoint rule refined until stable and checked against Gauss--Legendre quadrature. The proposition is a statement
+  about the exact posterior. The numerical values approximate the bound of Eq.~(7) of the main text; they do not
+  certify it.
+\end{itemize}
+We use cell-MAP as an exploratory yardstick in Section~6.5 of the main text.
+
+\subsection{Information-guided shot allocation}\label{sec:eigmethod}
+
+\paragraph{Budget}
+Each trial first receives $S_0$ shots per block. It then receives $(r-1)\,S_0\,B$ further shots in batches of
+$\Delta S$, each batch going to one block chosen by the policy. The total $r\,S_0\,B$ is identical for every policy.
+The uniform baseline is round-robin and ends with exactly $r\,S_0$ shots per block. Every block owns a pre-generated
+outcome stream (common random numbers, CRN), so all policies are paired shot for shot: the $i$-th shot of a given
+block is the same in every arm.
+
+\paragraph{The expected-information-gain signal}
+The primary signal, \emph{eig\_cell}, is the exact mutual information between the $n$-bit answer cell
+$C_n(\varphi)=\lfloor 2^n\varphi+\tfrac12\rfloor\bmod 2^n$ and the outcome $Y_b$ of one more shot of block $b$, under
+the current \Dtwo{} grid posterior $\pi_t$:
+\begin{equation}
+  \begin{split}
+  I_b=I(C_n;Y_b)={}&H\Bigl(\sum_g \pi_t(g)\,p_b(\cdot\mid g)\Bigr)\\
+     &-\sum_c \pi_t(C_n=c)\,H\Bigl(\sum_{g:\,C_n(g)=c}\pi_t(g\mid c)\,p_b(\cdot\mid g)\Bigr).
+  \end{split}
+  \label{eq:eig}
+\end{equation}
+The batch goes to $\arg\max_b I_b$, with seeded random tie-breaking. The posterior support is truncated at tail
+mass $10^{-6}$, keeping at most 8,192 grid points. The signal targets the quantity the estimate is scored on, the
+answer cell, rather than the local sensitivity measured by Fisher information. It is the expected reduction in
+uncertainty about the final answer from one more shot \cite{wiebe2016,granade2012}. In the language of Bayesian
+experimental design, it is a \emph{goal-oriented} expected information gain, whose quantity of interest is the answer
+cell rather than $\varphi$ itself \cite{attia2018,zhong2024}.
+
+\paragraph{Comparators}
+The same allocation loop is run with five other signals, each fixed a priori:
+\begin{itemize}
+  \item the entropy of a block's empirical outcome distribution;
+  \item the ratio $C(t_2)/C(t_1)$;
+  \item the window confidence score $C_w$ of our companion work on windowed reconstruction \cite{paperA}, imported
+  unchanged;
+  \item uniformly random block choice;
+  \item Fisher information (Section~2.4 of the main text), the pre-declared negative control.
+\end{itemize}
+A myopic one-step oracle that uses realised counterfactual outcomes is computed as a reference only, and is tagged as
+such.
+
+\paragraph{Design (P5)}
+The design crosses six partitions, $[4,4]$, $[3,2,3]$, $[2,2,2,2]$, $[4,4,4]$, $[3,3,3,3]$ and $[4,4,4,4]$
+($n=8,12,16$), with $S_0\in\{2,4,8\}$, $r\in\{2,4\}$ and $\Delta S\in\{1,S_0\}$. Every trajectory is scored by all three
+decoders. The primary family is three comparisons, eig\_cell against uniform within each decoder, under \tolmetric{}.
+
+\subsection{Overlap mechanisms and the extended decoder}\label{sec:overlapmech}
+
+Shots on the existing chunk blocks cannot remove a decoder-induced error such as the $\varepsilon$ floor, because
+those blocks contain no information about a boundary that the decoder does not already see. An \emph{overlap} block
+measures a window that straddles a chunk boundary. Two mechanisms are used, each spent in batches of $S_0$ shots with
+at most $A$ overlap batches per trial:
+\begin{itemize}
+  \item \emph{O-ext$_j$} re-measures chunk $j$ with one extra bit downward ($v=1$), so its window covers the most
+  significant bit below boundary $j$.
+  \item \emph{O-bridge$_j$} measures a window of width $m_j$ at offset $K_j-1$, where $K_j=k_{j+1}$ is the number of
+  bits above boundary $j$.
+\end{itemize}
+Both are priced by Eq.~(2) of the main text.
+
+Measuring overlapping scales is a classical idea in phase estimation. Kitaev's algorithm and its descendants resolve the
+carry between successive powers through consistency between neighbouring measurements
+\cite{kitaev1995,svore2014,higgins2007}, and robust phase estimation tolerates errors by the same redundancy
+\cite{kimmel2015,rudinger2017}. What is specific here is twofold:
+\begin{itemize}
+  \item overlap is inserted adaptively into a windowed estimator, and compared with extra shots at equal total
+  evolution time;
+  \item overlap is decoded by a stitching rule whose use of the overlap block is certified locally
+  (Section~\ref{sec:blmethod}).
+\end{itemize}
+
+\paragraph{Triggers}
+The adaptive arm (B4 in our labelling) chooses at each step between all chunk blocks and every overlap candidate, by
+the same expected-information-gain score (Eq.~\ref{eq:eig}). A \emph{gated} trigger restricts overlap candidates to
+boundaries whose currently decoded lower part, under faithful $\varepsilon=0.9$ chunk decoding, is exactly $10\cdots0$.
+This is the observable signature of the floor in Section~2.3 of the main text.
+
+\paragraph{The extended decoder \awqpeext{}}
+Faithful \awqpe{} has no input for extra blocks. \awqpeext{} leaves Algorithm~2 unchanged except at one point. When
+Algorithm~2 reaches boundary $j$ and the already corrected lower part is exactly $10\cdots0$, chunk $j$ is set to
+$\lfloor t_1(\text{O-ext}_j)/2^{v}\rfloor$. Without overlap blocks, \awqpeext{} is bit-identical to faithful \awqpe{}.
+In the infinite-shot limit it repairs every recorded $\varepsilon=0.9$ failure and changes no correct decode, as
+verified deterministically. O-bridge has no stitching interpretation under an \awqpe{}-type decoder, so it is
+evaluated with \Dtwo{} only.
+
+\paragraph{Equal-U matching}
+An overlap arm and a shots-only arm consume different U-queries. To match them we continue the shots-only policy
+(uniform, or eig\_cell on chunks only) along a single path on the same CRN streams. The path's decisions do not
+depend on the matching target, and the decoder is evaluated after every batch. For a target equal to the overlap arm's
+realised U, two points on the path are recorded:
+\begin{itemize}
+  \item the \emph{upper bracket}, the first path point with U at least the target;
+  \item the \emph{lower bracket}, the last path point with U at most the target.
+\end{itemize}
+A claim that overlap is better is tested against the upper bracket, in which the shots-only comparator has at least
+as much quantum work. The lower bracket is reported as a sensitivity analysis. A match is invalid if the path reaches
+its cap before the target; such matches are counted and excluded.
+
+\paragraph{Design (P6) and variant selection}
+The grid is the P5 grid with $\Delta S=S_0$. On the development split, a rule fixed before any development data
+selected one variant per (mechanism, decoder) pair able to use it: the variant with the largest equal-U difference at
+the upper bracket. Four variants were frozen for the held-out test:
+\begin{itemize}
+  \item O-bridge with \Dtwo{};
+  \item O-ext with \Dtwo{} under the information-gain trigger;
+  \item O-ext with \awqpeext{} at $\varepsilon=0.9$ under the gated trigger;
+  \item O-ext with \awqpeext{} at $\epssafe$ under the gated trigger.
+\end{itemize}
+The primary family is these four comparisons of B4 against eig\_cell shots-only at equal U (upper bracket), under
+\tolmetric{}.
+
+\subsection{Boundary-local decoding of overlap}\label{sec:blmethod}
+
+\awqpeext{} can use an O-ext block only when the \emph{entire} corrected lower part is $10\cdots0$, a predicate that
+couples boundary $j$ to every chunk below it. On $[4,4,4,4]$ this requires 12 exact bits before the upper boundary
+can be repaired. We therefore derived a decoder whose substitution at boundary $j$ is certified \emph{locally}.
+
+\paragraph{Notation}
+Write $x_j=2^{K_j}\varphi=q_j+r_j$ with $q_j=\lfloor x_j\rfloor$ and $r_j=\mathrm{frac}(x_j)$, and let
+$q_j'=q_j\bmod M_j$. The chunk-$(j+1)$ block sees $\delta_{j+1}=r_j$ exactly. The \emph{raw reading} $t_1$ of a block
+is its most frequent outcome, taken before Algorithm~1's ambiguity rule and before any Algorithm~2 correction.
+
+\paragraph{Lemmas (infinite-shot limit)}
+\begin{lemma}\label{lem:L1}
+O-ext$_j$ reads $w=2q_j'+\mathrm{round}(2r_j)\bmod 2^{m_j+1}$. Hence $\lfloor w/2\rfloor=q_j'$ if and only if $r_j<3/4$.
+\end{lemma}
+\begin{lemma}\label{lem:L2}
+The best $n$-bit value of chunk $j$ equals $q_j'$ unless $r_j\ge 1-2^{-(n-K_j+1)}\ge 7/8$.
+\end{lemma}
+\noindent\emph{Certificate.} In the limit, the chunk-$(j+1)$ raw reading is $y=\mathrm{round}(Mr_j)\bmod M$ with
+$M=M_{j+1}$. If $y\in Y_{\mathrm{safe}}=\{M/4,\dots,3M/4-2\}$, then $r_j<3/4$, and Lemmas~\ref{lem:L1}
+and~\ref{lem:L2} make $\lfloor t_1(\text{O-ext}_j)/2\rfloor$ correct for chunk $j$. $Y_{\mathrm{safe}}$ excludes the
+wrap reading 0. At finite shots, a false certificate requires a misreading by at least two bins.
+
+\paragraph{The rule}
+\awqpebl{} runs Algorithm~2 unchanged, except at an eligible boundary $j$. If O-ext$_j$ has at least one shot
+\emph{and} the raw chunk-$(j+1)$ reading lies in $Y_{\mathrm{safe}}$, it sets chunk $j:=\lfloor t_1(\text{O-ext}_j)/2\rfloor\bmod M_j$
+with no borrow. Otherwise Algorithm~2's rule applies. Substitution is defined only at boundaries with
+$m_{j+1}=4$ ($Y_{\mathrm{safe}}=\{4,\dots,10\}$):
+\begin{itemize}
+  \item width 2 admits no useful two-bin margin;
+  \item width 3 would force a one-bin margin;
+  \item at every other boundary \awqpebl{} reduces to \awqpeext{}.
+\end{itemize}
+The substitution \emph{decision} and \emph{value} are local. The fallback path and Algorithm~2's special-chunk scan
+are not. \awqpebl{} is therefore a locally certified substitution inside an otherwise unchanged, non-local stitcher,
+not a fully local decoder.
+
+\paragraph{Deterministic validation (V0--V7)}
+Before any stochastic run, the decoder passed seven exhaustive checks \VALID{}:
+\begin{itemize}
+  \item (V0) its \awqpeext{} mode equals the frozen \awqpeext{} on \VzeroChecked{} decodes;
+  \item (V1) without O-ext shots it equals faithful \awqpe{} on \VoneChecked{} decodes;
+  \item (V2) in the limit, every \awqpeext{} substitution is also an \awqpebl{} substitution with the same value
+  (\VtwoChecked{} substitutions);
+  \item (V3, V4) on the limit failure set (\VthreePhases{} phases) and on tie, dyadic and generic grids, there are no
+  new failures;
+  \item (V5) resampling the chunks below $j+1$ never changes the decision at $j$ (\VfiveChecked{} decisions);
+  \item (V6) the special-chunk interaction is never worse than \awqpeext{} (\VsixPhases{} phases).
+\end{itemize}
+In the infinite-shot limit both decoders are always correct on the validated sets, so any benefit of \awqpebl{} is a
+finite-shot effect. V7 computes that effect exactly from the kernel. It gives the probability of rescue,
+$R(r_j,S)=P(\text{\awqpeext{} wrong},\ \text{\awqpebl{} right})$, and of harm, $H(r_j,S)$, the reverse, for
+$S\in\{4,8,16\}$ shots per block (Fig.~5 of the main text). The pre-declared gate was integrated $R\ge H$ over uniform
+$r_j$. It holds in \VsevenCellsRgeH{} of \VsevenCells{} cells \VALID{}, with smallest margin \VsevenMinMargin{}.
+
+\paragraph{Placement (Track A)}
+Separately from the decoder, we asked whether placing overlap by a boundary-local objective beats the frozen global
+placement. The local objective was the information about the local $(K_j+1)$-bit cell, rather than the $n$-bit cell
+of Eq.~\eqref{eq:eig}. The timing rule was left as the frozen global one. A pre-declared novelty check (D3) measured
+how often the two rules agree at the first overlap decision, where the two arms share an identical posterior under
+CRN. If they agree almost always, the comparison has no content. A practical threshold $\delta_A=0.25$ percentage
+points was fixed before data, and a 90\% upper bound below it stops the track at the development stage.
+
+\paragraph{Terminology}
+Our records call this whole line of work BLAO, for boundary-local adaptive overlap. Only half of that name survived
+testing. The adaptive-placement component (Track A) was stopped at the development stage
+(Section~6.2 of the main text). The contribution that held up is the boundary-local \emph{decoder} \awqpebl{}, applied to
+overlap placed by the global rule (C-B, E1) or by no rule at all (ES1, Section~\ref{sec:esmethod}). The label BLAO
+appears only in the provenance tables.
+
+\subsection{Credible stopping and the unified controller}\label{sec:stoppingmethod}
+
+\paragraph{Stopping rule}
+For a tolerance $\tau$ and $\alpha=0.05$, a trial stops when the \Dtwo{} grid posterior mass within $\tau$ of the
+MAP is at least $1-\alpha$. The rule was fixed and not tuned. The stopping arm starts with $S_0=4$ shots per block and
+then spends batches of 4 on the block with the largest eig\_cell score, with cell resolution
+$\lceil\log_2(1/\tau)\rceil-1$ bits. It is capped at 128 shots per block. Trials that reach the cap are kept and scored.
+
+\paragraph{Why credible stopping is calibrated}
+A posterior-credible rule inherits its coverage from Bayes' rule, whatever the stopping time.
+
+Proposition~3 of the main text states this result and its proof.
+
+The guarantee is a statement of prior calibration \cite{deheide2021,hendriksen2021}, and it has four limits:
+\begin{itemize}
+  \item it averages over the prior, so it holds for uniformly drawn phases but not stratum by stratum;
+  \item it assumes the correct likelihood, so a misspecified noise model voids it (Section~9.1 of the main text);
+  \item trials capped before reaching the credible mass are not covered by the bound;
+  \item the credible mass is computed on a finite grid.
+\end{itemize}
+Optimal confidence intervals from few control qubits are a complementary, design-level route \cite{kristjuhan2026}.
+
+\paragraph{Fixed-budget comparator}
+The comparator is a fair fixed budget, tuned on the development split: the smallest fixed $S^\ast$ per block whose development
+coverage $P(|\hat\varphi-\varphi|_\circ\le\tau)$ reaches $0.95$. It is frozen in a table before the held-out run. To
+separate the saving from stopping from the trivial saving of measuring fewer low-order bits, every arm is also run on
+the shortest most-significant-first prefix of blocks that can resolve $\tau$ ($\tau$-matched truncation).
+
+\paragraph{Design (P8)}
+The primary family is nine cells: partitions $[4,4]$, $[4,4,4]$ and $[4,4,4,4]$, each at
+$\tau\in\{2^{-3},2^{-n/2},2^{-n}\}$. In each cell, stopping is compared with $S^\ast$, both decoded by \Dtwo{}. A cell
+counts as positive only if shots are saved after Holm correction \emph{and} the stopping arm's held-out coverage is at
+least $0.95$.
+
+\paragraph{Unified controller (P7)}
+At each step the unified controller either stops (by the rule above) or takes one batch of 4 shots on the eligible
+block with the largest expected information about the $\tau$-resolution cell. Eligible blocks are the chunks plus the
+overlap candidates, with at most $A=2$ overlap batches. The overlap mechanisms are the two P6 \Dtwo{} selections,
+frozen beforehand. With no overlap candidate the controller is bit-identical to the P8 stopping arm. The primary
+family is 12 cells (three partitions, $\tau\in\{2^{-n/2},2^{-n}\}$, two mechanisms), each comparing shots used against
+the same controller without overlap.
+
+\subsection{Resource accounting}\label{sec:resources}
+
+We account four resources. Using the vocabulary of early-fault-tolerant phase estimation
+\cite{lintong2022,dinglin2023}:
+\begin{itemize}
+  \item \emph{control qubits per block}: $m_i$ for chunk $i$, $m_j+1$ for O-ext$_j$ and $m_j$ for O-bridge$_j$. The
+  O-ext windows used in C-B, E1 and ES1 therefore need one more control qubit (five for 4-bit chunks) than the chunks;
+  \item \emph{maximal controlled power} (maximal evolution time): $2^{n-1}$ for the last chunk. Overlap never increases
+  it, since O-ext$_j$ reaches $2^{k_{j+1}}\le2^{n-1}$;
+  \item \emph{total controlled-$U$ applications} (total evolution time): our U-queries, Eq.~(2) of the main text, the
+  currency of every equal-cost comparison;
+  \item \emph{classical cost}.
+\end{itemize}
+
+\paragraph{Classical cost}
+The two families of components differ by an exponential factor.
+\begin{itemize}
+  \item \emph{Grid-based.} The grid posterior used by \Dtwo{}, the information-gain signal and the credible-stopping
+  rule costs $\Theta(G\sum_b M_b)$ per update, with $G=2^{n+r}$ grid points.
+  \item \emph{Stitching decoders.} Faithful \awqpe{}, \awqpeext{} and \awqpebl{} cost $O(\sum_b M_b)$ per decode, that is
+  linear in $n$ for fixed window width.
+\end{itemize}
+This matters for the boundary-local results. The overlap in C-B and E1 is placed by the grid-based information-gain
+rule, so a user of that pipeline already holds the full posterior. ES1 (Section~\ref{sec:esmethod}) removes the
+posterior entirely. At $n=32$ the grid would hold at least $2^{34}$ points per trial.
+
+\subsection{Noise and circuit-level validation}\label{sec:noisemethod}
+
+\paragraph{Analytic channels (P9)}
+Three channels act on the kernel distributions:
+\begin{itemize}
+  \item symmetric readout error with probability $p$;
+  \item a global depolarising channel per block, with $\lambda=1-e^{-\gamma q}$ and $q$ from Eq.~(2) of the main text, so
+  that low-order blocks are exponentially noisier;
+  \item Gaussian control-phase jitter of standard deviation $\sigma$, which is an exact per-frequency damping of the
+  cosine sum in Eq.~(1) of the main text.
+\end{itemize}
+The noise-aware \Dtwo{} uses the true channel in its likelihood, and the ideal \Dtwo{} ignores it. The four primary
+settings were declared before the development data:
+\begin{itemize}
+  \item readout $p=0.03$;
+  \item depolarisation $\gamma=10^{-5}$;
+  \item jitter $\sigma=0.02$;
+  \item all three combined, with readout $0.02$, $\gamma=10^{-5}$ and jitter $0.02$.
+\end{itemize}
+They were crossed with $[4,4]$, $[4,4,4]$ and $[4,4,4,4]$. One endpoint was moved before the held-out data were seen:
+from $S=64$ to $S=16$ shots per block, because \Dtwo{} was near saturation at $S=64$ on the development split. The primary
+family has 36 cells and three sub-families:
+\begin{itemize}
+  \item (F1) noise-aware \Dtwo{} against faithful \awqpe{} at $\epssafe$;
+  \item (F2) noise-aware against ideal \Dtwo{};
+  \item (F3) stopping coverage at $\tau=2^{-n}$, noise-aware against ideal posterior.
+\end{itemize}
+These are stylised channels. They are not the noise models of the published version of Ref.~\cite{wqpe2025}, which we
+have not compared.
+
+\paragraph{Circuit-level validation (P10)}
+Block circuits were built and executed in Qiskit Aer \cite{qiskit2024}. P10a compares Aer-sampled outcome distributions
+with Eq.~(1) of the main text and decodes Aer counts end to end. P10b compares Aer readout error, control-phase jitter and
+gate-level two-qubit depolarisation, applied after each repeated controlled-$U$, with the analytic channels.
+
+\subsection{Protocol and statistics}\label{sec:protocol}
+
+\paragraph{Splits, strata and freezing}
+Phases are drawn from disjoint seed domains for the development and held-out (test) splits, in pre-declared
+strata:
+\begin{itemize}
+  \item dyadic phases;
+  \item phases within 5\% of a tie at the last bit;
+  \item phases near an internal chunk boundary;
+  \item phases near the $n$-bit grid;
+  \item uniform phases.
+\end{itemize}
+The paper's own example phases appear only in the development split. Design constants were tuned on the development
+split only. Each confirmatory test (P5--P9, C-B, E1) was then frozen before its single run on a fresh held-out pool:
+\begin{itemize}
+  \item a decision record fixing the estimand, family, decision rule and sample size;
+  \item the configuration hash;
+  \item the code commit.
+\end{itemize}
+After its run, no parameter was changed and nothing was re-run. Run fingerprints, configuration hashes and output hashes
+are listed in the this supplement.
+
+\paragraph{Inference}
+Within a cell, competing arms share phases, replicates and CRN streams, so every comparison is paired per trial. The
+unit of inference is the phase cluster, that is, a phase together with its replicates. Confidence intervals are
+percentile phase-cluster bootstraps \cite{efron1993}, with cells weighted equally where an estimand pools cells.
+p-values come from sign-flip permutation tests on cluster-mean differences, with $N=20{,}000$ random flips. A Monte
+Carlo p-value is never reported as zero: with $b$ flips at least as extreme as observed, we report $p=(b+1)/(N+1)$
+\cite{phipson2010}. The smallest reportable value is therefore $1/20{,}001\approx5.0\times10^{-5}$. Multiplicity is
+controlled by Holm's procedure \cite{holm1979} within each pre-declared primary family. We verified that converting the
+stored values to $(b+1)/(N+1)$ and recomputing Holm leaves every decision unchanged.
+
+\paragraph{Two success metrics}
+The allocation, overlap, stopping, unified and noise experiments (P5--P9) score \tolmetric{}, which accepts either
+neighbour of a near-tie. The boundary-local experiments (the development run, C-B, E1 and ES1) score the stricter
+\exactmetric{}. Numbers on the two metrics are not comparable, and every table states which metric it uses.
+
+\paragraph{Evidence classes}
+Every result belongs to one of four classes:
+\begin{itemize}
+  \item \emph{confirmatory}: held out, pre-declared and frozen;
+  \item \emph{validation}: validation of the model or implementation;
+  \item \emph{development stage}: including the Track-A stop;
+  \item \emph{exploratory or descriptive}.
+\end{itemize}
+Only confirmatory results support claims. Results of the other classes are identified as such where they are
+reported (Table~1 of the main text).
+
+\subsection{Confirmatory protocol C-B: a decoder comparison}\label{sec:cbmethod}
+
+C-B asks how much more \awqpebl{} extracts than \awqpeext{} from \emph{identical} overlap data.
+
+\paragraph{Data and estimand}
+Both decoders read the same object: the frozen O-ext trajectories (``F-ext'', overlap placed by the global
+information-gain controller). The phase, the CRN counts of every chunk and overlap block, the shot allocation, the
+overlap geometry, $\varepsilon$ and the tie-breaking jitter are all held fixed, so U is identical by construction. The
+estimand is $\Delta_{\mathrm{B}}=P(\text{\awqpebl{} exact})-P(\text{\awqpeext{} exact})$. It is the equal-cell-weight
+mean of per-cluster mean differences.
+
+\paragraph{Scope}
+\begin{itemize}
+  \item cells $n=12$ $[4,4,4]$ and $n=16$ $[4,4,4,4]$;
+  \item $S_0=\Delta S=4$, $r=2$, $A=2$;
+  \item $\varepsilon\in\{0.9,\epssafe\}$, both primary, with Holm over the two.
+\end{itemize}
+
+\paragraph{Sample}
+There are 6,515 phase clusters per cell (three strata of 2,172, 2,172 and 2,171), with three replicates each, giving
+\CBTrials{} trials in all. The sample was sized from pilot variance alone, so that the 90\% interval half-width is at
+most $\delta_{\mathrm{B}}/2$.
+
+\paragraph{Inference and decision}
+Inference uses 5,000 bootstrap resamples and 20,000 one-sided sign flips. With the pre-declared practical threshold
+$\delta_{\mathrm{B}}=1$ percentage point, each $\varepsilon$ receives one of three decisions:
+\begin{itemize}
+  \item PASS if the Holm $p<0.05$ and $\Delta_{\mathrm{B}}\ge\delta_{\mathrm{B}}$;
+  \item FALSIFIED if the 90\% upper bound is below $\delta_{\mathrm{B}}$;
+  \item INCONCLUSIVE otherwise.
+\end{itemize}
+No parameter of C-B was chosen using the development effect or the development variance.
+
+\subsection{Confirmatory protocol E1: an equal-or-greater-cost comparison}\label{sec:e1method}
+
+C-B holds the overlap data fixed. It therefore cannot say whether collecting overlap and decoding it with \awqpebl{} is
+a better use of quantum resources than spending the same resources on more shots. E1 tests that question directly.
+
+\paragraph{Estimand and arms}
+The estimand is
+\begin{multline*}
+\Delta_{\mathrm{E}}=P\bigl(\text{\awqpebl{} exact on F-ext}\bigr)\\
+-P\bigl(\text{faithful \awqpe{} exact, shots only, }U\ge U(\text{F-ext})\bigr),
+\end{multline*}
+at the same $\varepsilon$. The comparator is the frozen eig\_cell shots-only path on the same chunk streams. It is
+matched to each trial's F-ext U-cost at the upper bracket, so the comparator never has less quantum work, and it is
+decoded by faithful \awqpe{}. Two further arms are recorded for description only:
+\begin{itemize}
+  \item the gated G-ext trajectories with \awqpeext{}, with their own upper-bracket shots-only match;
+  \item \Dtwo{} on every arm.
+\end{itemize}
+
+\paragraph{Pool and inference}
+E1 uses a fresh held-out pool with a seed reserved before any data. Its scope, strata, sample size (\EoneTrials{}
+trials) and inference are those of C-B. The pilot-variance sizing required no more than the C-B pool, and the C-B size
+was kept for parity.
+
+\paragraph{Decision}
+The threshold is $\delta_{\mathrm{E}}=1$ percentage point, fixed before data. Each $\varepsilon$ receives one of three
+decisions:
+\begin{itemize}
+  \item PASS if the Holm $p<0.05$ and $\Delta_{\mathrm{E}}\ge\delta_{\mathrm{E}}$;
+  \item FAIL if $\Delta_{\mathrm{E}}\le0$ or the 90\% upper bound is below $\delta_{\mathrm{E}}$;
+  \item INCONCLUSIVE otherwise.
+\end{itemize}
+The only admissible exclusion is a trial whose upper-bracket match is unreachable within the frozen cap.
+
+\paragraph{Verification}
+Before launch, one pre-selected shard per cell was recomputed through the frozen P6 code paths and required to be
+bit-identical. This applied to the F-ext and G-ext trajectories and to the shots-only path. A check also confirmed that
+replacing the evaluation truth leaves every trajectory and match unchanged. C-B used the same verification.
+
+C-B and E1 are different estimands with different comparators. They are reported in separate panels of
+Table~4 of the main text and are never combined.
+
+\subsection{Confirmatory protocol ES1: posterior-free overlap at larger registers}\label{sec:esmethod}
+
+E1's overlap is placed by the grid-based information-gain rule, whose classical cost is exponential in $n$
+(Section~\ref{sec:resources}). ES1 asks whether the practical benefit survives without any posterior, at a register
+size where no grid posterior is feasible. ES1 was added after the original program was frozen. Its protocol was fixed
+in a new decision record, after a development pilot and before any held-out data.
+
+\paragraph{Arms}
+All arms share common random numbers.
+\begin{itemize}
+  \item \emph{Overlap arm.} Every chunk receives 8 shots, and every internal boundary receives one O-ext batch
+  ($v=1$, 4 shots). Placement is fixed and uses no data.
+  \item \emph{Comparator.} From the same 8-shot state, round-robin batches of 4 shots over the chunks, continued to the
+  first point with at least the overlap arm's U-queries (upper bracket).
+  \item \emph{Decoders.} \awqpebl{} on the overlap arm; faithful \awqpe{} on the comparator, at the same
+  $\varepsilon$.
+\end{itemize}
+Neither arm computes a posterior. Overlap placement is fixed, and each arm is decoded by a stitching rule whose cost is
+$O(n)$ per decode. Profiling confirmed linear scaling over $n=\EsScaleNmin$--$\EsScaleNmax$, with log--log slopes
+\EsScaleBlSlope{} for \awqpebl{} and \EsScaleFaithSlope{} for faithful \awqpe{} (this supplement) \VALID{}. Only the evaluation of
+the comparator grows faster, because it decodes after every batch to locate the matched point. That cost belongs to
+the comparison, not to either method.
+
+\paragraph{Development pilot}
+A development pilot at $n=12$ and $n=32$ compared this static arm with a counts-only local trigger. The trigger places
+overlap at boundary $j$ when chunk $j$'s two leading outcomes are adjacent and of comparable frequency. The pilot
+selected the static arm by a pre-declared rule and met a pre-declared go/no-go criterion. Pilot effects were not used
+for sizing.
+
+\paragraph{Test}
+\begin{itemize}
+  \item \emph{Cells:} $n=12$ ($[4,4,4]$) and $n=32$ ($[4,4,4,4,4,4,4,4]$), each at $\varepsilon\in\{0.9,\epssafe\}$.
+  This gives four one-sided tests, with Holm over the four.
+  \item \emph{Pool:} a fresh held-out pool, with \EsClusters{} phase clusters per cell in three equal strata and three
+  replicates each (\EsTrials{} trials per cell), sized from pilot variance alone.
+  \item \emph{Metric:} \exactmetric{}.
+  \item \emph{Inference:} that of E1, with the threshold $\delta=1$ point.
+  \item \emph{Verification:} per-shard checks of common random numbers, of \awqpebl{}'s reduction to faithful
+  \awqpe{} without overlap, and of the comparator path against the frozen P6 code at $n=12$.
+\end{itemize}
+
 \section{Implementation of faithful AWQPE}\label{si:impl}
 
 Faithful \awqpe{} follows Algorithms~1 and~2 of Ref.~\cite{wqpe2025}, implemented from \AWQPEarxiv. Five points where the pseudocode admits more than

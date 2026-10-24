@@ -24,7 +24,10 @@
 - [x] **Length, first trim (24 Oct).** The E1 ladder, the P7 detail and the P9/P10 detail moved verbatim to the SI; short summaries with the key numbers (all generated macros) stay in the main text.
   - Main text: 25 → 23 pages, about 19,700 → 18,000 words of PDF text (including references and table text), 17 → 14 display items.
   - SI: 7 → 10 pages.
-- [ ] **Length, further.** Still above AQT's typical 3,000–8,000 words. The largest remaining block is Section 3 (methods, about 4,300 words source), which could move largely to the SI. Author decision.
+- [x] **Length, second trim (25 Oct).** The full Section 3 (methods) moved verbatim to an SI section, "Detailed methods". The main text keeps a compact Section 3 with every label, both propositions, the U-cost and EIG equations and Table T1.
+  - Main text: 23 → 19 pages, about 18,000 → 15,300 words of PDF text (including references and table text); Section 3 source 4,326 → 1,831 words.
+  - SI: 10 → 15 pages.
+- [ ] **Length, remaining.** About twice AQT's typical upper end (8,000 words), which AQT allows ("any length", if the content justifies it). The next candidates are Section 6 (boundary-local decoding, C-B/E1/ES1 detail) and Section 2.4 (Fisher information). Author decision; a cover-letter sentence can justify the length.
 - [ ] **Preprint.** Decide whether to post the submitted version on arXiv (AQT allows it).
 - [ ] **Code DOI.** Code is local only (no push, per the 24 Oct decision). The code-availability text promises release before publication; keep that promise or change the text.
 - [ ] **Suggested reviewers**, if the submission system asks: chosen by the authors.
