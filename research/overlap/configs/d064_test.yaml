@@ -1,0 +1,43 @@
+experiment_id: d064_test
+status: CONFIRMATORY (DECISIONS D-064). Single look on the held-out test pool; no tuning; no interim analysis.
+design: docs/DECISIONS.md D-064
+master_seed: 20261030          # held-out test pool
+pilot_master_seed: 20261029    # development pilot only (timing, pipeline check, SMC particle count)
+runtime_master_seed: 20261031  # runtime benchmark (dev split)
+split: test
+strata: [S1_final_half, S2_boundary, S4_uniform]
+replicates: 1
+phases_per_shard: 50
+per_stratum_test: 1000
+per_stratum_pilot: 100
+cells:
+  - {family: E, m: 4, n: 12}
+  - {family: E, m: 4, n: 24}
+  - {family: E, m: 4, n: 40}
+  - {family: S, m: 4, n: 24, S0: 4}
+  - {family: S, m: 4, n: 24, S0: 8}
+  - {family: S, m: 4, n: 24, S0: 16}
+  - {family: S, m: 4, n: 24, S0: 32}
+  - {family: S, m: 4, n: 24, S0: 64}
+  - {family: B, m: 4, n: 12}
+  - {family: B, m: 4, n: 24}
+  - {family: B, m: 4, n: 40}
+  - {family: P, m: 4, n: 12, noise: depol_05, setting: {depol_lambda_top: 0.05}}
+  - {family: P, m: 4, n: 24, noise: depol_05, setting: {depol_lambda_top: 0.05}}
+chunk_shots: 8
+batch: 4
+D_decode: 16
+D_alloc: 12
+informed_cap_per_chunk: 8
+smc_particles: [1000, 10000, 100000]   # pilot: all three; fixed to one count by the D-064 rule before the test
+analysis:
+  flips: 20000
+  boot: 5000
+  alpha: 0.05
+  margin_pp: 1.0
+  equivalence_margin_pp: 1.0
+  families:
+    E: "per n: trellis(EXT) - trellis(SI at the last U <= U(EXT)); EQUIVALENT iff 90% bootstrap interval within +-1 pt"
+    S: "per S0: G_bl = trellis(EXT) - awqpe_bl(EXT, 0.9); G_f = trellis(RR) - faithful(RR, eps_safe); Holm over 10"
+    B: "per n: trellis(EXT) - SMC(EXT); Holm over 3"
+    P: "per n: noise-aware trellis(EXT) - awqpe_bl(EXT, 0.9); noise-aware trellis(RR) - faithful(RR, eps_safe); Holm over 4"
