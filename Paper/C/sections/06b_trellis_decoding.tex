@@ -245,7 +245,8 @@ nothing about which resource to buy. Its consequence for the earlier results is 
 were measured against shots decoded by faithful \awqpe{}, which, on counts from the D-061 design rather than from E1
 or ES1 themselves, leaves between
 \SthreeGfSafeTwelve{} and \SthreeGfNineForty{} points of exact success unused. With a near-Bayes decoder on every arm,
-fixed overlap is roughly equivalent to informed shot allocation and better than round-robin allocation. Within this
+fixed overlap is roughly equivalent to informed shot allocation, which the held-out test D-064 confirms
+(Section~\ref{sec:d064}), and better than round-robin allocation. Within this
 scope, a windowed estimator gains most by decoding well, and then by informed allocation; overlap is an alternative
 to informed allocation rather than an addition to it.
 
@@ -310,3 +311,76 @@ can rest on hardware: O-ext windows need one more control qubit, shifted windows
 none but cost more U-queries. The one comparison that failed is informative: with 6-bit windows a carry-aware stitch
 of the top two readings comes close to the near-Bayes decoder, so the trellis's advantage over a good stitching rule,
 unlike its advantage over faithful \awqpe{}, depends on the window width.
+
+\subsection{Equivalence, shot budget, a Bayesian baseline and depolarising noise (D-064)}\label{sec:d064}
+
+\paragraph{Design}
+A third held-out test, D-064, was declared with its configuration and code hashes before any of its data. A
+development pilot on separate phases was used only for timing and to fix the particle count of the Bayesian baseline.
+It uses $[4]^B$ windows, the statistics of D-061 (3{,}000 phase clusters per cell, single look) and four families:
+\begin{itemize}
+  \item \emph{E, equivalence:} at $n=12$, $24$ and $40$, the overlap arm EXT against informed shots (SI) at the last
+  point that costs no more U-queries, both decoded by the trellis. The two are declared equivalent if the 90\%
+  interval of the difference lies within $\pm1$ point (two one-sided tests at 5\%).
+  \item \emph{S, shot budget:} at $n=24$, base budgets of $S_0\in\{4,8,16,32,64\}$ shots per chunk, with overlap and
+  round-robin batches of $S_0/2$ shots, and the two decoder comparisons of D-061: $G_{\mathrm{bl}}$ on EXT and
+  $G_{\mathrm{f}}(\epssafe)$ on round-robin shots.
+  \item \emph{B, Bayesian baseline:} at $n=12$, $24$ and $40$, the trellis against a sequential Monte Carlo (SMC)
+  posterior on identical EXT counts. The SMC is a Liu--West particle filter \cite{liu2001,granade2012} over the phase,
+  with exact kernel likelihoods. It processes windows from coarse to fine, resamples when the effective sample size
+  falls below half the particle count, and reports the answer cell with the largest particle weight. Its particle
+  count, \DsfSmcParticles{}, was fixed on the pilot by a declared rule: the highest success among counts whose decode
+  time is at most 50 times the trellis's.
+  \item \emph{P, depolarising:} at $n=12$ and $24$, per-query global depolarisation with weight $0.05$ at the largest
+  controlled power, the noise-aware trellis against \awqpebl{} and faithful \awqpe{} as in family N of D-063.
+\end{itemize}
+
+\paragraph{Result}
+Table~\ref{tab:T10} gives every test \CONF{}.
+\begin{itemize}
+  \item \emph{Equivalence.} All \DsfEEquivalent{} of \DsfECells{} decisions are equivalent. EXT minus informed shots
+  is \DsfETwelve{} points at $n=12$ (90\% interval [\DsfETwelveLo, \DsfETwelveHi]), \DsfETwentyFour{} at $n=24$
+  ([\DsfETwentyFourLo, \DsfETwentyFourHi]) and \DsfEForty{} at $n=40$ ([\DsfEFortyLo, \DsfEFortyHi]), with informed
+  shots at about \DsfETwentyFourURatio{} of the overlap arm's U-queries. Informed shots at the first point that costs
+  at least as much (about \DsfETwentyFourURatioUp{} times the cost) are ahead or level: EXT minus SI is \DsfETwelveUp{},
+  \DsfETwentyFourUp{} and \DsfEFortyUp{} points. EXT beats round-robin shots at equal or lower cost by
+  $+$\DsfETwelveRR{}, $+$\DsfETwentyFourRR{} and $+$\DsfEFortyRR{} points \EXPLOR{}.
+  \item \emph{Shot budget.} \DsfSPass{} of \DsfSTests{} tests passed. Against faithful \awqpe{} the gain passes at
+  every budget, falling from $+$\DsfSGfFour{} points at $S_0=4$ to $+$\DsfSGfSixtyFour{} at $S_0=64$. Against
+  \awqpebl{} on identical overlap data it passes at $S_0=4$ ($+$\DsfSGblFour{}) and $S_0=8$ ($+$\DsfSGblEight{}) and
+  fails from $S_0=16$ ($+$\DsfSGblSixteen{}, $+$\DsfSGblThirtyTwo{} and $+$\DsfSGblSixtyFour{} points). With 16 or more
+  shots per window and an overlap batch at every boundary, the boundary-local rule rarely misreads a boundary.
+  \item \emph{Bayesian baseline.} \DsfBPass{} of \DsfBTests{} tests passed. The trellis exceeds the SMC posterior by
+  $+$\DsfBTwelve{}, $+$\DsfBTwentyFour{} and $+$\DsfBForty{} points at $n=12$, $24$ and $40$; at $n=40$ the difference
+  is significant but below the one-point margin. Exact success is \DsfBTrellisRateTwelve{} against
+  \DsfBSmcRateTwelve{} at $n=12$, \DsfBTrellisRateTwentyFour{} against \DsfBSmcRateTwentyFour{} at $n=24$ and
+  \DsfBTrellisRateForty{} against \DsfBSmcRateForty{} at $n=40$. At most \DsfSmcAliasMax\% of SMC trials end on an
+  alias of the true cell \EXPLOR{}.
+  \item \emph{Depolarising noise.} All \DsfPPass{} of \DsfPTests{} tests passed. The noise-aware trellis exceeds
+  \awqpebl{} by $+$\DsfPGblTwelve{} and $+$\DsfPGblTwentyFour{} points and faithful \awqpe{} at $\epssafe$ by
+  $+$\DsfPGfTwelve{} and $+$\DsfPGfTwentyFour{} points at $n=12$ and $24$. At this strength, giving the trellis the
+  noise model changes its success by \DsfPAwareTwelve{} and \DsfPAwareTwentyFour{} points \EXPLOR{}.
+\end{itemize}
+
+\PCwide{C/generated_d064/tab_T10_d064}
+
+\paragraph{Runtime}
+Fig.~\ref{fig:F10} gives measured decode times on one laptop core \EXPLOR{}. The trellis at $D=16$ takes
+\DsfRtTrellisTwelve{} ms per trial at $n=12$, \DsfRtTrellisTwentyFour{} ms at $n=24$ and \DsfRtTrellisForty{} ms at
+$n=40$ (log--log slope \DsfRtTrellisSlope{} in $n$, the simulator's largest register), after kernel tables that are built
+once per window shape in \DsfRtTrellisTablesForty{} s at $n=40$. The SMC posterior with \DsfSmcParticles{} particles takes
+\DsfRtSmcTwelve{}, \DsfRtSmcTwentyFour{} and \DsfRtSmcForty{} ms at the same registers. Faithful \awqpe{}, the stitching decoders and our
+reimplementation of the decoder of Ref.~\cite{modularshor2025} take under a millisecond.
+
+\input{C/generated_d064/F10_runtime}
+
+\paragraph{Reading}
+D-064 turns the central overlap statement from development evidence into a confirmatory one. At equal or lower
+quantum cost, with near-Bayes decoding on both arms, fixed overlap and informed shot allocation are equivalent within
+one point at every register tested. The test also qualifies the decoder result in two ways. First, the gain belongs
+to near-Bayes decoding, not to the trellis as such: a tuned particle posterior on the same counts comes within a
+point of it. What the trellis adds is a decision that is exact for the truncated model, deterministic, free of tuning
+parameters and cheaper than the particle filter. Second, the size of the gain depends on the budget. Against faithful
+\awqpe{} it persists at every budget tested. Against the boundary-local rule on overlap data it is a low-shot effect,
+gone from 16 shots per window. Under per-query depolarisation of the strength tested, the decoder gains keep their
+sign and are similar in size to the ideal model.

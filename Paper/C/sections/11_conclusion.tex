@@ -11,14 +11,17 @@ from which windows are measured. Each conclusion below holds within the scope of
   A second held-out test confirms the gain under readout and jitter noise, at 2- and 6-bit windows against faithful
   \awqpe{}, and on the overlapping-block design of Ref.~\cite{modularshor2025} against its own decoder \CONF{}; with
   6-bit windows the trellis did not beat a carry-aware stitch on overlap data by the pre-declared one-point margin.
+  A third confirms the gain over faithful \awqpe{} at every shot budget tested and under depolarising noise; against
+  \awqpebl{} on overlap data it vanishes from 16 shots per window. A tuned particle posterior comes within a point of
+  the trellis, so the lever is near-Bayes decoding, which the trellis provides exactly and in linear time \CONF{}.
   \item \emph{The $\varepsilon=0.9$ floor.} Faithful \awqpe{} at its suggested threshold has an infinite-shot failure
   floor of known size, which an a priori safe threshold removes \VALID{}.
   \item \emph{Allocation.} Allocating shots by expected information about the answer cell beats uniform allocation
   under every decoder tested, and Fisher-information allocation is harmful \CONF{}.
   \item \emph{Overlap.} Overlap combined with a boundary-local stitching rule beats extra shots decoded by faithful
   \awqpe{} (E1, ES1) \CONF{}, and that rule beats an earlier extended stitcher on identical data (C-B) \CONF{}. With
-  near-Bayes decoding on every arm, overlap beats round-robin shots but not informed shot allocation at equal cost
-  \DEVONLY{}~\EXPLOR{}.
+  near-Bayes decoding on every arm, overlap and informed shot allocation are equivalent within $\pm1$ point at equal
+  cost \CONF{}, and overlap beats round-robin shots \EXPLOR{}.
   \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
   information-gain placement \DEVONLY{}.
   \item \emph{Stopping.} Posterior-credible stopping holds its nominal coverage out of sample, saves most at fine
@@ -26,6 +29,7 @@ from which windows are measured. Each conclusion below holds within the scope of
 \end{itemize}
 These results are obtained in an analytically exact kernel model validated against circuit simulation, with
 stylised analytic noise and no hardware. The decoder tests cover 4-bit windows up to $n=40$, analytic readout and
-jitter noise up to $n=24$, and 2- and 6-bit windows at $n=40$ and $36$; the boundary-local tests cover 4-bit windows
+jitter noise up to $n=24$, 2- and 6-bit windows at $n=40$ and $36$, and budgets of 4 to 64 shots per window and depolarising noise at
+$n\le24$; the boundary-local tests cover 4-bit windows
 and $n\le32$. Within that scope, an adaptive windowed estimator should spend its classical effort on near-Bayes decoding,
 its quantum budget on information-guided allocation, and its stopping decision on a calibrated posterior.

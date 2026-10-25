@@ -9,7 +9,7 @@ eigenstate inputs, which change the decoding problem, are outside the scope.
 \paragraph{Noise}
 The noise results use stylised analytic channels. Readout error and control-phase jitter transfer to circuit-level noise
 of those types. The global depolarisation channel is only an approximation of gate-level depolarisation, so its exact
-numbers are not circuit-level predictions. Under noise, the boundary-local decoder appears only as a comparator in the
+numbers are not circuit-level predictions; its confirmatory decoder test (D-064) uses one strength and $n\le24$. Under noise, the boundary-local decoder appears only as a comparator in the
 second decoder test (Section~\ref{sec:d063}); the posterior-free overlap of ES1 itself was not tested under noise.
 
 \paragraph{Reference algorithm}
@@ -37,11 +37,13 @@ therefore do not establish that the boundary-local rule helps universally, under
 The trellis decoder is exact for a truncated model with $D=16$ bits of state. Its agreement with exact cell-MAP is
 checked, not certified, and a different $D$ could matter at registers larger than those tested. D-061 covers 4-bit
 windows at $n\in\{12,24,40\}$, one shot budget and the ideal model. D-063 extends it to analytic readout and jitter
-noise at $n\le24$ and to 2- and 6-bit windows; depolarising noise and gate-level circuit noise appear only
-descriptively, and with 6-bit windows the trellis did not beat carry-aware stitching by the pre-declared margin.
-D-061 compares decoders on fixed data. Its secondary overlap-versus-shots
-quantities are descriptive, so the statement that overlap gains little over informed allocation rests on development
-and descriptive evidence, not on a confirmatory test. The informed allocator is greedy with a one-step look-ahead and
+noise at $n\le24$ and to 2- and 6-bit windows; gate-level circuit noise appears only descriptively, and with
+6-bit windows the trellis did not beat carry-aware stitching by the pre-declared margin. D-064 adds budgets of 4 to
+64 shots per window at $n=24$ and depolarising noise at one strength. Its equivalence of overlap and informed shots
+holds at the declared $\pm1$-point margin, for 4-bit windows, the ideal model and a base of 8 shots per window; it does
+not exclude smaller differences or other settings. The particle-filter baseline uses one particle count, chosen by a
+declared rule, and a standard resampling scheme. A stronger particle filter could close the remaining sub-point gap;
+the trellis's advantage over Bayesian decoding lies in exactness and cost, not in success. The informed allocator is greedy with a one-step look-ahead and
 falls back to round-robin after a fixed number of decisions; a stronger allocator could change the comparison in
 either direction. The overlapping-block design of Ref.~\cite{modularshor2025} was tested with our reimplementation of
 its stitching decoder, from its published description and with the reading most favourable to it; it is not the
@@ -70,7 +72,8 @@ Of the \PsevenPositive{} positive unified-controller cells, \PsevenBorderline{} 
 Section~\ref{sec:p10} shows that single-run phase-cluster intervals for small effects can be optimistic.
 
 \paragraph{Classical cost}
-Classical cost is analysed asymptotically (Section~\ref{sec:resources}), not benchmarked. The allocation, stopping and
+Classical cost is analysed asymptotically (Section~\ref{sec:resources}) and measured on one laptop core for the
+decoders (Fig.~\ref{fig:F10}) \EXPLOR{}; the measured times depend on the implementation and the machine. The allocation, stopping and
 E1 placement rules of the original programme need a grid posterior whose cost grows as $2^n$. The stitching decoders,
 ES1 and the trellis decoder avoid it. The trellis's linear scaling is in time per trial for fixed $D$ and window
 widths; its kernel tables are large at $D=16$ and are built once per window shape.
@@ -80,7 +83,8 @@ ES1 and the Bayes-decoder replays were added after the original experimental pro
 research phase. ES1 has its own development pilot and was frozen before its held-out run. The replay reproduces the
 frozen E1 records exactly and is labelled exploratory. Neither changes any earlier result. The trellis toolkit, the
 development study and D-061 were added later still, each with its own decision record; D-061 was frozen by
-configuration and code hash before its single run on a fresh test pool. They change the interpretation of the
+configuration and code hash before its single run on a fresh test pool, and D-063 and D-064 followed the same
+protocol. They change the interpretation of the
 earlier overlap results, as stated in Section~\ref{sec:trellis}, but not the results themselves.
 
 \paragraph{Provenance}

@@ -6,6 +6,7 @@
 \InputIfFileExists{C/generated_ext/numbers_ext}{}{}
 \InputIfFileExists{C/generated_s3/numbers_s3}{}{}
 \InputIfFileExists{C/generated_d063/numbers_d063}{}{}
+\InputIfFileExists{C/generated_d064/numbers_d064}{}{}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thefigure}{S\arabic{figure}}
@@ -1043,6 +1044,21 @@ amendment 1). On the held-out data its success was \DsxSvLitTwelve{} at $n=12$ a
 \DsxSvRateTwelve{} and \DsxSvRateTwentyFour{} for the reading we tested \EXPLOR{}. The decoder is our reimplementation from the
 published description, not the authors' code.
 
+%% D-064 (25 Oct 2026): the particle-filter baseline.
+\section{Held-out test D-064: the particle-filter baseline}\label{si:d064}
+
+The sequential Monte Carlo decoder of family B (main text, Section~7.6) sees only the counts. It starts from
+\DsfSmcParticles{} particles drawn uniformly on $[0,1)$ with equal weights. It processes the windows in increasing
+order of their offset, coarse to fine, and multiplies each particle's weight by the exact kernel likelihood of that
+window's counts. After each window, if the effective sample size falls below half the particle count, it resamples
+systematically and moves each particle by a Liu--West kernel on the circle with shrinkage $a=0.98$
+\cite{liu2001}. Its estimate is the $n$-bit answer cell with the largest total particle weight. Each trial uses its
+own random stream. The particle count was chosen on the development pilot from $10^3$, $10^4$ and $10^5$ by the rule
+declared before the pilot (the highest pooled success among counts whose median decode time is at most 50 times the
+trellis's, ties to the smaller count). A failure is called an alias when the chosen cell differs from the true one by
+a nonzero multiple of $2^m=16$: the finest window is read correctly but a coarser digit is not, the failure mode of a
+posterior that has collapsed onto the wrong branch of a periodic likelihood.
+
 \section{Errata and analysis corrections}\label{si:errata}
 
 \begin{itemize}
@@ -1078,7 +1094,7 @@ sha256 of its source.
 \begin{widetable}
 \centering\small
 \caption{Frozen runs used in this paper. Rows below the second rule were added after the freeze tag under decision
-records D-047 to D-054, and rows below the third rule under D-060, D-061 and D-063. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
+records D-047 to D-054, and rows below the third rule under D-060, D-061, D-063 and D-064. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
 the ES1 freeze. The D1 replay re-executes the frozen E1 configuration, whose hash it shows.}\label{tab:Sfreeze}
 \begin{tabular}{llllll}
 \toprule
@@ -1104,6 +1120,7 @@ D1 refined & \texttt{d1r\_refine\_e1/20261011T131217Z} & a63ffcd & 0ae998392538c
 Stage 2 & \texttt{overlap\_stage2\_dev/20261022\_full} & 2535ce6 & 1fc2f3f08a1eb2ad & f010230902cc4ce4 & \DEVONLY{} \\
 D-061 & \texttt{overlap\_stage3/20261022T173613Z} & 67b90a5 & 6114e1b863a61687 & 1da8f785ec608fd2 & \CONF{} \\
 D-063 & \texttt{d063/20261025T065202Z} & 751173f & e1cefdae025b7acf & 9faba89b4f81a797 & \CONF{} \\
+D-064 & \texttt{d064/20261025T162552Z} & 136ee03 & b59a7a635c12958f & 7c33d87c22bd9a20 & \CONF{} \\
 \bottomrule
 \end{tabular}
 \end{widetable}

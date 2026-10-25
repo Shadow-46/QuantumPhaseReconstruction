@@ -156,7 +156,7 @@ def build():
 
 
 def figure(rt, out: Path):
-    fig, ax = plt.subplots(figsize=(3.4, 2.5))
+    fig, ax = plt.subplots(figsize=(3.4, 3.0))
     ns = [r["n"] for r in rt["rows"]]
     smc_key = f"smc_{rt['smc_particles']}_ms_per_trial"
     series = [("trellis_D16_ms_per_trial", "trellis, D = 16", COLOURS["conf"], "o", 1.0),
@@ -169,11 +169,13 @@ def figure(rt, out: Path):
         ax.plot(ns, [r[key] for r in rt["rows"]], mk + "-", color=col, ms=3.5, lw=1, label=label, alpha=alpha)
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xticks([8, 16, 24, 40])
-    ax.set_xticklabels(["8", "16", "24", "40"])
+    ax.set_xticks([8, 12, 16, 24, 32, 40])
+    ax.set_xticklabels(["8", "12", "16", "24", "32", "40"])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_xlabel("register size n (bits)")
     ax.set_ylabel("decode time per trial (ms)")
-    ax.legend(frameon=False, fontsize=5.5, loc="upper left", ncol=2)
+    ax.legend(frameon=False, fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
+    fig.subplots_adjust(bottom=0.36)
     save(fig, out / "F10_runtime.pdf")
     plt.close(fig)
     cap = ("Decode time per trial on one laptop core against register size (descriptive): the trellis decoder at "

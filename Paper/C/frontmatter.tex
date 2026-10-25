@@ -25,18 +25,17 @@ Amrita Vishwa Vidyapeetham, Chennai, India}
 %% Abstract written last, from the stable Results/Discussion wording; every number is a generated macro.
 %% AQT: at most 200 words, present tense, impersonal, no references (checked 24 Oct 2026).
 \begin{abstract}
-Windowed quantum phase estimation measures a phase in short blocks of controlled powers and combines the readings
-classically, so a controller can choose where to spend shots, whether to add windows that straddle chunk boundaries,
-how to decode and when to stop. This work tests which choices pay at controlled quantum cost, in pre-declared
-experiments run once on held-out phases and paired by common random numbers, in an exact model validated against
-circuit simulation. The largest confirmed gains come from decoding. The windowed likelihood is an exact chain, so a
-trellis decoder finds the most probable answer cell in time linear in the register size. On identical data for 12- to
-40-bit phases it raises exact success over a boundary-local stitching decoder by $+$\SthreeGblTwelve{} to
-$+$\SthreeGblForty{} points and over the adaptive windowed algorithm \awqpe{} by $+$\SthreeGfSafeTwelve{} to
-$+$\SthreeGfNineForty{} points. A second held-out test shows the gain persists under readout and jitter noise, at 2- and
-6-bit windows and against a published overlapping-block design. Overlapping windows beat round-robin shots but gain
-little over information-guided shots at equal cost. Information-guided allocation beats uniform allocation, and
-posterior-credible stopping saves up to \PeightSavingMax\% of shots at fine tolerance with calibrated coverage.
+Windowed quantum phase estimation reads a phase in short blocks of controlled powers, leaving a controller to choose shot allocation, boundary-straddling windows, the decoder and when to
+stop. Pre-declared tests on held-out phases, in an exact model validated
+against circuit simulation, ask which choices pay at controlled quantum cost. Decoding gives the largest gains. Because
+the windowed likelihood is an exact chain, a trellis decoder finds the most probable answer cell in linear time. On identical data (12- to 40-bit phases, 8 shots per window) it raises exact success over
+boundary-local stitching by $+$\SthreeGblTwelve{} to $+$\SthreeGblForty{} points and over the adaptive windowed
+algorithm \awqpe{} by $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points. The gain over \awqpe{} persists under
+readout, jitter and depolarising noise, at 2- and 6-bit windows and at 4 to 64 shots per window, and the trellis beats
+a published overlapping-block design's decoder on its own data. A particle-filter posterior comes within a point
+of the trellis, so the gain is that of near-Bayes decoding, which the trellis makes exact. At equal cost, overlapping windows
+and information-guided shots are equivalent within one point. Information-guided allocation beats uniform allocation,
+and posterior-credible stopping saves up to \PeightSavingMax\% of shots with calibrated coverage.
 \end{abstract}
 
 \begin{keyword}
