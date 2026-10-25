@@ -1,0 +1,191 @@
+{
+ "design": "docs/DECISIONS.md D-064",
+ "date": "2026-10-25",
+ "run_id": "20261025T162552Z",
+ "split": "test",
+ "config_hash": "b59a7a635c12958f",
+ "cpu_seconds": 7788.0,
+ "label": "CONFIRMATORY (D-064, family E)",
+ "trials": 9000,
+ "primary": [
+  {
+   "family": "E",
+   "cell": "n12",
+   "test": "equivalence",
+   "clusters": 3000,
+   "excluded": 0,
+   "est_pts": 0.2,
+   "ci90_pts": [
+    -0.2,
+    0.6
+   ],
+   "margin_pts": 1.0,
+   "decision": "EQUIVALENT",
+   "descriptive": {
+    "upper_SI": {
+     "est_pts": -0.6666666666666667,
+     "ci95_pts": [
+      -1.6999999999999997,
+      0.4
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.4149363471331141,
+      0.22108794603026166,
+      0.1760169934466044
+     ],
+     "clusters_for_halfwidth_0.5pp": 12910
+    },
+    "lower_RR": {
+     "est_pts": 1.1666666666666667,
+     "ci95_pts": [
+      0.5666666666666667,
+      1.7666666666666668
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.20982856818848103,
+      0.1746467906991179,
+      0.11810990623123001
+     ],
+     "clusters_for_halfwidth_0.5pp": 4533
+    },
+    "U_ratio_SIlo": 0.9587960307445222,
+    "U_ratio_SIup": 1.3477343122633936,
+    "si_fallback_rate": 0.0
+   }
+  },
+  {
+   "family": "E",
+   "cell": "n24",
+   "test": "equivalence",
+   "clusters": 3000,
+   "excluded": 0,
+   "est_pts": -0.1,
+   "ci90_pts": [
+    -0.46666666666666673,
+    0.26666666666666666
+   ],
+   "margin_pts": 1.0,
+   "decision": "EQUIVALENT",
+   "descriptive": {
+    "upper_SI": {
+     "est_pts": -2.033333333333333,
+     "ci95_pts": [
+      -3.0666666666666673,
+      -1.0
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.41738856382657785,
+      0.2138263821929411,
+      0.22783307026836097
+     ],
+     "clusters_for_halfwidth_0.5pp": 13925
+    },
+    "lower_RR": {
+     "est_pts": 1.9666666666666666,
+     "ci95_pts": [
+      1.3,
+      2.666666666666667
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.21638350635346912,
+      0.197522188665008,
+      0.1479117232604565
+     ],
+     "clusters_for_halfwidth_0.5pp": 5518
+    },
+    "U_ratio_SIlo": 0.9566454535694696,
+    "U_ratio_SIup": 1.3575878891932964,
+    "si_fallback_rate": 0.028
+   }
+  },
+  {
+   "family": "E",
+   "cell": "n40",
+   "test": "equivalence",
+   "clusters": 3000,
+   "excluded": 0,
+   "est_pts": 0.4333333333333334,
+   "ci90_pts": [
+    0.03333333333333333,
+    0.8
+   ],
+   "margin_pts": 1.0,
+   "decision": "EQUIVALENT",
+   "descriptive": {
+    "upper_SI": {
+     "est_pts": -0.36666666666666664,
+     "ci95_pts": [
+      -1.4333333333333331,
+      0.6666666666666667
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.41371749076170583,
+      0.22144985897498337,
+      0.20717606503146527
+     ],
+     "clusters_for_halfwidth_0.5pp": 13478
+    },
+    "lower_RR": {
+     "est_pts": 4.133333333333333,
+     "ci95_pts": [
+      3.3333333333333335,
+      4.966666666666667
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.2496664441476534,
+      0.2319586273558386,
+      0.2155143764263685
+     ],
+     "clusters_for_halfwidth_0.5pp": 8328
+    },
+    "U_ratio_SIlo": 0.9549464627129632,
+    "U_ratio_SIup": 1.364506455375123,
+    "si_fallback_rate": 0.04766666666666667
+   }
+  }
+ ],
+ "descriptive": {
+  "E_12_8_ideal": {
+   "trials": 3000,
+   "rates": {
+    "ok_EXT_trellis": 0.8303333333333334,
+    "ok_SIlo_trellis": 0.8283333333333334,
+    "ok_SIup_trellis": 0.837,
+    "ok_RRlo_trellis": 0.8186666666666667,
+    "ok_RRup_trellis": 0.8236666666666667
+   },
+   "differences": {},
+   "seconds_per_shard": 5.7295552683315085
+  },
+  "E_24_8_ideal": {
+   "trials": 3000,
+   "rates": {
+    "ok_EXT_trellis": 0.8093333333333333,
+    "ok_SIlo_trellis": 0.8103333333333333,
+    "ok_SIup_trellis": 0.8296666666666667,
+    "ok_RRlo_trellis": 0.7896666666666666,
+    "ok_RRup_trellis": 0.805
+   },
+   "differences": {},
+   "seconds_per_shard": 14.243757690001319
+  },
+  "E_40_8_ideal": {
+   "trials": 3000,
+   "rates": {
+    "ok_EXT_trellis": 0.8206666666666667,
+    "ok_SIlo_trellis": 0.8163333333333334,
+    "ok_SIup_trellis": 0.8243333333333334,
+    "ok_RRlo_trellis": 0.7793333333333333,
+    "ok_RRup_trellis": 0.788
+   },
+   "differences": {},
+   "seconds_per_shard": 30.07574439666787
+  }
+ }
+}
