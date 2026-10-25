@@ -72,10 +72,13 @@ great deal. The paper is organised around that finding.
   overlap's advantage over well-allocated shots disappears. In a development study over window widths $2$--$6$ and
   $n\le40$, fixed overlap and informed shot allocation are within \StwoEqCostMin{} to $+$\StwoEqCostMax{} pts at equal
   cost \DEVONLY{}, and the held-out D-061 data give the same picture (\SthreeEqCostMin{} to $+$\SthreeEqCostMax{} pts)
-  \EXPLOR{}. Overlap still beats round-robin shots, by $+$\SthreeVsRRMin{} to $+$\SthreeVsRRMax{} pts \EXPLOR{}. A
-  Chernoff analysis explains the pattern: per unit of quantum cost an overlap window beats the best single chunk window
-  only for phases close to a boundary tie, and an informed allocator already finds the best chunk window
-  (Section~\ref{sec:trellis}).
+  \EXPLOR{}. Overlap still beats round-robin shots, by $+$\SthreeVsRRMin{} to $+$\SthreeVsRRMax{} pts \EXPLOR{}. We
+  give a general model of overlapping windows and prove two results about it
+  (Propositions~\ref{prop:carry} and~\ref{prop:alloc}). One shared bit between neighbouring windows makes hard
+  stitching carry-correct in the infinite-shot limit. For a single boundary decision, an extra budget is best spent
+  entirely on the window with the largest Chernoff exponent per U-query. Evaluated on the kernel, that exponent
+  favours an overlap window over the best chunk window only for phases close to a boundary tie, and an informed
+  allocator already finds the best chunk window (Section~\ref{sec:trellis}).
   \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
   information-gain placement. This is a development-stage stop \DEVONLY{} (Section~\ref{sec:tracka}).
   \item \emph{Credible stopping.} A posterior-credible stopping rule saves \PeightSavingMin--\PeightSavingMax\% of

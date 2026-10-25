@@ -883,6 +883,99 @@ replication analysis is reported on the 144 clusters the frozen runs contain.
 
 \PCwide{C/generated/tab_S_Pten}
 
+%% D-062 (25 Oct 2026): proofs of the two propositions of main-text Section 7.2. Theory only; no data.
+\section{Proofs for the overlap model (main text, Section~7)}\label{si:proofs}
+
+\paragraph{Notation}
+Write $2^n\varphi=A+e$ with $A=\lfloor2^n\varphi+\tfrac12\rfloor\in\{0,\dots,2^n\}$ and $e\in[-\tfrac12,\tfrac12)$, so that
+$N^\ast=A\bmod2^n$ and $e<0$ exactly when $\varphi$ lies in the lower half of its rounding cell. A tiling design has
+windows $W_i=(k_i,m_i)$, $i=0,\dots,B-1$, ordered from the most significant, with $k_0=0$, $k_{B-1}+m_{B-1}=n$ and
+overlaps $t_i=k_i+m_i-k_{i+1}\in\{0,\dots,m_i\}$. Let $s_i=n-k_i-m_i$ be the number of bits below window $i$; then
+\begin{equation}
+  s_i+t_i=s_{i+1}+m_{i+1}.
+  \label{eq:si:shift}
+\end{equation}
+Window $i$ observes $x_i=2^{k_i+m_i}\varphi=(A+e)/2^{s_i}$ through $\mathrm{frac}(2^{k_i}\varphi)=\mathrm{frac}(x_i/2^{m_i})$.
+
+\paragraph{Lemma S1 (the most frequent outcome is the nearest one)}
+For almost every $\varphi$, the outcome of window $i$ with the largest probability is $u_i=\mathrm{round}(x_i)\bmod2^{m_i}$.
+
+\noindent\emph{Proof.} Let $M=2^{m_i}$ and let $d\le1/(2M)$ be the distance, on the circle, from $\mathrm{frac}(2^{k_i}\varphi)$
+to the nearest grid point $y/M$. The kernel $K_M$ is even and decreasing on $[0,1/M]$, and
+$K_M(d)\ge K_M(1/(2M))=1/\bigl(M^2\sin^2(\pi/2M)\bigr)\ge4/\pi^2$. The second-nearest grid point lies at distance
+$1/M-d\ge d$, so its probability is at most $K_M(d)$, with equality only if $d=1/(2M)$, a set of measure zero. Every
+other grid point lies at a distance $\theta\in[1/M,\tfrac12]$, where $K_M(\theta)\le1/\bigl(M^2\sin^2\pi\theta\bigr)\le
+1/(4M^2\theta^2)\le\tfrac14<4/\pi^2$, using $\sin\pi\theta\ge2\theta$ on $[0,\tfrac12]$. \hfill$\square$
+
+\paragraph{Lemma S2 (carry identity)}
+Write $A=Q_i2^{s_i}+R_i$ with $0\le R_i<2^{s_i}$. Then $R_i=N^\ast\bmod2^{s_i}$ and
+\begin{equation}
+  \begin{gathered}
+  u_i\equiv\Bigl\lfloor\frac{N^\ast}{2^{s_i}}\Bigr\rfloor+c_i\pmod{2^{m_i}},\\
+  c_i=\begin{cases}1,&R_i>2^{s_i-1},\\0,&R_i<2^{s_i-1},\\\mathbb{1}[e\ge0],&R_i=2^{s_i-1}\ \text{(the tie)},\end{cases}
+  \end{gathered}
+  \label{eq:si:carry}
+\end{equation}
+for $s_i\ge1$, and $u_i=N^\ast\bmod2^{m_i}$ for $s_i=0$.
+
+\noindent\emph{Proof.} $x_i=Q_i+(R_i+e)/2^{s_i}$ and $\mathrm{round}(x_i)=Q_i+\mathbb{1}[R_i+e\ge2^{s_i-1}]$. Since $R_i$ is an integer
+and $e\in[-\tfrac12,\tfrac12)$, the indicator is $1$ when $R_i\ge2^{s_i-1}+1$, $0$ when $R_i\le2^{s_i-1}-1$ and
+$\mathbb{1}[e\ge0]$ when $R_i=2^{s_i-1}$. Because $2^{s_i+m_i}$ divides $2^n$, replacing $A$ by $N^\ast=A\bmod2^n$
+changes neither $R_i$ nor $Q_i\bmod2^{m_i}$. For $s_i=0$, $x_i=A+e$ rounds to $A$. \hfill$\square$
+
+\paragraph{Proof of Proposition~4 of the main text}
+We show by induction from $i=B-1$ upward that, unless a failure event of part~2 has occurred, the algorithm holds
+$N^\ast\bmod2^{s_i+m_i}$ after reading window $i$. For $i=B-1$, $s_{B-1}=0$ and $u_{B-1}=N^\ast\bmod2^{m_{B-1}}$ by
+Lemma~S2. Suppose the algorithm holds $N^\ast\bmod2^{s_{i+1}+m_{i+1}}$, which by Eq.~\eqref{eq:si:shift} is
+$N^\ast\bmod2^{s_i+t_i}$. It therefore knows $R_i$ and, if $t_i\ge1$, the $t_i$ shared bits
+$\lfloor N^\ast/2^{s_i}\rfloor\bmod2^{t_i}$.
+\begin{itemize}
+  \item If $R_i\neq2^{s_i-1}$, the rule's $c_i$ equals the true carry of Eq.~\eqref{eq:si:carry}.
+  \item If $R_i=2^{s_i-1}$ and $t_i\ge1$, the true carry satisfies $u_i-c_i\equiv\lfloor N^\ast/2^{s_i}\rfloor$ modulo
+  $2^{m_i}$, hence modulo $2^{t_i}$. The two candidates $u_i$ and $u_i-1$ differ by one modulo $2^{t_i}\ge2$, so
+  exactly one agrees with the known shared bits, and the rule picks the true carry.
+  \item If $R_i=2^{s_i-1}$ and $t_i=0$, the rule takes $c_i=1$, which is the true carry exactly when $e\ge0$.
+\end{itemize}
+When the carry is right, $N^\ast\bmod2^{s_i+m_i}=\bigl((u_i-c_i)\bmod2^{m_i}\bigr)2^{s_i}+R_i$, which completes the
+step. At $i=0$, $s_0+m_0=n$, so the algorithm returns $N^\ast$. Exceptions to Lemma~S1 have measure zero. This proves
+part~1, and shows that the algorithm fails exactly on the union over boundaries $i\le B-2$ with $t_i=0$ of the events
+$F_i=\{R_i=2^{s_i-1},\ e<0\}$: a wrong carry gives window $i$ a wrong lowest bit, which no later step changes.
+
+For part~2, take $i<j$ with $t_i=t_j=0$, so that $s_i>s_j\ge1$. On $F_i$ the lowest $s_j$ bits of $N^\ast$ are zero,
+which excludes $R_j=2^{s_j-1}$; the events are therefore disjoint. For uniform $\varphi$, $N^\ast$ is uniform on
+$\{0,\dots,2^n-1\}$ and independent of $e$, which is uniform on $[-\tfrac12,\tfrac12)$. Hence
+$P(F_i)=2^{-s_i}\cdot\tfrac12$, and the failure probability is $\sum_{i\le B-2:\,t_i=0}2^{-(s_i+1)}$. \hfill$\square$
+
+The toolkit check of Section~\ref{si:stage1} reproduces both parts by simulation for window widths $2$--$6$.
+
+\paragraph{Proof of Proposition~5 of the main text}
+\emph{Part 1.} For $\varphi'=\varphi\pm2^{-K}$ and $k\ge K$, $2^k\varphi'=2^k\varphi\pm2^{k-K}$ differs from $2^k\varphi$ by an
+integer, so $p_W(\cdot\mid\varphi')=p_W(\cdot\mid\varphi)$ and $\mu_W(s)=-\log\sum_yp_W(y\mid\varphi)=0$.
+
+\emph{Part 2.} With equal priors, the Bayes error for a record $D$ of independent shots is
+$\tfrac12\sum_D\min\bigl(P(D\mid\varphi),P(D\mid\varphi')\bigr)\le\tfrac12\sum_D\sqrt{P(D\mid\varphi)P(D\mid\varphi')}$. The
+right-hand side factorises over shots into $\tfrac12\prod_W\bigl(\sum_y\sqrt{p_W(y\mid\varphi)p_W(y\mid\varphi')}\bigr)^{S_W}$
+over every window of the design; each factor is at most one, so dropping the base design's factors gives
+$\tfrac12\exp\bigl(-\sum_WS_WB_W\bigr)$ over the extra shots. For the exponent, suppose first that the proportions
+$a_W/q(W)$ are rational. Along budgets that are multiples of a common unit, the extra shots are independent
+repetitions of one composite experiment with $n_W$ shots of each window $W$, whose function
+$\mu(s)=\sum_Wn_W\mu_W(s)$ is additive over independent shots. Chernoff's theorem
+\cite{chernoff1952,coverthomas2006} gives the best attainable error exponent per repetition as $\max_s\mu(s)$, which
+per U-query is $E(a)$; the base design's fixed shots change $\log P_{\mathrm{err}}$ by a bounded amount and do not
+affect the limit. Adding shots cannot increase the Bayes error, so for general proportions the limit follows by
+bracketing $a$ between rational allocations. If some $\mu_W$ is infinite for $s\in(0,1)$, a single shot of $W$ separates
+the two hypotheses; this happens only for a measure-zero set of phases, and the statements hold with $E=\rho_W=+\infty$.
+
+\emph{Part 3.} For any allocation,
+\[
+  \begin{aligned}
+  E(a)&=\max_s\sum_Wa_W\frac{\mu_W(s)}{q(W)}\le\sum_Wa_W\max_s\frac{\mu_W(s)}{q(W)}\\
+      &=\sum_Wa_W\rho_W\le\max_W\rho_W,
+  \end{aligned}
+\]
+and the allocation that puts the whole extra budget on a window $W^\ast$ maximising $\rho_W$ attains
+$E=\max_s\mu_{W^\ast}(s)/q(W^\ast)=\rho_{W^\ast}$. \hfill$\square$
+
 \section{Trellis toolkit validation (Stage 1)}\label{si:stage1}
 
 The trellis decoder, the simulator for arbitrary window widths and overlaps, the informed allocator and the circuit

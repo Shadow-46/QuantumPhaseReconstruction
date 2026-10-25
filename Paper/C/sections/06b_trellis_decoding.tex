@@ -15,27 +15,59 @@ Under a uniform prior the Bayes decision for \exactmetric{} is cell-MAP (Proposi
 cell that maximises the likelihood integrated over the cell. Earlier we approximated it by quadrature over candidate
 cells, at a cost that grows as $2^n$ (Section~\ref{sec:ladder}).
 
+\paragraph{General overlap model}
+A \emph{window} $W=(k,m)$ applies the controlled powers $U^{2^{k+p}}$, $p=0,\dots,m-1$, and returns
+$y\in\{0,\dots,2^m-1\}$ with probability $p_W(y\mid\varphi)=K_{2^m}\bigl(\mathrm{frac}(2^k\varphi)-y/2^m\bigr)$
+(Eq.~\eqref{eq:kernel}); one shot costs $q(W)=2^k(2^m-1)$ U-queries (Eq.~\eqref{eq:ucost}). A \emph{design} is a list
+of windows $W_i=(k_i,m_i)$ with $S_i$ shots each, and it costs $U=\sum_i S_i\,q(W_i)$. For windows ordered by offset,
+the \emph{overlap} of consecutive windows is the number of bit positions both measure,
+\begin{equation}
+  t_i=k_i+m_i-k_{i+1}.
+  \label{eq:overlap}
+\end{equation}
+\awqpe{}'s chunks are a tiling with every $t_i=0$. The overlapping-block design of Ref.~\cite{modularshor2025} is a
+shifted tiling with $t_i\ge1$ ($t_i=2$ in its examples). An O-ext window is a second window $(k_j,m_j+1)$ at chunk $j$'s
+offset, which shares $m_j$ bits with chunk $j$ and one bit with chunk $j+1$. Every shot of every window is an
+independent draw given the same $\varphi$, so the likelihood of all counts $n_i(y)$ is
+\begin{equation}
+  L(\varphi)=\prod_i\prod_y p_{W_i}(y\mid\varphi)^{\,n_i(y)} .
+  \label{eq:likelihood}
+\end{equation}
+Shared bit positions are not separate data and are not counted twice: overlap enters only through how the factors of
+Eq.~\eqref{eq:likelihood} depend jointly on $\varphi$.
+
 \paragraph{Chain structure}
 Shift the phase by half a cell, $\psi=\varphi+2^{-(n+1)} \bmod 1$, so that the answer $N^\ast$ is the floor cell
 $c=\lfloor 2^n\psi\rfloor$ and the wraparound at $\varphi\approx0$ disappears. Write $v=\mathrm{frac}(2^n\psi)$ for the
-position inside the cell and let $d_i$ be the digit of $c$ in chunk $i$. For each chunk define the \emph{partial
-phase} $r_i=\mathrm{frac}(2^{k_i}\psi)$, the value of the bits at and below chunk $i$. Then, exactly,
+position inside the cell. Let $\kappa_1<\kappa_2<\dots<\kappa_L$ be the distinct window offsets of the design, with
+$\kappa_{L+1}=n$, and for each define the \emph{partial phase} $r_l=\mathrm{frac}(2^{\kappa_l}\psi)$, the value of the
+bits below position $\kappa_l$. With $b_l$ the bits of $c$ between consecutive offsets, exactly,
 \begin{equation}
-  r_{B-1}=\frac{d_{B-1}+v}{M_{B-1}},\qquad r_i=\frac{d_i+r_{i+1}}{M_i},\qquad
-  \delta_i=r_i-2^{\,k_i-n-1}\pmod 1 .
+  \begin{gathered}
+  r_L=\frac{b_L+v}{2^{\,n-\kappa_L}},\qquad r_l=\frac{b_l+r_{l+1}}{2^{\,\kappa_{l+1}-\kappa_l}},\\
+  \mathrm{frac}(2^{\kappa_l}\varphi)=r_l-2^{\,\kappa_l-n-1}\pmod 1 .
+  \end{gathered}
   \label{eq:chain}
 \end{equation}
-A block at offset $k_i$ therefore sees the phase only through $r_i$, and an overlap block that starts at the same
-offset sees the same $r_i$ at a finer resolution. The likelihood of all counts factorises into a chain
-$L(c,v)=\prod_i E_i(r_i)$, where $E_i$ is the product of the kernel terms of every block at that offset.
+A window at offset $\kappa_l$ therefore sees the phase only through $r_l$, and windows at the same offset, such as a
+chunk and its O-ext window, see the same $r_l$ at different resolutions. The likelihood factorises into a chain
+$L(c,v)=\prod_l E_l(r_l)$, where $E_l$ is the product of the kernel terms of every window at offset $\kappa_l$. For
+$[m]^B$ chunks the offsets are the chunk offsets and $b_l$ is the digit of chunk $l$.
+
+\paragraph{Carries under the likelihood}
+By Eq.~\eqref{eq:chain}, every window sees a fixed, known shift of a quantity built only from the bits of $\psi$. Every
+carry produced by rounding $\varphi$ to $n$ bits is therefore already inside the map $\psi\mapsto(r_l)_l$, and a decoder
+that maximises the likelihood integrated over cells of $\psi$ needs no separate carry logic: it cannot make a carry
+error that is not also a likelihood error. Carries matter only to decoders that read the most frequent outcome of each
+window (Section~\ref{sec:stage0}).
 
 \paragraph{Finite-precision state}
-The decoder carries the state $s_i=\lfloor 2^D r_i\rfloor$ with $D$ bits. The transition from one chunk to the next is
-exact: prepend the new digit and drop the lowest bits. Two approximations remain:
+The decoder carries the state $s_l=\lfloor 2^D r_l\rfloor$ with $D$ bits. The transition from one offset to the next is
+exact: prepend the new bits $b_l$ and drop the lowest bits. Two approximations remain:
 \begin{itemize}
-  \item each emission $E_i$ is evaluated at the midpoint of its state bin, an error of at most $2^{-(D+1)}$ in $r_i$
+  \item each emission $E_l$ is evaluated at the midpoint of its state bin, an error of at most $2^{-(D+1)}$ in $r_l$
   at every level, independent of $n$;
-  \item the within-cell position $v$ is integrated by a $2^{D-m_{B-1}}$-bin rule.
+  \item the within-cell position $v$ is integrated by a $2^{D-(n-\kappa_L)}$-bin rule.
 \end{itemize}
 In the state, the low bits always hold $v$ and the high bits hold digits, so the bits dropped at each transition are
 either position bits, which are summed, or digits, which are maximised with a backpointer. All position bits leave
@@ -69,26 +101,64 @@ modification of it.
 
 \subsection{Why overlap should gain little against informed shots}\label{sec:stage0}
 
-Two results from the model frame the question \VALID{}.
+Two results from the model frame the question. Both are proved in the \SI{}.
 
-\paragraph{Stitching with overlap}
-Consider a decoder that stitches the most frequent reading of each window, with infinitely many shots. If every pair
-of adjacent windows shares at least one bit, stitching reconstructs $N^\ast$ for every phase except a set of measure
-zero. If adjacent windows share no bit, it fails on exactly half of the exact ties at each boundary, so the failure
-probability for a uniform phase is $\sum_i 2^{-(s_i+1)}$, where $s_i$ is the number of bits below boundary $i$. This is
-the tie mechanism behind the $\varepsilon=0.9$ floor of Proposition~\ref{prop:floor}. Simulation matches both
-statements for window widths $2$--$6$ (\SI{}). Overlap therefore matters most to a decoder that reads only the top
-outcome of each window.
+\paragraph{Carries under hard stitching}
+Consider a tiling design whose windows $W_0,\dots,W_{B-1}$, ordered from the most significant, have overlaps $t_i\ge0$
+(Eq.~\eqref{eq:overlap}) and cover all $n$ bits, and let $s_i=n-k_i-m_i$ be the number of bits of $N^\ast$ below window
+$i$. With infinitely many shots, the most frequent outcome of window $i$ is $u_i=\mathrm{round}(2^{k_i+m_i}\varphi)\bmod
+2^{m_i}$ for almost every $\varphi$. \emph{Carry-aware stitching} reads the windows from the least significant upward.
+At window $i$ it sets the carry from below to $c_i=1$ if the bits already reconstructed below window $i$ exceed
+$10\cdots0$ and to $c_i=0$ if they are smaller. On the \emph{tie} $10\cdots0$ it chooses the $c_i\in\{0,1\}$ for which
+$u_i-c_i$ agrees with the $t_i$ shared bits already reconstructed, or $c_i=1$ (round half up) if $t_i=0$. It then sets
+window $i$'s bits to $u_i-c_i$.
 
-\paragraph{Exponents}
-For a likelihood decoder, the error of deciding between two cells on either side of a boundary falls as
-$\exp(-\sum_W S_W C_W)$, where $S_W$ is the number of shots of window $W$ and $C_W$ its Chernoff information for that
-pair. Maximising the exponent for a fixed extra budget in U-queries puts the whole budget on the window with the
-largest $C_W/q(W)$. Evaluating $C_W$ numerically shows that an overlap window has the larger exponent per U-query only
-when the boundary remainder is close to one half, that is, for phases near a boundary tie, and that a one-bit overlap
-is generally more efficient than a wider one. Against round-robin shots, which do not seek the best window, overlap
-should therefore gain. Against an allocator that already places shots on the most informative chunk window, it
-should gain little.
+\begin{proposition}[Overlap and carries under hard stitching]\label{prop:carry}
+In the infinite-shot limit:
+\begin{enumerate}
+  \item if every $t_i\ge1$, carry-aware stitching returns $N^\ast$ for almost every $\varphi$;
+  \item in general it fails exactly when, at some boundary with $t_i=0$, the bits below window $i$ are the tie
+  $10\cdots0$ and $\varphi$ lies in the lower half of its rounding cell; for uniform $\varphi$ its failure probability
+  is $\sum_{i\le B-2:\ t_i=0}2^{-(s_i+1)}$.
+\end{enumerate}
+\end{proposition}
+
+On a tie the carry is not determined by $N^\ast$ at all; it depends on the bits beyond precision $n$. One shared bit
+settles it, because the two candidate readings $u_i$ and $u_i-1$ differ in their lowest bit. This is the tie mechanism
+behind the $\varepsilon=0.9$ floor of Proposition~\ref{prop:floor}, and simulation matches both statements for window
+widths $2$--$6$ \VALID{} (\SI{}). Overlap therefore matters most to a decoder that reads only the top outcome of each
+window; under the likelihood, carries need no help.
+
+\paragraph{The exponent per U-query}
+Take a chunk boundary with $K$ bits above it and the error that overlap targets: confusing $\varphi$ with
+$\varphi'=\varphi\pm2^{-K}$, a wrong digit just above the boundary. For a window $W$ let
+$\mu_W(s)=-\log\sum_y p_W(y\mid\varphi)^s\,p_W(y\mid\varphi')^{1-s}$, let $C_W=\max_{s\in[0,1]}\mu_W(s)$ be its Chernoff
+information \cite{chernoff1952,coverthomas2006} and $B_W=\mu_W(\tfrac12)$ its Bhattacharyya exponent, and let
+$\rho_W=C_W/q(W)$ be its \emph{exponent per U-query}.
+
+\begin{proposition}[Allocating an extra budget to one decision]\label{prop:alloc}
+Let $\varphi$ and $\varphi'$ have equal prior weight, and let a fixed base design be extended by an extra budget $\Delta U$
+spent as $S_W=a_W\Delta U/q(W)$ shots on windows $W$ of a finite candidate set, with $a_W\ge0$ and $\sum_W a_W=1$.
+\begin{enumerate}
+  \item Windows with offset $k\ge K$ carry no information about this decision: $\mu_W\equiv0$.
+  \item The Bayes (likelihood-ratio) test errs with probability at most $\tfrac12\exp\bigl(-\sum_W S_W B_W\bigr)$, and as
+  $\Delta U\to\infty$ every test errs with probability $\exp\bigl(-\Delta U\,E(a)\,(1+o(1))\bigr)$ at best, with
+  $E(a)=\max_{s}\sum_W a_W\,\mu_W(s)/q(W)$.
+  \item $E(a)\le\max_W\rho_W$, with equality when the whole extra budget goes to a window that maximises $\rho_W$.
+\end{enumerate}
+\end{proposition}
+
+For this decision, then, adding an overlap window beats adding shots to the best chunk window if and only if its
+exponent per U-query is larger. The statement is limited: it concerns one pair of competing cells, it is asymptotic in
+the extra budget, and the full cell decision is a union over competitors at every boundary, which turns the design
+problem into a max--min over competitors with the same coefficients. We evaluate $C_W$ numerically from the kernel
+rather than in closed form. These evaluations show that an overlap window has the larger exponent per U-query only
+when the boundary remainder $\mathrm{frac}(2^K\varphi)$ is close to one half, that is, for phases near a boundary tie,
+and that a one-bit overlap is generally more efficient than a wider one \VALID{}. Against round-robin shots, which do
+not seek the best window, overlap should therefore gain. Against an allocator that already places shots on the most
+informative chunk window, it should gain little. Finer predictions drawn from the same exponents, that boundary-hard
+phases gain most and that a rule placing overlap where the posterior of the remainder is near one half beats fixed
+overlap, were not borne out against informed shots in the development study below \DEVONLY{}.
 
 \subsection{Development study: overlap against informed shots}\label{sec:stage2}
 
