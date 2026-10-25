@@ -1,5 +1,5 @@
 %% Paper C, Section 6 (BLAO: validation, Track A, C-B, E1). Numbers only via generated macros.
-%% Framing fixed: C-B = decoder comparison; E1 = practical equal-cost headline; never merged.
+%% Framing: C-B = decoder comparison; E1 = equal-cost comparison against faithful decoding; never merged.
 \section{Boundary-local decoding of overlap}\label{sec:blao}
 
 Section~\ref{sec:overlap} left a specific gap. Overlap carries boundary information, but the \awqpe{}-type extended
@@ -11,7 +11,8 @@ decoder can use it only when a predicate spanning every lower chunk holds. This 
   (\Eonename{})?
 \end{enumerate}
 All results in this section use \exactmetric{}. The scope throughout is the ideal kernel model, partitions $[4,4,4]$
-($n=12$) and $[4,4,4,4]$ ($n=16$), 4-bit boundaries, and $S_0=\Delta S=4$, $r=2$, $A=2$.
+($n=12$) and $[4,4,4,4]$ ($n=16$), 4-bit boundaries, and $S_0=\Delta S=4$, $r=2$, $A=2$, except ES1
+(Section~\ref{sec:es1}), which uses $n\in\{12,32\}$ and 8 base shots per chunk.
 
 \subsection{Finite-shot behaviour of the boundary-local rule}\label{sec:v7}
 
@@ -129,8 +130,9 @@ difference is smaller, $+$\UniEoneNine{} pts at $\varepsilon=0.9$ and $+$\UniEon
 \paragraph{Interpretation}
 Within the stated scope, overlap collected by the frozen global controller and decoded by the boundary-local rule
 beats spending equal or greater quantum cost on additional shots decoded by faithful \awqpe{}, at both thresholds. The
-comparator's decoder matters: the analysis below and Section~\ref{sec:trellis} show that a near-Bayes decoder applied
-to the shots alone closes the gap.
+comparator's decoder matters: a post hoc replay below \EXPLOR{} and the held-out decoder tests of
+Section~\ref{sec:trellis} \CONF{} show that much of the E1 margin reflects information that faithful \awqpe{} leaves
+unused on the shots.
 
 The E1 effect is smaller than the C-B effect, and that is expected. The two estimands have different comparators: a
 weak extended decoder on the same data in C-B, and a budget-matched shots-only faithful decoder in E1. The two numbers

@@ -16,8 +16,8 @@ follows from the chain structure of the windowed likelihood (Eq.~\ref{eq:chain})
 near-Bayes decoding no longer grows as $2^n$. The second held-out test shows the gain is not specific to the ideal
 model, to 4-bit windows or to our overlap geometry: it persists under readout and jitter noise, at 2- and 6-bit
 windows, and on the overlapping-block design of Ref.~\cite{modularshor2025}, where the trellis exceeds that design's own
-consistency-check decoder on identical data and the two overlap geometries perform within about a point of each other
-once both are decoded by the trellis (Section~\ref{sec:d063}) \CONF{}.
+consistency-check decoder on identical data, and the two overlap geometries differ by less than half a point once both
+are decoded by the trellis (equivalent within $\pm1$ point at $n=24$, not established at $n=12$) (Section~\ref{sec:d063}) \CONF{}.
 
 \paragraph{Allocation is the most robust measurement lever}
 Directing shots by the expected information they carry about the final answer cell improved success under every
@@ -84,7 +84,7 @@ studied here differs in two ways:
 Our results connect the two lines. The allocation and stopping rules that worked are Bayesian experimental-design rules
 evaluated on the posterior of a likelihood decoder, and the largest single gain came from making that likelihood
 decodable at scale. The trellis is a forward recursion with a mixed sum--max elimination order, of the kind familiar
-from hidden Markov models. What is specific to windowed QPE is that the partial phases form an exact chain, so only
+from hidden Markov models \cite{rabiner1989,forney1973}. What is specific to windowed QPE is that the partial phases form an exact chain, so only
 the emissions, not the transitions, need to be approximated.
 
 Faithful \awqpe{} remains attractive because it is simple and local, and its per-block flag is easy to interpret. Where

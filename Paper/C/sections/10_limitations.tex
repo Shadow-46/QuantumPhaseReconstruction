@@ -9,8 +9,8 @@ eigenstate inputs, which change the decoding problem, are outside the scope.
 \paragraph{Noise}
 The noise results use stylised analytic channels. Readout error and control-phase jitter transfer to circuit-level noise
 of those types. The global depolarisation channel is only an approximation of gate-level depolarisation, so its exact
-numbers are not circuit-level predictions. Neither the boundary-local decoder nor the posterior-free overlap of ES1 was
-tested under noise.
+numbers are not circuit-level predictions. Under noise, the boundary-local decoder appears only as a comparator in the
+second decoder test (Section~\ref{sec:d063}); the posterior-free overlap of ES1 itself was not tested under noise.
 
 \paragraph{Reference algorithm}
 Faithful \awqpe{} is implemented from \AWQPEarxiv{}, the last public version. Where that text was ambiguous,
@@ -30,8 +30,8 @@ checked against the published version.
 The O-ext windows need one more control qubit than the chunks (Section~\ref{sec:resources}). The shots arms are given
 equal or greater total evolution time, but they use narrower windows, so the comparisons are not equal in hardware
 width. Width-3 boundaries would need a separate
-certificate. Other budgets, widths and noise were not tested. These results therefore do not establish that the
-boundary-local rule helps universally, under noise or on hardware.
+certificate. The boundary-local tests themselves used one budget, 4-bit windows and the ideal model. These results
+therefore do not establish that the boundary-local rule helps universally, under noise or on hardware.
 
 \paragraph{Scope of the decoder results}
 The trellis decoder is exact for a truncated model with $D=16$ bits of state. Its agreement with exact cell-MAP is

@@ -66,7 +66,8 @@ The decoder carries the state $s_l=\lfloor 2^D r_l\rfloor$ with $D$ bits. The tr
 exact: prepend the new bits $b_l$ and drop the lowest bits. Two approximations remain:
 \begin{itemize}
   \item each emission $E_l$ is evaluated at the midpoint of its state bin, an error of at most $2^{-(D+1)}$ in $r_l$
-  at every level, independent of $n$;
+  at every level, independent of $n$, although its effect on the log-likelihood grows with the number of shots and
+  the width of each window;
   \item the within-cell position $v$ is integrated by a $2^{D-(n-\kappa_L)}$-bin rule.
 \end{itemize}
 In the state, the low bits always hold $v$ and the high bits hold digits, so the bits dropped at each transition are
@@ -104,7 +105,7 @@ modification of it.
 Two results from the model frame the question. Both are proved in the \SI{}.
 
 \paragraph{Carries under hard stitching}
-Consider a tiling design whose windows $W_0,\dots,W_{B-1}$, ordered from the most significant, have overlaps $t_i\ge0$
+Consider a tiling design whose windows $W_0,\dots,W_{B-1}$, ordered from the most significant, have overlaps $0\le t_i<m_{i+1}$
 (Eq.~\eqref{eq:overlap}) and cover all $n$ bits, and let $s_i=n-k_i-m_i$ be the number of bits of $N^\ast$ below window
 $i$. With infinitely many shots, the most frequent outcome of window $i$ is $u_i=\mathrm{round}(2^{k_i+m_i}\varphi)\bmod
 2^{m_i}$ for almost every $\varphi$. \emph{Carry-aware stitching} reads the windows from the least significant upward.
@@ -124,7 +125,8 @@ In the infinite-shot limit:
 \end{proposition}
 
 On a tie the carry is not determined by $N^\ast$ at all; it depends on the bits beyond precision $n$. One shared bit
-settles it, because the two candidate readings $u_i$ and $u_i-1$ differ in their lowest bit. This is the tie mechanism
+settles it, because the two candidate readings $u_i$ and $u_i-1$ differ in their lowest bit. (Faithful \awqpe{} at
+$\epssafe$ settles it in the limit by a different route, its top-two ratio; Proposition~\ref{prop:floor}.) This is the tie mechanism
 behind the $\varepsilon=0.9$ floor of Proposition~\ref{prop:floor}, and simulation matches both statements for window
 widths $2$--$6$ \VALID{} (\SI{}). Overlap therefore matters most to a decoder that reads only the top outcome of each
 window; under the likelihood, carries need no help.
@@ -154,7 +156,8 @@ the extra budget, and the full cell decision is a union over competitors at ever
 problem into a max--min over competitors with the same coefficients. We evaluate $C_W$ numerically from the kernel
 rather than in closed form. These evaluations show that an overlap window has the larger exponent per U-query only
 when the boundary remainder $\mathrm{frac}(2^K\varphi)$ is close to one half, that is, for phases near a boundary tie,
-and that a one-bit overlap is generally more efficient than a wider one \VALID{}. Against round-robin shots, which do
+and that a one-bit overlap is generally more efficient than a wider one (numerical evaluations, recorded with the code)
+\EXPLOR{}. Against round-robin shots, which do
 not seek the best window, overlap should therefore gain. Against an allocator that already places shots on the most
 informative chunk window, it should gain little. Finer predictions drawn from the same exponents, that boundary-hard
 phases gain most and that a rule placing overlap where the posterior of the remainder is near one half beats fixed
@@ -239,7 +242,8 @@ estimates reproduce the development pattern, but they are descriptive and carry 
 \paragraph{Reading}
 D-061 is a decoder comparison. It fixes the measurement data and changes only the decoder, so on its own it says
 nothing about which resource to buy. Its consequence for the earlier results is direct. The E1 and ES1 advantages
-were measured against shots decoded by faithful \awqpe{}, which on the same counts leaves between
+were measured against shots decoded by faithful \awqpe{}, which, on counts from the D-061 design rather than from E1
+or ES1 themselves, leaves between
 \SthreeGfSafeTwelve{} and \SthreeGfNineForty{} points of exact success unused. With a near-Bayes decoder on every arm,
 fixed overlap is roughly equivalent to informed shot allocation and better than round-robin allocation. Within this
 scope, a windowed estimator gains most by decoding well, and then by informed allocation; overlap is an alternative
@@ -256,7 +260,9 @@ the statistics of D-061 (3{,}000 phase clusters per cell, single look):
   \item \emph{N, noise:} $[4]^B$ at $n=12$ and $24$ under readout error 3\%, control-phase jitter $0.02$ and both
   combined, with the trellis given the noise model and \awqpebl{} and faithful \awqpe{} decoding as published;
   \item \emph{W, widths:} $[2]^{20}$ ($n=40$) and $[6]^6$ ($n=36$), the trellis against faithful \awqpe{} and against
-  the carry-aware stitching rule of Proposition~\ref{prop:carry} with top-two candidates;
+  a finite-shot carry-aware stitching rule that keeps the two most frequent readings of each window, checks them
+  against the shared bits and breaks ties by likelihood (a finite-shot generalisation of the rule of
+  Proposition~\ref{prop:carry});
   \item \emph{H, head-to-head:} the overlapping-block design of Ref.~\cite{modularshor2025}, a shifted tiling with two
   shared bits (SV) decoded by our reimplementation of its consistency-check stitching, against our chunks with O-ext
   windows and the trellis, and against faithful \awqpe{} on extra chunk shots.
@@ -296,9 +302,11 @@ answer is somewhere in its candidate list in a fraction \DsxSvListTwelve{} and \
 
 \paragraph{Reading}
 The decoder gain is not an artefact of the ideal model, of 4-bit windows or of our own overlap design. It holds under
-readout and jitter noise, where it is larger than in the ideal-model test D-061, at 2- and 6-bit windows, and on the
-shifted tiling of Ref.~\cite{modularshor2025}. The two overlap geometries perform within about a point of each other once both are decoded near-optimally,
-so the choice between them is a hardware choice: O-ext windows need one more control qubit, shifted windows need
+readout and jitter noise, where it is larger than in the ideal-model test D-061 (a descriptive comparison across
+tests), at 2- and 6-bit windows, and on the shifted tiling of Ref.~\cite{modularshor2025}. Once both are decoded
+near-optimally, the two overlap geometries differ by less than half a point on average: equivalent within $\pm1$
+point at $n=24$, with the upper end of the interval at the margin at $n=12$. On this evidence the choice between them
+can rest on hardware: O-ext windows need one more control qubit, shifted windows need
 none but cost more U-queries. The one comparison that failed is informative: with 6-bit windows a carry-aware stitch
 of the top two readings comes close to the near-Bayes decoder, so the trellis's advantage over a good stitching rule,
 unlike its advantage over faithful \awqpe{}, depends on the window width.

@@ -92,10 +92,12 @@ great deal. The paper is organised around that finding.
 \end{enumerate}
 
 \paragraph{Scope}
-All of this is established in an ideal kernel model, validated against circuit simulation, with stylised noise and
-without hardware. The decoder test covers 4-bit windows and $n\le40$, with 2- and 6-bit windows reported
-descriptively; the boundary-local tests cover 4-bit windows and $n\le32$. Each test uses one shot budget. We make no
-claim of universality beyond the tested scope (Section~\ref{sec:limitations}).
+All of this is established in an analytically exact kernel model, validated against circuit simulation, with
+stylised analytic noise and without hardware. The ideal-model decoder test covers 4-bit windows and $n\le40$; the
+second decoder test covers analytic readout and jitter noise at $n\le24$, 2-bit windows at $n=40$, 6-bit windows at
+$n=36$ and the overlapping-block design of Ref.~\cite{modularshor2025} at $n\le24$; the boundary-local tests cover
+4-bit windows and $n\le32$. Each test uses one shot budget unless stated. We make no claim of universality beyond the
+tested scope (Section~\ref{sec:limitations}).
 
 \paragraph{Outline}
 Section~\ref{sec:background} sets out the model and faithful \awqpe{}, and Section~\ref{sec:methods} the adaptive

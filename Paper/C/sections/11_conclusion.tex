@@ -10,7 +10,7 @@ from which windows are measured. Each conclusion below holds within the scope of
   $+$\SthreeGfNineForty{} points for $n=12$--$40$, in nine held-out tests that all pass after Holm correction \CONF{}.
   A second held-out test confirms the gain under readout and jitter noise, at 2- and 6-bit windows against faithful
   \awqpe{}, and on the overlapping-block design of Ref.~\cite{modularshor2025} against its own decoder \CONF{}; with
-  6-bit windows a carry-aware stitch is as good as the trellis on overlap data.
+  6-bit windows the trellis did not beat a carry-aware stitch on overlap data by the pre-declared one-point margin.
   \item \emph{The $\varepsilon=0.9$ floor.} Faithful \awqpe{} at its suggested threshold has an infinite-shot failure
   floor of known size, which an a priori safe threshold removes \VALID{}.
   \item \emph{Allocation.} Allocating shots by expected information about the answer cell beats uniform allocation
@@ -24,7 +24,8 @@ from which windows are measured. Each conclusion below holds within the scope of
   \item \emph{Stopping.} Posterior-credible stopping holds its nominal coverage out of sample, saves most at fine
   tolerance, and stays calibrated under noise only if its likelihood models the noise \CONF{}.
 \end{itemize}
-These results are obtained in an ideal kernel model validated against circuit simulation, with stylised noise and no
-hardware. The decoder test covers 4-bit windows and $n\le40$; the boundary-local tests cover 4-bit windows and
-$n\le32$. Within that scope, an adaptive windowed estimator should spend its classical effort on near-Bayes decoding,
+These results are obtained in an analytically exact kernel model validated against circuit simulation, with
+stylised analytic noise and no hardware. The decoder tests cover 4-bit windows up to $n=40$, analytic readout and
+jitter noise up to $n=24$, and 2- and 6-bit windows at $n=40$ and $36$; the boundary-local tests cover 4-bit windows
+and $n\le32$. Within that scope, an adaptive windowed estimator should spend its classical effort on near-Bayes decoding,
 its quantum budget on information-guided allocation, and its stopping decision on a calibrated posterior.

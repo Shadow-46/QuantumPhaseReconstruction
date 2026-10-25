@@ -8,6 +8,7 @@
 \InputIfFileExists{C/generated_d063/numbers_d063}{}{}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 
 \begin{document}
 \begin{frontmatter}
@@ -22,8 +23,9 @@ Amrita Vishwa Vidyapeetham, Chennai, India}
 \begin{abstract}
 This supplement documents the implementation choices for faithful \awqpe{}, the development-stage and validation
 phases, the cell-level unified-controller results, the BLAO pilot, development run and V7 map, the P10 provenance
-status, the trellis toolkit validation, the overlap development study and the secondary quantities of the held-out
-decoder test D-061, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labelled as in
+status, the full methods, the proofs for the overlap model, the trellis toolkit validation, the overlap development
+study, the secondary quantities of the held-out decoder test D-061, the noise family of D-063 and our reimplementation
+of the overlapping-block decoder, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labelled as in
 the main text.
 \end{abstract}
 \end{frontmatter}
@@ -49,7 +51,9 @@ A decoder then maps the final counts to an estimate. The true phase is used only
 leakage firewall enforces this: the allocation, overlap, stopping and controller modules are forbidden from importing
 the evaluator or the simulator's truth accessors, and an abstract-syntax-tree test checks the rule.
 
-Four decoders appear in this paper (Table~1 of the main text). Only the first is \awqpe{}.
+Four decoders of the original programme appear in Table~1 of the main text; Section~7 of the main text adds the
+trellis decoder, a carry-aware stitching rule and our reimplementation of an overlapping-block decoder. Only faithful
+\awqpe{} is \awqpe{}.
 \begin{itemize}
   \item \emph{Faithful \awqpe{}} (Section~2.2 of the main text), at $\varepsilon=0.9$ and at $\epssafe$.
   \item \emph{\Dtwo{}}, a grid likelihood decoder. It forms the posterior over $\varphi$ on a fine uniform grid from the
@@ -78,12 +82,12 @@ Three consequences matter here.
   \item The optimality holds for the prior $p$. Under the uniform prior it applies to uniformly drawn phases, not to
   the enriched strata of our test pools.
   \item $\pi(c\mid D)$ is an integral over the cell. The likelihood grid evaluates it with $2^r$ points per cell, a
-  first-order rule that is exact only for a uniform prior on the grid. Section~6.5 of the main text therefore uses a
+  first-order rule that is exact only for a uniform prior on the grid. Sections~\ref{si:ladder} and~\ref{si:d1} therefore use a
   midpoint rule refined until stable and checked against Gauss--Legendre quadrature. The proposition is a statement
   about the exact posterior. The numerical values approximate the bound of Eq.~(7) of the main text; they do not
   certify it.
 \end{itemize}
-We use cell-MAP as an exploratory yardstick in Section~6.5 of the main text.
+We use cell-MAP as an exploratory yardstick in Sections~\ref{si:ladder} and~\ref{si:d1}.
 
 \subsection{Information-guided shot allocation}\label{sec:eigmethod}
 
@@ -381,14 +385,15 @@ strata:
   \item uniform phases.
 \end{itemize}
 The paper's own example phases appear only in the development split. Design constants were tuned on the development
-split only. Each confirmatory test (P5--P9, C-B, E1) was then frozen before its single run on a fresh held-out pool:
+split only. Each confirmatory test (P5--P9, C-B, E1, ES1 and the decoder tests D-061, D-063 and D-064) was then frozen
+before its single run on a fresh held-out pool:
 \begin{itemize}
   \item a decision record fixing the estimand, family, decision rule and sample size;
   \item the configuration hash;
   \item the code commit.
 \end{itemize}
 After its run, no parameter was changed and nothing was re-run. Run fingerprints, configuration hashes and output hashes
-are listed in the this supplement.
+are listed in this supplement.
 
 \paragraph{Inference}
 Within a cell, competing arms share phases, replicates and CRN streams, so every comparison is paired per trial. The
@@ -402,7 +407,8 @@ stored values to $(b+1)/(N+1)$ and recomputing Holm leaves every decision unchan
 
 \paragraph{Two success metrics}
 The allocation, overlap, stopping, unified and noise experiments (P5--P9) score \tolmetric{}, which accepts either
-neighbour of a near-tie. The boundary-local experiments (the development run, C-B, E1 and ES1) score the stricter
+neighbour of a near-tie. The boundary-local experiments (the development run, C-B, E1 and ES1) and the decoder tests
+score the stricter
 \exactmetric{}. Numbers on the two metrics are not comparable, and every table states which metric it uses.
 
 \paragraph{Evidence classes}
@@ -647,7 +653,8 @@ After the result was recorded, a separate audit checked the run without changing
   \item \emph{Classical cost.} \awqpebl{} and faithful \awqpe{} were timed on synthetic counts for
   $n=\EsScaleNmin$--$\EsScaleNmax$. Their log--log slopes are \EsScaleBlSlope{} and \EsScaleFaithSlope{}, and memory
   grows linearly. The integer representation limits the implementation to $n\le62$, and double-precision phases limit the
-  simulator's fidelity above about $n=40$. Neither limit affects $n\le32$.
+  simulator's fidelity above about $n=40$. Neither limit affects $n\le32$; the later decoder tests at $n=36$ and $40$ use
+the exact integer phase reduction of the overlap toolkit (Section~\ref{si:stage1}).
 \end{itemize}
 
 %% D-062 trim: moved verbatim from main-text Section 6.5 (summary and label remain there).
@@ -684,7 +691,7 @@ metric. We make no claim that \awqpebl{} outperforms likelihood decoding in gene
 Because every E1 trajectory is generated from recorded seeds, we replayed the frozen run and reproduced every stored
 column of all \DrShards{} shards exactly. We then applied a numerical approximation to the cell-MAP decoder of
 Proposition~2 of the main text to the same records (post hoc; Section~\ref{si:d1}) \EXPLOR{}. The cell masses have to be computed
-accurately. The frozen likelihood grid (main text, Section~3.2) gives a first-order quadrature with
+accurately. The frozen likelihood grid of \Dtwo{} (Section~\ref{si:methods}) gives a first-order quadrature with
 $2^{\DoneRefineNtwelve}$ points per cell at $n=12$ and $2^{\DoneRefineNsixteen}$ at $n=16$, and it understates cell-MAP
 success by several points. We therefore recomputed the masses with up to $2^{\DrTopNsixteen}$ points per cell. With the
 midpoint rule, the chosen cell differed from the finest-level choice in at most \DrMidChangesMax{} of \DrTrialsValid{}
@@ -715,7 +722,7 @@ once suggested that the practical case for \awqpebl{} lay where no grid posterio
 Section~6.6). The trellis decoder of main text, Section~7 also needs no grid posterior, runs in time linear in $n$
 and exceeds \awqpebl{} on identical data in every held-out D-061 test, so that case does not survive. An earlier analysis that used the frozen grid
 alone suggested that \awqpebl{} was close to the Bayes decoder at $n=12$. That reading is withdrawn (Section~\ref{si:d1}).
-main text, Section~7 replaces this post hoc comparison with a linear-time decoder and a held-out test.
+The decoder tests of main text, Section~7 replace this post hoc comparison.
 
 %% D-062 trim: moved verbatim from main-text Section 8.2.
 \section{Unified controller (detail of main text, Section~8.2)}\label{si:p7detail}
@@ -852,7 +859,7 @@ integer reduction of the phase. A further sample of \DrGlTrialsNtwelve{} trial-p
 Gauss--Legendre quadrature with 32, 64 and 128 nodes per cell, which agreed with one another. The midpoint rule agreed
 with 128-node Gauss--Legendre in \DrGlMidAgreeNtwelve\% of sampled trial-paths at every level. The frozen-style grid rule
 agreed in only \DrGlGridAgreeLowNsixteen\% at its coarsest $n=16$ level. The pre-declared convergence criterion was not
-met (main text, Section~6), so the refined values are reported as an accurate approximation, not a certified ceiling.
+met (Section~\ref{si:ladder}), so the refined values are reported as an accurate approximation, not a certified ceiling.
 The midpoint rule's chosen cell differed from its finest-level choice in at most \DrMidChangesMax{} of \DrTrialsValid{}
 trials per register and path. The replay took \DrCpuHours{} CPU-hours (\DrWallHours{} hours on \DrWorkers{} processes,
 at most \DrPeakGB{} GB each).
@@ -891,24 +898,25 @@ replication analysis is reported on the 144 clusters the frozen runs contain.
 Write $2^n\varphi=A+e$ with $A=\lfloor2^n\varphi+\tfrac12\rfloor\in\{0,\dots,2^n\}$ and $e\in[-\tfrac12,\tfrac12)$, so that
 $N^\ast=A\bmod2^n$ and $e<0$ exactly when $\varphi$ lies in the lower half of its rounding cell. A tiling design has
 windows $W_i=(k_i,m_i)$, $i=0,\dots,B-1$, ordered from the most significant, with $k_0=0$, $k_{B-1}+m_{B-1}=n$ and
-overlaps $t_i=k_i+m_i-k_{i+1}\in\{0,\dots,m_i\}$. Let $s_i=n-k_i-m_i$ be the number of bits below window $i$; then
+overlaps $t_i=k_i+m_i-k_{i+1}\in\{0,\dots,m_{i+1}-1\}$, so that every window adds at least one new bit. Let $s_i=n-k_i-m_i$ be the number of bits below window $i$; then
 \begin{equation}
   s_i+t_i=s_{i+1}+m_{i+1}.
   \label{eq:si:shift}
 \end{equation}
 Window $i$ observes $x_i=2^{k_i+m_i}\varphi=(A+e)/2^{s_i}$ through $\mathrm{frac}(2^{k_i}\varphi)=\mathrm{frac}(x_i/2^{m_i})$.
 
-\paragraph{Lemma S1 (the most frequent outcome is the nearest one)}
+\paragraph{Lemma A (the most frequent outcome is the nearest one)}
 For almost every $\varphi$, the outcome of window $i$ with the largest probability is $u_i=\mathrm{round}(x_i)\bmod2^{m_i}$.
 
 \noindent\emph{Proof.} Let $M=2^{m_i}$ and let $d\le1/(2M)$ be the distance, on the circle, from $\mathrm{frac}(2^{k_i}\varphi)$
-to the nearest grid point $y/M$. The kernel $K_M$ is even and decreasing on $[0,1/M]$, and
+to the nearest grid point $y/M$. The kernel $K_M$ is even and decreasing on $[0,1/M]$, because $\sin(M\pi\theta)/\sin(\pi\theta)=
+\sum_{j=0}^{M-1}\cos\bigl((M-1-2j)\pi\theta\bigr)$ is a sum of cosines whose arguments stay in $(-\pi,\pi)$ there, and
 $K_M(d)\ge K_M(1/(2M))=1/\bigl(M^2\sin^2(\pi/2M)\bigr)\ge4/\pi^2$. The second-nearest grid point lies at distance
 $1/M-d\ge d$, so its probability is at most $K_M(d)$, with equality only if $d=1/(2M)$, a set of measure zero. Every
 other grid point lies at a distance $\theta\in[1/M,\tfrac12]$, where $K_M(\theta)\le1/\bigl(M^2\sin^2\pi\theta\bigr)\le
 1/(4M^2\theta^2)\le\tfrac14<4/\pi^2$, using $\sin\pi\theta\ge2\theta$ on $[0,\tfrac12]$. \hfill$\square$
 
-\paragraph{Lemma S2 (carry identity)}
+\paragraph{Lemma B (carry identity)}
 Write $A=Q_i2^{s_i}+R_i$ with $0\le R_i<2^{s_i}$. Then $R_i=N^\ast\bmod2^{s_i}$ and
 \begin{equation}
   \begin{gathered}
@@ -927,7 +935,7 @@ changes neither $R_i$ nor $Q_i\bmod2^{m_i}$. For $s_i=0$, $x_i=A+e$ rounds to $A
 \paragraph{Proof of Proposition~4 of the main text}
 We show by induction from $i=B-1$ upward that, unless a failure event of part~2 has occurred, the algorithm holds
 $N^\ast\bmod2^{s_i+m_i}$ after reading window $i$. For $i=B-1$, $s_{B-1}=0$ and $u_{B-1}=N^\ast\bmod2^{m_{B-1}}$ by
-Lemma~S2. Suppose the algorithm holds $N^\ast\bmod2^{s_{i+1}+m_{i+1}}$, which by Eq.~\eqref{eq:si:shift} is
+Lemma~B. Suppose the algorithm holds $N^\ast\bmod2^{s_{i+1}+m_{i+1}}$, which by Eq.~\eqref{eq:si:shift} is
 $N^\ast\bmod2^{s_i+t_i}$. It therefore knows $R_i$ and, if $t_i\ge1$, the $t_i$ shared bits
 $\lfloor N^\ast/2^{s_i}\rfloor\bmod2^{t_i}$.
 \begin{itemize}
@@ -938,7 +946,7 @@ $\lfloor N^\ast/2^{s_i}\rfloor\bmod2^{t_i}$.
   \item If $R_i=2^{s_i-1}$ and $t_i=0$, the rule takes $c_i=1$, which is the true carry exactly when $e\ge0$.
 \end{itemize}
 When the carry is right, $N^\ast\bmod2^{s_i+m_i}=\bigl((u_i-c_i)\bmod2^{m_i}\bigr)2^{s_i}+R_i$, which completes the
-step. At $i=0$, $s_0+m_0=n$, so the algorithm returns $N^\ast$. Exceptions to Lemma~S1 have measure zero. This proves
+step. At $i=0$, $s_0+m_0=n$, so the algorithm returns $N^\ast$. Exceptions to Lemma~A have measure zero. This proves
 part~1, and shows that the algorithm fails exactly on the union over boundaries $i\le B-2$ with $t_i=0$ of the events
 $F_i=\{R_i=2^{s_i-1},\ e<0\}$: a wrong carry gives window $i$ a wrong lowest bit, which no later step changes.
 
