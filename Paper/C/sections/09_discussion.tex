@@ -74,7 +74,13 @@ Adaptive and Bayesian phase estimation has a long history:
   \item Bayesian and sequential Monte Carlo approaches \cite{granade2012,wiebe2016}, demonstrated experimentally
   \cite{paesani2017}.
 \end{itemize}
-Those works typically adapt continuous experiment settings to a posterior over the phase. The windowed setting
+Those works typically adapt continuous experiment settings to a posterior over the phase. Bayesian decoding of
+phase-estimation records has been demonstrated with grid and particle posteriors \cite{wiebe2016,yamamoto2024}, extended
+to several eigenvalues \cite{obrien2019} and beyond eigenstate inputs \cite{akoramurthy2026}, and maximum-likelihood
+post-processing of divided QPE circuits has been developed for early fault-tolerant devices \cite{dutkiewicz2025}. To our
+knowledge these approaches either keep a posterior over the continuous phase, whose grid grows with the precision, or
+sample it; none exploits the exact chain structure of windowed outcomes to make the cell-MAP decision exact for a
+truncated model in time linear in $n$. The windowed setting
 studied here differs in two ways:
 \begin{itemize}
   \item the adaptive actions are discrete and structural: which window receives the next shots, whether and where to
