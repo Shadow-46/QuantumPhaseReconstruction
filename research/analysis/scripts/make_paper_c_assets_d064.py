@@ -80,6 +80,11 @@ def build():
         X.m(base + "Decision", r["decision"].lower(), r["decision"], s, sel + ".decision", "CONF")
         ratio = r["descriptive"]["U_ratio_SIlo"]
         X.m(base + "URatio", f_prob(ratio, 2), ratio, s, sel + ".descriptive.U_ratio_SIlo", "DESCR")
+        ratio = r["descriptive"]["U_ratio_SIup"]
+        X.m(base + "URatioUp", f_prob(ratio, 2), ratio, s, sel + ".descriptive.U_ratio_SIup", "DESCR")
+        for key, nm in (("upper_SI", "Up"), ("lower_RR", "RR")):
+            v = r["descriptive"][key]["est_pts"]
+            X.m(base + nm, fp(v), v, s, f"{sel}.descriptive.{key}.est_pts", "DESCR")
         eq += r["decision"] == "EQUIVALENT"
         body.append(f"E & $n={n}$ & Overlap (EXT) $-$ informed shots (SI, $U\\le U(\\text{{EXT}})$), both trellis & "
                     f"{fp(r['est_pts'])} & {ci(r['ci90_pts'])}$^{{\\ast}}$ & -- & {r['decision'].lower()}")
@@ -110,8 +115,15 @@ def build():
             comp = f"{lab[(fam, r['test'])]} {eps}".rstrip()
             body.append(f"{fam} & {cell_tex} & {comp} & {fp(r['est_pts'])} & {ci(r['ci95_pts'])} & "
                         f"${f_p(r['p_holm'])}$ & {r['decision']}")
+        if fam == "P":
+            for key, v in d["descriptive"].items():
+                n, a = int(key.split("_")[1]), v["differences"]["aware_minus_ideal"]["est_pts"]
+                X.m(f"DsfPAware{NW[n]}", fp(a), a, s, f"descriptive.{key}.differences.aware_minus_ideal.est_pts", "DESCR")
         if fam == "B":
             N = int(d["smc_particles"])
+            al = max(v["rates"][f"alias_smc_{N}"] for v in d["descriptive"].values())
+            X.m("DsfSmcAliasMax", f_prob(100 * al, 1), 100 * al, s, "max over descriptive of rates.alias_smc_N, percent",
+                "DESCR")
             X.m("DsfSmcParticles", f_int(N), N, s, "smc_particles", "DESCR")
             ratio = d["timing"]["counts"][str(N)]["ratio_to_trellis"]
             X.m("DsfSmcTimeRatio", f_prob(ratio, 1), ratio, s, "timing.counts[N].ratio_to_trellis", "DESCR")
@@ -132,7 +144,7 @@ def build():
     s, rt = "d064_runtime_DESCR.json", src("d064_runtime_DESCR.json")
     smc_key = f"smc_{rt['smc_particles']}_ms_per_trial"
     for r in rt["rows"]:
-        if r["n"] in (12, 40, 60):
+        if r["n"] in (12, 24, 40):
             for col, nm in (("trellis_D16_ms_per_trial", "Trellis"), ("faithful_ms_per_trial", "Faithful"),
                             ("sv_decoder_ms_per_trial", "Sv"), (smc_key, "Smc"), ("trellis_D16_tables_s", "TrellisTables")):
                 X.m(f"DsfRt{nm}{RW[r['n']]}", f_prob(r[col], 2), r[col], s, f"rows[n={r['n']}].{col}", "DESCR")
@@ -157,8 +169,8 @@ def figure(rt, out: Path):
         ax.plot(ns, [r[key] for r in rt["rows"]], mk + "-", color=col, ms=3.5, lw=1, label=label, alpha=alpha)
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xticks([8, 16, 32, 60])
-    ax.set_xticklabels(["8", "16", "32", "60"])
+    ax.set_xticks([8, 16, 24, 40])
+    ax.set_xticklabels(["8", "16", "24", "40"])
     ax.set_xlabel("register size n (bits)")
     ax.set_ylabel("decode time per trial (ms)")
     ax.legend(frameon=False, fontsize=5.5, loc="upper left", ncol=2)

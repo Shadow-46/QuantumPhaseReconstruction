@@ -1,0 +1,924 @@
+{
+ "generator": "research/analysis/scripts/make_paper_c_assets_d064.py",
+ "design": "docs/DECISIONS.md D-064",
+ "p_value_convention": "(b+1)/(N+1), N = 20000 sign flips",
+ "sources_sha256": {
+  "d064_E_CONFIRMATORY.json": "975fcfa639a701c995c73e8485b1ba304c7127c7c156f14028988fcb473614db",
+  "d064_S_CONFIRMATORY.json": "e87c50f50666ae27f4b0730e60b82636691ae122ad43b977028ed9fd4c5a195b",
+  "d064_B_CONFIRMATORY.json": "d41d49afe7062a1acaa14c0c11b0736829e251618ce83678a92e0ac85e98ca0f",
+  "d064_P_CONFIRMATORY.json": "d462ed14b9e440e629be9a886e60d11b71f984f93b3e83c0cba14673ed8dc6f5",
+  "d064_runtime_DESCR.json": "ee8f2021465f4a6cc39b688e8f43abdb7911e28c3e324fca1b5e4d61bf850115"
+ },
+ "macros": {
+  "DsfBForty": {
+   "text": "0.63",
+   "raw": 0.6333333333333334,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n40,test=trellis_minus_smc].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfBFortyDecision": {
+   "text": "FAIL",
+   "raw": "FAIL",
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n40,test=trellis_minus_smc].decision",
+   "evidence": "CONF"
+  },
+  "DsfBFortyHi": {
+   "text": "1.03",
+   "raw": 1.0333333333333332,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n40,test=trellis_minus_smc].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfBFortyLo": {
+   "text": "0.23",
+   "raw": 0.23333333333333336,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n40,test=trellis_minus_smc].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfBPass": {
+   "text": "0",
+   "raw": 0,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "count PASS",
+   "evidence": "CONF"
+  },
+  "DsfBSmcRateForty": {
+   "text": "0.814",
+   "raw": 0.8143333333333334,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "descriptive.B_40_8_ideal.rates.ok_EXT_smc_10000",
+   "evidence": "DESCR"
+  },
+  "DsfBSmcRateTwelve": {
+   "text": "0.828",
+   "raw": 0.8276666666666667,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "descriptive.B_12_8_ideal.rates.ok_EXT_smc_10000",
+   "evidence": "DESCR"
+  },
+  "DsfBSmcRateTwentyFour": {
+   "text": "0.806",
+   "raw": 0.806,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "descriptive.B_24_8_ideal.rates.ok_EXT_smc_10000",
+   "evidence": "DESCR"
+  },
+  "DsfBTests": {
+   "text": "3",
+   "raw": 3,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "len(primary)",
+   "evidence": "CONF"
+  },
+  "DsfBTrellisRateForty": {
+   "text": "0.821",
+   "raw": 0.8206666666666667,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "descriptive.B_40_8_ideal.rates.ok_EXT_trellis",
+   "evidence": "DESCR"
+  },
+  "DsfBTrellisRateTwelve": {
+   "text": "0.830",
+   "raw": 0.8303333333333334,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "descriptive.B_12_8_ideal.rates.ok_EXT_trellis",
+   "evidence": "DESCR"
+  },
+  "DsfBTrellisRateTwentyFour": {
+   "text": "0.809",
+   "raw": 0.8093333333333333,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "descriptive.B_24_8_ideal.rates.ok_EXT_trellis",
+   "evidence": "DESCR"
+  },
+  "DsfBTwelve": {
+   "text": "0.27",
+   "raw": 0.26666666666666666,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=trellis_minus_smc].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfBTwelveDecision": {
+   "text": "FAIL",
+   "raw": "FAIL",
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=trellis_minus_smc].decision",
+   "evidence": "CONF"
+  },
+  "DsfBTwelveHi": {
+   "text": "0.63",
+   "raw": 0.6333333333333334,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=trellis_minus_smc].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfBTwelveLo": {
+   "text": "$-$0.10",
+   "raw": -0.09999999999999998,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=trellis_minus_smc].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfBTwentyFour": {
+   "text": "0.33",
+   "raw": 0.33333333333333337,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=trellis_minus_smc].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfBTwentyFourDecision": {
+   "text": "FAIL",
+   "raw": "FAIL",
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=trellis_minus_smc].decision",
+   "evidence": "CONF"
+  },
+  "DsfBTwentyFourHi": {
+   "text": "0.73",
+   "raw": 0.7333333333333333,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=trellis_minus_smc].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfBTwentyFourLo": {
+   "text": "$-$0.10",
+   "raw": -0.09999999999999998,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=trellis_minus_smc].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfECells": {
+   "text": "3",
+   "raw": 3,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "len(primary)",
+   "evidence": "CONF"
+  },
+  "DsfEEquivalent": {
+   "text": "3",
+   "raw": 3,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "count EQUIVALENT",
+   "evidence": "CONF"
+  },
+  "DsfEForty": {
+   "text": "0.43",
+   "raw": 0.4333333333333334,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n40].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfEFortyDecision": {
+   "text": "equivalent",
+   "raw": "EQUIVALENT",
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n40].decision",
+   "evidence": "CONF"
+  },
+  "DsfEFortyHi": {
+   "text": "0.80",
+   "raw": 0.8,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n40].ci90_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfEFortyLo": {
+   "text": "0.03",
+   "raw": 0.03333333333333333,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n40].ci90_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfEFortyRR": {
+   "text": "4.13",
+   "raw": 4.133333333333333,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n40].descriptive.lower_RR.est_pts",
+   "evidence": "DESCR"
+  },
+  "DsfEFortyURatio": {
+   "text": "0.95",
+   "raw": 0.9549464627129632,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n40].descriptive.U_ratio_SIlo",
+   "evidence": "DESCR"
+  },
+  "DsfEFortyURatioUp": {
+   "text": "1.36",
+   "raw": 1.364506455375123,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n40].descriptive.U_ratio_SIup",
+   "evidence": "DESCR"
+  },
+  "DsfEFortyUp": {
+   "text": "$-$0.37",
+   "raw": -0.36666666666666664,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n40].descriptive.upper_SI.est_pts",
+   "evidence": "DESCR"
+  },
+  "DsfETwelve": {
+   "text": "0.20",
+   "raw": 0.2,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n12].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfETwelveDecision": {
+   "text": "equivalent",
+   "raw": "EQUIVALENT",
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n12].decision",
+   "evidence": "CONF"
+  },
+  "DsfETwelveHi": {
+   "text": "0.60",
+   "raw": 0.6,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n12].ci90_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfETwelveLo": {
+   "text": "$-$0.20",
+   "raw": -0.2,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n12].ci90_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfETwelveRR": {
+   "text": "1.17",
+   "raw": 1.1666666666666667,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n12].descriptive.lower_RR.est_pts",
+   "evidence": "DESCR"
+  },
+  "DsfETwelveURatio": {
+   "text": "0.96",
+   "raw": 0.9587960307445222,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n12].descriptive.U_ratio_SIlo",
+   "evidence": "DESCR"
+  },
+  "DsfETwelveURatioUp": {
+   "text": "1.35",
+   "raw": 1.3477343122633936,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n12].descriptive.U_ratio_SIup",
+   "evidence": "DESCR"
+  },
+  "DsfETwelveUp": {
+   "text": "$-$0.67",
+   "raw": -0.6666666666666667,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n12].descriptive.upper_SI.est_pts",
+   "evidence": "DESCR"
+  },
+  "DsfETwentyFour": {
+   "text": "$-$0.10",
+   "raw": -0.1,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n24].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfETwentyFourDecision": {
+   "text": "equivalent",
+   "raw": "EQUIVALENT",
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n24].decision",
+   "evidence": "CONF"
+  },
+  "DsfETwentyFourHi": {
+   "text": "0.27",
+   "raw": 0.26666666666666666,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n24].ci90_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfETwentyFourLo": {
+   "text": "$-$0.47",
+   "raw": -0.46666666666666673,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n24].ci90_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfETwentyFourRR": {
+   "text": "1.97",
+   "raw": 1.9666666666666666,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n24].descriptive.lower_RR.est_pts",
+   "evidence": "DESCR"
+  },
+  "DsfETwentyFourURatio": {
+   "text": "0.96",
+   "raw": 0.9566454535694696,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n24].descriptive.U_ratio_SIlo",
+   "evidence": "DESCR"
+  },
+  "DsfETwentyFourURatioUp": {
+   "text": "1.36",
+   "raw": 1.3575878891932964,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n24].descriptive.U_ratio_SIup",
+   "evidence": "DESCR"
+  },
+  "DsfETwentyFourUp": {
+   "text": "$-$2.03",
+   "raw": -2.033333333333333,
+   "source": "d064_E_CONFIRMATORY.json",
+   "selector": "primary[cell=n24].descriptive.upper_SI.est_pts",
+   "evidence": "DESCR"
+  },
+  "DsfPAwareTwelve": {
+   "text": "$-$0.03",
+   "raw": -0.03333333333333333,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "descriptive.P_12_8_depol_05.differences.aware_minus_ideal.est_pts",
+   "evidence": "DESCR"
+  },
+  "DsfPAwareTwentyFour": {
+   "text": "$-$0.10",
+   "raw": -0.1,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "descriptive.P_24_8_depol_05.differences.aware_minus_ideal.est_pts",
+   "evidence": "DESCR"
+  },
+  "DsfPGblTwelve": {
+   "text": "2.03",
+   "raw": 2.033333333333333,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=G_bl].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfPGblTwelveDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=G_bl].decision",
+   "evidence": "CONF"
+  },
+  "DsfPGblTwelveHi": {
+   "text": "2.90",
+   "raw": 2.9000000000000004,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=G_bl].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfPGblTwelveLo": {
+   "text": "1.13",
+   "raw": 1.1333333333333333,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=G_bl].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfPGblTwentyFour": {
+   "text": "4.83",
+   "raw": 4.833333333333333,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=G_bl].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfPGblTwentyFourDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=G_bl].decision",
+   "evidence": "CONF"
+  },
+  "DsfPGblTwentyFourHi": {
+   "text": "5.87",
+   "raw": 5.866666666666666,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=G_bl].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfPGblTwentyFourLo": {
+   "text": "3.83",
+   "raw": 3.833333333333333,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=G_bl].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfPGfTwelve": {
+   "text": "12.40",
+   "raw": 12.4,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=G_f].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfPGfTwelveDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=G_f].decision",
+   "evidence": "CONF"
+  },
+  "DsfPGfTwelveHi": {
+   "text": "13.70",
+   "raw": 13.700000000000001,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=G_f].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfPGfTwelveLo": {
+   "text": "11.10",
+   "raw": 11.1,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n12,test=G_f].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfPGfTwentyFour": {
+   "text": "17.60",
+   "raw": 17.6,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=G_f].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfPGfTwentyFourDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=G_f].decision",
+   "evidence": "CONF"
+  },
+  "DsfPGfTwentyFourHi": {
+   "text": "19.13",
+   "raw": 19.133333333333333,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=G_f].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfPGfTwentyFourLo": {
+   "text": "16.10",
+   "raw": 16.09916666666667,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "primary[cell=n24,test=G_f].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfPPass": {
+   "text": "4",
+   "raw": 4,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "count PASS",
+   "evidence": "CONF"
+  },
+  "DsfPTests": {
+   "text": "4",
+   "raw": 4,
+   "source": "d064_P_CONFIRMATORY.json",
+   "selector": "len(primary)",
+   "evidence": "CONF"
+  },
+  "DsfRtFaithfulForty": {
+   "text": "0.04",
+   "raw": 0.038687000051140785,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=40].faithful_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtFaithfulTwelve": {
+   "text": "0.01",
+   "raw": 0.010138999932678416,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=12].faithful_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtFaithfulTwentyFour": {
+   "text": "0.03",
+   "raw": 0.025017500011017546,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=24].faithful_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtSmcForty": {
+   "text": "135.32",
+   "raw": 135.32406000012998,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=40].smc_10000_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtSmcTwelve": {
+   "text": "42.13",
+   "raw": 42.13097249958082,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=12].smc_10000_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtSmcTwentyFour": {
+   "text": "84.35",
+   "raw": 84.35288249966106,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=24].smc_10000_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtSvForty": {
+   "text": "0.59",
+   "raw": 0.5913219999638386,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=40].sv_decoder_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtSvTwelve": {
+   "text": "0.16",
+   "raw": 0.15930449997540563,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=12].sv_decoder_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtSvTwentyFour": {
+   "text": "0.36",
+   "raw": 0.3575944999465719,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=24].sv_decoder_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtTrellisForty": {
+   "text": "43.06",
+   "raw": 43.05810299993027,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=40].trellis_D16_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtTrellisSlope": {
+   "text": "0.98",
+   "raw": 0.9831830459904333,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "log-log slope of trellis_D16_ms_per_trial against n",
+   "evidence": "DESCR"
+  },
+  "DsfRtTrellisTablesForty": {
+   "text": "40.44",
+   "raw": 40.44041839998681,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=40].trellis_D16_tables_s",
+   "evidence": "DESCR"
+  },
+  "DsfRtTrellisTablesTwelve": {
+   "text": "9.53",
+   "raw": 9.534827299998142,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=12].trellis_D16_tables_s",
+   "evidence": "DESCR"
+  },
+  "DsfRtTrellisTablesTwentyFour": {
+   "text": "23.16",
+   "raw": 23.15771460000542,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=24].trellis_D16_tables_s",
+   "evidence": "DESCR"
+  },
+  "DsfRtTrellisTwelve": {
+   "text": "15.03",
+   "raw": 15.026504499983275,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=12].trellis_D16_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfRtTrellisTwentyFour": {
+   "text": "28.95",
+   "raw": 28.949901000014506,
+   "source": "d064_runtime_DESCR.json",
+   "selector": "rows[n=24].trellis_D16_ms_per_trial",
+   "evidence": "DESCR"
+  },
+  "DsfSGblEight": {
+   "text": "4.13",
+   "raw": 4.133333333333333,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_8,test=G_bl].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGblEightDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_8,test=G_bl].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGblEightHi": {
+   "text": "5.10",
+   "raw": 5.1,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_8,test=G_bl].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGblEightLo": {
+   "text": "3.13",
+   "raw": 3.1333333333333333,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_8,test=G_bl].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGblFour": {
+   "text": "16.60",
+   "raw": 16.6,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_4,test=G_bl].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGblFourDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_4,test=G_bl].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGblFourHi": {
+   "text": "18.20",
+   "raw": 18.199999999999996,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_4,test=G_bl].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGblFourLo": {
+   "text": "14.97",
+   "raw": 14.966666666666667,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_4,test=G_bl].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGblSixteen": {
+   "text": "0.77",
+   "raw": 0.7666666666666666,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_16,test=G_bl].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGblSixteenDecision": {
+   "text": "FAIL",
+   "raw": "FAIL",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_16,test=G_bl].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGblSixteenHi": {
+   "text": "1.43",
+   "raw": 1.4341666666666548,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_16,test=G_bl].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGblSixteenLo": {
+   "text": "0.10",
+   "raw": 0.1,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_16,test=G_bl].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGblSixtyFour": {
+   "text": "0.43",
+   "raw": 0.4333333333333333,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_64,test=G_bl].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGblSixtyFourDecision": {
+   "text": "FAIL",
+   "raw": "FAIL",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_64,test=G_bl].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGblSixtyFourHi": {
+   "text": "0.87",
+   "raw": 0.8666666666666668,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_64,test=G_bl].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGblSixtyFourLo": {
+   "text": "0.00",
+   "raw": 0.0,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_64,test=G_bl].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGblThirtyTwo": {
+   "text": "0.13",
+   "raw": 0.13333333333333333,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_32,test=G_bl].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGblThirtyTwoDecision": {
+   "text": "FAIL",
+   "raw": "FAIL",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_32,test=G_bl].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGblThirtyTwoHi": {
+   "text": "0.70",
+   "raw": 0.7008333333333212,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_32,test=G_bl].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGblThirtyTwoLo": {
+   "text": "$-$0.47",
+   "raw": -0.4666666666666666,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_32,test=G_bl].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGfEight": {
+   "text": "17.60",
+   "raw": 17.6,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_8,test=G_f].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGfEightDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_8,test=G_f].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGfEightHi": {
+   "text": "19.10",
+   "raw": 19.099999999999998,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_8,test=G_f].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGfEightLo": {
+   "text": "16.13",
+   "raw": 16.133333333333333,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_8,test=G_f].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGfFour": {
+   "text": "19.33",
+   "raw": 19.333333333333332,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_4,test=G_f].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGfFourDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_4,test=G_f].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGfFourHi": {
+   "text": "21.10",
+   "raw": 21.10083333333332,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_4,test=G_f].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGfFourLo": {
+   "text": "17.60",
+   "raw": 17.6,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_4,test=G_f].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGfSixteen": {
+   "text": "14.90",
+   "raw": 14.899999999999999,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_16,test=G_f].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGfSixteenDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_16,test=G_f].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGfSixteenHi": {
+   "text": "16.23",
+   "raw": 16.233333333333334,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_16,test=G_f].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGfSixteenLo": {
+   "text": "13.57",
+   "raw": 13.566666666666668,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_16,test=G_f].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGfSixtyFour": {
+   "text": "4.03",
+   "raw": 4.033333333333333,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_64,test=G_f].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGfSixtyFourDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_64,test=G_f].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGfSixtyFourHi": {
+   "text": "4.83",
+   "raw": 4.833333333333334,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_64,test=G_f].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGfSixtyFourLo": {
+   "text": "3.23",
+   "raw": 3.2333333333333334,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_64,test=G_f].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSGfThirtyTwo": {
+   "text": "7.50",
+   "raw": 7.5,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_32,test=G_f].est_pts",
+   "evidence": "CONF"
+  },
+  "DsfSGfThirtyTwoDecision": {
+   "text": "PASS",
+   "raw": "PASS",
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_32,test=G_f].decision",
+   "evidence": "CONF"
+  },
+  "DsfSGfThirtyTwoHi": {
+   "text": "8.53",
+   "raw": 8.533333333333333,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_32,test=G_f].ci95_pts[1]",
+   "evidence": "CONF"
+  },
+  "DsfSGfThirtyTwoLo": {
+   "text": "6.50",
+   "raw": 6.5,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "primary[cell=S0_32,test=G_f].ci95_pts[0]",
+   "evidence": "CONF"
+  },
+  "DsfSPass": {
+   "text": "7",
+   "raw": 7,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "count PASS",
+   "evidence": "CONF"
+  },
+  "DsfSTests": {
+   "text": "10",
+   "raw": 10,
+   "source": "d064_S_CONFIRMATORY.json",
+   "selector": "len(primary)",
+   "evidence": "CONF"
+  },
+  "DsfSmcAliasMax": {
+   "text": "0.1",
+   "raw": 0.1,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "max over descriptive of rates.alias_smc_N, percent",
+   "evidence": "DESCR"
+  },
+  "DsfSmcParticles": {
+   "text": "10{,}000",
+   "raw": 10000,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "smc_particles",
+   "evidence": "DESCR"
+  },
+  "DsfSmcTimeRatio": {
+   "text": "2.4",
+   "raw": 2.3554285813518168,
+   "source": "d064_B_CONFIRMATORY.json",
+   "selector": "timing.counts[N].ratio_to_trellis",
+   "evidence": "DESCR"
+  }
+ },
+ "tables": {
+  "tab_T10_d064": {
+   "sources": [
+    "d064_E_CONFIRMATORY.json",
+    "d064_S_CONFIRMATORY.json",
+    "d064_B_CONFIRMATORY.json",
+    "d064_P_CONFIRMATORY.json"
+   ],
+   "evidence": "CONF"
+  }
+ },
+ "figures": {
+  "F10_runtime": {
+   "sources": [
+    "d064_runtime_DESCR.json"
+   ],
+   "evidence": "DESCR",
+   "matplotlib": "3.11.0",
+   "sha256": "28a8f64322925cc35516933cecf5bf1bc65d3824be9101a60dc0ce3cf84ebc46"
+  }
+ }
+}

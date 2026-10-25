@@ -1,0 +1,131 @@
+{
+ "label": "DESCRIPTIVE (D-064 runtime benchmark; this machine)",
+ "design": "docs/DECISIONS.md D-064",
+ "date": "2026-10-25",
+ "machine": {
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.14.4"
+ },
+ "smc_particles": 10000,
+ "timing": "median of 5 repeated batch decodes per entry",
+ "rows": [
+  {
+   "n": 8,
+   "trials": 200,
+   "trellis_D12_tables_s": 0.049047600012272596,
+   "trellis_D12_ms_per_trial": 0.14065700001083314,
+   "trellis_D16_tables_s": 0.9452483000059146,
+   "trellis_D16_ms_per_trial": 8.024113999999827,
+   "stitch_top2_ms_per_trial": 0.09432499995455146,
+   "faithful_ms_per_trial": 0.006086000066716224,
+   "awqpe_bl_ms_per_trial": 0.004218500107526779,
+   "sv_decoder_ms_per_trial": 0.1004165000631474,
+   "smc_10000_ms_per_trial": 28.201362500112737
+  },
+  {
+   "n": 12,
+   "trials": 200,
+   "trellis_D12_tables_s": 0.5829978999972809,
+   "trellis_D12_ms_per_trial": 1.247406000038609,
+   "trellis_D16_tables_s": 9.534827299998142,
+   "trellis_D16_ms_per_trial": 15.026504499983275,
+   "stitch_top2_ms_per_trial": 0.16687149996869266,
+   "faithful_ms_per_trial": 0.010138999932678416,
+   "awqpe_bl_ms_per_trial": 0.006562999915331602,
+   "sv_decoder_ms_per_trial": 0.15930449997540563,
+   "smc_10000_ms_per_trial": 42.13097249958082
+  },
+  {
+   "n": 16,
+   "trials": 200,
+   "trellis_D12_tables_s": 0.8090952999773435,
+   "trellis_D12_ms_per_trial": 1.4917570000397973,
+   "trellis_D16_tables_s": 13.852257399994414,
+   "trellis_D16_ms_per_trial": 21.86978450001334,
+   "stitch_top2_ms_per_trial": 0.23923250002553686,
+   "faithful_ms_per_trial": 0.015091999957803637,
+   "awqpe_bl_ms_per_trial": 0.009377499955007806,
+   "sv_decoder_ms_per_trial": 0.220477000111714,
+   "smc_10000_ms_per_trial": 56.50938250037143
+  },
+  {
+   "n": 20,
+   "trials": 200,
+   "trellis_D12_tables_s": 1.0649070999934338,
+   "trellis_D12_ms_per_trial": 1.8110760000126902,
+   "trellis_D16_tables_s": 18.826948400004767,
+   "trellis_D16_ms_per_trial": 25.92060249997303,
+   "stitch_top2_ms_per_trial": 0.3086374999838881,
+   "faithful_ms_per_trial": 0.019839500018861145,
+   "awqpe_bl_ms_per_trial": 0.011172499944223091,
+   "sv_decoder_ms_per_trial": 0.2716504999261815,
+   "smc_10000_ms_per_trial": 70.2740275002725
+  },
+  {
+   "n": 24,
+   "trials": 200,
+   "trellis_D12_tables_s": 1.3321891000086907,
+   "trellis_D12_ms_per_trial": 2.126647499972023,
+   "trellis_D16_tables_s": 23.15771460000542,
+   "trellis_D16_ms_per_trial": 28.949901000014506,
+   "stitch_top2_ms_per_trial": 0.40452449989970773,
+   "faithful_ms_per_trial": 0.025017500011017546,
+   "awqpe_bl_ms_per_trial": 0.013874500000383705,
+   "sv_decoder_ms_per_trial": 0.3575944999465719,
+   "smc_10000_ms_per_trial": 84.35288249966106
+  },
+  {
+   "n": 28,
+   "trials": 200,
+   "trellis_D12_tables_s": 1.6192836000118405,
+   "trellis_D12_ms_per_trial": 2.4355425000248943,
+   "trellis_D16_tables_s": 27.701437500014435,
+   "trellis_D16_ms_per_trial": 32.25101800009725,
+   "stitch_top2_ms_per_trial": 0.44901500004925765,
+   "faithful_ms_per_trial": 0.026811499992618337,
+   "awqpe_bl_ms_per_trial": 0.016055500018410385,
+   "sv_decoder_ms_per_trial": 0.3901179999229498,
+   "smc_10000_ms_per_trial": 94.27526250001392
+  },
+  {
+   "n": 32,
+   "trials": 200,
+   "trellis_D12_tables_s": 1.825945699994918,
+   "trellis_D12_ms_per_trial": 2.758894500002498,
+   "trellis_D16_tables_s": 31.568936299998313,
+   "trellis_D16_ms_per_trial": 36.01948950003134,
+   "stitch_top2_ms_per_trial": 0.5257245000393596,
+   "faithful_ms_per_trial": 0.032721499883336946,
+   "awqpe_bl_ms_per_trial": 0.02020450003328733,
+   "sv_decoder_ms_per_trial": 0.4828819999238476,
+   "smc_10000_ms_per_trial": 111.23478750014328
+  },
+  {
+   "n": 36,
+   "trials": 200,
+   "trellis_D12_tables_s": 2.0555956999887712,
+   "trellis_D12_ms_per_trial": 2.9012274999695364,
+   "trellis_D16_tables_s": 36.09097499999916,
+   "trellis_D16_ms_per_trial": 39.72981900005834,
+   "stitch_top2_ms_per_trial": 0.600210000120569,
+   "faithful_ms_per_trial": 0.03549299988662824,
+   "awqpe_bl_ms_per_trial": 0.021447000035550445,
+   "sv_decoder_ms_per_trial": 0.5267599999206141,
+   "smc_10000_ms_per_trial": 121.52059999934863
+  },
+  {
+   "n": 40,
+   "trials": 200,
+   "trellis_D12_tables_s": 2.298497599986149,
+   "trellis_D12_ms_per_trial": 3.3509955000772607,
+   "trellis_D16_tables_s": 40.44041839998681,
+   "trellis_D16_ms_per_trial": 43.05810299993027,
+   "stitch_top2_ms_per_trial": 0.6519969999499153,
+   "faithful_ms_per_trial": 0.038687000051140785,
+   "awqpe_bl_ms_per_trial": 0.0233499999740161,
+   "sv_decoder_ms_per_trial": 0.5913219999638386,
+   "smc_10000_ms_per_trial": 135.32406000012998
+  }
+ ]
+}

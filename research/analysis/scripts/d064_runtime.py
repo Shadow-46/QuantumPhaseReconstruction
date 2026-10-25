@@ -1,6 +1,6 @@
 """D-064 runtime benchmark (descriptive; DECISIONS D-064). Median wall-clock decode time per trial on this machine for
 the trellis (D = 12, 16), carry-aware stitching, faithful AWQPE, awqpe_bl, our reimplementation of the arXiv:2509.05010
-stitching (on its shifted tiling) and the SMC decoder, for n = 8..60 ([4]^B, 8 shots per window, one 4-shot O-ext
+stitching (on its shifted tiling) and the SMC decoder, for n = 8..40 ([4]^B, 8 shots per window, one 4-shot O-ext
 batch per boundary). Trellis table construction is timed separately. Run on an otherwise idle machine.
 
     python -m research.analysis.scripts.d064_runtime [--smc N]
@@ -21,15 +21,19 @@ import yaml
 REPO = Path(__file__).resolve().parents[3]
 CONFIG = REPO / "research" / "overlap" / "configs" / "d064_test.yaml"
 OUT = REPO / "research" / "analysis" / "tables" / "d064_runtime_DESCR.json"
-NS = (8, 12, 16, 24, 32, 40, 48, 60)
+NS = (8, 12, 16, 20, 24, 28, 32, 36, 40)  # the simulator caps n at 40 (geometry.MAX_N)
 TRIALS = 200
+REPS = 5  # each timing is the median of REPS repeated batch decodes
 
 
-def _time(f, reps=1):
-    t = time.perf_counter()
+def _time(f, reps=REPS):
+    """Median wall-clock time of `reps` repeated calls (robust to background load), and the last result."""
+    ts = []
     for _ in range(reps):
+        t = time.perf_counter()
         r = f()
-    return (time.perf_counter() - t) / reps, r
+        ts.append(time.perf_counter() - t)
+    return float(np.median(ts)), r
 
 
 def main(argv=None):
@@ -75,10 +79,10 @@ def main(argv=None):
         dt, _ = _time(lambda: _stitch_used(wins, cnt, n, None))
         r["stitch_top2_ms_per_trial"] = 1e3 * dt / T
         jit = [np.zeros((T, c.M)) for c in chunks]
-        dt, _ = _time(lambda: awqpe_vectorised(base, [4] * B, safe_epsilon([4] * B), jitter=jit), reps=5)
+        dt, _ = _time(lambda: awqpe_vectorised(base, [4] * B, safe_epsilon([4] * B), jitter=jit))
         r["faithful_ms_per_trial"] = 1e3 * dt / T
         ex = {j: (ecnt[j], 1, np.ones(T, dtype=bool), np.zeros((T, ext[j].M))) for j in range(B - 1)}
-        dt, _ = _time(lambda: awqpe_bl_decode(base, [4] * B, 0.9, jit, ex), reps=5)
+        dt, _ = _time(lambda: awqpe_bl_decode(base, [4] * B, 0.9, jit, ex))
         r["awqpe_bl_ms_per_trial"] = 1e3 * dt / T
         d_sv = G.shifted(n, 4, 2)
         sv_cnt = [sim.prefix_counts(w, full(8)) for w in d_sv.windows]
@@ -92,7 +96,7 @@ def main(argv=None):
     out = {"label": "DESCRIPTIVE (D-064 runtime benchmark; this machine)", "design": "docs/DECISIONS.md D-064",
            "date": date.today().isoformat(), "machine": {"platform": platform.platform(), "processor": platform.processor(),
                                                         "python": platform.python_version()},
-           "smc_particles": args.smc, "rows": rows}
+           "smc_particles": args.smc, "timing": f"median of {REPS} repeated batch decodes per entry", "rows": rows}
     OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 
 

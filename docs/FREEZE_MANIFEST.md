@@ -137,3 +137,10 @@ The 20 runs listed above are unchanged. The d20/ parquets are deliberately left 
 |---|---|---|---|---|---|---|
 | D-063 dev pilot | d063/20261025T063708Z_pilot | 65fa9a0 | e1cefdae025b7acf | 60 | 9dd1650747076122c8f2109a9b5d6743244de966f8f5851618fd71eb4b976d8e | development (pilot) |
 | D-063 confirmatory | d063/20261025T065202Z | 751173f | e1cefdae025b7acf | 600 (no d20) | 9faba89b4f81a79730448c565b0d95b038b8739da0314fc72f0c4cfda7bc361c | confirmatory (held-out, single look) |
+
+## Addendum (2026-10-25): D-064 runs
+
+| Run | Path (`research/results/...`) | Launch commit | Config hash | Shards | Raw fingerprint (sha256) | Evidence class |
+|---|---|---|---|---|---|---|
+| D-064 dev pilot | d064/20261025T161327Z_pilot | 5d59e12 | 64dc5f2e6fd1268e | 78 | 9b973098c3be39be56e20da501d5d807bd83f4479add27a6a4d08234983262ee | development (pilot) |
+| D-064 confirmatory | d064/20261025T162552Z | 136ee03 | b59a7a635c12958f | 780 (no d20) | 7c33d87c22bd9a2024ced9788e1b2ed6db0bf970b77579f82122f048b117b9f8 | confirmatory (held-out, single look) |
