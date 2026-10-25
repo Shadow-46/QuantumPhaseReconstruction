@@ -709,8 +709,10 @@ optimum.
 All intervals are post hoc phase-cluster bootstrap intervals, without multiplicity control. The E1 gain therefore does
 not reflect a measurable advantage of the overlap in exact-success probability. It reflects information that faithful
 \awqpe{} leaves unused on the shots path and that \awqpebl{}, reading the overlap, recovers in large part but not in
-full. E1's controller already holds a grid posterior, and on this evidence decoding the shots with it would do better. The practical case for
-\awqpebl{} lies where no posterior is affordable (main text, Section~6.6). An earlier analysis that used the frozen grid
+full. E1's controller already holds a grid posterior, and on this evidence decoding the shots with it would do better. This analysis
+once suggested that the practical case for \awqpebl{} lay where no grid posterior is affordable (main text,
+Section~6.6). The trellis decoder of main text, Section~7 also needs no grid posterior, runs in time linear in $n$
+and exceeds \awqpebl{} on identical data in every held-out D-061 test, so that case does not survive. An earlier analysis that used the frozen grid
 alone suggested that \awqpebl{} was close to the Bayes decoder at $n=12$. That reading is withdrawn (Section~\ref{si:d1}).
 main text, Section~7 replaces this post hoc comparison with a linear-time decoder and a held-out test.
 

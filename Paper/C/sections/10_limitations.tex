@@ -41,7 +41,9 @@ development study and descriptive quantities. D-061 compares decoders on fixed d
 quantities are descriptive, so the statement that overlap gains little over informed allocation rests on development
 and descriptive evidence, not on a confirmatory test. The informed allocator is greedy with a one-step look-ahead and
 falls back to round-robin after a fixed number of decisions; a stronger allocator could change the comparison in
-either direction.
+either direction. The overlapping-block design of Ref.~\cite{modularshor2025} was represented only by its window shape
+(shifted windows sharing two bits), added at each boundary and decoded by the trellis. Its fully shifted tiling and its
+consistency-check stitching decoder were not implemented or tested here.
 
 \paragraph{Comparators and metrics}
 \begin{itemize}

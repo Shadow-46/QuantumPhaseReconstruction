@@ -163,6 +163,20 @@
    "selector": "sum primary[*].excluded_unreachable",
    "evidence": "CONF"
   },
+  "SthreeExtShTwoMax": {
+   "text": "0.20",
+   "raw": 0.2,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "max over cells (m>=3) of EXT_minus_SH2_trellis_same_base",
+   "evidence": "DESCR"
+  },
+  "SthreeExtShTwoMin": {
+   "text": "$-$0.50",
+   "raw": -0.4990019960079841,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "min over cells (m>=3) of EXT_minus_SH2_trellis_same_base",
+   "evidence": "DESCR"
+  },
   "SthreeGblForty": {
    "text": "8.80",
    "raw": 8.8,
@@ -380,6 +394,13 @@
    "selector": "len(secondary)",
    "evidence": "DESCR"
   },
+  "SthreeShTwoCells": {
+   "text": "4",
+   "raw": 4,
+   "source": "overlap_stage3_CONFIRMATORY.json",
+   "selector": "count of cells with an SH2 arm",
+   "evidence": "DESCR"
+  },
   "SthreeTests": {
    "text": "9",
    "raw": 9,
@@ -476,6 +497,20 @@
    "raw": -2.666666666666667,
    "source": "overlap_stage2_DEV.json",
    "selector": "min over ideal cells of primary.EXT_vs_SI.est_pts",
+   "evidence": "DEV"
+  },
+  "StwoExtShTwoMax": {
+   "text": "0.67",
+   "raw": 0.6666666666666667,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "max over ideal cells (m>=3) of EXT_minus_SH2_trellis_same_base",
+   "evidence": "DEV"
+  },
+  "StwoExtShTwoMin": {
+   "text": "$-$0.83",
+   "raw": -0.8333333333333334,
+   "source": "overlap_stage2_DEV.json",
+   "selector": "min over ideal cells (m>=3) of EXT_minus_SH2_trellis_same_base",
    "evidence": "DEV"
   },
   "StwoIdealCells": {

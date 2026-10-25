@@ -73,8 +73,13 @@ Eq.~\eqref{eq:ucost}:
   \item \emph{O-bridge$_j$} measures a window of width $m_j$ at offset $K_j-1$, where $K_j=k_{j+1}$.
 \end{itemize}
 Measuring overlapping scales is a classical idea in phase estimation \cite{kitaev1995,svore2014,higgins2007,kimmel2015,
-rudinger2017}. What is new here is that overlap is inserted adaptively into a windowed estimator, compared with extra
-shots at equal total evolution time, and decoded by a locally certified stitching rule. The adaptive arm chooses among
+rudinger2017}. Closest to this work, the modular factoring algorithm of Shukla and Vedula \cite{modularshor2025}
+(as described in its arXiv version) shifts every block so that neighbouring blocks share a chosen number of bits (two in its examples), keeps the most
+frequent outcomes of each block and joins them by a pass/fail consistency check on the shared bits, with carry. In the
+general model of Section~\ref{sec:trellis} that design is a shifted tiling with $t=2$ shared bits. Our O-ext window is
+instead an extra window at an existing chunk offset. What is new here is that overlap is inserted adaptively into a
+windowed estimator, compared with extra shots at equal total evolution time, and decoded by a locally certified
+stitching rule or, in Section~\ref{sec:trellis}, by a near-Bayes decoder that weighs every count. The adaptive arm chooses among
 all chunk and overlap candidates by the score of Eq.~\eqref{eq:eig}. A \emph{gated} trigger restricts overlap to
 boundaries whose decoded lower part is exactly $10\cdots0$, the observable signature of the floor
 (Section~\ref{sec:floor}). \awqpeext{} sets chunk $j$ from the O-ext reading at exactly such a boundary and is

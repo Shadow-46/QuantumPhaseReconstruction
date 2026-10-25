@@ -146,6 +146,12 @@ def stage3(X: S3):
     X.m("SthreeVsRRMin", fp(min(rr)), min(rr), s, "min over cells of EXT_vs_RR_lower_bracket.est_pts", "DESCR")
     X.m("SthreeVsRRMax", fp(max(rr)), max(rr), s, "max over cells of EXT_vs_RR_lower_bracket.est_pts", "DESCR")
     X.m("SthreeSecCells", f_int(len(sec)), len(sec), s, "len(secondary)", "DESCR")
+    # Shifted t = 2 windows (the window shape of arXiv:2509.05010) against O-ext on the same base; m >= 3 only.
+    sh2 = [c["secondary"]["EXT_minus_SH2_trellis_same_base"]["est_pts"] for c in sec.values()]
+    sh2 = [x for x in sh2 if x == x]
+    X.m("SthreeExtShTwoMin", fp(min(sh2)), min(sh2), s, "min over cells (m>=3) of EXT_minus_SH2_trellis_same_base", "DESCR")
+    X.m("SthreeExtShTwoMax", fp(max(sh2)), max(sh2), s, "max over cells (m>=3) of EXT_minus_SH2_trellis_same_base", "DESCR")
+    X.m("SthreeShTwoCells", f_int(len(sh2)), len(sh2), s, "count of cells with an SH2 arm", "DESCR")
     X.t("tab_S_Stage3_secondary", tab(
         "D-061 secondary quantities \\EXPLOR{} (held-out data, descriptive, no tests). Overlap arm EXT (one O-ext batch "
         "per boundary) against informed shot allocation over chunks (SI) and round-robin chunk shots (RR), all decoded by "
@@ -179,6 +185,10 @@ def stage2(X: S3):
     for nm, vals in series.items():
         X.m(f"Stwo{nm}Min", fp(min(vals)), min(vals), s, f"min over ideal cells of {sel[nm]}.est_pts", "DEV")
         X.m(f"Stwo{nm}Max", fp(max(vals)), max(vals), s, f"max over ideal cells of {sel[nm]}.est_pts", "DEV")
+    sh2 = [v["secondary"]["EXT_minus_SH2_trellis_same_base"]["est_pts"] for v in ideal.values()]
+    sh2 = [x for x in sh2 if x == x]
+    X.m("StwoExtShTwoMin", fp(min(sh2)), min(sh2), s, "min over ideal cells (m>=3) of EXT_minus_SH2_trellis_same_base", "DEV")
+    X.m("StwoExtShTwoMax", fp(max(sh2)), max(sh2), s, "max over ideal cells (m>=3) of EXT_minus_SH2_trellis_same_base", "DEV")
     X.m("StwoTrials", f_int(d["trials"]), d["trials"], s, "trials", "DEV")
     X.m("StwoIdealCells", f_int(len(ideal)), len(ideal), s, "count of *_ideal cells", "DEV")
     X.m("StwoCells", f_int(len(d["cells"])), len(d["cells"]), s, "len(cells)", "DEV")

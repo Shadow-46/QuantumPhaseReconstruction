@@ -100,7 +100,9 @@ jitter and depolarising noise. All arms start from the same base of 8 shots per 
   \item SI: informed shots, a greedy allocator that gives the next chunk batch to the window with the largest expected
   information about its digit per U-query;
   \item RR: round-robin chunk batches;
-  \item INF: the informed allocator, also allowed to choose overlap windows.
+  \item INF: the informed allocator, also allowed to choose overlap windows;
+  \item SH$t$: one shifted window sharing $t\in\{1,2\}$ bits with each neighbour at every boundary. The case $t=2$ is
+  the window shape of the overlapping-block design of Ref.~\cite{modularshor2025}.
 \end{itemize}
 Shot arms are matched to EXT at the last point that costs no more U-queries (lower bracket, equal or lower cost) and
 at the first point that costs at least as many (upper bracket).
@@ -112,7 +114,9 @@ In the \StwoIdealCells{} noiseless cells (\SI{}):
   \item EXT beats RR by $+$\StwoVsRRMin{} to $+$\StwoVsRRMax{} pts at the lower bracket, most at narrow windows and
   large $n$;
   \item letting the informed allocator choose overlap (INF) changes success by \StwoInfMin{} to $+$\StwoInfMax{} pts;
-  \item on identical data, the trellis exceeds \awqpebl{} and faithful \awqpe{} in every cell.
+  \item on identical data, the trellis exceeds \awqpebl{} and faithful \awqpe{} in every cell;
+  \item on the same base, O-ext and shifted $t=2$ windows differ by \StwoExtShTwoMin{} to $+$\StwoExtShTwoMax{} pts,
+  so the shape of the overlap matters little once the counts are decoded by the trellis.
 \end{itemize}
 Readout and depolarising noise left this picture unchanged. Strong control-phase jitter made overlap worse even at
 equal cost, as the exponent analysis predicts for a channel that blurs fine windows most. Because the decoder effect
@@ -158,8 +162,9 @@ The same run recorded, without tests, the overlap-versus-shots quantities of the
 \SthreeSecCells{} geometries (\SI{}) \EXPLOR{}. Decoded by the trellis, EXT and informed
 shots are within \SthreeEqCostMin{} to $+$\SthreeEqCostMax{} pts at equal or lower cost, and informed shots are ahead
 at the upper bracket, where they receive more U-queries. EXT beats round-robin shots at equal or lower cost by
-$+$\SthreeVsRRMin{} to $+$\SthreeVsRRMax{} pts. These held-out estimates reproduce the development pattern, but they
-are descriptive and carry no claim.
+$+$\SthreeVsRRMin{} to $+$\SthreeVsRRMax{} pts. O-ext and shifted $t=2$ windows on the same base differ by
+\SthreeExtShTwoMin{} to $+$\SthreeExtShTwoMax{} pts in the \SthreeShTwoCells{} geometries that have both. These held-out
+estimates reproduce the development pattern, but they are descriptive and carry no claim.
 
 \paragraph{Reading}
 D-061 is a decoder comparison. It fixes the measurement data and changes only the decoder, so on its own it says
