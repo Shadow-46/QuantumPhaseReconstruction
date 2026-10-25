@@ -31,9 +31,15 @@ Each confirmatory comparison was pre-declared and run once on held-out phases.
 - **Decoding.** The windowed likelihood is an exact chain in the partial phases. A trellis decoder therefore finds
   the most probable answer in time linear in the register size. On identical measurement data for 12- to 40-bit
   phases, it raises exact success by 2.0–8.8 percentage points over a boundary-local stitching decoder and by
-  11.5–33.9 points over AWQPE. All nine pre-declared tests pass after Holm correction.
-- **Overlap.** Overlapping windows outperform round-robin shots, but under this decoder they gain little over shots
-  allocated by expected information gain. This revises the view that overlap is itself the practical lever.
+  11.5–33.9 points over AWQPE. All nine pre-declared tests pass after Holm correction. Further held-out tests show
+  that the gain over AWQPE persists under readout, jitter and depolarising noise, at 2- and 6-bit windows and at every
+  budget from 4 to 64 shots per window. A sequential Monte Carlo (particle-filter) posterior comes within a point of
+  the trellis, so the gain is that of near-Bayes decoding; the trellis reaches it exactly, deterministically and
+  about three times faster.
+- **Overlap.** Overlapping windows outperform round-robin shots, but under near-Bayes decoding a pre-declared
+  equivalence test finds them equivalent, within one percentage point, to shots allocated by expected information
+  gain at equal or lower quantum cost (12-, 24- and 40-bit phases). This revises the view that overlap is itself the
+  practical lever.
 - **Other results.**
   - A closed-form infinite-shot failure floor of AWQPE at its suggested threshold, removed by a safe threshold.
   - Information-guided shot allocation.
