@@ -54,7 +54,10 @@ great deal. The paper is organised around that finding.
   measurement data (D-061), it raises exact success over the boundary-local stitching decoder \awqpebl{} by
   $+$\SthreeGblTwelve{}, $+$\SthreeGblTwentyFour{} and $+$\SthreeGblForty{} points at $n=12$, $24$ and $40$, and over
   faithful \awqpe{} by $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points. All nine tests pass after Holm
-  correction \CONF{} (Section~\ref{sec:trellis}).
+  correction \CONF{} (Section~\ref{sec:trellis}). A second held-out test (D-063) confirms the gain under analytic
+  readout and jitter noise (\DsxNPass{} of \DsxNTests{} tests pass), at 2- and 6-bit windows, and on the
+  overlapping-block design of Ref.~\cite{modularshor2025}, whose own decoder the trellis exceeds on identical data
+  \CONF{} (Section~\ref{sec:d063}).
   \item \emph{A failure floor and a safe threshold.} We show that faithful \awqpe{}, as implemented from the arXiv
   text, has an exactly characterised infinite-shot failure floor at the suggested ambiguity threshold
   $\varepsilon=0.9$, and give its size in closed form (Proposition~\ref{prop:floor}). We derive an a priori safe

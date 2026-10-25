@@ -18,6 +18,10 @@ total-variation distance was \PtenaMeanTV{}, consistent with sampling noise, and
 sampling error \VALID{}. A post hoc pattern in the first run did not reproduce in a replication declared before it was
 run (\PtenaReplicationDelta{} pts, $p=\PtenaReplicationP$), a caution that single-run intervals for small effects can be
 optimistic. Readout error and control-phase jitter transfer to circuit-level noise, also on the overlap and shifted
-windows of Section~\ref{sec:trellis} (\AerTwoRejected{} of \AerTwoTests{} tests rejected after Holm correction).
+windows of Section~\ref{sec:trellis} (\AerTwoRejected{} of \AerTwoTests{} tests rejected after Holm correction). End to end at $n=16$ and $24$, under
+readout error and jitter, counts sampled through Aer circuits and from the analytic kernel, both decoded by the
+noise-aware trellis, give success rates that differ by \DsxAerMin{} to $+$\DsxAerMax{} points, with \DsxAerZero{} of
+\DsxAerComparisons{} intervals including zero (\DsxAerTrials{} trials each) \VALID{}. At this sample size the intervals
+are wide, so the check rules out large discrepancies, not small ones.
 Gate-level depolarisation is only approximately global, so the qualitative depolarisation conclusions hold but the
 exact numbers are not circuit-level predictions (\SI{}).

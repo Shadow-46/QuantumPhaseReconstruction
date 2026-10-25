@@ -47,3 +47,13 @@
   - `Paper/C/build/C_master.pdf`, `C_supplementary.pdf` and both single-column checks;
   - 0 errors, 0 undefined references.
 - [x] Cover letter draft (`cover_letter_DRAFT.md`) and guideline check (`AQT_GUIDELINES_CHECK.md`).
+
+## D-063 additions (25 Oct 2026)
+- [x] Held-out test D-063 run and written into Paper C (Section 7.5, Table T9; SI noise table and decoder notes):
+  - noise 18/18 PASS;
+  - widths 5/6 PASS (trellis vs carry-aware stitching fails at m = 6);
+  - head-to-head with arXiv:2509.05010 8/8 PASS;
+  - geometry equivalent at n = 24, not at n = 12 (upper bound at the margin).
+- [x] Aer end-to-end validation at n = 16 and 24 (readout, jitter): 8/8 intervals include zero; intervals are wide.
+- [x] Abstract updated; still at most 200 words (187).
+- [ ] **Blocking: Dr Shukla checks our reimplementation of his decoder** (`research/overlap/shukla_vedula.py`; D-063 amendment 1 explains the reading) and the description in Section 7.5 and the SI. Send it with the derivation note.

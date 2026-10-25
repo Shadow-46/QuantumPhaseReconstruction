@@ -5,6 +5,7 @@
 \InputIfFileExists{C/generated/numbers}{}{}
 \InputIfFileExists{C/generated_ext/numbers_ext}{}{}
 \InputIfFileExists{C/generated_s3/numbers_s3}{}{}
+\InputIfFileExists{C/generated_d063/numbers_d063}{}{}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
 
@@ -1011,6 +1012,29 @@ declared as secondary and descriptive before the run and are not tested.
 
 \PCwide{C/generated_s3/tab_S_Stage3_secondary}
 
+%% D-063 (25 Oct 2026): the noise family and the reimplementation of the arXiv:2509.05010 stitching.
+\section{Held-out test D-063: noise family and the overlapping-block decoder}\label{si:d063}
+
+\paragraph{Noise family}
+Table~\ref{tab:SDsixNoise} gives the 18 tests of family N (main text, Section~7.5) \CONF{}.
+
+\PCwide{C/generated_d063/tab_S_d063_noise}
+
+\paragraph{Our reimplementation of the overlapping-block stitching}
+The decoder of Ref.~\cite{modularshor2025} keeps the most frequent outcomes of each block and joins neighbouring blocks
+right to left when a consistency check on the shared bits holds, with a one-bit carry correction; enumeration is
+capped and an empty result is a failure. Its pseudocode and worked examples admit several readings of which bits are
+compared and which are concatenated. Before any D-063 data we fixed: the 8 most frequent outcomes per window (ties by
+value); a cap of 64 combinations; the first surviving combination as the estimate; and a consistency check made
+against the right neighbour's \emph{carry-corrected} value, so that the carry propagates through every window. This
+reading reproduces both worked examples of the paper and recovers the answer exactly when every window's outcome
+distribution is known. The literal reading, which checks against the neighbour's raw reading, also reproduces the
+worked examples but can reject the true combination even with infinitely many shots: given exact probabilities it
+recovers the answer in only part of uniformly drawn phases at $n=12$ and fewer at $n=24$ (decision record D-063,
+amendment 1). On the held-out data its success was \DsxSvLitTwelve{} at $n=12$ and \DsxSvLitTwentyFour{} at $n=24$, against
+\DsxSvRateTwelve{} and \DsxSvRateTwentyFour{} for the reading we tested \EXPLOR{}. The decoder is our reimplementation from the
+published description, not the authors' code.
+
 \section{Errata and analysis corrections}\label{si:errata}
 
 \begin{itemize}
@@ -1046,7 +1070,7 @@ sha256 of its source.
 \begin{widetable}
 \centering\small
 \caption{Frozen runs used in this paper. Rows below the second rule were added after the freeze tag under decision
-records D-047 to D-054, and rows below the third rule under D-060 and D-061. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
+records D-047 to D-054, and rows below the third rule under D-060, D-061 and D-063. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
 the ES1 freeze. The D1 replay re-executes the frozen E1 configuration, whose hash it shows.}\label{tab:Sfreeze}
 \begin{tabular}{llllll}
 \toprule
@@ -1071,6 +1095,7 @@ D1 refined & \texttt{d1r\_refine\_e1/20261011T131217Z} & a63ffcd & 0ae998392538c
 \midrule
 Stage 2 & \texttt{overlap\_stage2\_dev/20261022\_full} & 2535ce6 & 1fc2f3f08a1eb2ad & f010230902cc4ce4 & \DEVONLY{} \\
 D-061 & \texttt{overlap\_stage3/20261022T173613Z} & 67b90a5 & 6114e1b863a61687 & 1da8f785ec608fd2 & \CONF{} \\
+D-063 & \texttt{d063/20261025T065202Z} & 751173f & e1cefdae025b7acf & 9faba89b4f81a797 & \CONF{} \\
 \bottomrule
 \end{tabular}
 \end{widetable}

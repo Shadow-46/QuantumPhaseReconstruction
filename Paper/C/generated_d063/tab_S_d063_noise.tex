@@ -1,0 +1,29 @@
+% GENERATED (tab_S_d063_noise); sources: d063_N_CONFIRMATORY.json; evidence: CONF
+\begin{widetable}
+\centering\small
+\caption{D-063 family N \CONF{}: decoder gain under analytic noise on identical data ($[4]^B$, held-out, single look; 18{,}000 trials, 3{,}000 phase clusters per cell, no exclusions). The trellis uses the noise model; \awqpebl{} and faithful \awqpe{} take none, as published. Combined: readout 2\% and jitter $0.02$. Metric: \exactmetric{}, points. Holm over the 18 tests; PASS requires adjusted $p<0.05$ and $\Delta\ge1$ point.}\label{tab:SDsixNoise}
+\begin{tabular}{lrllllll}
+\toprule
+Noise & $n$ & Comparison & $\varepsilon$ & $\Delta$ & 95\% CI & Adjusted $p$ & Decision \\
+\midrule
+readout 3\% & $12$ & Trellis $-$ \awqpebl{} (EXT) & $0.9$ & 5.77 & [4.67, 6.87] & $9.0\times10^{-4}$ & PASS \\
+readout 3\% & $12$ & Trellis $-$ faithful \awqpe{} (RR) & $0.9$ & 17.07 & [15.63, 18.60] & $9.0\times10^{-4}$ & PASS \\
+readout 3\% & $12$ & Trellis $-$ faithful \awqpe{} (RR) & $\epssafe$ & 13.20 & [11.83, 14.60] & $9.0\times10^{-4}$ & PASS \\
+readout 3\% & $24$ & Trellis $-$ \awqpebl{} (EXT) & $0.9$ & 12.20 & [10.83, 13.60] & $9.0\times10^{-4}$ & PASS \\
+readout 3\% & $24$ & Trellis $-$ faithful \awqpe{} (RR) & $0.9$ & 25.37 & [23.70, 27.07] & $9.0\times10^{-4}$ & PASS \\
+readout 3\% & $24$ & Trellis $-$ faithful \awqpe{} (RR) & $\epssafe$ & 18.80 & [17.23, 20.40] & $9.0\times10^{-4}$ & PASS \\
+jitter $0.02$ & $12$ & Trellis $-$ \awqpebl{} (EXT) & $0.9$ & 15.43 & [13.97, 16.93] & $9.0\times10^{-4}$ & PASS \\
+jitter $0.02$ & $12$ & Trellis $-$ faithful \awqpe{} (RR) & $0.9$ & 21.23 & [19.73, 22.70] & $9.0\times10^{-4}$ & PASS \\
+jitter $0.02$ & $12$ & Trellis $-$ faithful \awqpe{} (RR) & $\epssafe$ & 15.30 & [13.90, 16.70] & $9.0\times10^{-4}$ & PASS \\
+jitter $0.02$ & $24$ & Trellis $-$ \awqpebl{} (EXT) & $0.9$ & 32.37 & [30.60, 34.10] & $9.0\times10^{-4}$ & PASS \\
+jitter $0.02$ & $24$ & Trellis $-$ faithful \awqpe{} (RR) & $0.9$ & 34.63 & [32.90, 36.43] & $9.0\times10^{-4}$ & PASS \\
+jitter $0.02$ & $24$ & Trellis $-$ faithful \awqpe{} (RR) & $\epssafe$ & 24.97 & [23.30, 26.63] & $9.0\times10^{-4}$ & PASS \\
+combined & $12$ & Trellis $-$ \awqpebl{} (EXT) & $0.9$ & 20.30 & [18.67, 21.93] & $9.0\times10^{-4}$ & PASS \\
+combined & $12$ & Trellis $-$ faithful \awqpe{} (RR) & $0.9$ & 22.57 & [21.03, 24.20] & $9.0\times10^{-4}$ & PASS \\
+combined & $12$ & Trellis $-$ faithful \awqpe{} (RR) & $\epssafe$ & 16.03 & [14.57, 17.53] & $9.0\times10^{-4}$ & PASS \\
+combined & $24$ & Trellis $-$ \awqpebl{} (EXT) & $0.9$ & 36.70 & [34.90, 38.57] & $9.0\times10^{-4}$ & PASS \\
+combined & $24$ & Trellis $-$ faithful \awqpe{} (RR) & $0.9$ & 35.17 & [33.37, 37.00] & $9.0\times10^{-4}$ & PASS \\
+combined & $24$ & Trellis $-$ faithful \awqpe{} (RR) & $\epssafe$ & 24.97 & [23.30, 26.67] & $9.0\times10^{-4}$ & PASS \\
+\bottomrule
+\end{tabular}
+\end{widetable}

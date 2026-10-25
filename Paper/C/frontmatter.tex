@@ -28,17 +28,15 @@ Amrita Vishwa Vidyapeetham, Chennai, India}
 Windowed quantum phase estimation measures a phase in short blocks of controlled powers and combines the readings
 classically, so a controller can choose where to spend shots, whether to add windows that straddle chunk boundaries,
 how to decode and when to stop. This work tests which choices pay at controlled quantum cost, in pre-declared
-experiments run once on held-out phases and paired by common random numbers, in an exact Dirichlet-kernel model
-validated against circuit simulation. The largest confirmed gains come from decoding. The windowed likelihood is an
-exact chain, so a trellis decoder finds the most probable answer cell in time linear in the
-register size. On identical data for 12- to 40-bit phases it raises exact success over a boundary-local stitching
-decoder by $+$\SthreeGblTwelve{} to $+$\SthreeGblForty{} points and over the adaptive windowed algorithm \awqpe{} by
-$+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points; all nine pre-declared tests pass after Holm correction.
-Overlapping windows beat round-robin shots but, under this decoder, gain little over information-guided shots at
-equal cost (\SthreeEqCostMin{} to $+$\SthreeEqCostMax{} points). \awqpe{} has a closed-form infinite-shot failure
-floor at its suggested threshold, which a safe threshold removes. Information-guided allocation beats uniform
-allocation, and posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots with calibrated
-coverage.
+experiments run once on held-out phases and paired by common random numbers, in an exact model validated against
+circuit simulation. The largest confirmed gains come from decoding. The windowed likelihood is an exact chain, so a
+trellis decoder finds the most probable answer cell in time linear in the register size. On identical data for 12- to
+40-bit phases it raises exact success over a boundary-local stitching decoder by $+$\SthreeGblTwelve{} to
+$+$\SthreeGblForty{} points and over the adaptive windowed algorithm \awqpe{} by $+$\SthreeGfSafeTwelve{} to
+$+$\SthreeGfNineForty{} points. A second held-out test shows the gain persists under readout and jitter noise, at 2- and
+6-bit windows and against a published overlapping-block design. Overlapping windows beat round-robin shots but gain
+little over information-guided shots at equal cost. Information-guided allocation beats uniform allocation, and
+posterior-credible stopping saves \PeightSavingMin--\PeightSavingMax\% of shots with calibrated coverage.
 \end{abstract}
 
 \begin{keyword}

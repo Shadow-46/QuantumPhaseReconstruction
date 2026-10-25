@@ -13,7 +13,11 @@ $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points for $n=12$--$40$ \CON
 gap widens with $n$. Stitching decoders commit to a reading at every boundary, and each commitment is a chance to be
 wrong; the trellis weighs every window's counts jointly and commits only once. That this is possible in linear time
 follows from the chain structure of the windowed likelihood (Eq.~\ref{eq:chain}), so the classical price of
-near-Bayes decoding no longer grows as $2^n$.
+near-Bayes decoding no longer grows as $2^n$. The second held-out test shows the gain is not specific to the ideal
+model, to 4-bit windows or to our overlap geometry: it persists under readout and jitter noise, at 2- and 6-bit
+windows, and on the overlapping-block design of Ref.~\cite{modularshor2025}, where the trellis exceeds that design's own
+consistency-check decoder on identical data and the two overlap geometries perform within about a point of each other
+once both are decoded by the trellis (Section~\ref{sec:d063}) \CONF{}.
 
 \paragraph{Allocation is the most robust measurement lever}
 Directing shots by the expected information they carry about the final answer cell improved success under every

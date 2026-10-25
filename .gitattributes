@@ -11,3 +11,5 @@ Paper/C/generated_s3/* text eol=lf
 Paper/C/figures_s3/*.tex text eol=lf
 Paper/C/figures_s3/*.pdf binary
 research/analysis/scripts/make_paper_c_assets_s3.py text eol=lf
+Paper/C/generated_d063/* text eol=lf
+research/analysis/scripts/make_paper_c_assets_d063.py text eol=lf

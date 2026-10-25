@@ -36,14 +36,18 @@ boundary-local rule helps universally, under noise or on hardware.
 \paragraph{Scope of the decoder results}
 The trellis decoder is exact for a truncated model with $D=16$ bits of state. Its agreement with exact cell-MAP is
 checked, not certified, and a different $D$ could matter at registers larger than those tested. D-061 covers 4-bit
-windows at $n\in\{12,24,40\}$, one shot budget and the ideal model; 2- and 6-bit windows and noise appear only in the
-development study and descriptive quantities. D-061 compares decoders on fixed data. Its secondary overlap-versus-shots
+windows at $n\in\{12,24,40\}$, one shot budget and the ideal model. D-063 extends it to analytic readout and jitter
+noise at $n\le24$ and to 2- and 6-bit windows; depolarising noise and gate-level circuit noise appear only
+descriptively, and with 6-bit windows the trellis did not beat carry-aware stitching by the pre-declared margin.
+D-061 compares decoders on fixed data. Its secondary overlap-versus-shots
 quantities are descriptive, so the statement that overlap gains little over informed allocation rests on development
 and descriptive evidence, not on a confirmatory test. The informed allocator is greedy with a one-step look-ahead and
 falls back to round-robin after a fixed number of decisions; a stronger allocator could change the comparison in
-either direction. The overlapping-block design of Ref.~\cite{modularshor2025} was represented only by its window shape
-(shifted windows sharing two bits), added at each boundary and decoded by the trellis. Its fully shifted tiling and its
-consistency-check stitching decoder were not implemented or tested here.
+either direction. The overlapping-block design of Ref.~\cite{modularshor2025} was tested with our reimplementation of
+its stitching decoder, from its published description and with the reading most favourable to it; it is not the
+authors' code, and its factoring-specific candidate check (modular exponentiation) has no counterpart in phase
+estimation, so we scored its first surviving candidate. The head-to-head covers one shot budget, 4-bit windows with
+two shared bits and $n\le24$.
 
 \paragraph{Comparators and metrics}
 \begin{itemize}

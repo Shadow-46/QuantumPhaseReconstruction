@@ -1,0 +1,27 @@
+% GENERATED (tab_T9_d063); sources: d063_W_CONFIRMATORY.json, d063_H_CONFIRMATORY.json; evidence: CONF
+\begin{widetable}
+\centering\small
+\caption{Window widths (W) and the overlapping-block design of Ref.~\cite{modularshor2025} (H), D-063 \CONF{} (held-out, single look; 3{,}000 phase clusters per cell; 6{,}000 and 6{,}000 trials). SV: his shifted tiling with two shared bits, 8 shots per window, decoded by our reimplementation of his stitching (carry-correct reading). EXT costs less than SV; RR and RRsv are matched at the first point with at least the other arm's U-queries, EXTx at the last point with at most U(SV). Metric: \exactmetric{}, points. Holm within each family; PASS requires adjusted $p<0.05$ and $\Delta\ge1$ point. $^{\ast}$90\% interval; equivalent if within $\pm1$ point.}\label{tab:T9}
+\begin{tabular}{llp{0.30\linewidth}lllll}
+\toprule
+Family & Cell & Comparison & $\varepsilon$ & $\Delta$ & 95\% CI & Adjusted $p$ & Decision \\
+\midrule
+W & $[2]$, $n=40$ & Trellis $-$ faithful \awqpe{} (RR) & $0.9$ & 52.90 & [51.03, 54.77] & $3.0\times10^{-4}$ & PASS \\
+W & $[2]$, $n=40$ & Trellis $-$ faithful \awqpe{} (RR) & $\epssafe$ & 26.80 & [25.00, 28.60] & $3.0\times10^{-4}$ & PASS \\
+W & $[2]$, $n=40$ & Trellis $-$ carry-aware stitching (EXT) &  & 1.47 & [0.43, 2.43] & $0.004$ & PASS \\
+W & $[6]$, $n=36$ & Trellis $-$ faithful \awqpe{} (RR) & $0.9$ & 24.33 & [22.80, 25.93] & $3.0\times10^{-4}$ & PASS \\
+W & $[6]$, $n=36$ & Trellis $-$ faithful \awqpe{} (RR) & $\epssafe$ & 24.33 & [22.80, 25.93] & $3.0\times10^{-4}$ & PASS \\
+W & $[6]$, $n=36$ & Trellis $-$ carry-aware stitching (EXT) &  & 0.17 & [$-$0.57, 0.93] & $0.368$ & FAIL \\
+H & $n=12$ & Trellis $-$ his decoder, his data (SV) &  & 1.37 & [0.40, 2.30] & $0.002$ & PASS \\
+H & $n=12$ & Ours (EXT + trellis) $-$ his (SV + his decoder) &  & 1.63 & [0.73, 2.53] & $4.0\times10^{-4}$ & PASS \\
+H & $n=12$ & His (SV + his decoder) $-$ faithful \awqpe{} (RRsv) & $0.9$ & 15.57 & [13.93, 17.27] & $4.0\times10^{-4}$ & PASS \\
+H & $n=12$ & His (SV + his decoder) $-$ faithful \awqpe{} (RRsv) & $\epssafe$ & 10.50 & [8.97, 12.10] & $4.0\times10^{-4}$ & PASS \\
+H & $n=24$ & Trellis $-$ his decoder, his data (SV) &  & 2.53 & [1.60, 3.50] & $4.0\times10^{-4}$ & PASS \\
+H & $n=24$ & Ours (EXT + trellis) $-$ his (SV + his decoder) &  & 2.73 & [1.83, 3.67] & $4.0\times10^{-4}$ & PASS \\
+H & $n=24$ & His (SV + his decoder) $-$ faithful \awqpe{} (RRsv) & $0.9$ & 22.27 & [20.43, 24.23] & $4.0\times10^{-4}$ & PASS \\
+H & $n=24$ & His (SV + his decoder) $-$ faithful \awqpe{} (RRsv) & $\epssafe$ & 14.60 & [12.83, 16.37] & $4.0\times10^{-4}$ & PASS \\
+H & $n=12$ & Ours (EXTx) $-$ his (SV), both trellis & & 0.37 & [$-$0.27, 1.00]$^{\ast}$ & -- & not equivalent \\
+H & $n=24$ & Ours (EXTx) $-$ his (SV), both trellis & & 0.27 & [$-$0.30, 0.83]$^{\ast}$ & -- & equivalent \\
+\bottomrule
+\end{tabular}
+\end{widetable}
