@@ -23,3 +23,6 @@ research/results/**/*.tmp
 docs/refs/*.pdf
 # Paper C build products
 Paper/C/build/
+
+# local-only release build (release/make_release.py)
+release/build/
