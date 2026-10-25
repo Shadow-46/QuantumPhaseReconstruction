@@ -1,0 +1,368 @@
+{
+ "design": "docs/DECISIONS.md D-063 (and amendment 1)",
+ "date": "2026-10-25",
+ "run_id": "20261025T065202Z",
+ "split": "test",
+ "config_hash": "e1cefdae025b7acf",
+ "cpu_seconds": 8606.5,
+ "label": "CONFIRMATORY (D-063, family H)",
+ "trials": 6000,
+ "primary": [
+  {
+   "family": "H",
+   "cell": "n12",
+   "test": "a",
+   "eps": null,
+   "clusters": 3000,
+   "excluded_unreachable": 0,
+   "est_pts": 1.3666666666666667,
+   "ci95_pts": [
+    0.4,
+    2.3
+   ],
+   "stratum_sd": [
+    0.334616150189987,
+    0.23794036146819564,
+    0.1731068050827753
+   ],
+   "p_one_sided": 0.00199990000499975,
+   "p_holm": 0.00199990000499975,
+   "decision": "PASS"
+  },
+  {
+   "family": "H",
+   "cell": "n12",
+   "test": "b",
+   "eps": null,
+   "clusters": 3000,
+   "excluded_unreachable": 0,
+   "est_pts": 1.6333333333333335,
+   "ci95_pts": [
+    0.7333333333333333,
+    2.533333333333333
+   ],
+   "stratum_sd": [
+    0.31158961485917347,
+    0.23907563062168663,
+    0.1837873166945363
+   ],
+   "p_one_sided": 0.000199990000499975,
+   "p_holm": 0.00039998000099995,
+   "decision": "PASS"
+  },
+  {
+   "family": "H",
+   "cell": "n12",
+   "test": "c",
+   "eps": "0.9",
+   "clusters": 3000,
+   "excluded_unreachable": 0,
+   "est_pts": 15.566666666666668,
+   "ci95_pts": [
+    13.933333333333334,
+    17.266666666666666
+   ],
+   "stratum_sd": [
+    0.48206678830675354,
+    0.5288768388866265,
+    0.3653895311985683
+   ],
+   "p_one_sided": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "decision": "PASS"
+  },
+  {
+   "family": "H",
+   "cell": "n12",
+   "test": "c",
+   "eps": "eps_safe",
+   "clusters": 3000,
+   "excluded_unreachable": 0,
+   "est_pts": 10.499999999999998,
+   "ci95_pts": [
+    8.966666666666667,
+    12.1
+   ],
+   "stratum_sd": [
+    0.46442942918671154,
+    0.5066129258681195,
+    0.32986787174990656
+   ],
+   "p_one_sided": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "decision": "PASS"
+  },
+  {
+   "family": "H",
+   "cell": "n24",
+   "test": "a",
+   "eps": null,
+   "clusters": 3000,
+   "excluded_unreachable": 0,
+   "est_pts": 2.533333333333333,
+   "ci95_pts": [
+    1.6,
+    3.5000000000000004
+   ],
+   "stratum_sd": [
+    0.32512413891574654,
+    0.2382451694384605,
+    0.22726999725360061
+   ],
+   "p_one_sided": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "decision": "PASS"
+  },
+  {
+   "family": "H",
+   "cell": "n24",
+   "test": "b",
+   "eps": null,
+   "clusters": 3000,
+   "excluded_unreachable": 0,
+   "est_pts": 2.7333333333333334,
+   "ci95_pts": [
+    1.8333333333333333,
+    3.6666666666666665
+   ],
+   "stratum_sd": [
+    0.30546572526113186,
+    0.24650510088995065,
+    0.19928802200763526
+   ],
+   "p_one_sided": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "decision": "PASS"
+  },
+  {
+   "family": "H",
+   "cell": "n24",
+   "test": "c",
+   "eps": "0.9",
+   "clusters": 3000,
+   "excluded_unreachable": 0,
+   "est_pts": 22.266666666666666,
+   "ci95_pts": [
+    20.433333333333334,
+    24.23333333333333
+   ],
+   "stratum_sd": [
+    0.5384058700282537,
+    0.5462805345446811,
+    0.490338078708386
+   ],
+   "p_one_sided": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "decision": "PASS"
+  },
+  {
+   "family": "H",
+   "cell": "n24",
+   "test": "c",
+   "eps": "eps_safe",
+   "clusters": 3000,
+   "excluded_unreachable": 0,
+   "est_pts": 14.6,
+   "ci95_pts": [
+    12.833333333333332,
+    16.366666666666667
+   ],
+   "stratum_sd": [
+    0.5075200257887136,
+    0.5194505066210147,
+    0.44308048966335717
+   ],
+   "p_one_sided": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "decision": "PASS"
+  }
+ ],
+ "descriptive": {
+  "H_4_12_ideal": {
+   "trials": 3000,
+   "rates": {
+    "ok_SV_sv": 0.8046666666666666,
+    "ok_SV_svlist": 0.983,
+    "fail_SV_sv": 0.004666666666666667,
+    "ok_SV_svlit": 0.6796666666666666,
+    "ok_SV_svlitlist": 0.8396666666666667,
+    "fail_SV_svlit": 0.03266666666666666,
+    "ok_SV_trellis": 0.8183333333333334,
+    "ok_EXT_trellis": 0.821,
+    "ok_RRsv_trellis": 0.8216666666666667,
+    "ok_RRsv_faith_0.9": 0.649,
+    "ok_RRsv_faith_eps_safe": 0.6996666666666667,
+    "ok_EXTx_trellis": 0.822,
+    "ok_RR_trellis": NaN,
+    "ok_lo_RR_trellis": NaN,
+    "ok_EXT_trellis_ideal": NaN,
+    "ok_RR_trellis_ideal": NaN,
+    "ok_EXT_stitch": NaN,
+    "ok_EXT_bl_0.9": NaN,
+    "ok_RR_faith_0.9": NaN,
+    "ok_EXT_bl_eps_safe": NaN,
+    "ok_RR_faith_eps_safe": NaN
+   },
+   "differences": {
+    "sv_list_minus_first": {
+     "est_pts": 17.833333333333332,
+     "ci95_pts": [
+      16.533333333333335,
+      19.099999999999998
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.4813893805805605,
+      0.3001501125938321,
+      0.25695335184625445
+     ],
+     "clusters_for_halfwidth_0.5pp": 19867
+    },
+    "sv_carry_minus_literal": {
+     "est_pts": 12.5,
+     "ci95_pts": [
+      11.299166666666666,
+      13.700833333333323
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.2903589301335647,
+      0.387976191957091,
+      0.3297464673544399
+     ],
+     "clusters_for_halfwidth_0.5pp": 17598
+    },
+    "trellis_EXT_minus_SV_upper_cost": {
+     "est_pts": 0.26666666666666666,
+     "ci95_pts": [
+      -0.5,
+      1.0333333333333332
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.291554461471616,
+      0.18152672517277435,
+      0.13399236528233224
+     ],
+     "clusters_for_halfwidth_0.5pp": 6962
+    }
+   },
+   "means": {
+    "U_SV": 40920.0,
+    "U_EXT": 34868.0,
+    "len_SV_sv": 2.544,
+    "len_SV_svlit": 2.4606666666666666,
+    "U_RRsv": 49140.0,
+    "U_EXTx": 35888.0
+   },
+   "seconds_per_shard": 5.974286773333248
+  },
+  "H_4_24_ideal": {
+   "trials": 3000,
+   "rates": {
+    "ok_SV_sv": 0.7843333333333333,
+    "ok_SV_svlist": 0.9716666666666667,
+    "fail_SV_sv": 0.010666666666666666,
+    "ok_SV_svlit": 0.5046666666666667,
+    "ok_SV_svlitlist": 0.6443333333333333,
+    "fail_SV_svlit": 0.10366666666666667,
+    "ok_SV_trellis": 0.8096666666666666,
+    "ok_EXT_trellis": 0.8116666666666666,
+    "ok_RRsv_trellis": 0.817,
+    "ok_RRsv_faith_0.9": 0.5616666666666666,
+    "ok_RRsv_faith_eps_safe": 0.6383333333333333,
+    "ok_EXTx_trellis": 0.8123333333333334,
+    "ok_RR_trellis": NaN,
+    "ok_lo_RR_trellis": NaN,
+    "ok_EXT_trellis_ideal": NaN,
+    "ok_RR_trellis_ideal": NaN,
+    "ok_EXT_stitch": NaN,
+    "ok_EXT_bl_0.9": NaN,
+    "ok_RR_faith_0.9": NaN,
+    "ok_EXT_bl_eps_safe": NaN,
+    "ok_RR_faith_eps_safe": NaN
+   },
+   "differences": {
+    "sv_list_minus_first": {
+     "est_pts": 18.73333333333333,
+     "ci95_pts": [
+      17.366666666666667,
+      20.033333333333335
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.4841057305572393,
+      0.3117951510466707,
+      0.2698737331268678
+     ],
+     "clusters_for_halfwidth_0.5pp": 20715
+    },
+    "sv_carry_minus_literal": {
+     "est_pts": 27.96666666666667,
+     "ci95_pts": [
+      26.400000000000002,
+      29.633333333333333
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.40689625774214805,
+      0.4774976481659402,
+      0.4704862987987613
+     ],
+     "clusters_for_halfwidth_0.5pp": 31498
+    },
+    "trellis_EXT_minus_SV_upper_cost": {
+     "est_pts": 0.2,
+     "ci95_pts": [
+      -0.5,
+      0.9333333333333332
+     ],
+     "clusters": 3000,
+     "stratum_sd": [
+      0.2645864811474804,
+      0.1483981873946647,
+      0.14838469603708468
+     ],
+     "clusters_for_halfwidth_0.5pp": 5842
+    }
+   },
+   "means": {
+    "U_SV": 167772120.0,
+    "U_EXT": 142885940.0,
+    "len_SV_sv": 2.972,
+    "len_SV_svlit": 2.691666666666667,
+    "U_RRsv": 201326580.0,
+    "U_EXTx": 147080240.0
+   },
+   "seconds_per_shard": 12.26438222333527
+  }
+ },
+ "equivalence": [
+  {
+   "cell": "n12",
+   "test": "d",
+   "clusters": 3000,
+   "excluded": 0,
+   "est_pts": 0.36666666666666664,
+   "ci90_pts": [
+    -0.2666666666666668,
+    1.0
+   ],
+   "margin_pts": 1.0,
+   "decision": "NOT EQUIVALENT"
+  },
+  {
+   "cell": "n24",
+   "test": "d",
+   "clusters": 3000,
+   "excluded": 0,
+   "est_pts": 0.26666666666666666,
+   "ci90_pts": [
+    -0.30000000000000004,
+    0.8333333333333334
+   ],
+   "margin_pts": 1.0,
+   "decision": "EQUIVALENT"
+  }
+ ]
+}
