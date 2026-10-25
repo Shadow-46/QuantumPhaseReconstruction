@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -21,11 +22,18 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "release" / "build" / "paper_c_release"
+# Scientific records only; meeting briefings, slides and planning notes stay out of the release.
+DOCS = ["DECISIONS.md", "FREEZE_MANIFEST.md", "EXPERIMENT_PROTOCOL.md", "AWQPE_IMPLEMENTATION_NOTES.md", "BLAO_DESIGN.md",
+        "BLAO_PILOT.md", "BLAO_VALIDATION.md", "OVERLAP_THEORY.md", "STAGE1_REPORT.md", "STAGE2_REPORT.md",
+        "STAGE3_REPORT.md", "D063_REPORT.md", "D064_REPORT.md", "TRELLIS_AUDIT_2026-10-14.md",
+        "TRELLIS_FEASIBILITY_REPORT.md", "NOTE_OVERLAP_PRIOR_ART_2509_05010.md", "PRIOR_ART_D064.md",
+        "REFERENCE_CHECK.md", "RESULTS_SUMMARY.md", "PAPER_C_PHASE_LOG.md"]
+HOME = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s]+")  # local home directories are replaced by <home>
 COPY = ["research/awqpe", "research/overlap", "research/analysis/scripts", "research/analysis/tables", "research/tests",
-        "research/configs", "docs", "Paper/C", "Paper/refs_C.bib", "Paper/C_master.tex", "Paper/C_supplementary.tex",
+        "research/configs", *(f"docs/{d}" for d in DOCS), "Paper/C", "Paper/refs_C.bib", "Paper/C_master.tex", "Paper/C_supplementary.tex",
         "Paper/C_master_1col.tex", "Paper/C_supplementary_1col.tex", "LICENSE", "requirements.txt", "pytest.ini",
         "research/__init__.py", "research/analysis/__init__.py"]
-SKIP_PARTS = {"__pycache__", "build", ".pytest_cache"}
+SKIP_PARTS = {"__pycache__", "build", ".pytest_cache", "submission_AQT"}  # no submission drafts in the release
 LAYERS = ["Paper/C/generated", "Paper/C/generated_ext", "Paper/C/generated_s3", "Paper/C/generated_d063",
           "Paper/C/generated_d064", "Paper/C/figures", "Paper/C/figures_s3"]
 PROV = ("ASSETS_PROVENANCE.json", "ASSETS_EXT_PROVENANCE.json", "ASSETS_S3_PROVENANCE.json", "ASSETS_D063_PROVENANCE.json",
@@ -65,8 +73,12 @@ def reproduce_md() -> str:
         if prov is None:
             continue
         srcs = sorted(prov.get("sources_sha256", {}) or {})
+        if not srcs and "figures" in prov:  # the figure layer records its sources per figure
+            srcs = sorted({s for f in prov["figures"].values() for s in f.get("sources", [])})
         lines += [f"## `{layer}`", f"- generator: `{prov.get('generator', 'see provenance file')}`",
                   f"- sources ({len(srcs)}): " + (", ".join(f"`{s}`" for s in srcs) if srcs else "see provenance file"), ""]
+    lines += ["## `Paper/C/figures_s3`", "- written by `research/analysis/scripts/make_paper_c_assets_s3.py` (F9) and "
+              "recorded in `Paper/C/generated_s3/ASSETS_S3_PROVENANCE.json`", ""]
     lines += ["## Runs", "Raw run directories are not included. Their launch commits, configuration hashes and fingerprints are",
               "in `docs/FREEZE_MANIFEST.md`; a run regenerated from its configuration and seed reproduces its fingerprint",
               "(`research/analysis/scripts/stage1_validate.py::run_fingerprint`).", "",
@@ -79,6 +91,14 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     n = sum(copy_tree(r) for r in COPY)
+    for p in OUT.rglob("*"):
+        if p.suffix in {".md", ".py", ".yaml", ".yml", ".json", ".tex", ".txt", ".csv"}:
+            try:
+                t = p.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            if HOME.search(t):
+                p.write_text(HOME.sub("<home>", t), encoding="utf-8", newline="")
     lock = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout
     (OUT / "requirements-lock.txt").write_text(lock, encoding="utf-8")
     (OUT / "REPRODUCE.md").write_text(reproduce_md(), encoding="utf-8")
