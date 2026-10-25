@@ -26,7 +26,7 @@ from research.analysis.scripts.summarize_d063 import _f, _test, boot90, finalise
 from research.analysis.scripts.summarize_stage2 import boot
 
 REPO = Path(__file__).resolve().parents[3]
-FROZEN_CONFIG_HASH = "PENDING_FREEZE"
+FROZEN_CONFIG_HASH = "b59a7a635c12958f"
 FROZEN_CODE = REPO / "research" / "overlap" / "configs" / "d064_frozen_hashes.json"
 TABLES = REPO / "research" / "analysis" / "tables"
 EQ_MARGIN_PTS, TIME_FACTOR = 1.0, 50.0

@@ -29,7 +29,7 @@ batch: 4
 D_decode: 16
 D_alloc: 12
 informed_cap_per_chunk: 8
-smc_particles: [1000, 10000, 100000]   # pilot: all three; fixed to one count by the D-064 rule before the test
+smc_particles: [10000]   # fixed by the D-064 pilot rule (pilot 20261025T161327Z_pilot: largest pooled success within 50x trellis time; tie to the smaller count)
 analysis:
   flips: 20000
   boot: 5000
