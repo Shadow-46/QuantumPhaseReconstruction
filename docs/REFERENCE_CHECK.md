@@ -19,3 +19,4 @@
 - **Companion papers:** paperA and paperB are "Manuscript in preparation". Check before submission whether AQT accepts citations to unpublished work, or move them to an acknowledgement.
 
 **Open.** The keys wqpe2025 and modularshor2025 carry 2025 in the key but 2026 in the year field. Keys are invisible in the PDF; cosmetic only.
+  - **Reference.** liu2001 (Liu and West, SMC Methods in Practice, Springer 2001, ch. 10, doi 10.1007/978-1-4757-3437-9_10): chapter and DOI confirmed; page range disagrees between sources (197-217 / 197-223 / 197-224), so pages are omitted.
