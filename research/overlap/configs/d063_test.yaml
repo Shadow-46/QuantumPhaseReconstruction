@@ -1,0 +1,40 @@
+experiment_id: d063_test
+status: CONFIRMATORY (DECISIONS D-063 and amendment 1). Single look on the held-out test pool; no tuning; no interim analysis.
+design: docs/DECISIONS.md D-063
+master_seed: 20261027          # held-out test pool
+pilot_master_seed: 20261026    # development pilot only (timing and pipeline check)
+aer_master_seed: 20261028      # Aer end-to-end validation (dev split)
+split: test
+strata: [S1_final_half, S2_boundary, S4_uniform]
+replicates: 1
+phases_per_shard: 50
+per_stratum_test: 1000
+per_stratum_pilot: 100
+cells:
+  - {family: N, m: 4, n: 12, noise: readout_3, setting: {readout: 0.03}}
+  - {family: N, m: 4, n: 24, noise: readout_3, setting: {readout: 0.03}}
+  - {family: N, m: 4, n: 12, noise: jitter_02, setting: {jitter: 0.02}}
+  - {family: N, m: 4, n: 24, noise: jitter_02, setting: {jitter: 0.02}}
+  - {family: N, m: 4, n: 12, noise: combined, setting: {readout: 0.02, jitter: 0.02}}
+  - {family: N, m: 4, n: 24, noise: combined, setting: {readout: 0.02, jitter: 0.02}}
+  - {family: W, m: 2, n: 40, noise: null, setting: null}
+  - {family: W, m: 6, n: 36, noise: null, setting: null}
+  - {family: H, m: 4, n: 12, noise: null, setting: null}
+  - {family: H, m: 4, n: 24, noise: null, setting: null}
+chunk_shots: 8
+batch: 4
+D_decode: 16
+sv_shared_bits: 2
+sv_candidates: 8
+sv_cap: 64
+analysis:
+  flips: 20000
+  boot: 5000
+  alpha: 0.05
+  margin_pp: 1.0
+  equivalence_margin_pp: 1.0
+  families:
+    N: "per (noise, n): G_bl = trellis(EXT) - awqpe_bl(EXT, 0.9); G_f(eps) = trellis(RR) - faithful(RR, eps); Holm over 18"
+    W: "per (m, n): F(eps) = trellis(RR) - faithful(RR, eps); S = trellis(EXT) - stitch_top2(EXT); Holm over 6"
+    H: "per n: a = trellis(SV) - sv(SV); b = trellis(EXT) - sv(SV); c(eps) = sv(SV) - faithful(RRsv, eps); Holm over 8"
+    H_equivalence: "per n: trellis(EXTx) - trellis(SV), EQUIVALENT iff 90% bootstrap interval within +-1 pt"
