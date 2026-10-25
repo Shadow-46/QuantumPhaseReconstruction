@@ -130,3 +130,10 @@ The 20 runs listed above are unchanged. The d20/ parquets are deliberately left 
 |---|---|---|---|---|---|---|
 | Stage 3 pipeline check (D-061) | overlap_stage3/20261022T102727Z_pipeline | 384d1a9 | 6114e1b863a61687 | 10 + 1 (d20) | 048565e9b89c248d73448ab75edd7a802d645c83433b7ddfa79d8166da784c69 | development (pipeline check) |
 | Stage 3 confirmatory (D-061) | overlap_stage3/20261022T173613Z | 67b90a5 | 6114e1b863a61687 | 222 + 3 (d20) | 1da8f785ec608fd2c2dba9849760d09aa2e91f0ae33b4e18e59d442addb69256 | confirmatory (held-out, single look) |
+
+## Addendum (2026-10-25): D-063 runs
+
+| Run | Path (`research/results/...`) | Launch commit | Config hash | Shards | Raw fingerprint (sha256) | Evidence class |
+|---|---|---|---|---|---|---|
+| D-063 dev pilot | d063/20261025T063708Z_pilot | 65fa9a0 | e1cefdae025b7acf | 60 | 0269a0018ef34e599bfbdb7bacf2e255bedb356903890bcc73581e0d5f16be0a | development (pilot) |
+| D-063 confirmatory | d063/20261025T065202Z | 751173f | e1cefdae025b7acf | 600 | 00867713efd6b4b074fb5921542c98155933a39e45c56a53057ffdded1350f70 | confirmatory (held-out, single look) |

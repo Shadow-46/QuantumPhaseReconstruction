@@ -1,0 +1,266 @@
+{
+ "label": "VALIDATION (D-063 Aer end to end; dev split; descriptive)",
+ "design": "docs/DECISIONS.md D-063",
+ "date": "2026-10-25",
+ "pool_seed": 20261028,
+ "per_stratum": 100,
+ "cells": [
+  {
+   "n": 16,
+   "law": "readout_3",
+   "trials": 300,
+   "U_EXT": 558132,
+   "U_RR": 786420,
+   "arms": {
+    "EXT": {
+     "shots": [
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      4
+     ],
+     "aer_success": 0.82,
+     "kernel_success": 0.7766666666666666,
+     "aer_minus_kernel": {
+      "est_pts": 4.333333333333334,
+      "ci95_pts": [
+       -1.0,
+       10.0
+      ],
+      "clusters": 300,
+      "stratum_sd": [
+       0.6774879327264057,
+       0.3178208630818641,
+       0.361114996094098
+      ],
+      "clusters_for_halfwidth_0.5pp": 35364
+     }
+    },
+    "RR": {
+     "shots": [
+      12,
+      12,
+      12,
+      12
+     ],
+     "aer_success": 0.7966666666666666,
+     "kernel_success": 0.81,
+     "aer_minus_kernel": {
+      "est_pts": -1.3333333333333335,
+      "ci95_pts": [
+       -7.000000000000001,
+       4.333333333333334
+      ],
+      "clusters": 300,
+      "stratum_sd": [
+       0.701729465267237,
+       0.4259273898379175,
+       0.3622321371884626
+      ],
+      "clusters_for_halfwidth_0.5pp": 41236
+     }
+    }
+   },
+   "seconds": 92.7
+  },
+  {
+   "n": 16,
+   "law": "jitter_02",
+   "trials": 300,
+   "U_EXT": 558132,
+   "U_RR": 786420,
+   "arms": {
+    "EXT": {
+     "shots": [
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      4
+     ],
+     "aer_success": 0.73,
+     "kernel_success": 0.7633333333333333,
+     "aer_minus_kernel": {
+      "est_pts": -3.3333333333333335,
+      "ci95_pts": [
+       -10.000000000000002,
+       3.3333333333333335
+      ],
+      "clusters": 300,
+      "stratum_sd": [
+       0.7382753585556713,
+       0.4644971213662963,
+       0.4714045207910317
+      ],
+      "clusters_for_halfwidth_0.5pp": 50353
+     }
+    },
+    "RR": {
+     "shots": [
+      12,
+      12,
+      12,
+      12
+     ],
+     "aer_success": 0.74,
+     "kernel_success": 0.77,
+     "aer_minus_kernel": {
+      "est_pts": -3.0000000000000004,
+      "ci95_pts": [
+       -8.666666666666668,
+       3.0
+      ],
+      "clusters": 300,
+      "stratum_sd": [
+       0.6275654418770874,
+       0.4422166387140533,
+       0.4490168834422171
+      ],
+      "clusters_for_halfwidth_0.5pp": 40517
+     }
+    }
+   },
+   "seconds": 272.7
+  },
+  {
+   "n": 24,
+   "law": "readout_3",
+   "trials": 300,
+   "U_EXT": 142885940,
+   "U_RR": 201326580,
+   "arms": {
+    "EXT": {
+     "shots": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "aer_success": 0.7833333333333333,
+     "kernel_success": 0.8166666666666667,
+     "aer_minus_kernel": {
+      "est_pts": -3.3333333333333335,
+      "ci95_pts": [
+       -8.333333333333332,
+       2.0
+      ],
+      "clusters": 300,
+      "stratum_sd": [
+       0.6765181207305297,
+       0.34757456870156767,
+       0.2972941950052815
+      ],
+      "clusters_for_halfwidth_0.5pp": 34158
+     }
+    },
+    "RR": {
+     "shots": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+     ],
+     "aer_success": 0.77,
+     "kernel_success": 0.81,
+     "aer_minus_kernel": {
+      "est_pts": -4.0,
+      "ci95_pts": [
+       -10.333333333333334,
+       2.0
+      ],
+      "clusters": 300,
+      "stratum_sd": [
+       0.7202693099028161,
+       0.5,
+       0.3013437917198242
+      ],
+      "clusters_for_halfwidth_0.5pp": 44030
+     }
+    }
+   },
+   "seconds": 94.8
+  },
+  {
+   "n": 24,
+   "law": "jitter_02",
+   "trials": 300,
+   "U_EXT": 142885940,
+   "U_RR": 201326580,
+   "arms": {
+    "EXT": {
+     "shots": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "aer_success": 0.7433333333333333,
+     "kernel_success": 0.7733333333333333,
+     "aer_minus_kernel": {
+      "est_pts": -3.0,
+      "ci95_pts": [
+       -9.000000000000002,
+       3.0000000000000004
+      ],
+      "clusters": 300,
+      "stratum_sd": [
+       0.6916529754030113,
+       0.49072199951508266,
+       0.3859920970562725
+      ],
+      "clusters_for_halfwidth_0.5pp": 44470
+     }
+    },
+    "RR": {
+     "shots": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+     ],
+     "aer_success": 0.77,
+     "kernel_success": 0.7666666666666667,
+     "aer_minus_kernel": {
+      "est_pts": 0.33333333333333337,
+      "ci95_pts": [
+       -6.0,
+       6.666666666666667
+      ],
+      "clusters": 300,
+      "stratum_sd": [
+       0.7244642743769253,
+       0.4714045207910317,
+       0.3891197006245526
+      ],
+      "clusters_for_halfwidth_0.5pp": 46022
+     }
+    }
+   },
+   "seconds": 403.1
+  }
+ ],
+ "seconds": 863.3
+}
