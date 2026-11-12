@@ -60,3 +60,10 @@ Independent verification (RESULTS_LOG V1) found the following:
 - **Version.** The stamp says v3 (15 Nov 2025): the same version as before and the latest on arXiv. There are no algorithmic changes to check.
 - **Noise.** v3 defines **no** noise model; the only stochastic model is shot sampling of the ideal kernel. The full passage-by-passage comparison with `model/noise.py` and P9 is in `docs/PAPER_NOISE_COMPARISON.md`.
 - **Still open.** The Wiley published version remains unaccessed. Whether it adds noise models is unknown.
+
+## Update 2026-11-12: published version obtained and checked (D-065)
+- **File.** `docs/refs/Shukla_Vedula_2026_AWQPE_AQT_published.pdf` (git-ignored), supplied by the user; sha256 1220fddd512a8fb74346e64b2c441fa56a3d18ca77e0b5205d77cbc108a53f5a.
+- **Algorithms 1-2 and Eq. 2.1:** unchanged from v3. No code change needed.
+- **Numbering:** Theorem 3.7 -> Theorem 2.5; lemmas and proofs moved to Appendix A (Lemmas A.1-A.3, Remarks A.4-A.6).
+- **Noise:** confirmed. The published version adds Section 6 (gate-level Pauli and dephasing noise vs standard QPE and IQPE).
+- **Table 2 case 4:** the partition now lists ten 3-bit blocks (the v3 typo is fixed).

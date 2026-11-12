@@ -37,10 +37,10 @@ shot-equal comparison and a U-equal comparison can disagree.
 \subsection{Faithful AWQPE}\label{sec:awqpe}
 
 The adaptive windowed QPE algorithm (\awqpe{}) of Shukla and Vedula \cite{wqpe2025} reconstructs $N^\ast$ from the
-block counts in two steps. We implement it from \AWQPEarxiv{} and call this implementation \emph{faithful}
-\awqpe{}. The article was subsequently published in \emph{Advanced Quantum Technologies} (2026). Its full text was not
-accessible to us, so we follow \AWQPEarxiv{} (November 2025), the last public version, and make no claim about any
-difference between the two.
+block counts in two steps. We implemented it from \AWQPEarxiv{} and checked it against the published version
+\cite{wqpe2025}: Algorithms~1 and~2, the modular minimum and the ambiguity and special-chunk rules are unchanged, and our
+implementation reproduces every worked example of the published version bit for bit. We call this implementation
+\emph{faithful} \awqpe{}.
 \begin{enumerate}
   \item \emph{Per block (Algorithm~1).} Let $t_1$ and $t_2$ be the most and second-most frequent outcomes, with counts
   $C(t_1)\ge C(t_2)$. The block is flagged ambiguous if $C(t_2)/C(t_1)>\varepsilon$. A flagged non-final block reports
@@ -51,8 +51,8 @@ difference between the two.
 \end{enumerate}
 Points where the pseudocode admits more than one reading (tie-breaking, the modular minimum at the ends of the range,
 the flag index, the borrow source and the final block) were fixed before any experiment. They are listed in the \SI{},
-together with an independent string-based reimplementation used for verification. The paper's worked examples are
-reproduced exactly.
+together with an independent string-based reimplementation used for verification. The published text states three of
+them explicitly (ties, flag index and final block), in the way we had read them.
 
 Faithful \awqpe{} is evaluated at two thresholds. The first is the suggested $\varepsilon=0.9$. The second is a
 geometry-dependent $\epssafe$, fixed a priori by a rule derived below and never tuned on data. Every result that

@@ -15,9 +15,7 @@
   - the funding statement ("no specific grant").
 - [ ] **Both co-authors read and approve** the manuscript and the SI. AQT requires the corresponding author to ensure this.
 - [ ] Add "Writing – review & editing" to a co-author's CRediT roles only after he has actually reviewed the manuscript.
-- [ ] **Faithful-AWQPE wording.** Limitations and Section 2 say the published AQT version "was not accessible to us".
-  - With Dr Shukla as co-author, either check the implementation against the published version and update this text,
-  - or keep it and explain it in the cover letter.
+- [x] **Faithful-AWQPE wording (12 Nov).** Implementation checked against the published AQT version (algorithms unchanged; all worked examples reproduce bit for bit); Sections 2, 3, Limitations and the SI updated. See DECISIONS D-065.
 - [ ] **Table of Contents image**, 55 × 50 mm (see `TOC_ENTRY.md`).
 
 ## Recommended

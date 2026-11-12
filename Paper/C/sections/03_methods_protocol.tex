@@ -155,8 +155,9 @@ E1 is placed by the grid-based rule; ES1 (Section~\ref{sec:esmethod}) removes th
 Three analytic channels act on the kernel distributions: symmetric readout error, a global depolarising channel per
 block with weight $1-e^{-\gamma q}$, so that low-order blocks are exponentially noisier, and Gaussian control-phase
 jitter. The noise-aware \Dtwo{} uses the true channel in its likelihood and the ideal \Dtwo{} ignores it. Four primary
-settings, fixed before the development data, were crossed with three partitions (P9). These are stylised channels,
-not the noise models of the published version of Ref.~\cite{wqpe2025}. Block circuits were also executed in Qiskit
+settings, fixed before the development data, were crossed with three partitions (P9). These are stylised channels.
+The published version of Ref.~\cite{wqpe2025} studies gate-level Pauli and dephasing noise in circuit simulation and
+compares \awqpe{} with standard QPE; its decoder, like faithful \awqpe{} here, does not model the noise. Block circuits were also executed in Qiskit
 Aer \cite{qiskit2024}, to compare sampling (P10a) and circuit-level noise (P10b) with the model.
 
 \subsection{Protocol and statistics}\label{sec:protocol}

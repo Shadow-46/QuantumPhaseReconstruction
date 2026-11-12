@@ -365,8 +365,9 @@ family has 36 cells and three sub-families:
   \item (F2) noise-aware against ideal \Dtwo{};
   \item (F3) stopping coverage at $\tau=2^{-n}$, noise-aware against ideal posterior.
 \end{itemize}
-These are stylised channels. They are not the noise models of the published version of Ref.~\cite{wqpe2025}, which we
-have not compared.
+These are stylised channels. The published version of Ref.~\cite{wqpe2025} instead simulates gate-level Pauli
+(bit-flip, phase-flip, combined and depolarising) and dephasing noise, and compares \awqpe{} with standard QPE rather
+than decoders on the same counts. We did not reproduce those simulations.
 
 \paragraph{Circuit-level validation (P10)}
 Block circuits were built and executed in Qiskit Aer \cite{qiskit2024}. P10a compares Aer-sampled outcome distributions
@@ -541,8 +542,10 @@ for sizing.
 
 \section{Implementation of faithful AWQPE}\label{si:impl}
 
-Faithful \awqpe{} follows Algorithms~1 and~2 of Ref.~\cite{wqpe2025}, implemented from \AWQPEarxiv. Five points where the pseudocode admits more than
-one reading were fixed before any experiment:
+Faithful \awqpe{} follows Algorithms~1 and~2 of Ref.~\cite{wqpe2025}. It was implemented from \AWQPEarxiv{} and
+later checked against the published version, whose Algorithms~1 and~2, modular minimum (its Eq.~2.1) and
+correctness theorem (its Theorem~2.5, which assumes the rounded half-way case away) are unchanged. Five points where
+the pseudocode admits more than one reading were fixed before any experiment:
 \begin{enumerate}
   \item exact count ties are broken uniformly at random by seeded jitter;
   \item the modular minimum for non-wrapping pairs at the ends of the range uses the ordinary minimum;
@@ -552,7 +555,10 @@ one reading were fixed before any experiment:
 \end{enumerate}
 An independent string-based implementation with switchable readings of every ambiguity reproduces the primary decoder
 on every infinite-shot decode \VALID{}. Exactly the readings that take the borrow from the already corrected lower
-chunk reproduce all of the paper's worked examples, and our default is one of them. The $\varepsilon=0.9$ failure floor
+chunk reproduce all of the paper's worked examples, and our default is one of them. The published text states
+readings 1, 3 and 5 explicitly, as we had read them. Its numerical examples (its Table~2, where the partition of case 4
+now lists the ten 3-bit blocks its 30-bit strings require, and the walk-through of its Section~5.1) are reproduced bit
+for bit, including the printed counts. The $\varepsilon=0.9$ failure floor
 (main text, Section~2.3) persists under all 216 combinations of readings.
 
 \awqpeext{} and \awqpebl{} are new decoders. Each reduces exactly to faithful \awqpe{} when no overlap block is present,
