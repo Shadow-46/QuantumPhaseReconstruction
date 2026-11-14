@@ -4,24 +4,27 @@
 In windowed quantum phase estimation, the largest gain we could confirm comes from how the counts are decoded, not
 from which windows are measured. Each conclusion below holds within the scope of its own test.
 \begin{itemize}
-  \item \emph{Decoding.} The windowed likelihood is an exact chain, and a trellis decoder computes near-Bayes cell
-  decisions in time linear in $n$. On identical data it raises exact success over \awqpebl{} by
+  \item \emph{Decoding.} The windowed likelihood factorises as an exact chain, and a finite-state trellis decoder
+  computes the cell-MAP decision of a truncated model in time linear in $n$ for fixed state depth and window widths;
+  the truncation is validated numerically. On identical measurement records within each comparison it raises exact success over \awqpebl{} by
   $+$\SthreeGblTwelve{} to $+$\SthreeGblForty{} points and over faithful \awqpe{} by $+$\SthreeGfSafeTwelve{} to
   $+$\SthreeGfNineForty{} points for $n=12$--$40$, in nine held-out tests that all pass after Holm correction \CONF{}.
   A second held-out test confirms the gain under readout and jitter noise, at 2- and 6-bit windows against faithful
   \awqpe{}, and on the overlapping-block design of Ref.~\cite{modularshor2025} against its own decoder \CONF{}; with
   6-bit windows the trellis did not beat a carry-aware stitch on overlap data by the pre-declared one-point margin.
-  A third confirms the gain over faithful \awqpe{} at every shot budget tested and under depolarising noise; against
-  \awqpebl{} on overlap data it vanishes from 16 shots per window. A tuned particle posterior comes within a point of
-  the trellis, so the lever is near-Bayes decoding, which the trellis provides exactly and in linear time \CONF{}.
+  A third confirms the gain over faithful \awqpe{} at every shot budget tested and under the tested depolarising
+  noise; against \awqpebl{} on overlap data it falls below the predeclared one-point margin from 16 shots per window.
+  A tuned particle posterior comes within one percentage point of the trellis in the tested settings, which suggests
+  that the lever is primarily near-Bayes decoding; the trellis reaches it deterministically, exactly for its
+  truncated model, in linear time \CONF{}.
   \item \emph{The $\varepsilon=0.9$ floor.} Faithful \awqpe{} at its suggested threshold has an infinite-shot failure
   floor of known size, which an a priori safe threshold removes \VALID{}.
   \item \emph{Allocation.} Allocating shots by expected information about the answer cell beats uniform allocation
   under every decoder tested, and Fisher-information allocation is harmful \CONF{}.
   \item \emph{Overlap.} Overlap combined with a boundary-local stitching rule beats extra shots decoded by faithful
   \awqpe{} (E1, ES1) \CONF{}, and that rule beats an earlier extended stitcher on identical data (C-B) \CONF{}. With
-  near-Bayes decoding on every arm, overlap and informed shot allocation are equivalent within $\pm1$ point at equal
-  cost \CONF{}, and overlap beats round-robin shots \EXPLOR{}.
+  near-Bayes decoding on every arm, overlap and informed shot allocation are equivalent within a predeclared $\pm1$-point
+  margin at matched cost in the tested configurations \CONF{}, and overlap beats round-robin shots \EXPLOR{}.
   \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
   information-gain placement \DEVONLY{}.
   \item \emph{Stopping.} Posterior-credible stopping holds its nominal coverage out of sample, saves most at fine

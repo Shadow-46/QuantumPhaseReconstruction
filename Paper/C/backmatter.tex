@@ -40,7 +40,8 @@ Every quantitative statement in this paper is generated from frozen analysis out
 summaries, never raw data. Each number is typeset from a generated macro whose source file and field are recorded
 alongside it. The experimental record was frozen before writing (tag \FreezeTag). For every run used here, the freeze
 manifest lists its launch commit, configuration hash, raw-data fingerprint, output hashes and evidence class. The
-trellis toolkit, the development study and D-061 were run after that tag under later decision records; their
+trellis toolkit, the development study and the held-out tests D-061, D-063 and D-064 were run after that tag under
+later decision records; their
 numbers enter through a separate generated layer with its own source hashes, and their runs are added to the
 manifest in the same form.
 
@@ -50,9 +51,10 @@ the frozen artefacts are excluded and listed in the \SI{}.
 
 \section*{Code availability}
 \begin{sloppypar}
-The implementation will be released under the Apache-2.0 licence in the repository
-{\urlstyle{same}\url{https://github.com/Shadow-46/QuantumPhaseReconstruction}}. At the time of writing it is not yet
-public there. The release will include the simulator, the decoders, the adaptive controllers, every experiment
+The implementation will be released under the Apache-2.0 licence in the public repository
+{\urlstyle{same}\url{https://github.com/Shadow-46/QuantumPhaseReconstruction}}. At the time of writing that repository
+holds only an early development snapshot of part of the code; the implementation used in this paper has not yet been
+released there. The release will include the simulator, the decoders, the adaptive controllers, every experiment
 configuration and decision record, the analysis scripts and the generators of every table and figure. An archived
 snapshot will be deposited in a persistent repository and its DOI supplied at acceptance.
 \end{sloppypar}

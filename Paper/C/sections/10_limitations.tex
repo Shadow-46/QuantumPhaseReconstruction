@@ -3,7 +3,8 @@
 
 \paragraph{Model and inputs}
 The primary experiments sample from the ideal Dirichlet-kernel model with an exact eigenstate input. Circuit simulation
-reproduces that model (Section~\ref{sec:p10}), but no experiment was run on quantum hardware. Mixed or approximate
+agrees with that model at the tested sample sizes (Section~\ref{sec:p10}), but no experiment was run on quantum
+hardware. Mixed or approximate
 eigenstate inputs, which change the decoding problem, are outside the scope.
 
 \paragraph{Noise}
@@ -42,8 +43,9 @@ noise at $n\le24$ and to 2- and 6-bit windows; gate-level circuit noise appears 
 64 shots per window at $n=24$ and depolarising noise at one strength. Its equivalence of overlap and informed shots
 holds at the declared $\pm1$-point margin, for 4-bit windows, the ideal model and a base of 8 shots per window; it does
 not exclude smaller differences or other settings. The particle-filter baseline uses one particle count, chosen by a
-declared rule, and a standard resampling scheme. A stronger particle filter could close the remaining sub-point gap;
-the trellis's advantage over Bayesian decoding lies in exactness and cost, not in success. The informed allocator is greedy with a one-step look-ahead and
+declared rule, and a standard resampling scheme. A stronger or differently configured particle filter could close the
+remaining sub-point gap; in the tested settings the trellis's advantage over this particle posterior lies in exactness
+for its truncated model, determinism and measured cost, not in success. The informed allocator is greedy with a one-step look-ahead and
 falls back to round-robin after a fixed number of decisions; a stronger allocator could change the comparison in
 either direction. The overlapping-block design of Ref.~\cite{modularshor2025} was tested with our reimplementation of
 its stitching decoder, from its published description and with the reading most favourable to it; it is not the

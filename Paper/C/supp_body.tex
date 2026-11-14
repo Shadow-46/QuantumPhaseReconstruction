@@ -26,7 +26,7 @@ This supplement documents the implementation choices for faithful \awqpe{}, the 
 phases, the cell-level unified-controller results, the BLAO pilot, development run and V7 map, the P10 provenance
 status, the full methods, the proofs for the overlap model, the trellis toolkit validation, the overlap development
 study, the secondary quantities of the held-out decoder test D-061, the noise family of D-063 and our reimplementation
-of the overlapping-block decoder, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labelled as in
+of the overlapping-block decoder, the particle-filter baseline of D-064, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labelled as in
 the main text.
 \end{abstract}
 \end{frontmatter}
@@ -795,7 +795,8 @@ that models the noise, even where point accuracy hardly depends on it.
 \section{Circuit-level validation (detail of main text, Section~9.2)}\label{si:p10detail}
 
 \paragraph{Ideal sampling (P10a)}
-The kernel model of Eq.~(1) of the main text reproduces circuit-level sampling \VALID{}.
+The kernel model of Eq.~(1) of the main text agrees with circuit-level sampling at the tested sample sizes \VALID{}; this
+does not establish equivalence for arbitrarily small deviations.
 \begin{itemize}
   \item Over \PtenaBlocks{} Aer-sampled blocks, the mean total-variation distance from the kernel distribution was
   \PtenaMeanTV{} (maximum \PtenaMaxTV{}), consistent with sampling noise.

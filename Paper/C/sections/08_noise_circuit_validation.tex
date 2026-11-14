@@ -13,9 +13,11 @@ rule needs a likelihood that models the noise. The cell-level results are in the
 
 \subsection{Circuit-level validation}\label{sec:p10}
 
-Aer circuit simulation reproduces the kernel model of Eq.~\eqref{eq:kernel}: over \PtenaBlocks{} blocks the mean
-total-variation distance was \PtenaMeanTV{}, consistent with sampling noise, and end-to-end decoding agreed within
-sampling error \VALID{}. A post hoc pattern in the first run did not reproduce in a replication declared before it was
+Aer circuit simulation agrees with the kernel model of Eq.~\eqref{eq:kernel} at the tested sample sizes: over
+\PtenaBlocks{} blocks the mean total-variation distance was \PtenaMeanTV{}, consistent with sampling noise, and
+end-to-end decoding agreed within sampling error \VALID{}. The agreement is consistent with the analytical sampling
+model at the tested sample size; it does not establish equivalence between the circuit and analytical models for
+arbitrarily small deviations. A post hoc pattern in the first run did not reproduce in a replication declared before it was
 run (\PtenaReplicationDelta{} pts, $p=\PtenaReplicationP$), a caution that single-run intervals for small effects can be
 optimistic. Readout error and control-phase jitter transfer to circuit-level noise, also on the overlap and shifted
 windows of Section~\ref{sec:trellis} (\AerTwoRejected{} of \AerTwoTests{} tests rejected after Holm correction). End to end at $n=16$ and $24$, under

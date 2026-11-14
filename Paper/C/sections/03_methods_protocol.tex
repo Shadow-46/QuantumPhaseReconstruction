@@ -183,6 +183,22 @@ neighbour of a near-tie. The boundary-local and decoder experiments score the st
 two metrics are not comparable. Every result is confirmatory, validation, development stage or exploratory, and only
 confirmatory results support claims (Table~\ref{tab:T1}).
 
+\paragraph{The confirmatory tests at a glance}
+The confirmatory tests answer three kinds of question, which should not be confused.
+\begin{itemize}
+  \item \emph{Decoder comparisons} fix the measurement record and change only the decoder: C-B (\awqpebl{} against
+  \awqpeext{} on the same overlap data), D-061 (the trellis against \awqpebl{} and against faithful \awqpe{}), the noise
+  and width families of D-063, and the shot-budget, particle-filter and depolarising families of D-064.
+  \item \emph{Resource comparisons} spend matched quantum cost in two different ways: P6, E1 and ES1 (overlap against
+  additional shots, which E1 and ES1 decode with faithful \awqpe{}) and the equivalence family of D-064 (overlap
+  against informed shots, both decoded by the trellis).
+  \item \emph{Design comparisons}: the head-to-head family of D-063 compares the overlapping-block design of
+  Ref.~\cite{modularshor2025} with ours, each with its own decoder, and the two geometries under the trellis.
+\end{itemize}
+Allocation (P5), the unified controller (P7) and stopping (P8) compare adaptive policies within one decoder, and the
+analytic-noise test (P9) compares decoders and posteriors under noise. A decoder comparison says nothing on its own
+about which resource to buy, and a resource comparison is only as informative as the decoders on its arms.
+
 \subsection{Confirmatory protocol C-B: a decoder comparison}\label{sec:cbmethod}
 
 C-B holds fixed the frozen overlap trajectories placed by the global information-gain controller (``F-ext'') and

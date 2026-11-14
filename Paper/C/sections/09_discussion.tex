@@ -12,16 +12,18 @@ trellis decoder exceeds \awqpebl{} by $+$\SthreeGblTwelve{} to $+$\SthreeGblFort
 $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points for $n=12$--$40$ \CONF{} (Section~\ref{sec:d061}), and the
 gap widens with $n$. Stitching decoders commit to a reading at every boundary, and each commitment is a chance to be
 wrong; the trellis weighs every window's counts jointly and commits only once. That this is possible in linear time
-follows from the chain structure of the windowed likelihood (Eq.~\ref{eq:chain}), so the classical price of
-near-Bayes decoding no longer grows as $2^n$. The second held-out test shows the gain is not specific to the ideal
+for fixed state depth and window widths follows from the exact chain structure of the windowed likelihood
+(Eq.~\ref{eq:chain}), so the classical price of near-Bayes decoding of the truncated model no longer grows as $2^n$. The second held-out test shows the gain is not specific to the ideal
 model, to 4-bit windows or to our overlap geometry: it persists under readout and jitter noise, at 2- and 6-bit
 windows, and on the overlapping-block design of Ref.~\cite{modularshor2025}, where the trellis exceeds that design's own
 consistency-check decoder on identical data, and the two overlap geometries differ by less than half a point once both
 are decoded by the trellis (equivalent within $\pm1$ point at $n=24$, not established at $n=12$) (Section~\ref{sec:d063}) \CONF{}.
 The third held-out test adds two qualifications (Section~\ref{sec:d064}) \CONF{}. A tuned particle posterior on the same
-counts comes within a point of the trellis, so the lever is near-Bayes decoding as such; the trellis is an exact,
-deterministic and cheaper way to reach it. And against the boundary-local rule on overlap data the gain is a low-shot
-effect, gone from 16 shots per window, whereas against faithful \awqpe{} it persists at every budget tested.
+counts comes within one percentage point of the trellis in the tested settings, which suggests that the lever is
+primarily near-Bayes decoding; the trellis computes the cell-MAP decision exactly for its finite-state truncated
+model, deterministically and at lower measured cost. And against the boundary-local rule on overlap data the gain is
+a low-shot effect, below the one-point margin from 16 shots per window, whereas against faithful \awqpe{} it persists
+at every budget tested.
 
 \paragraph{Allocation is the most robust measurement lever}
 Directing shots by the expected information they carry about the final answer cell improved success under every
@@ -46,8 +48,8 @@ comparisons separate what this is worth:
   \item With the trellis on every arm, fixed overlap and informed shots are within \StwoEqCostMin{} to
   $+$\StwoEqCostMax{} pts at equal cost in development \DEVONLY{} and within \SthreeEqCostMin{} to
   $+$\SthreeEqCostMax{} pts on held-out data \EXPLOR{}, and an informed allocator allowed to buy overlap does not gain
-  from it \DEVONLY{}. A held-out equivalence test confirms that the two are equivalent within $\pm1$ point at $n=12$,
-  $24$ and $40$ (Section~\ref{sec:d064}) \CONF{}. Overlap still beats round-robin shots \EXPLOR{}.
+  from it \DEVONLY{}. A held-out equivalence test confirms that the two are equivalent within a predeclared $\pm1$-point
+  margin at $n=12$, $24$ and $40$ in the tested configurations (Section~\ref{sec:d064}) \CONF{}. Overlap still beats round-robin shots \EXPLOR{}.
 \end{itemize}
 The exponent analysis of Section~\ref{sec:stage0} explains the pattern. An overlap window is the more efficient
 measurement only for phases near a boundary tie, and an informed allocator already spends its budget on the most
@@ -86,8 +88,8 @@ post-processing of divided QPE circuits has been developed for early fault-toler
 knowledge these approaches either keep a posterior over the continuous phase, whose grid grows with the precision, or
 sample it; none exploits the exact chain structure of windowed outcomes to make the cell-MAP decision exact for a
 truncated model in time linear in $n$. A particle filter of the kind used in those works, run on our windowed
-records, reaches the trellis's success to within a point, at higher measured cost and with a tuned particle count
-(Section~\ref{sec:d064}). The windowed setting
+records, reaches the trellis's success to within a point in the tested settings, at higher measured cost and with a tuned
+particle count (Section~\ref{sec:d064}). The windowed setting
 studied here differs in two ways:
 \begin{itemize}
   \item the adaptive actions are discrete and structural: which window receives the next shots, whether and where to

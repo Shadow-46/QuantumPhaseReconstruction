@@ -42,27 +42,30 @@ The programme began with overlap, windows that straddle chunk boundaries, as its
 and several held-out tests found one. Those tests compared overlap with extra shots that were decoded by faithful
 \awqpe{} or allocated round-robin, or, in the one test with a likelihood decoder, found only a small gain. A later
 development study and a held-out test that decode every arm with a near-Bayes decoder change the picture. Against
-shots placed by information gain, overlap gains nothing measurable at equal cost: a held-out test finds the two
-equivalent within one point. On identical data, the decoder alone gains a
-great deal. The paper is organised around that finding.
+shots placed by information gain, overlap gains nothing measurable at matched cost: a held-out test finds the two
+equivalent within a predeclared one-point margin in the tested configurations. On identical measurement records, the decoder
+alone gains a great deal. The paper is organised around that finding.
 
 \paragraph{Contributions}
 \begin{enumerate}
-  \item \emph{Linear-time near-Bayes decoding.} The windowed likelihood is an exact chain in the partial phases. A
-  trellis decoder exploits this to find the most probable answer cell of a finite-precision version of the model, in
-  time linear in the register size $n$, for any window widths and overlaps. It matches brute-force enumeration and
-  quadrature to numerical precision \VALID{}. In a held-out test of nine pre-declared comparisons on identical
-  measurement data (D-061), it raises exact success over the boundary-local stitching decoder \awqpebl{} by
+  \item \emph{Linear-time near-Bayes decoding.} The windowed likelihood factorises exactly as a chain in the partial
+  phases. A finite-state trellis decoder exploits this to compute the most probable answer cell of a truncated model,
+  for any window widths and overlaps, in time linear in the register size $n$ for fixed state depth and window
+  widths. For the truncated model, it agrees with brute-force enumeration to numerical precision across the tested
+  configurations, and its cell decisions agree with high-order quadrature of the untruncated model in every tested
+  geometry \VALID{}; the truncation is validated numerically, not certified. In a held-out test of nine pre-declared
+  comparisons (D-061), each made on identical measurement records, it raises exact success over the boundary-local stitching decoder \awqpebl{} by
   $+$\SthreeGblTwelve{}, $+$\SthreeGblTwentyFour{} and $+$\SthreeGblForty{} points at $n=12$, $24$ and $40$, and over
   faithful \awqpe{} by $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points. All nine tests pass after Holm
   correction \CONF{} (Section~\ref{sec:trellis}). A second held-out test (D-063) confirms the gain under analytic
   readout and jitter noise (\DsxNPass{} of \DsxNTests{} tests pass), at 2- and 6-bit windows, and on the
   overlapping-block design of Ref.~\cite{modularshor2025}, whose own decoder the trellis exceeds on identical data
-  \CONF{} (Section~\ref{sec:d063}). A third (D-064) shows the gain over faithful \awqpe{} at every budget from 4 to
-  64 shots per window and under depolarising noise, while the gain over \awqpebl{} on overlap data vanishes from 16
-  shots per window. A sequential Monte Carlo posterior with \DsfSmcParticles{} particles comes within a point of the
-  trellis, so the gain is that of near-Bayes decoding, which the trellis delivers exactly, deterministically and at
-  lower measured cost \CONF{} (Section~\ref{sec:d064}).
+  \CONF{} (Section~\ref{sec:d063}). A third (D-064) shows the gain over faithful \awqpe{} at every base budget from
+  4 to 64 shots per window at $n=24$ and under the tested depolarising noise, while the gain over \awqpebl{} on overlap
+  data falls below the predeclared one-point margin from 16 shots per window. A sequential Monte Carlo posterior with
+  \DsfSmcParticles{} particles comes within one percentage point of the trellis in the tested settings, which suggests
+  that the gain is primarily due to near-Bayes decoding; the trellis reaches a similar accuracy deterministically and
+  at lower measured cost \CONF{} (Section~\ref{sec:d064}).
   \item \emph{A failure floor and a safe threshold.} We show that faithful \awqpe{}, as implemented from the arXiv
   text, has an exactly characterised infinite-shot failure floor at the suggested ambiguity threshold
   $\varepsilon=0.9$, and give its size in closed form (Proposition~\ref{prop:floor}). We derive an a priori safe
@@ -78,7 +81,8 @@ great deal. The paper is organised around that finding.
   \awqpe{}, with no posterior anywhere (ES1). On identical overlap data the same rule exceeds an earlier extended
   stitcher by $+$\CBDeltaNine{} pts (C-B, a decoder comparison). Under near-Bayes decoding of every arm, however,
   overlap's advantage over well-allocated shots disappears: a held-out equivalence test (D-064) finds fixed overlap
-  and informed shots equivalent within $\pm1$ point at $n=12$, $24$ and $40$ \CONF{}. In a development study over window widths $2$--$6$ and
+  and informed shots equivalent within a predeclared $\pm1$-point margin at $n=12$, $24$ and $40$, for 4-bit windows
+  in the ideal model \CONF{}. In a development study over window widths $2$--$6$ and
   $n\le40$, fixed overlap and informed shot allocation are within \StwoEqCostMin{} to $+$\StwoEqCostMax{} pts at equal
   cost \DEVONLY{}, and the held-out D-061 data give the same picture (\SthreeEqCostMin{} to $+$\SthreeEqCostMax{} pts)
   \EXPLOR{}. Overlap still beats round-robin shots, by $+$\SthreeVsRRMin{} to $+$\SthreeVsRRMax{} pts \EXPLOR{}. We
