@@ -272,7 +272,7 @@ were measured against shots decoded by faithful \awqpe{}, which, on counts from 
 or ES1 themselves, leaves between
 \SthreeGfSafeTwelve{} and \SthreeGfNineForty{} points of exact success unused. With a near-Bayes decoder on every arm,
 fixed overlap is roughly equivalent to informed shot allocation, which the held-out test D-064 confirms within a
-predeclared one-point margin in its tested configurations (Section~\ref{sec:d064}), and better than round-robin
+pre-declared one-point margin in its tested configurations (Section~\ref{sec:d064}), and better than round-robin
 allocation. Within this
 scope, a windowed estimator gains most by decoding well, and then by informed allocation; overlap is an alternative
 to informed allocation rather than an addition to it.
@@ -286,14 +286,15 @@ on separate phases was used only for timing. It has three families, each with Ho
 the statistics of D-061 (3{,}000 phase clusters per cell, single look):
 \begin{itemize}
   \item \emph{N, noise:} $[4]^B$ at $n=12$ and $24$ under readout error 3\%, control-phase jitter $0.02$ and both
-  combined, with the trellis given the noise model and \awqpebl{} and faithful \awqpe{} decoding as published;
+  combined, with the trellis given the noise model and \awqpebl{} and faithful \awqpe{} decoding without one;
   \item \emph{W, widths:} $[2]^{20}$ ($n=40$) and $[6]^6$ ($n=36$), the trellis against faithful \awqpe{} and against
   a finite-shot carry-aware stitching rule that keeps the two most frequent readings of each window, checks them
   against the shared bits and breaks ties by likelihood (a finite-shot generalisation of the rule of
   Proposition~\ref{prop:carry});
   \item \emph{H, head-to-head:} the overlapping-block design of Ref.~\cite{modularshor2025}, a shifted tiling with two
-  shared bits (SV) decoded by our reimplementation of its consistency-check stitching, against our chunks with O-ext
-  windows and the trellis, and against faithful \awqpe{} on extra chunk shots.
+  shared bits (SV) decoded by our reimplementation of its consistency-check stitching (SV stitching), against the
+  O-ext design ($[4]^B$ chunks with O-ext windows) decoded by the trellis, and against faithful \awqpe{} on extra chunk
+  shots.
 \end{itemize}
 The paper's stitching pseudocode admits several readings; we fixed, before any data, the reading most favourable to
 it, which recovers the answer exactly in the infinite-shot limit and reproduces both of its worked examples. The
@@ -312,24 +313,24 @@ literal reading can reject the true combination even with infinitely many shots 
   $+$\DsxWSTwo{} points [\DsxWSTwoLo, \DsxWSTwoHi] with 2-bit windows, which passes, and $+$\DsxWSSix{} points
   [\DsxWSSixLo, \DsxWSSixHi] with 6-bit windows, which fails: with wide windows and one overlap batch per boundary,
   a carry-aware stitch of the top two readings is already close to the near-Bayes decision.
-  \item \emph{Head-to-head.} All \DsxHPass{} of \DsxHTests{} tests passed (Table~\ref{tab:T9}) \CONF{}. On his own
-  shifted-tiling data the trellis exceeds his decoder by $+$\DsxHaTwelve{} points [\DsxHaTwelveLo, \DsxHaTwelveHi] at
-  $n=12$ and $+$\DsxHaTwentyFour{} [\DsxHaTwentyFourLo, \DsxHaTwentyFourHi] at $n=24$. Our chunks with O-ext windows,
-  decoded by the trellis at lower quantum cost, exceed his full design by $+$\DsxHbTwelve{} and $+$\DsxHbTwentyFour{}
-  points. His design in turn beats faithful \awqpe{} on more costly extra shots by $+$\DsxHcMin{} to $+$\DsxHcMax{}
+  \item \emph{Head-to-head.} All \DsxHPass{} of \DsxHTests{} tests passed (Table~\ref{tab:T9}) \CONF{}. On the SV
+  data the trellis exceeds SV stitching by $+$\DsxHaTwelve{} points [\DsxHaTwelveLo, \DsxHaTwelveHi] at
+  $n=12$ and $+$\DsxHaTwentyFour{} [\DsxHaTwentyFourLo, \DsxHaTwentyFourHi] at $n=24$. The O-ext design,
+  decoded by the trellis at lower quantum cost, exceeds the full SV design (SV data with SV stitching) by $+$\DsxHbTwelve{} and $+$\DsxHbTwentyFour{}
+  points. The SV design in turn beats faithful \awqpe{} on more costly extra shots by $+$\DsxHcMin{} to $+$\DsxHcMax{}
   points.
-  \item \emph{Geometry.} Decoded by the trellis, our design (at no more than his cost) and his shifted tiling differ by
+  \item \emph{Geometry.} Decoded by the trellis, the O-ext design (at no more than the SV cost) and the SV tiling differ by
   $+$\DsxHdTwelve{} points at $n=12$ (90\% interval [\DsxHdTwelveLo, \DsxHdTwelveHi]; \DsxHdTwelveDecision{} within
   $\pm1$ point) and $+$\DsxHdTwentyFour{} at $n=24$ ([\DsxHdTwentyFourLo, \DsxHdTwentyFourHi]; \DsxHdTwentyFourDecision{}).
 \end{itemize}
-His decoder, as we read it, succeeds in a fraction \DsxSvRateTwelve{} of trials at $n=12$ and \DsxSvRateTwentyFour{}
+SV stitching, as we read it, succeeds in a fraction \DsxSvRateTwelve{} of trials at $n=12$ and \DsxSvRateTwentyFour{}
 at $n=24$, against \DsxSvTrellisTwelve{} and \DsxSvTrellisTwentyFour{} for the trellis on the same counts; the true
 answer is somewhere in its candidate list in a fraction \DsxSvListTwelve{} and \DsxSvListTwentyFour{} \EXPLOR{}.
 
 \PCwide{C/generated_d063/tab_T9_d063}
 
 \paragraph{Reading}
-The decoder gain is not an artefact of the ideal model, of 4-bit windows or of our own overlap design. It holds under
+The decoder gain is not an artefact of the ideal model, of 4-bit windows or of the O-ext design. It holds under
 readout and jitter noise, where it is larger than in the ideal-model test D-061 (a descriptive comparison across
 tests), at 2- and 6-bit windows, and on the shifted tiling of Ref.~\cite{modularshor2025}. Once both are decoded
 near-optimally, the two overlap geometries differ by less than half a point on average: equivalent within $\pm1$
@@ -408,7 +409,7 @@ reimplementation of the decoder of Ref.~\cite{modularshor2025} take under a mill
 \paragraph{Reading}
 D-064 turns the central overlap statement from development evidence into a confirmatory one, within its scope. At
 matched quantum cost, with near-Bayes decoding on both arms, fixed overlap and informed shot allocation are equivalent
-within the predeclared one-point margin at every register tested, for 4-bit windows, the ideal model and 8 base shots
+within the pre-declared one-point margin at every register tested, for 4-bit windows, the ideal model and 8 base shots
 per window. The test also qualifies the decoder result in two ways. First, the gain appears to belong primarily to
 near-Bayes decoding rather than to the trellis as such: a tuned particle posterior on the same counts comes within a
 point of it. What the trellis adds is a decision that is exact for its finite-state truncated model, deterministic,

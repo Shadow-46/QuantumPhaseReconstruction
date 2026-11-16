@@ -135,8 +135,8 @@ def family_wh(X: L):
     X.m("DsxWTrials", f_int(dw["trials"]), dw["trials"], sw, "trials", "CONF")
     X.m("DsxHTrials", f_int(dh["trials"]), dh["trials"], sh, "trials", "CONF")
     lab = {("W", "F"): "Trellis $-$ faithful \\awqpe{} (RR)", ("W", "S"): "Trellis $-$ carry-aware stitching (EXT)",
-           ("H", "a"): "Trellis $-$ his decoder, his data (SV)", ("H", "b"): "Ours (EXT + trellis) $-$ his (SV + his decoder)",
-           ("H", "c"): "His (SV + his decoder) $-$ faithful \\awqpe{} (RRsv)"}
+           ("H", "a"): "Trellis $-$ SV stitching, both on SV data", ("H", "b"): "EXT + trellis $-$ SV design",
+           ("H", "c"): "SV design $-$ faithful \\awqpe{} (RRsv)"}
     body = []
     for r in W:
         m, n = r["cell"].split("_")
@@ -146,13 +146,14 @@ def family_wh(X: L):
         body.append(f"H & $n={r['cell'][1:]}$ & {lab[('H', r['test'])]} & {EPS_TEX[r['eps']]} & {fp(r['est_pts'])} & "
                     f"{ci(r['ci95_pts'])} & ${f_p(r['p_holm'])}$ & {r['decision']}")
     for e in dh["equivalence"]:
-        body.append(f"H & $n={e['cell'][1:]}$ & Ours (EXTx) $-$ his (SV), both trellis & & {fp(e['est_pts'])} & "
+        body.append(f"H & $n={e['cell'][1:]}$ & EXTx $-$ SV, both decoded by the trellis & & {fp(e['est_pts'])} & "
                     f"{ci(e['ci90_pts'])}$^{{\\ast}}$ & -- & {e['decision'].lower()}")
     X.tables["tab_T9_d063"] = {"tex": tab(
         "Window widths (W) and the overlapping-block design of Ref.~\\cite{modularshor2025} (H), D-063 \\CONF{} "
         f"(held-out, single look; 3{{,}}000 phase clusters per cell; {X.macros['DsxWTrials']['text']} and "
-        f"{X.macros['DsxHTrials']['text']} trials). SV: his shifted tiling with two shared bits, 8 shots per window, decoded "
-        "by our reimplementation of his stitching (carry-correct reading). EXT costs less than SV; RR and RRsv are "
+        f"{X.macros['DsxHTrials']['text']} trials). SV: the shifted tiling of Ref.~\\cite{{modularshor2025}} with two shared bits, 8 shots "
+        "per window. SV stitching: our reimplementation of the consistency-check stitching of that reference "
+        "(carry-correct reading). SV design: SV data decoded by SV stitching. EXT costs less than SV; RR and RRsv are "
         "matched at the first point with at least the other arm's U-queries, EXTx at the last point with at most "
         "U(SV). Metric: \\exactmetric{}, points. Holm within each family; PASS requires adjusted $p<0.05$ and "
         "$\\Delta\\ge1$ point. $^{\\ast}$90\\% interval; equivalent if within $\\pm1$ point.",

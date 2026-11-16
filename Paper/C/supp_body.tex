@@ -544,7 +544,8 @@ for sizing.
 
 Faithful \awqpe{} follows Algorithms~1 and~2 of Ref.~\cite{wqpe2025}. It was implemented from \AWQPEarxiv{} and
 later checked against the published version, whose Algorithms~1 and~2, modular minimum (its Eq.~2.1) and
-correctness theorem (its Theorem~2.5, which assumes the rounded half-way case away) are unchanged. Five points where
+correctness analysis (its Theorem~2.5 and Appendix~A, which exclude the rounded half-way case by assumption) are
+unchanged. Five points where
 the pseudocode admits more than one reading were fixed before any experiment:
 \begin{enumerate}
   \item exact count ties are broken uniformly at random by seeded jitter;

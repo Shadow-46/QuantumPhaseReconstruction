@@ -80,8 +80,8 @@ Measuring overlapping scales is a classical idea in phase estimation \cite{kitae
 rudinger2017}. Closest to this work, the modular factoring algorithm of Shukla and Vedula \cite{modularshor2025}
 (as described in its arXiv version) shifts every block so that neighbouring blocks share a chosen number of bits (two in its examples), keeps the most
 frequent outcomes of each block and joins them by a pass/fail consistency check on the shared bits, with carry. In the
-general model of Section~\ref{sec:trellis} that design is a shifted tiling with $t=2$ shared bits. Our O-ext window is
-instead an extra window at an existing chunk offset. What is new here is that overlap is inserted adaptively into a
+general model of Section~\ref{sec:trellis} that design is a shifted tiling with $t=2$ shared bits. The O-ext window used
+here is instead an extra window at an existing chunk offset. What is new here is that overlap is inserted adaptively into a
 windowed estimator, compared with extra shots at equal total evolution time, and decoded by a locally certified
 stitching rule or, in Section~\ref{sec:trellis}, by a near-Bayes decoder that weighs every count. The adaptive arm chooses among
 all chunk and overlap candidates by the score of Eq.~\eqref{eq:eig}. A \emph{gated} trigger restricts overlap to
@@ -193,7 +193,7 @@ The confirmatory tests answer three kinds of question, which should not be confu
   additional shots, which E1 and ES1 decode with faithful \awqpe{}) and the equivalence family of D-064 (overlap
   against informed shots, both decoded by the trellis).
   \item \emph{Design comparisons}: the head-to-head family of D-063 compares the overlapping-block design of
-  Ref.~\cite{modularshor2025} with ours, each with its own decoder, and the two geometries under the trellis.
+  Ref.~\cite{modularshor2025} with the O-ext design, each with its own decoder, and the two geometries under the trellis.
 \end{itemize}
 Allocation (P5), the unified controller (P7) and stopping (P8) compare adaptive policies within one decoder, and the
 analytic-noise test (P9) compares decoders and posteriors under noise. A decoder comparison says nothing on its own

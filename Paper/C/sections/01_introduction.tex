@@ -43,7 +43,7 @@ and several held-out tests found one. Those tests compared overlap with extra sh
 \awqpe{} or allocated round-robin, or, in the one test with a likelihood decoder, found only a small gain. A later
 development study and a held-out test that decode every arm with a near-Bayes decoder change the picture. Against
 shots placed by information gain, overlap gains nothing measurable at matched cost: a held-out test finds the two
-equivalent within a predeclared one-point margin in the tested configurations. On identical measurement records, the decoder
+equivalent within a pre-declared one-point margin in the tested configurations. On identical measurement records, the decoder
 alone gains a great deal. The paper is organised around that finding.
 
 \paragraph{Contributions}
@@ -62,7 +62,7 @@ alone gains a great deal. The paper is organised around that finding.
   overlapping-block design of Ref.~\cite{modularshor2025}, whose own decoder the trellis exceeds on identical data
   \CONF{} (Section~\ref{sec:d063}). A third (D-064) shows the gain over faithful \awqpe{} at every base budget from
   4 to 64 shots per window at $n=24$ and under the tested depolarising noise, while the gain over \awqpebl{} on overlap
-  data falls below the predeclared one-point margin from 16 shots per window. A sequential Monte Carlo posterior with
+  data falls below the pre-declared one-point margin from 16 shots per window. A sequential Monte Carlo posterior with
   \DsfSmcParticles{} particles comes within one percentage point of the trellis in the tested settings, which suggests
   that the gain is primarily due to near-Bayes decoding; the trellis reaches a similar accuracy deterministically and
   at lower measured cost \CONF{} (Section~\ref{sec:d064}).
@@ -81,7 +81,7 @@ alone gains a great deal. The paper is organised around that finding.
   \awqpe{}, with no posterior anywhere (ES1). On identical overlap data the same rule exceeds an earlier extended
   stitcher by $+$\CBDeltaNine{} pts (C-B, a decoder comparison). Under near-Bayes decoding of every arm, however,
   overlap's advantage over well-allocated shots disappears: a held-out equivalence test (D-064) finds fixed overlap
-  and informed shots equivalent within a predeclared $\pm1$-point margin at $n=12$, $24$ and $40$, for 4-bit windows
+  and informed shots equivalent within a pre-declared $\pm1$-point margin at $n=12$, $24$ and $40$, for 4-bit windows
   in the ideal model \CONF{}. In a development study over window widths $2$--$6$ and
   $n\le40$, fixed overlap and informed shot allocation are within \StwoEqCostMin{} to $+$\StwoEqCostMax{} pts at equal
   cost \DEVONLY{}, and the held-out D-061 data give the same picture (\SthreeEqCostMin{} to $+$\SthreeEqCostMax{} pts)

@@ -113,9 +113,10 @@ $1.5$ standard errors for 14 partitions and 11 thresholds \VALID{}. At $\varepsi
   \item $F=\FailNineFourFour\%$ for every all-4-bit partition, since only the last boundary contributes;
   \item $F=\FailNineTwoTwoTwoTwo\%$ for $[2,2,2,2]$.
 \end{itemize}
-We describe this as a potential decoder limitation of our implementation of \AWQPEarxiv{}, not as a flaw of the
-published algorithm. The threshold is nevertheless correctness-critical. Proposition~\ref{prop:floor} gives the analytic
-basis for the conservative condition
+Since our implementation reproduces the published algorithms and worked examples (Section~\ref{sec:awqpe}), the floor
+is a property of the algorithm as specified at $\varepsilon=0.9$, in the half-way rounding case that its correctness
+analysis excludes by assumption \cite{wqpe2025}. It is not an error in that analysis, but it makes the threshold
+correctness-critical. Proposition~\ref{prop:floor} gives the analytic basis for the conservative condition
 \begin{equation}
   \epssafe=\mathrm{floor}_{0.01}\Bigl(\min_j \varepsilon^\ast(\ell_j,m_j)\Bigr)-0.02
   \label{eq:epssafe}
