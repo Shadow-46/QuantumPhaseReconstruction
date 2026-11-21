@@ -135,7 +135,7 @@ def build():
     X.tables["tab_T10_d064"] = {"tex": tab(
         "Held-out test D-064 \\CONF{}: overlap against informed shots (E, equivalence), the decoder gain against the "
         "number of shots per chunk $S_0$ at $n=24$ (S), the trellis against a sequential Monte Carlo (SMC) Bayesian "
-        f"decoder with {X.macros['DsfSmcParticles']['text']} particles on identical data (B), and per-query depolarising "
+        f"decoder with {X.macros['DsfSmcParticles']['text']} particles on identical data (B), and per-query depolarizing "
         "noise with $\\lambda_{\\rm top}=0.05$ (P). 3{,}000 phase clusters per cell, single look. Metric: \\exactmetric{}, "
         "points. Holm within each family; PASS requires adjusted $p<0.05$ and $\\Delta\\ge1$ point. $^{\\ast}$90\\% "
         "interval; equivalent if within $\\pm1$ point.",

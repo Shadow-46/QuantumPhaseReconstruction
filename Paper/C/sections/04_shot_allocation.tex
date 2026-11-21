@@ -6,7 +6,7 @@ The first question is the simplest form of adaptivity. If the total number of sh
 
 \paragraph{Primary result}
 On the held-out test (\PfiveClusters{} phase clusters, \tolmetric{}), allocation by expected information gain
-beat budget-matched uniform allocation under every decoder (Table~\ref{tab:T2}, Fig.~\ref{fig:F3}) \CONF{}:
+beat budget-matched uniform allocation under every decoder (Table~\ref{tab:T2}, Figure~\ref{fig:F3}) \CONF{}:
 \begin{itemize}
   \item $+$\PfiveEigDeltaNine{} percentage points (pts) [\PfiveEigCILoNine, \PfiveEigCIHiNine] for faithful \awqpe{}
   at $\varepsilon=0.9$;
@@ -26,14 +26,14 @@ The pre-declared negative control, Fisher-information allocation, was strongly h
   \item \PfiveFisherDeltaSafe{} pts [\PfiveFisherCILoSafe, \PfiveFisherCIHiSafe] for faithful \awqpe{} at $\epssafe$;
   \item \PfiveFisherDeltaDtwo{} pts [\PfiveFisherCILoDtwo, \PfiveFisherCIHiDtwo] for \Dtwo{};
 \end{itemize}
-each with unadjusted $p=\PfiveFisherPNine$ in this secondary comparison. This is the behaviour predicted by
-Eq.~\eqref{eq:fisher}. In the ideal model the Fisher information of a block does not depend on the phase, so the
+each with unadjusted $p=\PfiveFisherPNine$ in this secondary comparison. This is the behavior predicted by
+Equation~\eqref{eq:fisher}. In the ideal model the Fisher information of a block does not depend on the phase, so the
 allocator repeatedly feeds the least-significant block and starves the boundaries where the discrete decisions are
 made.
 
 \paragraph{Other signals}
 Simple count-based signals (ratio, entropy, $C_w$) helped under faithful \awqpe{} but were neutral or harmful under
-\Dtwo{}, and random allocation was slightly harmful throughout (Fig.~\ref{fig:F3}; secondary comparisons). Only the
+\Dtwo{}, and random allocation was slightly harmful throughout (Figure~\ref{fig:F3}; secondary comparisons). Only the
 information-gain signal improved on uniform allocation under all three decoders.
 
 \PCwide{C/generated/tab_T2}

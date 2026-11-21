@@ -245,7 +245,7 @@ def f8():
     ax[2].set_xlabel("block (width, offset)"), ax[2].set_ylabel("mean TV, Aer vs kernel")
     return fig, ["p9_test_primary.csv", "p9_test_coverage.csv", "p10a_distribution.csv"], snippet(
         "F8_noise_validation", "Noise and circuit validation. Left \\CONF{}: success at fixed shots, faithful \\awqpe{} "
-        "($\\epssafe$) versus noise-aware \\Dtwo{}, per analytic noise setting and $n$. Centre \\CONF{}: stopping coverage "
+        "($\\epssafe$) versus noise-aware \\Dtwo{}, per analytic noise setting and $n$. Center \\CONF{}: stopping coverage "
         "at $\\tau=2^{-n}$, noise-aware versus ideal-model posterior (dashed: 0.95). Right \\VALID{}: mean total-variation "
         "distance between Aer-sampled and kernel distributions per block type.", "fig:F8")
 

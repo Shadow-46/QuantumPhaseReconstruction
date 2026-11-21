@@ -8,13 +8,13 @@ hardware. Mixed or approximate
 eigenstate inputs, which change the decoding problem, are outside the scope.
 
 \paragraph{Noise}
-The noise results use stylised analytic channels. Readout error and control-phase jitter transfer to circuit-level noise
-of those types. The global depolarisation channel is only an approximation of gate-level depolarisation, so its exact
+The noise results use stylized analytic channels. Readout error and control-phase jitter transfer to circuit-level noise
+of those types. The global depolarization channel is only an approximation of gate-level depolarization, so its exact
 numbers are not circuit-level predictions; its confirmatory decoder test (D-064) uses one strength and $n\le24$. Under noise, the boundary-local decoder appears only as a comparator in the
 second decoder test (Section~\ref{sec:d063}); the posterior-free overlap of ES1 itself was not tested under noise.
 
 \paragraph{Reference algorithm}
-Faithful \awqpe{} is implemented from \AWQPEarxiv{} and checked against the published version \cite{wqpe2025},
+Faithful \awqpe{} was implemented from \AWQPEarxiv{} and checked against the published version \cite{wqpe2025},
 whose algorithms are unchanged and whose worked examples it reproduces exactly. Where the text admits more than one
 reading, documented readings were fixed in advance. The $\varepsilon=0.9$ floor holds under every reading we could
 construct, and Proposition~\ref{prop:floor} gives its size. It is a property of the algorithm as specified, at that
@@ -41,7 +41,7 @@ checked, not certified, and a different $D$ could matter at registers larger tha
 windows at $n\in\{12,24,40\}$, one shot budget and the ideal model. D-063 extends it to analytic readout and jitter
 noise at $n\le24$ and to 2- and 6-bit windows; gate-level circuit noise appears only descriptively, and with
 6-bit windows the trellis did not beat carry-aware stitching by the pre-declared margin. D-064 adds budgets of 4 to
-64 shots per window at $n=24$ and depolarising noise at one strength. Its equivalence of overlap and informed shots
+64 shots per window at $n=24$ and depolarizing noise at one strength. Its equivalence of overlap and informed shots
 holds at the declared $\pm1$-point margin, for 4-bit windows, the ideal model and a base of 8 shots per window; it does
 not exclude smaller differences or other settings. The particle-filter baseline uses one particle count, chosen by a
 declared rule, and a standard resampling scheme. A stronger or differently configured particle filter could close the
@@ -49,7 +49,7 @@ remaining sub-point gap; in the tested settings the trellis's advantage over thi
 for its truncated model, determinism and measured cost, not in success. The informed allocator is greedy with a one-step look-ahead and
 falls back to round-robin after a fixed number of decisions; a stronger allocator could change the comparison in
 either direction. The overlapping-block design of Ref.~\cite{modularshor2025} was tested with our reimplementation of
-its stitching decoder, from its published description and with the reading most favourable to it; it is not the
+its stitching decoder, from its published description and with the reading most favorable to it; it is not the
 authors' code, and its factoring-specific candidate check (modular exponentiation) has no counterpart in phase
 estimation, so we scored its first surviving candidate. The head-to-head covers one shot budget, 4-bit windows with
 two shared bits and $n\le24$.
@@ -75,16 +75,16 @@ Of the \PsevenPositive{} positive unified-controller cells, \PsevenBorderline{} 
 Section~\ref{sec:p10} shows that single-run phase-cluster intervals for small effects can be optimistic.
 
 \paragraph{Classical cost}
-Classical cost is analysed asymptotically (Section~\ref{sec:resources}) and measured on one laptop core for the
-decoders (Fig.~\ref{fig:F10}) \EXPLOR{}; the measured times depend on the implementation and the machine. The allocation, stopping and
-E1 placement rules of the original programme need a grid posterior whose cost grows as $2^n$. The stitching decoders,
+Classical cost is analyzed asymptotically (Section~\ref{sec:resources}) and measured on one laptop core for the
+decoders (Figure~\ref{fig:F10}) \EXPLOR{}; the measured times depend on the implementation and the machine. The allocation, stopping and
+E1 placement rules of the original program need a grid posterior whose cost grows as $2^n$. The stitching decoders,
 ES1 and the trellis decoder avoid it. The trellis's linear scaling is in time per trial for fixed $D$ and window
 widths; its kernel tables are large at $D=16$ and are built once per window shape.
 
 \paragraph{Post-freeze additions}
-ES1 and the Bayes-decoder replays were added after the original experimental programme was frozen, in a separate
+ES1 and the Bayes-decoder replays were added after the original experimental program was frozen, in a separate
 research phase. ES1 has its own development pilot and was frozen before its held-out run. The replay reproduces the
-frozen E1 records exactly and is labelled exploratory. Neither changes any earlier result. The trellis toolkit, the
+frozen E1 records exactly and is labeled exploratory. Neither changes any earlier result. The trellis toolkit, the
 development study and D-061 were added later still, each with its own decision record; D-061 was frozen by
 configuration and code hash before its single run on a fresh test pool, and D-063 and D-064 followed the same
 protocol. They change the interpretation of the

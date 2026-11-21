@@ -1,6 +1,6 @@
 {
  "generator": "research/analysis/scripts/make_paper_c_assets.py",
- "generator_sha256": "22e12f6a7b471d26d8bc86c7af51603c1e44b3787b70e428c5bc86c6338c4556",
+ "generator_sha256": "005cb4aa0ab4eb3602ae290d90775f23f418f7719610141e419c72cc5f792633",
  "p_value_convention": "(b+1)/(N+1), N = 20000 (D-043); Holm recomputed within each frozen family",
  "sources_sha256": {
   "blao_dev_D4_overlap_budget.csv": "e808f4d6cddedcf1a2702aa916e53a119f148907111b96ee9a2080765e0617c0",
@@ -25,9 +25,9 @@
   "p9_test_primary.csv": "392e0a6d7b22d7b6380ad9f5ca953b93606e16eace40a87a71ee4d030fd04937"
  },
  "excluded": {
-  "P10b depolarisation fit R^2 0.94-0.975 (RESULTS_LOG)": "not reproducible from the frozen run (recomputed 0.82-0.86; method unrecorded)",
-  "P10a pooled 132 clusters (RESULTS_LOG)": "frozen runs contain 144 clusters; only the 144-cluster recomputation is generated, labelled",
-  "200k-shot / 180-block high-power check": "UNAVAILABLE: no frozen artefact contains it",
+  "P10b depolarization fit R^2 0.94-0.975 (RESULTS_LOG)": "not reproducible from the frozen run (recomputed 0.82-0.86; method unrecorded)",
+  "P10a pooled 132 clusters (RESULTS_LOG)": "frozen runs contain 144 clusters; only the 144-cluster recomputation is generated, labeled",
+  "200k-shot / 180-block high-power check": "UNAVAILABLE: no frozen artifact contains it",
   "P10a KS p 0.72 / 480 blocks (RESULTS_LOG)": "not in any committed P10a table"
  },
  "macros": {

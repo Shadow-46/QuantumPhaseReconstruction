@@ -2,7 +2,7 @@
 
 **Status**
 - Draft prepared 24 October 2026 for review by the corresponding author.
-- Do not send until every co-author has approved the manuscript and every item in `SUBMISSION_CHECKLIST_AQT.md` is closed.
+- Do not send until both authors have approved the manuscript and every blocking item in `SUBMISSION_CHECKLIST_AQT.md` is closed.
 - Square-bracketed items must be completed by the authors. They are deliberately left open rather than invented.
 
 ---
@@ -15,7 +15,7 @@ The Editors
 Dear Editors,
 
 We submit the manuscript **"Decoding, Not Overlap, Carries the Gain in Windowed Quantum Phase Estimation: Held-Out
-Tests of Allocation, Overlap, Decoding, and Stopping"** by Sanjay Lakshmanan R, S. Sountharrajan and Alok Shukla, for
+Tests of Allocation, Overlap, Decoding, and Stopping"** by Sanjay Lakshmanan R and S. Sountharrajan, for
 consideration as a Research Article.
 
 **Why this journal**

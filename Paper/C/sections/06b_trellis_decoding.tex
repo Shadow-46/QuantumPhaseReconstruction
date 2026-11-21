@@ -12,13 +12,13 @@ gain on identical measurement data? And once every arm is decoded this way, is o
 
 \paragraph{Target}
 Under a uniform prior the Bayes decision for \exactmetric{} is cell-MAP (Proposition~\ref{prop:bayes}): return the
-cell that maximises the likelihood integrated over the cell. Earlier we approximated it by quadrature over candidate
+cell that maximizes the likelihood integrated over the cell. Earlier we approximated it by quadrature over candidate
 cells, at a cost that grows as $2^n$ (Section~\ref{sec:ladder}).
 
 \paragraph{General overlap model}
 A \emph{window} $W=(k,m)$ applies the controlled powers $U^{2^{k+p}}$, $p=0,\dots,m-1$, and returns
 $y\in\{0,\dots,2^m-1\}$ with probability $p_W(y\mid\varphi)=K_{2^m}\bigl(\mathrm{frac}(2^k\varphi)-y/2^m\bigr)$
-(Eq.~\eqref{eq:kernel}); one shot costs $q(W)=2^k(2^m-1)$ U-queries (Eq.~\eqref{eq:ucost}). A \emph{design} is a list
+(Equation~\eqref{eq:kernel}); one shot costs $q(W)=2^k(2^m-1)$ U-queries (Equation~\eqref{eq:ucost}). A \emph{design} is a list
 of windows $W_i=(k_i,m_i)$ with $S_i$ shots each, and it costs $U=\sum_i S_i\,q(W_i)$. For windows ordered by offset,
 the \emph{overlap} of consecutive windows is the number of bit positions both measure,
 \begin{equation}
@@ -34,7 +34,7 @@ independent draw given the same $\varphi$, so the likelihood of all counts $n_i(
   \label{eq:likelihood}
 \end{equation}
 Shared bit positions are not separate data and are not counted twice: overlap enters only through how the factors of
-Eq.~\eqref{eq:likelihood} depend jointly on $\varphi$.
+Equation~\eqref{eq:likelihood} depend jointly on $\varphi$.
 
 \paragraph{Chain structure}
 Shift the phase by half a cell, $\psi=\varphi+2^{-(n+1)} \bmod 1$, so that the answer $N^\ast$ is the floor cell
@@ -50,19 +50,19 @@ bits below position $\kappa_l$. With $b_l$ the bits of $c$ between consecutive o
   \label{eq:chain}
 \end{equation}
 A window at offset $\kappa_l$ therefore sees the phase only through $r_l$, and windows at the same offset, such as a
-chunk and its O-ext window, see the same $r_l$ at different resolutions. The likelihood factorises into a chain
+chunk and its O-ext window, see the same $r_l$ at different resolutions. The likelihood factorizes into a chain
 $L(c,v)=\prod_l E_l(r_l)$, where $E_l$ is the product of the kernel terms of every window at offset $\kappa_l$. For
 $[m]^B$ chunks the offsets are the chunk offsets and $b_l$ is the digit of chunk $l$.
 
 \paragraph{Carries under the likelihood}
-By Eq.~\eqref{eq:chain}, every window sees a fixed, known shift of a quantity built only from the bits of $\psi$. Every
+By Equation~\eqref{eq:chain}, every window sees a fixed, known shift of a quantity built only from the bits of $\psi$. Every
 carry produced by rounding $\varphi$ to $n$ bits is therefore already inside the map $\psi\mapsto(r_l)_l$, and a decoder
-that maximises the likelihood integrated over cells of $\psi$ needs no separate carry logic: it cannot make a carry
+that maximizes the likelihood integrated over cells of $\psi$ needs no separate carry logic: it cannot make a carry
 error that is not also a likelihood error. Carries matter only to decoders that read the most frequent outcome of each
 window (Section~\ref{sec:stage0}).
 
 \paragraph{Finite-precision state}
-Three statements are kept apart below. The chain factorisation of Eq.~\eqref{eq:chain} is exact. The recursion
+Three statements are kept apart below. The chain factorization of Equation~\eqref{eq:chain} is exact. The recursion
 computes the cell-MAP decision of a finite-state truncated model exactly. The truncation itself is validated
 numerically, not certified. The decoder carries the state $s_l=\lfloor 2^D r_l\rfloor$ with $D$ bits. The transition from one offset to the next is
 exact: prepend the new bits $b_l$ and drop the lowest bits. Two approximations remain:
@@ -73,8 +73,8 @@ exact: prepend the new bits $b_l$ and drop the lowest bits. Two approximations r
   \item the within-cell position $v$ is integrated by a $2^{D-(n-\kappa_L)}$-bin rule.
 \end{itemize}
 In the state, the low bits always hold $v$ and the high bits hold digits, so the bits dropped at each transition are
-either position bits, which are summed, or digits, which are maximised with a backpointer. All position bits leave
-the state before any digit does, so every summation happens inside every maximisation. The recursion therefore
+either position bits, which are summed, or digits, which are maximized with a backpointer. All position bits leave
+the state before any digit does, so every summation happens inside every maximization. The recursion therefore
 returns the exact cell-MAP of the truncated model, $\arg\max_c \sum_v L_D(c,v)$, not the joint maximum over $c$ and
 $v$ that a Viterbi recursion would give. For windows of different widths a step is split into at most two
 sub-steps, position bits first, so the rule is exact for any widths and overlaps once $D$ covers the lowest chunk.
@@ -132,7 +132,7 @@ Two results from the model frame the question. Both are proved in the \SI{}.
 
 \paragraph{Carries under hard stitching}
 Consider a tiling design whose windows $W_0,\dots,W_{B-1}$, ordered from the most significant, have overlaps $0\le t_i<m_{i+1}$
-(Eq.~\eqref{eq:overlap}) and cover all $n$ bits, and let $s_i=n-k_i-m_i$ be the number of bits of $N^\ast$ below window
+(Equation~\eqref{eq:overlap}) and cover all $n$ bits, and let $s_i=n-k_i-m_i$ be the number of bits of $N^\ast$ below window
 $i$. With infinitely many shots, the most frequent outcome of window $i$ is $u_i=\mathrm{round}(2^{k_i+m_i}\varphi)\bmod
 2^{m_i}$ for almost every $\varphi$. \emph{Carry-aware stitching} reads the windows from the least significant upward.
 At window $i$ it sets the carry from below to $c_i=1$ if the bits already reconstructed below window $i$ exceed
@@ -169,10 +169,18 @@ Let $\varphi$ and $\varphi'$ have equal prior weight, and let a fixed base desig
 spent as $S_W=a_W\Delta U/q(W)$ shots on windows $W$ of a finite candidate set, with $a_W\ge0$ and $\sum_W a_W=1$.
 \begin{enumerate}
   \item Windows with offset $k\ge K$ carry no information about this decision: $\mu_W\equiv0$.
-  \item The Bayes (likelihood-ratio) test errs with probability at most $\tfrac12\exp\bigl(-\sum_W S_W B_W\bigr)$, and as
-  $\Delta U\to\infty$ every test errs with probability $\exp\bigl(-\Delta U\,E(a)\,(1+o(1))\bigr)$ at best, with
-  $E(a)=\max_{s}\sum_W a_W\,\mu_W(s)/q(W)$.
-  \item $E(a)\le\max_W\rho_W$, with equality when the whole extra budget goes to a window that maximises $\rho_W$.
+  \item The Bayes (likelihood-ratio) test errs with probability at most
+  \[
+    \tfrac12\exp\Bigl(-\sum_W S_W B_W\Bigr).
+  \]
+  As $\Delta U\to\infty$, every test errs with probability at best
+  \[
+    \begin{gathered}
+    \exp\bigl(-\Delta U\,E(a)\,(1+o(1))\bigr),\\
+    E(a)=\max_{s}\sum_W a_W\,\mu_W(s)/q(W).
+    \end{gathered}
+  \]
+  \item $E(a)\le\max_W\rho_W$, with equality when the whole extra budget goes to a window that maximizes $\rho_W$.
 \end{enumerate}
 \end{proposition}
 
@@ -193,14 +201,14 @@ overlap, were not borne out against informed shots in the development study belo
 
 A development study tested these predictions with every arm decoded by the trellis \DEVONLY{}. It used
 \StwoTrials{} trials over \StwoCells{} cells: window widths $m=2$--$6$, registers up to $n=40$, and analytic readout,
-jitter and depolarising noise. All arms start from the same base of 8 shots per chunk and add 4-shot batches:
+jitter and depolarizing noise. All arms start from the same base of 8 shots per chunk and add 4-shot batches:
 \begin{itemize}
   \item EXT: one O-ext batch at every boundary;
   \item SI: informed shots, a greedy allocator that gives the next chunk batch to the window with the largest expected
   information about its digit per U-query;
   \item RR: round-robin chunk batches;
   \item INF: the informed allocator, also allowed to choose overlap windows;
-  \item SH$t$: one shifted window sharing $t\in\{1,2\}$ bits with each neighbour at every boundary. The case $t=2$ is
+  \item SH$t$: one shifted window sharing $t\in\{1,2\}$ bits with each neighbor at every boundary. The case $t=2$ is
   the window shape of the overlapping-block design of Ref.~\cite{modularshor2025}.
 \end{itemize}
 Shot arms are matched to EXT at the last point that costs no more U-queries (lower bracket, equal or lower cost) and
@@ -217,7 +225,7 @@ In the \StwoIdealCells{} noiseless cells (\SI{}):
   \item on the same base, O-ext and shifted $t=2$ windows differ by \StwoExtShTwoMin{} to $+$\StwoExtShTwoMax{} pts,
   so the shape of the overlap matters little once the counts are decoded by the trellis.
 \end{itemize}
-Readout and depolarising noise left this picture unchanged. Strong control-phase jitter made overlap worse even at
+Readout and depolarizing noise left this picture unchanged. Strong control-phase jitter made overlap worse even at
 equal cost, as the exponent analysis predicts for a channel that blurs fine windows most. Because the decoder effect
 was large and stable while the overlap effect was not, the confirmatory test that followed was designed around the
 decoder.
@@ -239,7 +247,7 @@ Holm correction over the nine. A test passes if the adjusted $p<0.05$ and the es
 
 \paragraph{Result}
 All \SthreePass{} of \SthreeTests{} tests passed, with \SthreeExcluded{} exclusions (Table~\ref{tab:T8},
-Fig.~\ref{fig:F9}) \CONF{}. Each has one-sided $p=\SthreeP$, the smallest value the test can return, and Holm-adjusted
+Figure~\ref{fig:F9}) \CONF{}. Each has one-sided $p=\SthreeP$, the smallest value the test can return, and Holm-adjusted
 $p=\SthreeHolm$.
 \begin{itemize}
   \item Against \awqpebl{} on the same overlap data the gain is $+$\SthreeGblTwelve{} pts
@@ -289,14 +297,14 @@ the statistics of D-061 (3{,}000 phase clusters per cell, single look):
   combined, with the trellis given the noise model and \awqpebl{} and faithful \awqpe{} decoding without one;
   \item \emph{W, widths:} $[2]^{20}$ ($n=40$) and $[6]^6$ ($n=36$), the trellis against faithful \awqpe{} and against
   a finite-shot carry-aware stitching rule that keeps the two most frequent readings of each window, checks them
-  against the shared bits and breaks ties by likelihood (a finite-shot generalisation of the rule of
+  against the shared bits and breaks ties by likelihood (a finite-shot generalization of the rule of
   Proposition~\ref{prop:carry});
   \item \emph{H, head-to-head:} the overlapping-block design of Ref.~\cite{modularshor2025}, a shifted tiling with two
   shared bits (SV) decoded by our reimplementation of its consistency-check stitching (SV stitching), against the
   O-ext design ($[4]^B$ chunks with O-ext windows) decoded by the trellis, and against faithful \awqpe{} on extra chunk
   shots.
 \end{itemize}
-The paper's stitching pseudocode admits several readings; we fixed, before any data, the reading most favourable to
+The paper's stitching pseudocode admits several readings; we fixed, before any data, the reading most favorable to
 it, which recovers the answer exactly in the infinite-shot limit and reproduces both of its worked examples. The
 literal reading can reject the true combination even with infinitely many shots and is reported only descriptively
 (\SI{}).
@@ -330,7 +338,7 @@ answer is somewhere in its candidate list in a fraction \DsxSvListTwelve{} and \
 \PCwide{C/generated_d063/tab_T9_d063}
 
 \paragraph{Reading}
-The decoder gain is not an artefact of the ideal model, of 4-bit windows or of the O-ext design. It holds under
+The decoder gain is not an artifact of the ideal model, of 4-bit windows or of the O-ext design. It holds under
 readout and jitter noise, where it is larger than in the ideal-model test D-061 (a descriptive comparison across
 tests), at 2- and 6-bit windows, and on the shifted tiling of Ref.~\cite{modularshor2025}. Once both are decoded
 near-optimally, the two overlap geometries differ by less than half a point on average: equivalent within $\pm1$
@@ -340,7 +348,7 @@ none but cost more U-queries. The one comparison that failed is informative: wit
 of the top two readings comes close to the near-Bayes decoder, so the trellis's advantage over a good stitching rule,
 unlike its advantage over faithful \awqpe{}, depends on the window width.
 
-\subsection{Equivalence, shot budget, a Bayesian baseline and depolarising noise (D-064)}\label{sec:d064}
+\subsection{Equivalence, shot budget, a Bayesian baseline and depolarizing noise (D-064)}\label{sec:d064}
 
 \paragraph{Design}
 A third held-out test, D-064, was declared with its configuration and code hashes before any of its data. A
@@ -359,7 +367,7 @@ It uses $[4]^B$ windows, the statistics of D-061 (3{,}000 phase clusters per cel
   falls below half the particle count, and reports the answer cell with the largest particle weight. Its particle
   count, \DsfSmcParticles{}, was fixed on the pilot by a declared rule: the highest success among counts whose decode
   time is at most 50 times the trellis's.
-  \item \emph{P, depolarising:} at $n=12$ and $24$, per-query global depolarisation with weight $0.05$ at the largest
+  \item \emph{P, depolarizing:} at $n=12$ and $24$, per-query global depolarization with weight $0.05$ at the largest
   controlled power, the noise-aware trellis against \awqpebl{} and faithful \awqpe{} as in family N of D-063.
 \end{itemize}
 
@@ -388,7 +396,7 @@ Table~\ref{tab:T10} gives every test \CONF{}.
   tested particle posterior. Rather, they suggest that the trellis reaches a similar level of reconstruction accuracy
   deterministically and at lower measured computational cost in the tested configurations. A differently configured
   particle filter could perform differently.
-  \item \emph{Depolarising noise.} All \DsfPPass{} of \DsfPTests{} tests passed. The noise-aware trellis exceeds
+  \item \emph{Depolarizing noise.} All \DsfPPass{} of \DsfPTests{} tests passed. The noise-aware trellis exceeds
   \awqpebl{} by $+$\DsfPGblTwelve{} and $+$\DsfPGblTwentyFour{} points and faithful \awqpe{} at $\epssafe$ by
   $+$\DsfPGfTwelve{} and $+$\DsfPGfTwentyFour{} points at $n=12$ and $24$. At this strength, giving the trellis the
   noise model changes its success by \DsfPAwareTwelve{} and \DsfPAwareTwentyFour{} points \EXPLOR{}.
@@ -397,7 +405,7 @@ Table~\ref{tab:T10} gives every test \CONF{}.
 \PCwide{C/generated_d064/tab_T10_d064}
 
 \paragraph{Runtime}
-Fig.~\ref{fig:F10} gives measured decode times on one laptop core \EXPLOR{}. The trellis at $D=16$ takes
+Figure~\ref{fig:F10} gives measured decode times on one laptop core \EXPLOR{}. The trellis at $D=16$ takes
 \DsfRtTrellisTwelve{} ms per trial at $n=12$, \DsfRtTrellisTwentyFour{} ms at $n=24$ and \DsfRtTrellisForty{} ms at
 $n=40$ (log--log slope \DsfRtTrellisSlope{} in $n$, the simulator's largest register), after kernel tables that are built
 once per window shape in \DsfRtTrellisTablesForty{} s at $n=40$. The SMC posterior with \DsfSmcParticles{} particles takes
@@ -415,5 +423,5 @@ near-Bayes decoding rather than to the trellis as such: a tuned particle posteri
 point of it. What the trellis adds is a decision that is exact for its finite-state truncated model, deterministic,
 free of tuning parameters and, in our measurements, cheaper than the particle filter. Second, the size of the gain
 depends on the budget. Against faithful \awqpe{} it persists at every budget tested. Against the boundary-local rule
-on overlap data it is a low-shot effect, below the one-point margin from 16 shots per window. Under per-query depolarisation of the strength tested, the decoder gains keep their
+on overlap data it is a low-shot effect, below the one-point margin from 16 shots per window. Under per-query depolarization of the strength tested, the decoder gains keep their
 sign and are similar in size to the ideal model.

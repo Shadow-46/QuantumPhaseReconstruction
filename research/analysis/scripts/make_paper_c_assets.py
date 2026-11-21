@@ -41,9 +41,9 @@ SOURCES = [  # the only files this script may read
     "blao_e1_confirmatory_D044.json", "cb_d2_vs_bl_EXPLORATORY.json",
 ]
 EXCLUDED = {
-    "P10b depolarisation fit R^2 0.94-0.975 (RESULTS_LOG)": "not reproducible from the frozen run (recomputed 0.82-0.86; method unrecorded)",
-    "P10a pooled 132 clusters (RESULTS_LOG)": "frozen runs contain 144 clusters; only the 144-cluster recomputation is generated, labelled",
-    "200k-shot / 180-block high-power check": "UNAVAILABLE: no frozen artefact contains it",
+    "P10b depolarization fit R^2 0.94-0.975 (RESULTS_LOG)": "not reproducible from the frozen run (recomputed 0.82-0.86; method unrecorded)",
+    "P10a pooled 132 clusters (RESULTS_LOG)": "frozen runs contain 144 clusters; only the 144-cluster recomputation is generated, labeled",
+    "200k-shot / 180-block high-power check": "UNAVAILABLE: no frozen artifact contains it",
     "P10a KS p 0.72 / 480 blocks (RESULTS_LOG)": "not in any committed P10a table",
 }
 CELL = {"4-4-4": "Ntwelve", "4-4-4-4": "Nsixteen"}
@@ -442,7 +442,7 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
     A.t("tab_T3", tab(
         "Adaptive overlap versus additional shots at equal U-queries, held-out test \\CONF{}. Metric: \\tolmetric{}. "
         "Overlap arm minus a shots-only arm continued to the first point with at least the overlap arm's U-queries "
-        "(upper bracket, favouring the comparator). Holm over the four comparisons, $p=(b+1)/(N+1)$.",
+        "(upper bracket, favoring the comparator). Holm over the four comparisons, $p=(b+1)/(N+1)$.",
         "tab:T3", "llrll", "Claim & Mechanism and decoder & $\\Delta$ (pts) & 95\\% CI & Holm $p$",
         [f"{lab[k][0]} & {lab[k][1]} & {M('Psix' + k + 'Delta')} & {ci(M('Psix' + k + 'CILo'), M('Psix' + k + 'CIHi'))} & ${M('Psix' + k + 'Holm')}$" for k in lab]),
         ["p6_test_primary_family.csv"], "CONF")
@@ -482,7 +482,7 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
                f"{M('PtenaMaxTV')}. A post hoc Aer$-$kernel end-to-end pattern did not replicate ({M('PtenaReplicationDelta')} pts, "
                f"$p={M('PtenaReplicationP')}$).}} \\\\",
                f"\\multicolumn{{6}}{{p{{0.9\\linewidth}}}}{{P10b \\VALID{{}}: readout {M('PtenbReadoutSig')} of {M('PtenbReadoutTests')} GOF tests "
-               f"with $p<0.05$; jitter max $|z|={M('PtenbJitterMaxZ')}$; global depolarisation leaves "
+               f"with $p<0.05$; jitter max $|z|={M('PtenbJitterMaxZ')}$; global depolarization leaves "
                f"{M('PtenbDepolUnexplainedMin')}--{M('PtenbDepolUnexplainedMax')}\\% of the circuit deviation unexplained.}} \\\\"]
     A.t("tab_T6", tab(
         "Noise (analytic channels) \\CONF{} and circuit-level validation \\VALID{}. Upper block: noise-aware \\Dtwo{} vs "
@@ -519,7 +519,7 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
         ["blao_validation_v7.json"], "VALID")
     status = {**{f"P10a {k}": v for k, v in rep["status"].items()}, **{f"P10b {k}": v for k, v in b["status"].items()}}
     A.t("tab_S_Pten", tab(
-        "P10 reproducibility from frozen artefacts (provenance addendum, 2026-10-07). Only reproducible quantities are cited.",
+        "P10 reproducibility from frozen artifacts (provenance addendum, 2026-10-07). Only reproducible quantities are cited.",
         "tab:SP10", "p{0.4\\linewidth}p{0.5\\linewidth}", "Quantity & Status",
         [f"{tex_escape(k)} & {tex_escape(v)}" for k, v in status.items()] +
         [f"{tex_escape(k)} & excluded: {tex_escape(v)}" for k, v in EXCLUDED.items()]),

@@ -12,6 +12,8 @@ latexmk -r C/latexmkrc C_master_1col.tex           # check: single-column prepri
 latexmk -r C/latexmkrc C_supplementary_1col.tex    # check: single-column preprint
 ```
 
+**Advanced Quantum Technologies submission (D-067).** `latexmk -r C/latexmkrc C_AQT_main.tex` and `C_AQT_SI.tex`: single-column, 12 pt, line-numbered review manuscript and Supporting Information (journal profile `C/config/aqt.tex`). AQT accepts a free-format first submission; Wiley typesets the final article.
+
 ## Layout
 
 - **Shared bodies.** The two-column and single-column wrappers differ only in their `\documentclass` line. Both input the same body: `C/main_body.tex` for the main text and `C/supp_body.tex` for the supplement.

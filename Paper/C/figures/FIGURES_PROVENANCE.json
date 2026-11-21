@@ -1,6 +1,6 @@
 {
  "generator": "research/analysis/scripts/make_paper_c_figures.py",
- "generator_sha256": "dface024566b169f53f633a320a823a5e79489a5ac433c1a4af1aef7049b6aee",
+ "generator_sha256": "b2a78d6a678e8623e646b313130cf6c7c9f8563978ae1742d773cf07f63ef25c",
  "matplotlib": "3.11.0",
  "figures": {
   "F1_model": {

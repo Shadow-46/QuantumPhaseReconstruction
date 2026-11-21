@@ -3,7 +3,7 @@
 %% generated macros; design constants are from the frozen decision records.
 \section{Methods: adaptive actions, decoders and protocol}\label{sec:methods}
 
-This section summarises the design. The full methods, with every design constant, are given in the \SI{}.
+This section summarizes the design. The full methods, with every design constant, are given in the \SI{}.
 
 \subsection{Experimental architecture}\label{sec:architecture}
 
@@ -37,7 +37,7 @@ probability of the $n$-bit answer cell $c$. For any decoder $d$,
   \label{eq:ceiling}
 \end{equation}
 with equality for the cell-MAP decoder $d^\ast(D)=\arg\max_c\pi(c\mid D)$. For tolerance success, the optimal estimate
-maximises the posterior mass of the arc $[\hat\varphi-\tau,\hat\varphi+\tau]$.
+maximizes the posterior mass of the arc $[\hat\varphi-\tau,\hat\varphi+\tau]$.
 \end{proposition}
 
 \noindent\emph{Proof.} The equality is the tower property, conditioning on $D$. The inequality holds pointwise in
@@ -70,7 +70,7 @@ compares eig\_cell with uniform allocation within each of three decoders, under 
 \subsection{Overlap mechanisms and the extended decoder}\label{sec:overlapmech}
 
 An \emph{overlap} block measures a window that straddles a chunk boundary. Two mechanisms are used, each priced by
-Eq.~\eqref{eq:ucost}:
+Equation~\eqref{eq:ucost}:
 \begin{itemize}
   \item \emph{O-ext$_j$} re-measures chunk $j$ with one extra bit downward, so its window covers the most significant
   bit below boundary $j$;
@@ -78,13 +78,13 @@ Eq.~\eqref{eq:ucost}:
 \end{itemize}
 Measuring overlapping scales is a classical idea in phase estimation \cite{kitaev1995,svore2014,higgins2007,kimmel2015,
 rudinger2017}. Closest to this work, the modular factoring algorithm of Shukla and Vedula \cite{modularshor2025}
-(as described in its arXiv version) shifts every block so that neighbouring blocks share a chosen number of bits (two in its examples), keeps the most
+(as described in its arXiv version) shifts every block so that neighboring blocks share a chosen number of bits (two in its examples), keeps the most
 frequent outcomes of each block and joins them by a pass/fail consistency check on the shared bits, with carry. In the
 general model of Section~\ref{sec:trellis} that design is a shifted tiling with $t=2$ shared bits. The O-ext window used
 here is instead an extra window at an existing chunk offset. What is new here is that overlap is inserted adaptively into a
 windowed estimator, compared with extra shots at equal total evolution time, and decoded by a locally certified
 stitching rule or, in Section~\ref{sec:trellis}, by a near-Bayes decoder that weighs every count. The adaptive arm chooses among
-all chunk and overlap candidates by the score of Eq.~\eqref{eq:eig}. A \emph{gated} trigger restricts overlap to
+all chunk and overlap candidates by the score of Equation~\eqref{eq:eig}. A \emph{gated} trigger restricts overlap to
 boundaries whose decoded lower part is exactly $10\cdots0$, the observable signature of the floor
 (Section~\ref{sec:floor}). \awqpeext{} sets chunk $j$ from the O-ext reading at exactly such a boundary and is
 bit-identical to faithful \awqpe{} without overlap blocks.
@@ -107,7 +107,7 @@ infinite-shot limit, and at finite shots a false certificate needs a misreading 
 
 Before any stochastic run, the decoder passed seven exhaustive deterministic checks \VALID{}. For example, without
 O-ext shots it equals faithful \awqpe{} on \VoneChecked{} decodes. Its benefit is therefore a finite-shot effect, and
-an exact map of finite-shot rescue against harm (V7, Fig.~\ref{fig:F5}) satisfies the pre-declared gate in
+an exact map of finite-shot rescue against harm (V7, Figure~\ref{fig:F5}) satisfies the pre-declared gate in
 \VsevenCellsRgeH{} of \VsevenCells{} cells \VALID{}. Placement by a boundary-local objective (Track A) was tested
 separately and stopped at the development stage (Section~\ref{sec:tracka}). Our records call this line of work BLAO;
 only the decoder survived testing.
@@ -139,7 +139,7 @@ We account four resources, in the vocabulary of early-fault-tolerant phase estim
   \item \emph{control qubits per block}: $m_i$ for chunk $i$ and $m_j+1$ for O-ext$_j$, so the O-ext windows of C-B,
   E1 and ES1 need one more control qubit than the chunks;
   \item \emph{maximal controlled power}: $2^{n-1}$, which overlap never increases;
-  \item \emph{total controlled-$U$ applications}: our U-queries, Eq.~\eqref{eq:ucost}, the currency of every
+  \item \emph{total controlled-$U$ applications}: our U-queries, Equation~\eqref{eq:ucost}, the currency of every
   equal-cost comparison;
   \item \emph{classical cost}.
 \end{itemize}
@@ -152,10 +152,10 @@ E1 is placed by the grid-based rule; ES1 (Section~\ref{sec:esmethod}) removes th
 
 \subsection{Noise and circuit-level validation}\label{sec:noisemethod}
 
-Three analytic channels act on the kernel distributions: symmetric readout error, a global depolarising channel per
+Three analytic channels act on the kernel distributions: symmetric readout error, a global depolarizing channel per
 block with weight $1-e^{-\gamma q}$, so that low-order blocks are exponentially noisier, and Gaussian control-phase
 jitter. The noise-aware \Dtwo{} uses the true channel in its likelihood and the ideal \Dtwo{} ignores it. Four primary
-settings, fixed before the development data, were crossed with three partitions (P9). These are stylised channels.
+settings, fixed before the development data, were crossed with three partitions (P9). These are stylized channels.
 The published version of Ref.~\cite{wqpe2025} studies gate-level Pauli and dephasing noise in circuit simulation and
 compares \awqpe{} with standard QPE; its decoder, like faithful \awqpe{} here, does not model the noise. Block circuits were also executed in Qiskit
 Aer \cite{qiskit2024}, to compare sampling (P10a) and circuit-level noise (P10b) with the model.
@@ -179,7 +179,7 @@ pre-declared family.
 
 \paragraph{Metrics and evidence classes}
 The allocation, overlap, stopping, unified and noise experiments (P5--P9) score \tolmetric{}, which accepts either
-neighbour of a near-tie. The boundary-local and decoder experiments score the stricter \exactmetric{}. Numbers on the
+neighbor of a near-tie. The boundary-local and decoder experiments score the stricter \exactmetric{}. Numbers on the
 two metrics are not comparable. Every result is confirmatory, validation, development stage or exploratory, and only
 confirmatory results support claims (Table~\ref{tab:T1}).
 
@@ -188,7 +188,7 @@ The confirmatory tests answer three kinds of question, which should not be confu
 \begin{itemize}
   \item \emph{Decoder comparisons} fix the measurement record and change only the decoder: C-B (\awqpebl{} against
   \awqpeext{} on the same overlap data), D-061 (the trellis against \awqpebl{} and against faithful \awqpe{}), the noise
-  and width families of D-063, and the shot-budget, particle-filter and depolarising families of D-064.
+  and width families of D-063, and the shot-budget, particle-filter and depolarizing families of D-064.
   \item \emph{Resource comparisons} spend matched quantum cost in two different ways: P6, E1 and ES1 (overlap against
   additional shots, which E1 and ES1 decode with faithful \awqpe{}) and the equivalence family of D-064 (overlap
   against informed shots, both decoded by the trellis).
@@ -213,7 +213,7 @@ is a trial whose matched point cannot be reached.
 
 \subsection{Confirmatory protocol ES1: posterior-free overlap at larger registers}\label{sec:esmethod}
 
-ES1 was added after the original programme was frozen and removes the posterior. One O-ext batch is fixed at every
+ES1 was added after the original program was frozen and removes the posterior. One O-ext batch is fixed at every
 internal boundary on top of 8 shots per chunk and decoded by \awqpebl{}. The comparator adds round-robin chunk batches
 to the upper bracket and is decoded by faithful \awqpe{}. It runs at $n=12$ and $n=32$, both thresholds, with
 \EsTrials{} trials per cell. Both arms decode in time linear in $n$.

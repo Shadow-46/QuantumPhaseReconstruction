@@ -31,24 +31,24 @@ analytically exact simulation model, validated against circuit-level simulation.
 \begin{itemize}
   \item was frozen before a single run on a fresh pool of phases;
   \item is paired by common random numbers;
-  \item is analysed with phase-cluster bootstrap intervals, sign-flip tests and Holm correction;
-  \item where two different resources are compared, is matched in quantum cost so as to favour the comparator.
+  \item is analyzed with phase-cluster bootstrap intervals, sign-flip tests and Holm correction;
+  \item where two different resources are compared, is matched in quantum cost so as to favor the comparator.
 \end{itemize}
 Every result falls into one of four evidence classes (confirmatory, validation, development stage, exploratory), and
 only confirmatory results carry claims.
 
 \paragraph{The answer in brief}
-The programme began with overlap, windows that straddle chunk boundaries, as its main candidate for a practical gain,
+The program began with overlap, windows that straddle chunk boundaries, as its main candidate for a practical gain,
 and several held-out tests found one. Those tests compared overlap with extra shots that were decoded by faithful
 \awqpe{} or allocated round-robin, or, in the one test with a likelihood decoder, found only a small gain. A later
 development study and a held-out test that decode every arm with a near-Bayes decoder change the picture. Against
 shots placed by information gain, overlap gains nothing measurable at matched cost: a held-out test finds the two
 equivalent within a pre-declared one-point margin in the tested configurations. On identical measurement records, the decoder
-alone gains a great deal. The paper is organised around that finding.
+alone gains a great deal. The paper is organized around that finding.
 
 \paragraph{Contributions}
 \begin{enumerate}
-  \item \emph{Linear-time near-Bayes decoding.} The windowed likelihood factorises exactly as a chain in the partial
+  \item \emph{Linear-time near-Bayes decoding.} The windowed likelihood factorizes exactly as a chain in the partial
   phases. A finite-state trellis decoder exploits this to compute the most probable answer cell of a truncated model,
   for any window widths and overlaps, in time linear in the register size $n$ for fixed state depth and window
   widths. For the truncated model, it agrees with brute-force enumeration to numerical precision across the tested
@@ -61,13 +61,13 @@ alone gains a great deal. The paper is organised around that finding.
   readout and jitter noise (\DsxNPass{} of \DsxNTests{} tests pass), at 2- and 6-bit windows, and on the
   overlapping-block design of Ref.~\cite{modularshor2025}, whose own decoder the trellis exceeds on identical data
   \CONF{} (Section~\ref{sec:d063}). A third (D-064) shows the gain over faithful \awqpe{} at every base budget from
-  4 to 64 shots per window at $n=24$ and under the tested depolarising noise, while the gain over \awqpebl{} on overlap
+  4 to 64 shots per window at $n=24$ and under the tested depolarizing noise, while the gain over \awqpebl{} on overlap
   data falls below the pre-declared one-point margin from 16 shots per window. A sequential Monte Carlo posterior with
   \DsfSmcParticles{} particles comes within one percentage point of the trellis in the tested settings, which suggests
   that the gain is primarily due to near-Bayes decoding; the trellis reaches a similar accuracy deterministically and
   at lower measured cost \CONF{} (Section~\ref{sec:d064}).
   \item \emph{A failure floor and a safe threshold.} We show that faithful \awqpe{}, as implemented from the arXiv
-  text, has an exactly characterised infinite-shot failure floor at the suggested ambiguity threshold
+  text, has an exactly characterized infinite-shot failure floor at the suggested ambiguity threshold
   $\varepsilon=0.9$, and give its size in closed form (Proposition~\ref{prop:floor}). We derive an a priori safe
   threshold $\epssafe$ that removes it \VALID{} (Section~\ref{sec:background}).
   \item \emph{Information-guided allocation.} Allocating shots by the expected information they carry about the final
@@ -87,10 +87,10 @@ alone gains a great deal. The paper is organised around that finding.
   cost \DEVONLY{}, and the held-out D-061 data give the same picture (\SthreeEqCostMin{} to $+$\SthreeEqCostMax{} pts)
   \EXPLOR{}. Overlap still beats round-robin shots, by $+$\SthreeVsRRMin{} to $+$\SthreeVsRRMax{} pts \EXPLOR{}. We
   give a general model of overlapping windows and prove two results about it
-  (Propositions~\ref{prop:carry} and~\ref{prop:alloc}). One shared bit between neighbouring windows makes hard
+  (Propositions~\ref{prop:carry} and~\ref{prop:alloc}). One shared bit between neighboring windows makes hard
   stitching carry-correct in the infinite-shot limit. For a single boundary decision, an extra budget is best spent
   entirely on the window with the largest Chernoff exponent per U-query. Evaluated on the kernel, that exponent
-  favours an overlap window over the best chunk window only for phases close to a boundary tie, and an informed
+  favors an overlap window over the best chunk window only for phases close to a boundary tie, and an informed
   allocator already finds the best chunk window (Section~\ref{sec:trellis}).
   \item \emph{Placement.} Placing overlap by a boundary-local criterion adds nothing measurable beyond global
   information-gain placement. This is a development-stage stop \DEVONLY{} (Section~\ref{sec:tracka}).
@@ -103,11 +103,11 @@ alone gains a great deal. The paper is organised around that finding.
 
 \paragraph{Scope}
 All of this is established in an analytically exact kernel model, validated against circuit simulation, with
-stylised analytic noise and without hardware. The ideal-model decoder test covers 4-bit windows and $n\le40$; the
+stylized analytic noise and without hardware. The ideal-model decoder test covers 4-bit windows and $n\le40$; the
 second decoder test covers analytic readout and jitter noise at $n\le24$, 2-bit windows at $n=40$, 6-bit windows at
 $n=36$ and the overlapping-block design of Ref.~\cite{modularshor2025} at $n\le24$; the boundary-local tests cover
 4-bit windows and $n\le32$. The third decoder test covers budgets of 4 to 64 shots per window at $n=24$,
-depolarising noise at $n\le24$ and the equivalence of overlap and informed shots at $n\le40$; every other test uses one
+depolarizing noise at $n\le24$ and the equivalence of overlap and informed shots at $n\le40$; every other test uses one
 shot budget. We make no claim of universality beyond the
 tested scope (Section~\ref{sec:limitations}).
 
@@ -117,4 +117,4 @@ actions, decoders and protocol. The results follow in the order allocation (Sect
 (Section~\ref{sec:overlap}), boundary-local decoding (Section~\ref{sec:blao}), near-Bayes decoding and the
 overlap-versus-shots question under it (Section~\ref{sec:trellis}), stopping (Section~\ref{sec:stopping}), and noise
 and circuit validation (Section~\ref{sec:noise}). Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss,
-qualify and summarise them.
+qualify and summarize them.

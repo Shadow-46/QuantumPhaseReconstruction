@@ -1,57 +1,38 @@
 # Paper C → Advanced Quantum Technologies: submission checklist
 
-- **Target.** Tentative submission window: second week of November 2026 (9–15 Nov).
-- **Status at 24 Oct 2026.** Nothing has been submitted, pushed or e-mailed.
+- **Target.** Submission to AQT plus an arXiv preprint by 30 Nov 2026.
+- **Status at 21 Nov 2026.** Nothing has been submitted, pushed or e-mailed.
+- **Submission files** (AQT accepts a free-format first submission):
+  - `Paper/C/build/C_AQT_main.pdf`: single-column, line-numbered manuscript.
+  - `Paper/C/build/C_AQT_SI.pdf`: Supporting Information, a separate document with the title and both authors.
 
-## Blocking (must be closed before submission)
-- [ ] **Dr Alok Shukla's consent to authorship**, in writing. He must also confirm:
-  - his name form and affiliation (currently "School of Arts and Sciences, Ahmedabad University, Ahmedabad, India", taken from his university page);
-  - his e-mail address, which AQT requires for every co-author and which is currently missing;
-  - his CRediT role (currently "Conceptualization").
-  - If he declines, remove him from `C/frontmatter.tex`, `C/supp_body.tex`, the CRediT statement and the cover letter.
+## Authorship (D-067, 21 Nov 2026)
+- [x] Two authors: Sanjay Lakshmanan R; S. Sountharrajan (corresponding author, institutional e-mail, ORCID).
+- [x] Dr Alok Shukla preferred an acknowledgement to co-authorship (meeting of 21 Nov 2026). He was removed from the front matter, the SI and Author Contributions, and thanked in the Acknowledgements.
 - [ ] **S. Sountharrajan** confirms:
   - the corresponding-author role;
-  - his CRediT role (currently "Supervision");
-  - the funding statement ("no specific grant").
-- [ ] **Both co-authors read and approve** the manuscript and the SI. AQT requires the corresponding author to ensure this.
-- [ ] Add "Writing – review & editing" to a co-author's CRediT roles only after he has actually reviewed the manuscript.
-- [x] **Faithful-AWQPE wording (12 Nov).** Implementation checked against the published AQT version (algorithms unchanged; all worked examples reproduce bit for bit); Sections 2, 3, Limitations and the SI updated. See DECISIONS D-065.
-- [ ] **Table of Contents image**, 55 × 50 mm (see `TOC_ENTRY.md`).
+  - his contribution role (currently "Supervision"; add "Writing – review & editing" only after he has reviewed the manuscript);
+  - the funding sentence in the Acknowledgements ("no specific grant").
+- [ ] **S. Sountharrajan reads and approves** the final manuscript and the SI. AQT requires the corresponding author to ensure that all authors approve.
+- [ ] Optional: send Dr Shukla the final PDF and ask him to confirm the acknowledgement wording.
 
-## Recommended
-- [x] **Length, first trim (24 Oct).** The E1 ladder, the P7 detail and the P9/P10 detail moved verbatim to the SI; short summaries with the key numbers (all generated macros) stay in the main text.
-  - Main text: 25 → 23 pages, about 19,700 → 18,000 words of PDF text (including references and table text), 17 → 14 display items.
-  - SI: 7 → 10 pages.
-- [x] **Length, second trim (25 Oct).** The full Section 3 (methods) moved verbatim to an SI section, "Detailed methods". The main text keeps a compact Section 3 with every label, both propositions, the U-cost and EIG equations and Table T1.
-  - Main text: 23 → 19 pages, about 18,000 → 15,300 words of PDF text (including references and table text); Section 3 source 4,326 → 1,831 words.
-  - SI: 10 → 15 pages.
-- [ ] **Length, remaining.** About twice AQT's typical upper end (8,000 words), which AQT allows ("any length", if the content justifies it). The next candidates are Section 6 (boundary-local decoding, C-B/E1/ES1 detail) and Section 2.4 (Fisher information). Author decision; a cover-letter sentence can justify the length.
-- [ ] **Preprint.** Decide whether to post the submitted version on arXiv (AQT allows it).
-- [ ] **Code DOI.** Code is local only (no push, per the 24 Oct decision). The code-availability text promises release before publication; keep that promise or change the text.
-- [ ] **Suggested reviewers**, if the submission system asks: chosen by the authors.
+## AQT format and house style (D-067)
+- [x] Abstract: 196 words, impersonal, no references; title in title case; 7 keywords.
+- [x] American English throughout the text and every generated caption. One quoted frozen-record string in an SI provenance table keeps its original spelling.
+- [x] "Figure" and "Equation" in the text; "Supporting Information".
+- [x] Back matter in Wiley order: Supporting Information note, Acknowledgements (with funding), Conflict of Interest, Author Contributions, Data Availability Statement.
+- [x] Vector figures; three-rule tables; numbered references, one consistent style.
+- [ ] **Table of Contents entry:** 50–60 words (`TOC_ENTRY.md`), and an image of 55 × 50 mm.
+- [ ] Final cover letter (`cover_letter_DRAFT.md`): date and signature.
+- [ ] Suggested reviewers, if the submission system asks; the authors choose.
 
-## Revision stage (not needed for a free-format first submission)
-- [ ] American English throughout.
-  - The generated captions in the approved layers are British. Regenerating them needs a decision record and new asset tests.
-- [ ] "Figure" instead of "Fig."; "Equation (n)"; axis labels as "variable [unit]"; the AQT LaTeX template.
+## Science and verification (done)
+- [x] Held-out tests D-061, D-063 and D-064; claims at their evidence class and tested scope.
+- [x] Faithful AWQPE checked against the published AQT version (D-065).
+- [x] Neutral naming of the arXiv:2509.05010 design (SV, SV stitching) and a consistent ε = 0.9 floor statement (D-066).
+- [x] Every number is a generated macro with source hashes; the tests pass; all builds have 0 errors and 0 undefined references.
 
-## Done (24 Oct 2026, D-062)
-- [x] Decoder-centred revision.
-  - New Section 7 with Table T8 and Figure F9.
-  - Every number comes from generated macros with source hashes (`Paper/C/generated_s3`, tests in `research/tests/test_paper_c_assets_s3.py`).
-- [x] Abstract at most 200 words, impersonal; title in title case; 7 keywords.
-- [x] Three-author front matter with corresponding author and ORCIDs. The consent note is a source comment only and does not appear in the PDF.
-- [x] Builds:
-  - `Paper/C/build/C_master.pdf`, `C_supplementary.pdf` and both single-column checks;
-  - 0 errors, 0 undefined references.
-- [x] Cover letter draft (`cover_letter_DRAFT.md`) and guideline check (`AQT_GUIDELINES_CHECK.md`).
-
-## D-063 additions (25 Oct 2026)
-- [x] Held-out test D-063 run and written into Paper C (Section 7.5, Table T9; SI noise table and decoder notes):
-  - noise 18/18 PASS;
-  - widths 5/6 PASS (trellis vs carry-aware stitching fails at m = 6);
-  - head-to-head with arXiv:2509.05010 8/8 PASS;
-  - geometry equivalent at n = 24, not at n = 12 (upper bound at the margin).
-- [x] Aer end-to-end validation at n = 16 and 24 (readout, jitter): 8/8 intervals include zero; intervals are wide.
-- [x] Abstract updated; still at most 200 words (187).
-- [ ] **Blocking: Dr Shukla checks our reimplementation of his decoder** (`research/overlap/shukla_vedula.py`; D-063 amendment 1 explains the reading) and the description in Section 7.5 and the SI. Send it with the derivation note.
+## Open, not blocking
+- [ ] The decoder reading of arXiv:2509.05010 (SV stitching) has not been confirmed in writing by its authors. The paper says that it is our reimplementation, using the reading most favourable to the design.
+- [ ] **Code release.** Push the code and add a Zenodo DOI, or keep "DOI at acceptance". Decide about the early snapshot already visible on the public branch.
+- [ ] **arXiv.** Check whether your account needs an endorsement for quant-ph. Post the submitted version after submission.

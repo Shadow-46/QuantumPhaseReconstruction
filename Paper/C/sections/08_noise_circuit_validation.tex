@@ -4,8 +4,8 @@
 
 \subsection{Analytic noise channels}\label{sec:p9}
 
-Under four stylised analytic channels (Section~\ref{sec:noisemethod}), noise-aware \Dtwo{} beat faithful \awqpe{} at
-$\epssafe$ in \PnineFoneSig{} of \PnineCells{} cells, by \PnineFoneMin{} to \PnineFoneMax{} pts \CONF{}. Modelling the
+Under four stylized analytic channels (Section~\ref{sec:noisemethod}), noise-aware \Dtwo{} beat faithful \awqpe{} at
+$\epssafe$ in \PnineFoneSig{} of \PnineCells{} cells, by \PnineFoneMin{} to \PnineFoneMax{} pts \CONF{}. Modeling the
 noise mattered little for point accuracy (\PnineFtwoSig{} of 12 cells) but much for stopping: the ideal-model
 posterior under-covered in \PnineIdealBelow{} of \PninePrimaryStopCells{} primary cells and the noise-aware posterior
 in \PnineAwareBelow{} \CONF{}. A misspecified posterior becomes overconfident and stops early, so a calibrated stopping
@@ -13,7 +13,7 @@ rule needs a likelihood that models the noise. The cell-level results are in the
 
 \subsection{Circuit-level validation}\label{sec:p10}
 
-Aer circuit simulation agrees with the kernel model of Eq.~\eqref{eq:kernel} at the tested sample sizes: over
+Aer circuit simulation agrees with the kernel model of Equation~\eqref{eq:kernel} at the tested sample sizes: over
 \PtenaBlocks{} blocks the mean total-variation distance was \PtenaMeanTV{}, consistent with sampling noise, and
 end-to-end decoding agreed within sampling error \VALID{}. The agreement is consistent with the analytical sampling
 model at the tested sample size; it does not establish equivalence between the circuit and analytical models for
@@ -25,5 +25,5 @@ readout error and jitter, counts sampled through Aer circuits and from the analy
 noise-aware trellis, give success rates that differ by \DsxAerMin{} to $+$\DsxAerMax{} points, with \DsxAerZero{} of
 \DsxAerComparisons{} intervals including zero (\DsxAerTrials{} trials each) \VALID{}. At this sample size the intervals
 are wide, so the check rules out large discrepancies, not small ones.
-Gate-level depolarisation is only approximately global, so the qualitative depolarisation conclusions hold but the
+Gate-level depolarization is only approximately global, so the qualitative depolarization conclusions hold but the
 exact numbers are not circuit-level predictions (\SI{}).

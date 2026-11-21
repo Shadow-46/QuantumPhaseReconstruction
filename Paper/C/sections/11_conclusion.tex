@@ -4,7 +4,7 @@
 In windowed quantum phase estimation, the largest gain we could confirm comes from how the counts are decoded, not
 from which windows are measured. Each conclusion below holds within the scope of its own test.
 \begin{itemize}
-  \item \emph{Decoding.} The windowed likelihood factorises as an exact chain, and a finite-state trellis decoder
+  \item \emph{Decoding.} The windowed likelihood factorizes as an exact chain, and a finite-state trellis decoder
   computes the cell-MAP decision of a truncated model in time linear in $n$ for fixed state depth and window widths;
   the truncation is validated numerically. On identical measurement records within each comparison it raises exact success over \awqpebl{} by
   $+$\SthreeGblTwelve{} to $+$\SthreeGblForty{} points and over faithful \awqpe{} by $+$\SthreeGfSafeTwelve{} to
@@ -12,7 +12,7 @@ from which windows are measured. Each conclusion below holds within the scope of
   A second held-out test confirms the gain under readout and jitter noise, at 2- and 6-bit windows against faithful
   \awqpe{}, and on the overlapping-block design of Ref.~\cite{modularshor2025} against its own decoder \CONF{}; with
   6-bit windows the trellis did not beat a carry-aware stitch on overlap data by the pre-declared one-point margin.
-  A third confirms the gain over faithful \awqpe{} at every shot budget tested and under the tested depolarising
+  A third confirms the gain over faithful \awqpe{} at every shot budget tested and under the tested depolarizing
   noise; against \awqpebl{} on overlap data it falls below the pre-declared one-point margin from 16 shots per window.
   A tuned particle posterior comes within one percentage point of the trellis in the tested settings, which suggests
   that the lever is primarily near-Bayes decoding; the trellis reaches it deterministically, exactly for its
@@ -31,8 +31,8 @@ from which windows are measured. Each conclusion below holds within the scope of
   tolerance, and stays calibrated under noise only if its likelihood models the noise \CONF{}.
 \end{itemize}
 These results are obtained in an analytically exact kernel model validated against circuit simulation, with
-stylised analytic noise and no hardware. The decoder tests cover 4-bit windows up to $n=40$, analytic readout and
-jitter noise up to $n=24$, 2- and 6-bit windows at $n=40$ and $36$, and budgets of 4 to 64 shots per window and depolarising noise at
+stylized analytic noise and no hardware. The decoder tests cover 4-bit windows up to $n=40$, analytic readout and
+jitter noise up to $n=24$, 2- and 6-bit windows at $n=40$ and $36$, and budgets of 4 to 64 shots per window and depolarizing noise at
 $n\le24$; the boundary-local tests cover 4-bit windows
 and $n\le32$. Within that scope, an adaptive windowed estimator should spend its classical effort on near-Bayes decoding,
 its quantum budget on information-guided allocation, and its stopping decision on a calibrated posterior.

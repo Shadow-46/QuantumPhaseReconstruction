@@ -13,7 +13,7 @@ $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points for $n=12$--$40$ \CON
 gap widens with $n$. Stitching decoders commit to a reading at every boundary, and each commitment is a chance to be
 wrong; the trellis weighs every window's counts jointly and commits only once. That this is possible in linear time
 for fixed state depth and window widths follows from the exact chain structure of the windowed likelihood
-(Eq.~\ref{eq:chain}), so the classical price of near-Bayes decoding of the truncated model no longer grows as $2^n$. The second held-out test shows the gain is not specific to the ideal
+(Equation~\ref{eq:chain}), so the classical price of near-Bayes decoding of the truncated model no longer grows as $2^n$. The second held-out test shows the gain is not specific to the ideal
 model, to 4-bit windows or to our overlap geometry: it persists under readout and jitter noise, at 2- and 6-bit
 windows, and on the overlapping-block design of Ref.~\cite{modularshor2025}, where the trellis exceeds that design's own
 consistency-check decoder on identical data, and the two overlap geometries differ by less than half a point once both
@@ -33,7 +33,7 @@ free in the sense that the total budget is unchanged. The negative control is eq
 is the textbook measure of how informative a measurement is about a continuous parameter, yet as an allocation signal
 it was strongly harmful. In a windowed estimator, the quantity that matters is the reliability of discrete bit
 decisions at chunk boundaries. Fisher information measures local sensitivity, and in the ideal model it does not
-depend on the phase at all (Eq.~\ref{eq:fisher}).
+depend on the phase at all (Equation~\ref{eq:fisher}).
 
 \paragraph{Overlap pays against weak decoding or naive allocation}
 For a stitching decoder, an overlap block resolves which side of a boundary the phase lies on, something that more
@@ -67,7 +67,7 @@ decision. For O-bridge, the remaining disagreements changed the outcome of almos
 \paragraph{Stopping is valuable mainly for calibration}
 Credible stopping saves a large fraction of shots at fine tolerance. Its more important property is that it holds its
 nominal coverage out of sample, where development-tuned fixed budgets can fail (Section~\ref{sec:p8}). Under noise, that
-calibration depends on the likelihood modelling the noise. A misspecified posterior stops too early, even when point
+calibration depends on the likelihood modeling the noise. A misspecified posterior stops too early, even when point
 accuracy is barely affected (Section~\ref{sec:p9}).
 
 \subsection{Relation to Bayesian and adaptive phase estimation}

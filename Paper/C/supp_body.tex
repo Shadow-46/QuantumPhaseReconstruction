@@ -13,20 +13,17 @@
 
 \begin{document}
 \begin{frontmatter}
-\title{Supplementary Information: Decoding, not overlap, carries the gain in windowed quantum phase estimation}
-%% CONSENT PENDING for author 3 (see C/frontmatter.tex).
+\title{Supporting Information: Decoding, Not Overlap, Carries the Gain in Windowed Quantum Phase Estimation}
 \author[inst1]{Sanjay Lakshmanan R}
 \author[inst1]{S. Sountharrajan}
-\author[inst2]{Alok Shukla}
 \address[inst1]{Department of Computer Science and Engineering,
 Amrita Vishwa Vidyapeetham, Chennai, India}
-\address[inst2]{School of Arts and Sciences, Ahmedabad University, Ahmedabad, India}
 \begin{abstract}
 This supplement documents the implementation choices for faithful \awqpe{}, the development-stage and validation
 phases, the cell-level unified-controller results, the BLAO pilot, development run and V7 map, the P10 provenance
 status, the full methods, the proofs for the overlap model, the trellis toolkit validation, the overlap development
 study, the secondary quantities of the held-out decoder test D-061, the noise family of D-063 and our reimplementation
-of the overlapping-block decoder, the particle-filter baseline of D-064, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labelled as in
+of the overlapping-block decoder, the particle-filter baseline of D-064, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labeled as in
 the main text.
 \end{abstract}
 \end{frontmatter}
@@ -35,7 +32,7 @@ the main text.
 %% remains there). References outside Section 3 are rewritten as main-text numbers.
 \section{Detailed methods (main text, Section~3)}\label{si:methods}
 
-This section gives the full methods summarised in Section~3 of the main text, with every design constant. Its
+This section gives the full methods summarized in Section~3 of the main text, with every design constant. Its
 subsections follow the main-text order.
 
 \subsection{Experimental architecture}\label{sec:architecture}
@@ -52,13 +49,13 @@ A decoder then maps the final counts to an estimate. The true phase is used only
 leakage firewall enforces this: the allocation, overlap, stopping and controller modules are forbidden from importing
 the evaluator or the simulator's truth accessors, and an abstract-syntax-tree test checks the rule.
 
-Four decoders of the original programme appear in Table~1 of the main text; Section~7 of the main text adds the
+Four decoders of the original program appear in Table~1 of the main text; Section~7 of the main text adds the
 trellis decoder, a carry-aware stitching rule and our reimplementation of an overlapping-block decoder. Only faithful
 \awqpe{} is \awqpe{}.
 \begin{itemize}
   \item \emph{Faithful \awqpe{}} (Section~2.2 of the main text), at $\varepsilon=0.9$ and at $\epssafe$.
   \item \emph{\Dtwo{}}, a grid likelihood decoder. It forms the posterior over $\varphi$ on a fine uniform grid from the
-  counts of all blocks, under Eq.~(1) of the main text and a uniform prior, and reports the rounded maximum a posteriori
+  counts of all blocks, under Equation~(1) of the main text and a uniform prior, and reports the rounded maximum a posteriori
   (MAP) point. \Dtwo{} is the natural way to fuse blocks that overlap. It is not \awqpe{}, and every allocation or
   overlap effect is reported within each decoder, so that a gain from better decoding is never attributed to
   adaptivity.
@@ -79,13 +76,13 @@ Proposition~2 of the main text states this result and its proof.
 Three consequences matter here.
 \begin{itemize}
   \item \Dtwo{} reports the rounded MAP \emph{point}, which is not the cell-MAP decoder.
-  \item The right-hand side of Eq.~(7) of the main text bounds every decoder, including \awqpebl{}, on the same data.
+  \item The right-hand side of Equation~(7) of the main text bounds every decoder, including \awqpebl{}, on the same data.
   \item The optimality holds for the prior $p$. Under the uniform prior it applies to uniformly drawn phases, not to
   the enriched strata of our test pools.
   \item $\pi(c\mid D)$ is an integral over the cell. The likelihood grid evaluates it with $2^r$ points per cell, a
   first-order rule that is exact only for a uniform prior on the grid. Sections~\ref{si:ladder} and~\ref{si:d1} therefore use a
   midpoint rule refined until stable and checked against Gauss--Legendre quadrature. The proposition is a statement
-  about the exact posterior. The numerical values approximate the bound of Eq.~(7) of the main text; they do not
+  about the exact posterior. The numerical values approximate the bound of Equation~(7) of the main text; they do not
   certify it.
 \end{itemize}
 We use cell-MAP as an exploratory yardstick in Sections~\ref{si:ladder} and~\ref{si:d1}.
@@ -127,7 +124,7 @@ The same allocation loop is run with five other signals, each fixed a priori:
   \item uniformly random block choice;
   \item Fisher information (Section~2.4 of the main text), the pre-declared negative control.
 \end{itemize}
-A myopic one-step oracle that uses realised counterfactual outcomes is computed as a reference only, and is tagged as
+A myopic one-step oracle that uses realized counterfactual outcomes is computed as a reference only, and is tagged as
 such.
 
 \paragraph{Design (P5)}
@@ -147,10 +144,10 @@ at most $A$ overlap batches per trial:
   \item \emph{O-bridge$_j$} measures a window of width $m_j$ at offset $K_j-1$, where $K_j=k_{j+1}$ is the number of
   bits above boundary $j$.
 \end{itemize}
-Both are priced by Eq.~(2) of the main text.
+Both are priced by Equation~(2) of the main text.
 
 Measuring overlapping scales is a classical idea in phase estimation. Kitaev's algorithm and its descendants resolve the
-carry between successive powers through consistency between neighbouring measurements
+carry between successive powers through consistency between neighboring measurements
 \cite{kitaev1995,svore2014,higgins2007}, and robust phase estimation tolerates errors by the same redundancy
 \cite{kimmel2015,rudinger2017}. What is specific here is twofold:
 \begin{itemize}
@@ -161,8 +158,8 @@ carry between successive powers through consistency between neighbouring measure
 \end{itemize}
 
 \paragraph{Triggers}
-The adaptive arm (B4 in our labelling) chooses at each step between all chunk blocks and every overlap candidate, by
-the same expected-information-gain score (Eq.~\ref{eq:eig}). A \emph{gated} trigger restricts overlap candidates to
+The adaptive arm (B4 in our labeling) chooses at each step between all chunk blocks and every overlap candidate, by
+the same expected-information-gain score (Equation~\ref{eq:eig}). A \emph{gated} trigger restricts overlap candidates to
 boundaries whose currently decoded lower part, under faithful $\varepsilon=0.9$ chunk decoding, is exactly $10\cdots0$.
 This is the observable signature of the floor in Section~2.3 of the main text.
 
@@ -178,7 +175,7 @@ evaluated with \Dtwo{} only.
 An overlap arm and a shots-only arm consume different U-queries. To match them we continue the shots-only policy
 (uniform, or eig\_cell on chunks only) along a single path on the same CRN streams. The path's decisions do not
 depend on the matching target, and the decoder is evaluated after every batch. For a target equal to the overlap arm's
-realised U, two points on the path are recorded:
+realized U, two points on the path are recorded:
 \begin{itemize}
   \item the \emph{upper bracket}, the first path point with U at least the target;
   \item the \emph{lower bracket}, the last path point with U at most the target.
@@ -252,13 +249,13 @@ Before any stochastic run, the decoder passed seven exhaustive checks \VALID{}:
 In the infinite-shot limit both decoders are always correct on the validated sets, so any benefit of \awqpebl{} is a
 finite-shot effect. V7 computes that effect exactly from the kernel. It gives the probability of rescue,
 $R(r_j,S)=P(\text{\awqpeext{} wrong},\ \text{\awqpebl{} right})$, and of harm, $H(r_j,S)$, the reverse, for
-$S\in\{4,8,16\}$ shots per block (Fig.~5 of the main text). The pre-declared gate was integrated $R\ge H$ over uniform
+$S\in\{4,8,16\}$ shots per block (Figure~5 of the main text). The pre-declared gate was integrated $R\ge H$ over uniform
 $r_j$. It holds in \VsevenCellsRgeH{} of \VsevenCells{} cells \VALID{}, with smallest margin \VsevenMinMargin{}.
 
 \paragraph{Placement (Track A)}
 Separately from the decoder, we asked whether placing overlap by a boundary-local objective beats the frozen global
 placement. The local objective was the information about the local $(K_j+1)$-bit cell, rather than the $n$-bit cell
-of Eq.~\eqref{eq:eig}. The timing rule was left as the frozen global one. A pre-declared novelty check (D3) measured
+of Equation~\eqref{eq:eig}. The timing rule was left as the frozen global one. A pre-declared novelty check (D3) measured
 how often the two rules agree at the first overlap decision, where the two arms share an identical posterior under
 CRN. If they agree almost always, the comparison has no content. A practical threshold $\delta_A=0.25$ percentage
 points was fixed before data, and a 90\% upper bound below it stops the track at the development stage.
@@ -321,7 +318,7 @@ We account four resources. Using the vocabulary of early-fault-tolerant phase es
   O-ext windows used in C-B, E1 and ES1 therefore need one more control qubit (five for 4-bit chunks) than the chunks;
   \item \emph{maximal controlled power} (maximal evolution time): $2^{n-1}$ for the last chunk. Overlap never increases
   it, since O-ext$_j$ reaches $2^{k_{j+1}}\le2^{n-1}$;
-  \item \emph{total controlled-$U$ applications} (total evolution time): our U-queries, Eq.~(2) of the main text, the
+  \item \emph{total controlled-$U$ applications} (total evolution time): our U-queries, Equation~(2) of the main text, the
   currency of every equal-cost comparison;
   \item \emph{classical cost}.
 \end{itemize}
@@ -344,16 +341,16 @@ posterior entirely. At $n=32$ the grid would hold at least $2^{34}$ points per t
 Three channels act on the kernel distributions:
 \begin{itemize}
   \item symmetric readout error with probability $p$;
-  \item a global depolarising channel per block, with $\lambda=1-e^{-\gamma q}$ and $q$ from Eq.~(2) of the main text, so
+  \item a global depolarizing channel per block, with $\lambda=1-e^{-\gamma q}$ and $q$ from Equation~(2) of the main text, so
   that low-order blocks are exponentially noisier;
   \item Gaussian control-phase jitter of standard deviation $\sigma$, which is an exact per-frequency damping of the
-  cosine sum in Eq.~(1) of the main text.
+  cosine sum in Equation~(1) of the main text.
 \end{itemize}
 The noise-aware \Dtwo{} uses the true channel in its likelihood, and the ideal \Dtwo{} ignores it. The four primary
 settings were declared before the development data:
 \begin{itemize}
   \item readout $p=0.03$;
-  \item depolarisation $\gamma=10^{-5}$;
+  \item depolarization $\gamma=10^{-5}$;
   \item jitter $\sigma=0.02$;
   \item all three combined, with readout $0.02$, $\gamma=10^{-5}$ and jitter $0.02$.
 \end{itemize}
@@ -365,14 +362,14 @@ family has 36 cells and three sub-families:
   \item (F2) noise-aware against ideal \Dtwo{};
   \item (F3) stopping coverage at $\tau=2^{-n}$, noise-aware against ideal posterior.
 \end{itemize}
-These are stylised channels. The published version of Ref.~\cite{wqpe2025} instead simulates gate-level Pauli
-(bit-flip, phase-flip, combined and depolarising) and dephasing noise, and compares \awqpe{} with standard QPE rather
+These are stylized channels. The published version of Ref.~\cite{wqpe2025} instead simulates gate-level Pauli
+(bit-flip, phase-flip, combined and depolarizing) and dephasing noise, and compares \awqpe{} with standard QPE rather
 than decoders on the same counts. We did not reproduce those simulations.
 
 \paragraph{Circuit-level validation (P10)}
 Block circuits were built and executed in Qiskit Aer \cite{qiskit2024}. P10a compares Aer-sampled outcome distributions
-with Eq.~(1) of the main text and decodes Aer counts end to end. P10b compares Aer readout error, control-phase jitter and
-gate-level two-qubit depolarisation, applied after each repeated controlled-$U$, with the analytic channels.
+with Equation~(1) of the main text and decodes Aer counts end to end. P10b compares Aer readout error, control-phase jitter and
+gate-level two-qubit depolarization, applied after each repeated controlled-$U$, with the analytic channels.
 
 \subsection{Protocol and statistics}\label{sec:protocol}
 
@@ -409,7 +406,7 @@ stored values to $(b+1)/(N+1)$ and recomputing Holm leaves every decision unchan
 
 \paragraph{Two success metrics}
 The allocation, overlap, stopping, unified and noise experiments (P5--P9) score \tolmetric{}, which accepts either
-neighbour of a near-tie. The boundary-local experiments (the development run, C-B, E1 and ES1) and the decoder tests
+neighbor of a near-tie. The boundary-local experiments (the development run, C-B, E1 and ES1) and the decoder tests
 score the stricter
 \exactmetric{}. Numbers on the two metrics are not comparable, and every table states which metric it uses.
 
@@ -543,7 +540,7 @@ for sizing.
 \section{Implementation of faithful AWQPE}\label{si:impl}
 
 Faithful \awqpe{} follows Algorithms~1 and~2 of Ref.~\cite{wqpe2025}. It was implemented from \AWQPEarxiv{} and
-later checked against the published version, whose Algorithms~1 and~2, modular minimum (its Eq.~2.1) and
+later checked against the published version, whose Algorithms~1 and~2, modular minimum (its Equation~2.1) and
 correctness analysis (its Theorem~2.5 and Appendix~A, which exclude the rounded half-way case by assumption) are
 unchanged. Five points where
 the pseudocode admits more than one reading were fixed before any experiment:
@@ -565,7 +562,7 @@ for bit, including the printed counts. The $\varepsilon=0.9$ failure floor
 \awqpeext{} and \awqpebl{} are new decoders. Each reduces exactly to faithful \awqpe{} when no overlap block is present,
 and neither is called \awqpe{}.
 
-\section{Baselines and characterisation (P1--P4)}\label{si:p2p4}
+\section{Baselines and characterization (P1--P4)}\label{si:p2p4}
 
 These phases ran on the development split only. They are validation \VALID{} or development \DEVONLY{} evidence and
 carry no claims.
@@ -633,7 +630,7 @@ the upper band and \CBHarmOutsideNine{} outside both, of \CBHarmNine{} \EXPLOR{}
 
 \section{Posterior-free overlap (ES1): secondary quantities}\label{si:es1}
 
-ES1 was added after the original programme was frozen, under its own decision records:
+ES1 was added after the original program was frozen, under its own decision records:
 \begin{itemize}
   \item a development pilot on the development split, with a pre-declared go/no-go rule;
   \item a protocol frozen by hash before any held-out data;
@@ -692,7 +689,7 @@ overlap alone nor the decoder alone produces it.
 On the identical C-B trajectories, \awqpebl{} exceeded the frozen \Dtwo{} decoder by $+$\CBDtwoDeltaNine{} pts
 [\CBDtwoCILoNine, \CBDtwoCIHiNine] at $\varepsilon=0.9$ (\CBPblNine{} against \CBPdtwoNine{}) \EXPLOR{}. This is
 descriptive only and has a caveat. \Dtwo{} is a grid point-MAP decoder, rounded to $n$ bits. It is not a rule that
-maximises the posterior mass of each $n$-bit numerator, and a numerator-MAP decoder could behave differently on this
+maximizes the posterior mass of each $n$-bit numerator, and a numerator-MAP decoder could behave differently on this
 metric. We make no claim that \awqpebl{} outperforms likelihood decoding in general.
 
 \paragraph{Comparison with an approximate Bayes decoder (exploratory)}
@@ -761,21 +758,21 @@ That matches the small \Dtwo{} effect of main text, Section~5.
 %% D-062 trim: moved verbatim from main-text Section 9.1.
 \section{Analytic noise channels (detail of main text, Section~9.1)}\label{si:p9}
 
-The four primary noise settings (main text, Section~3.7) are stylised analytic channels. The results below
+The four primary noise settings (main text, Section~3.7) are stylized analytic channels. The results below
 concern decoders and stopping under those channels.
 
 \paragraph{F1: noise-aware decoding against faithful AWQPE}
 At a fixed 16 shots per block, noise-aware \Dtwo{} beat faithful \awqpe{} at $\epssafe$ in \PnineFoneSig{} of
-\PnineCells{} cells (Table~\ref{tab:T6}, Fig.~\ref{fig:F8}) \CONF{}. The gains ranged from \PnineFoneMin{} to
+\PnineCells{} cells (Table~\ref{tab:T6}, Figure~\ref{fig:F8}) \CONF{}. The gains ranged from \PnineFoneMin{} to
 \PnineFoneMax{} pts. The largest was under combined noise at $n=16$, with \PnineCombSixteenAware\% against
 \PnineCombSixteenSafe\%.
 
-\paragraph{F2: the value of modelling the noise}
-Modelling the noise in the likelihood mattered for point accuracy in only \PnineFtwoSig{} of 12 cells (F2) \CONF{}.
+\paragraph{F2: the value of modeling the noise}
+Modeling the noise in the likelihood mattered for point accuracy in only \PnineFtwoSig{} of 12 cells (F2) \CONF{}.
 Under a single weak or moderate channel, a likelihood decoder that ignores the noise loses little.
 
 \paragraph{F3: stopping coverage}
-Modelling the noise mattered most for stopping.
+Modeling the noise mattered most for stopping.
 \begin{itemize}
   \item The ideal-model posterior under-covered (coverage below $0.95$) in \PnineIdealBelow{} of
   \PninePrimaryStopCells{} primary cells.
@@ -796,7 +793,7 @@ that models the noise, even where point accuracy hardly depends on it.
 \section{Circuit-level validation (detail of main text, Section~9.2)}\label{si:p10detail}
 
 \paragraph{Ideal sampling (P10a)}
-The kernel model of Eq.~(1) of the main text agrees with circuit-level sampling at the tested sample sizes \VALID{}; this
+The kernel model of Equation~(1) of the main text agrees with circuit-level sampling at the tested sample sizes \VALID{}; this
 does not establish equivalence for arbitrarily small deviations.
 \begin{itemize}
   \item Over \PtenaBlocks{} Aer-sampled blocks, the mean total-variation distance from the kernel distribution was
@@ -824,9 +821,9 @@ Two of the analytic channels transfer directly to circuit-level noise \VALID{}.
   \item Control-phase jitter: the maximum bin-wise $|z|$ was \PtenbJitterMaxZ{} and the maximum total-variation distance
   \PtenbJitterMaxTV{}.
 \end{itemize}
-Gate-level depolarisation is a different matter, because it is only approximately global. The best-fitting global
+Gate-level depolarization is a different matter, because it is only approximately global. The best-fitting global
 white-noise form leaves \PtenbDepolUnexplainedMin--\PtenbDepolUnexplainedMax\% of the circuit's deviation from the ideal
-distribution unexplained. The fitted depolarising weight also tracks a block's largest controlled power better than its
+distribution unexplained. The fitted depolarizing weight also tracks a block's largest controlled power better than its
 total U-cost. For example, the blocks $(k,m)=(3,2)$ and $(1,4)$ share the largest power $2^4$ but differ in total cost,
 and they have nearly equal weights (\PtenbLambdaThreeTwo{} and \PtenbLambdaOneFour{}) \VALID{}.
 
@@ -834,13 +831,13 @@ and they have nearly equal weights (\PtenbLambdaThreeTwo{} and \PtenbLambdaOneFo
 The trellis study of main text, Section~7 uses windows of widths $2$--$6$, including O-ext and shifted overlap
 windows, so the readout and jitter laws were checked on those shapes as well \VALID{}. None of \AerTwoTests{}
 goodness-of-fit tests on chunk, O-ext and shifted windows was rejected after Holm correction at level $0.01$
-(\AerTwoRejected{} rejections; smallest raw $p=\AerTwoMinP$). Under gate-level depolarisation the global form fitted
+(\AerTwoRejected{} rejections; smallest raw $p=\AerTwoMinP$). Under gate-level depolarization the global form fitted
 less well as the largest controlled power grew (maximum total-variation distance \AerTwoDepolMaxTV{} over
 \AerTwoDepolWindows{} windows), whether or not the window was an overlap window.
 
 \paragraph{Consequence}
-The qualitative depolarisation conclusions of Section~\ref{si:p9} rest on features that circuit noise shares:
-low-order blocks become exponentially noisier, and a misspecified posterior under-covers. The exact depolarisation
+The qualitative depolarization conclusions of Section~\ref{si:p9} rest on features that circuit noise shares:
+low-order blocks become exponentially noisier, and a misspecified posterior under-covers. The exact depolarization
 numbers should not be read as circuit-level predictions.
 
 \section{Approximate Bayes decoder on the E1 data}\label{si:d1}
@@ -855,7 +852,7 @@ decision.
 The first analysis took cell masses from the frozen likelihood grid, with $2^{\DoneRefineNtwelve}$ points per cell at
 $n=12$ and $2^{\DoneRefineNsixteen}$ at $n=16$ (Table~\ref{tab:SD1}). This grid is a first-order quadrature and
 understates the Bayes decoder. At $n=16$, \awqpebl{} exceeded the grid decoder by $+$\DoneQtwoNsixteen{} pts, and at
-$n=12$ it appeared close to it ($+$\DoneQtwoNtwelve{} pts). Both readings are artefacts of the quadrature and are
+$n=12$ it appeared close to it ($+$\DoneQtwoNtwelve{} pts). Both readings are artifacts of the quadrature and are
 withdrawn. The table is kept as the record of the analysis as first declared.
 
 \PCwide{C/generated_ext/tab_S_D1}
@@ -944,11 +941,11 @@ changes neither $R_i$ nor $Q_i\bmod2^{m_i}$. For $s_i=0$, $x_i=A+e$ rounds to $A
 \paragraph{Proof of Proposition~4 of the main text}
 We show by induction from $i=B-1$ upward that, unless a failure event of part~2 has occurred, the algorithm holds
 $N^\ast\bmod2^{s_i+m_i}$ after reading window $i$. For $i=B-1$, $s_{B-1}=0$ and $u_{B-1}=N^\ast\bmod2^{m_{B-1}}$ by
-Lemma~B. Suppose the algorithm holds $N^\ast\bmod2^{s_{i+1}+m_{i+1}}$, which by Eq.~\eqref{eq:si:shift} is
+Lemma~B. Suppose the algorithm holds $N^\ast\bmod2^{s_{i+1}+m_{i+1}}$, which by Equation~\eqref{eq:si:shift} is
 $N^\ast\bmod2^{s_i+t_i}$. It therefore knows $R_i$ and, if $t_i\ge1$, the $t_i$ shared bits
 $\lfloor N^\ast/2^{s_i}\rfloor\bmod2^{t_i}$.
 \begin{itemize}
-  \item If $R_i\neq2^{s_i-1}$, the rule's $c_i$ equals the true carry of Eq.~\eqref{eq:si:carry}.
+  \item If $R_i\neq2^{s_i-1}$, the rule's $c_i$ equals the true carry of Equation~\eqref{eq:si:carry}.
   \item If $R_i=2^{s_i-1}$ and $t_i\ge1$, the true carry satisfies $u_i-c_i\equiv\lfloor N^\ast/2^{s_i}\rfloor$ modulo
   $2^{m_i}$, hence modulo $2^{t_i}$. The two candidates $u_i$ and $u_i-1$ differ by one modulo $2^{t_i}\ge2$, so
   exactly one agrees with the known shared bits, and the rule picks the true carry.
@@ -972,7 +969,7 @@ integer, so $p_W(\cdot\mid\varphi')=p_W(\cdot\mid\varphi)$ and $\mu_W(s)=-\log\s
 
 \emph{Part 2.} With equal priors, the Bayes error for a record $D$ of independent shots is
 $\tfrac12\sum_D\min\bigl(P(D\mid\varphi),P(D\mid\varphi')\bigr)\le\tfrac12\sum_D\sqrt{P(D\mid\varphi)P(D\mid\varphi')}$. The
-right-hand side factorises over shots into $\tfrac12\prod_W\bigl(\sum_y\sqrt{p_W(y\mid\varphi)p_W(y\mid\varphi')}\bigr)^{S_W}$
+right-hand side factorizes over shots into $\tfrac12\prod_W\bigl(\sum_y\sqrt{p_W(y\mid\varphi)p_W(y\mid\varphi')}\bigr)^{S_W}$
 over every window of the design; each factor is at most one, so dropping the base design's factors gives
 $\tfrac12\exp\bigl(-\sum_WS_WB_W\bigr)$ over the extra shots. For the exponent, suppose first that the proportions
 $a_W/q(W)$ are rational. Along budgets that are multiples of a common unit, the extra shots are independent
@@ -991,7 +988,7 @@ the two hypotheses; this happens only for a measure-zero set of phases, and the 
       &=\sum_Wa_W\rho_W\le\max_W\rho_W,
   \end{aligned}
 \]
-and the allocation that puts the whole extra budget on a window $W^\ast$ maximising $\rho_W$ attains
+and the allocation that puts the whole extra budget on a window $W^\ast$ maximizing $\rho_W$ attains
 $E=\max_s\mu_{W^\ast}(s)/q(W^\ast)=\rho_{W^\ast}$. \hfill$\square$
 
 \section{Trellis toolkit validation (Stage 1)}\label{si:stage1}
@@ -1015,7 +1012,7 @@ record D-059) \VALID{}. All \SonePass{} passed:
 \section{Overlap development study (D-060)}\label{si:stage2}
 
 Table~\ref{tab:SStageTwo} gives the noiseless cells of the development study described in
-main text, Section~7.3 \DEVONLY{}. Noise cells (readout, depolarising and jitter) are in the
+main text, Section~7.3 \DEVONLY{}. Noise cells (readout, depolarizing and jitter) are in the
 repository summary. The informed allocator makes a fixed maximum number of decisions per trial and then continues
 round-robin; the summary records how often this fallback was used. Development data, one sample per cell and many
 estimands mean that single intervals excluding zero are expected by chance.
@@ -1038,14 +1035,14 @@ Table~\ref{tab:SDsixNoise} gives the 18 tests of family N (main text, Section~7.
 \PCwide{C/generated_d063/tab_S_d063_noise}
 
 \paragraph{Our reimplementation of the overlapping-block stitching}
-The decoder of Ref.~\cite{modularshor2025} keeps the most frequent outcomes of each block and joins neighbouring blocks
+The decoder of Ref.~\cite{modularshor2025} keeps the most frequent outcomes of each block and joins neighboring blocks
 right to left when a consistency check on the shared bits holds, with a one-bit carry correction; enumeration is
 capped and an empty result is a failure. Its pseudocode and worked examples admit several readings of which bits are
 compared and which are concatenated. Before any D-063 data we fixed: the 8 most frequent outcomes per window (ties by
 value); a cap of 64 combinations; the first surviving combination as the estimate; and a consistency check made
-against the right neighbour's \emph{carry-corrected} value, so that the carry propagates through every window. This
+against the right neighbor's \emph{carry-corrected} value, so that the carry propagates through every window. This
 reading reproduces both worked examples of the paper and recovers the answer exactly when every window's outcome
-distribution is known. The literal reading, which checks against the neighbour's raw reading, also reproduces the
+distribution is known. The literal reading, which checks against the neighbor's raw reading, also reproduces the
 worked examples but can reject the true combination even with infinitely many shots: given exact probabilities it
 recovers the answer in only part of uniformly drawn phases at $n=12$ and fewer at $n=24$ (decision record D-063,
 amendment 1). On the held-out data its success was \DsxSvLitTwelve{} at $n=12$ and \DsxSvLitTwentyFour{} at $n=24$, against
