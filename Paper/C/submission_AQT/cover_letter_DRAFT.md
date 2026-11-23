@@ -1,13 +1,4 @@
-# Cover letter: DRAFT, not sent
-
-**Status**
-- Draft prepared 24 October 2026 for review by the corresponding author.
-- Do not send until both authors have approved the manuscript and every blocking item in `SUBMISSION_CHECKLIST_AQT.md` is closed.
-- Square-bracketed items must be completed by the authors. They are deliberately left open rather than invented.
-
----
-
-[Date]
+[Date of submission]
 
 The Editors
 *Advanced Quantum Technologies*
@@ -15,63 +6,49 @@ The Editors
 Dear Editors,
 
 We submit the manuscript **"Decoding, Not Overlap, Carries the Gain in Windowed Quantum Phase Estimation: Held-Out
-Tests of Allocation, Overlap, Decoding, and Stopping"** by Sanjay Lakshmanan R and S. Sountharrajan, for
-consideration as a Research Article.
+Tests of Allocation, Overlap, Decoding, and Stopping"** by Sanjay Lakshmanan R and S. Sountharrajan for consideration
+as a Research Article.
 
-**Why this journal**
+**Why this journal.** Windowed quantum phase estimation measures a phase in short blocks of controlled powers and is a
+practical route to phase estimation on devices with few qubits. The adaptive windowed algorithm (AWQPE) of Shukla and
+Vedula was published in *Advanced Quantum Technologies* (9, e00683, 2026). Our manuscript asks which classical
+adaptations of such an estimator pay at controlled quantum cost, and so addresses this journal's readership directly.
 
-Windowed quantum phase estimation measures a phase in short blocks of controlled powers and is a practical route to
-phase estimation on devices with few qubits. The adaptive windowed algorithm (AWQPE) of Shukla and Vedula was
-published in *Advanced Quantum Technologies* (9(3), e00683, 2026). This manuscript asks which classical adaptations
-of such an estimator pay at controlled quantum cost. It therefore addresses this journal's readership directly.
-
-**Main findings**
-
-Each confirmatory comparison was pre-declared and run once on held-out phases.
-- **Decoding.** The windowed likelihood is an exact chain in the partial phases. A trellis decoder therefore finds
-  the most probable answer in time linear in the register size. On identical measurement data for 12- to 40-bit
-  phases, it raises exact success by 2.0–8.8 percentage points over a boundary-local stitching decoder and by
-  11.5–33.9 points over AWQPE. All nine pre-declared tests pass after Holm correction. Further held-out tests show
-  that the gain over AWQPE persists under readout, jitter and depolarising noise, at 2- and 6-bit windows and at every
-  budget from 4 to 64 shots per window. A sequential Monte Carlo (particle-filter) posterior comes within a point of
-  the trellis, so the gain is that of near-Bayes decoding; the trellis reaches it exactly, deterministically and
-  about three times faster.
+**Main findings.** Each confirmatory comparison was declared in advance and run once on held-out phases.
+- **Decoding.** The windowed likelihood factorizes as an exact chain, so a finite-state trellis decoder computes the
+  most probable answer cell of a truncated model in time linear in the register size. On identical measurement
+  records for 12- to 40-bit registers, it raises exact success by 1.97 to 8.80 percentage points over a
+  boundary-local stitching decoder and by 11.50 to 33.90 points over AWQPE; all nine pre-declared tests pass after
+  Holm correction. Further held-out tests show that the gain over AWQPE persists under readout, jitter and
+  depolarizing noise, at 2- and 6-bit windows and at budgets of 4 to 64 shots per window. A sequential Monte Carlo
+  posterior comes within one percentage point of the trellis, which suggests that the gain is primarily due to
+  near-Bayes decoding; the trellis reaches it deterministically and at lower measured cost.
 - **Overlap.** Overlapping windows outperform round-robin shots, but under near-Bayes decoding a pre-declared
-  equivalence test finds them equivalent, within one percentage point, to shots allocated by expected information
-  gain at equal or lower quantum cost (12-, 24- and 40-bit phases). This revises the view that overlap is itself the
-  practical lever.
-- **Other results.**
-  - A closed-form infinite-shot failure floor of AWQPE at its suggested threshold, removed by a safe threshold.
-  - Information-guided shot allocation.
-  - Calibrated posterior-credible stopping.
+  equivalence test finds fixed overlap and information-guided shot allocation equivalent within one percentage
+  point at matched quantum cost, in the tested configurations.
+- **Other results.** An infinite-shot failure floor of AWQPE at its suggested threshold, characterized in closed form
+  and removed by an a priori safe threshold; information-guided shot allocation; and calibrated posterior-credible
+  stopping.
 
 All results come from an exact simulation model validated against circuit-level simulation; no hardware experiment is
-reported.
+reported, and the manuscript states this as a limitation.
 
-**Related manuscripts**
+**Related manuscripts.** Two companion manuscripts by the first author, both in preparation and not submitted, address
+windowed phase estimation within a modular Shor pipeline. They share no data or results with this manuscript. This
+manuscript has not been submitted elsewhere.
 
-Two companion manuscripts by the first author address windowed phase estimation within a modular Shor pipeline:
-- a method for confidence-guided reconstruction;
-- a controlled failure study.
+**Code and data.** The code, configurations, decision records and frozen analysis outputs will be released under the
+Apache-2.0 license, with an archived DOI, before publication, and can be shared with the editors and reviewers on
+request.
 
-Both are in preparation and have not been submitted. They share no data or results with this manuscript. No version
-of this manuscript has been submitted elsewhere or posted as a preprint [update if an arXiv preprint is posted before
-submission].
-
-**Code and data**
-
-The code, configurations, decision records and frozen analysis outputs will be released under the Apache-2.0
-licence, with an archived DOI, before publication. They can be shared with the editors and reviewers on request.
-
-**Authorship and declarations**
-
-All authors have read and approved the manuscript [to be true before sending]. The authors declare no competing
-interests. [Funding: confirm the statement in the manuscript.]
-
-[Suggested reviewers, if requested by the submission system: to be chosen by the authors. None are proposed here.]
+**Declarations.** Both authors have read and approved the manuscript. The authors declare no conflict of interest.
+The use of a generative AI assistant in preparing the code and text is disclosed in the manuscript ("Use of Generative
+AI"); no research data or results were generated or altered by AI.
 
 Yours sincerely,
 
 S. Sountharrajan (corresponding author)
 Department of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Chennai, India
 s_sountharrajan@ch.amrita.edu
+
+on behalf of both authors

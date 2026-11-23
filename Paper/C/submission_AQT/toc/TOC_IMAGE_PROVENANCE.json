@@ -1,0 +1,11 @@
+{
+ "generator": "research/analysis/scripts/make_paper_c_toc.py",
+ "source": "research/analysis/tables/overlap_stage3_CONFIRMATORY.json",
+ "source_sha256": "34ea7340c17f192e6cedff4e8628bc5bb9873e80e6ab66df56d60b9178312b2c",
+ "content": "D-061 primary: G_f at eps_safe and G_bl, n = 12, 24, 40 (est_pts)",
+ "size_mm": [
+  55,
+  50
+ ],
+ "dpi_raster": 600
+}
