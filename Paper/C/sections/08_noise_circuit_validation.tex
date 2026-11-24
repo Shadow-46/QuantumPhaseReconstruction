@@ -25,5 +25,7 @@ readout error and jitter, counts sampled through Aer circuits and from the analy
 noise-aware trellis, give success rates that differ by \DsxAerMin{} to $+$\DsxAerMax{} points, with \DsxAerZero{} of
 \DsxAerComparisons{} intervals including zero (\DsxAerTrials{} trials each) \VALID{}. At this sample size the intervals
 are wide, so the check rules out large discrepancies, not small ones.
-Gate-level depolarization is only approximately global, so the qualitative depolarization conclusions hold but the
-exact numbers are not circuit-level predictions (\SI{}).
+Gate-level depolarization is only approximately global: the best-fitting global white-noise form leaves
+\PtenbDepolUnexplainedMin--\PtenbDepolUnexplainedMax\% of the circuit's deviation from the ideal distribution
+unexplained \VALID{}. The qualitative depolarization conclusions therefore hold, but the exact numbers are not
+circuit-level predictions (\SI{}).

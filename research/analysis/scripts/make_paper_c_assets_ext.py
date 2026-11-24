@@ -115,7 +115,7 @@ def es1(X: Ext):
                     f"static O-ext + \\awqpebl{{}} ({f_prob(r['p_bl'])}) & {f_pts(r['delta_pts'])} & "
                     f"[{f_pts(r['ci95_pts'][0])}, {f_pts(r['ci95_pts'][1])}] & ${f_p(r['p_holm'])}$ & \\CONF{{}}")
     X.t("tab_T7", tab(
-        f"Posterior-free overlap at larger registers (ES1, a separate held-out test frozen before data, {X.macros['EsTrials']['text']} "
+        f"Posterior-free overlap at larger registers (ES1 \\CONF{{}}, a separate held-out test frozen before data,{X.macros['EsTrials']['text']} "
         "trials per cell). Metric: \\exactmetric{}. One O-ext batch at every internal boundary, placed with no posterior and "
         "decoded by \\awqpebl{}, against round-robin extra chunk shots decoded by faithful \\awqpe{} at the first point with at "
         f"least the same U-queries (on average {X.macros['EsUratio']['text']} times the overlap arm's). No grid posterior is used "
@@ -130,7 +130,7 @@ def es1(X: Ext):
                      f"[{f_pts(s4['ci95_pts'][0])}, {f_pts(s4['ci95_pts'][1])}] & {f_pts(sec['ext_vs_shots_upper']['delta_pts'])} & "
                      f"{f_pts(loc['delta_pts'])}")
     X.t("tab_S_ES1", tab(
-        "ES1 secondary quantities \\EXPLOR{} (descriptive; no tests): $\\Delta$ in points against the round-robin shots "
+        "ES1 secondary quantities \\EXPLOR{} (descriptive; no tests). Metric: \\exactmetric{}. $\\Delta$ in points against the round-robin shots "
         "comparator. Lower bracket; uniform-phase stratum S4 only (95\\% CI); the same static overlap decoded by \\awqpeext{} "
         "instead of \\awqpebl{}; and the counts-only LOCAL trigger arm.",
         "tab:SES1", "llrlrr", "$n$ & $\\varepsilon$ & Lower bracket & S4 only & \\awqpeext{} & LOCAL", body2), [s], "EXPLOR")
@@ -242,7 +242,7 @@ def d1r(X: Ext):
         X.m(f"DrGlGridAgreeLow{nm}", f"{100 * g['agreement_with_gl128'][f'R{min(map(int, r['levels']))}_grid']:.0f}",
             100 * g["agreement_with_gl128"][f"R{min(map(int, r['levels']))}_grid"], s2, f"by_n.{c}.agreement_with_gl128[R(min)_grid] (percent)", "EXPLOR")
     X.t("tab_S_D1R", tab(
-        "Refined Bayes cell-MAP decoder on the E1 data \\EXPLOR{} (post hoc; D-052). Cell masses by quadrature with $2^R$ points "
+        "Refined Bayes cell-MAP decoder on the E1 data \\EXPLOR{} (post hoc; D-052). Metric: \\exactmetric{}. Cell masses by quadrature with $2^R$ points "
         "per cell: the frozen grid rule (left-edge weighted) and the midpoint rule. Agreement: share of F-ext trials in "
         "which the two rules choose the same cell (\\%). Success of cell-MAP on F-ext (grid, mid) and on the shots-only path "
         "(mid); Q1 = cell-MAP(F-ext) $-$ cell-MAP(shots), Q2 = \\awqpebl{} $-$ cell-MAP(F-ext) at $\\varepsilon=0.9$, in "
@@ -286,7 +286,8 @@ def uniform(X: Ext):
     s4 = p8[(p8.stratum == "S4_uniform") & p8.arm.str.startswith("stop")]
     X.m("UniPeightMinCov", f_prob(float(s4.coverage.min())), float(s4.coverage.min()), "p8_test_strata.csv", "min coverage, stop arms, S4_uniform", "DESCR")
     X.t("tab_S_Uniform", tab(
-        "Uniform-phase sensitivity \\EXPLOR{} (descriptive). The primary estimands weight the pre-declared strata equally, "
+        "Uniform-phase sensitivity \\EXPLOR{} (descriptive). Each row uses the metric of its own test (column 2), and "
+        "tolerance rows are not comparable with exact-numerator rows. The primary estimands weight the pre-declared strata equally, "
         "and several strata over-represent boundary-hard or near-tie phases. Shown here is the effect restricted to the "
         "uniform stratum S4, which corresponds to a uniform prior on $\\varphi$, next to the primary estimate (points). "
         "S4 values are point estimates from committed per-stratum summaries; P6 has no per-stratum primary summary. "

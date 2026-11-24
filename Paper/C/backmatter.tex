@@ -54,14 +54,9 @@ own statistical procedures: phase-cluster bootstraps, sign-flip tests and $(b+1)
 general conventions of paired comparisons and Holm correction.
 
 \section*{Reproducibility and Provenance}
-Every quantitative statement in this paper is generated from frozen analysis outputs by a script that reads only those
-summaries, never raw data. Each number is typeset from a generated macro whose source file and field are recorded
-alongside it. The experimental record was frozen before writing (tag \FreezeTag). For every run used here, the freeze
-manifest lists its launch commit, configuration hash, raw-data fingerprint, output hashes and evidence class. The
-trellis toolkit, the development study and the held-out tests D-061, D-063 and D-064 were run after that tag under
-later decision records; their numbers enter through separate generated layers with their own source hashes, and their
-runs are added to the manifest in the same form.
-
-Each confirmatory test was frozen in a decision record before its single run on a fresh held-out pool. Monte Carlo
-sign-flip p-values are reported as $(b+1)/(N+1)$. Quantities recorded during the project that cannot be reproduced from
-the frozen artifacts are excluded and listed in the \SI{}.
+Every number, table and figure is typeset from a generated file produced by a script that reads only frozen analysis
+summaries, never raw data, and records each source file and its hash. The experimental record was frozen before writing
+(tag \FreezeTag); later runs, among them the held-out decoder tests D-061, D-063 and D-064, were declared in their own
+decision records and enter through separate generated layers. Each confirmatory test was frozen before its single run
+on a fresh held-out pool. The list of runs with their launch commits, configuration hashes and data fingerprints, and
+the quantities excluded because they cannot be reproduced from the frozen artifacts, are given in the \SI{}.

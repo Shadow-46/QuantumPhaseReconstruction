@@ -153,7 +153,7 @@ def stage3(X: S3):
     X.m("SthreeExtShTwoMax", fp(max(sh2)), max(sh2), s, "max over cells (m>=3) of EXT_minus_SH2_trellis_same_base", "DESCR")
     X.m("SthreeShTwoCells", f_int(len(sh2)), len(sh2), s, "count of cells with an SH2 arm", "DESCR")
     X.t("tab_S_Stage3_secondary", tab(
-        "D-061 secondary quantities \\EXPLOR{} (held-out data, descriptive, no tests). Overlap arm EXT (one O-ext batch "
+        "D-061 secondary quantities \\EXPLOR{} (held-out data, descriptive, no tests). Metric: \\exactmetric{}. Overlap arm EXT (one O-ext batch "
         "per boundary) against informed shot allocation over chunks (SI) and round-robin chunk shots (RR), all decoded by "
         "the trellis decoder, in points. Lower bracket: last comparator point with $U\\le U(\\text{EXT})$ (equal or lower "
         "cost); upper bracket: first point with $U\\ge U(\\text{EXT})$, with the mean cost ratio. Last column: trellis "
@@ -201,7 +201,7 @@ def stage2(X: S3):
         body.append(f"${m}$ & ${n}$ & {fp(a['est_pts'])} {ci(a)} & {fp(b['est_pts'])} {ci(b)} & "
                     f"{fp(c['est_pts'])} {ci(c)} & {fp(e['est_pts'])}")
     X.t("tab_S_Stage2", tab(
-        "Development study (D-060) \\DEVONLY{}: overlap against shots across window widths $m=2$--$6$ and registers up to "
+        "Development study (D-060) \\DEVONLY{}, metric \\exactmetric{}: overlap against shots across window widths $m=2$--$6$ and registers up to "
         f"$n=40$ ({X.macros['StwoTrials']['text']} trials over {X.macros['StwoCells']['text']} cells; the "
         f"{X.macros['StwoIdealCells']['text']} noiseless cells are shown). EXT $-$ SI: one O-ext batch per boundary "
         "against informed shot allocation over chunks, at the lower (equal or lower cost) and upper bracket. EXT $-$ RR: "

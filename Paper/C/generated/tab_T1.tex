@@ -1,22 +1,41 @@
 %% GENERATED (tab_T1); sources: static text; evidence: mixed
 \begin{table}
-\centering\small
-\caption{Decoders, arms and evidence classes used in this paper. \Dtwo{}, \awqpeext{} and \awqpebl{} are not \awqpe{}.}\label{tab:T1}
-\begin{tabular}{p{0.22\linewidth}p{0.48\linewidth}p{0.2\linewidth}}
+\centering\footnotesize\linespread{1}\selectfont
+\caption{Glossary of the decoders, measurement arms, metrics and evidence classes used in this paper (definitions only; no data). Only faithful \awqpe{} is the algorithm of Ref.~\cite{wqpe2025}; the other decoders, including \Dtwo{}, \awqpeext{} and \awqpebl{}, are not \awqpe{}.}\label{tab:T1}
+\begin{tabular}{p{0.2\linewidth}p{0.55\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
 \toprule
-Name & Definition & Role \\
+Name & Definition & Used in \\
 \midrule
-Faithful \awqpe{} & Algorithms 1+2 of Shukla \& Vedula (arXiv v3), at $\varepsilon=0.9$ and $\epssafe$ & baseline decoder \\
-\Dtwo{} & grid maximum-a-posteriori likelihood decoder over all blocks & reference decoder \\
-\awqpeext{} & \awqpe{} extended with overlap blocks (whole-lower-part rule) & P6 extended decoder \\
-\awqpebl{} & boundary-local certified substitution using one overlap block & BLAO decoder \\
-F-ext / G-ext & frozen global-EIG overlap trajectory, ungated / gated trigger & overlap arms \\
-Shots-only & frozen P5 information-gain allocation without overlap & equal-U comparator \\
+\multicolumn{3}{l}{\emph{Decoders}} \\
+Faithful \awqpe{} & Algorithms 1+2 of Shukla \& Vedula (arXiv v3); $\varepsilon=0.9$ or $\epssafe$ & all tests \\
+\Dtwo{} & grid MAP likelihood decoder over all blocks & P5--P9 \\
+\awqpeext{} & \awqpe{} plus overlap blocks (whole-lower-part rule) & P6, C-B \\
+\awqpebl{} & boundary-local certified use of one overlap block & C-B to D-064 \\
+Carry-aware stitch & top-two readings checked on shared bits, ties by likelihood & D-063 \\
+SV stitching & our reimplementation of the stitching of Ref.~\cite{modularshor2025} & D-063 \\
+SMC posterior & Liu--West particle filter with exact kernel likelihoods & D-064 \\
+Trellis & exact cell-MAP of the truncated model ($D=16$); linear in $n$ & D-060 to D-064 \\
 \midrule
-\CONF{} & held-out confirmatory test, frozen before a single run & P5, P6, P8, P9, C-B, E1 \\
-\VALID{} & validation of the model or implementation & P1--P3, P10, V0--V7 \\
-\DEVONLY{} & development or dev-stage stop & BLAO Track A, dev runs \\
-\EXPLOR{} & exploratory or descriptive & \Dtwo{} vs \awqpebl{}, D4/D6, V7 bands \\
+\multicolumn{3}{l}{\emph{Overlap blocks and arms}} \\
+O-ext / O-bridge & chunk $j$ plus one bit downward / width $m_j$ at offset $K_j-1$ & P6 onward \\
+F-ext / G-ext & frozen global-EIG overlap trajectory, ungated / gated & P6, C-B, E1 \\
+Shots-only & frozen P5 information-gain allocation, no overlap & P6, E1 \\
+EXT & one O-ext batch at every boundary (fixed overlap) & D-060 to D-064 \\
+SI & next chunk batch by expected digit information per U-query & D-060, D-064 \\
+RR & round-robin chunk batches & ES1 to D-064 \\
+INF & informed allocator that may also choose overlap windows & D-060 \\
+SV / EXTx & shifted tiling of Ref.~\cite{modularshor2025} / EXT at $U\le U(\text{SV})$ & D-063 \\
+Brackets & last / first comparator point with $U\le$ / $U\ge$ the overlap arm's & cost matching \\
+\midrule
+\multicolumn{3}{l}{\emph{Metrics (never compared with each other)}} \\
+Tolerance & $|\hat\varphi-\varphi|_{\circ}\le\tau$; stopping coverage uses the same criterion & P5--P9 \\
+Exact-numerator & rounded estimate equals the best $n$-bit numerator $N^\ast$ & C-B, E1, ES1, D-060 to D-064 \\
+\midrule
+\multicolumn{3}{l}{\emph{Evidence classes}} \\
+\CONF{} & held-out test frozen before a single run (P5--P9, C-B, E1, ES1, D-061, D-063, D-064) & carries claims \\
+\VALID{} & model or implementation check (P1--P3, P10, V0--V7, trellis toolkit) & supports claims \\
+\DEVONLY{} & development run or dev-stage stop (Track A, D-060) & no claim \\
+\EXPLOR{} & exploratory or descriptive (secondary quantities) & no claim \\
 \bottomrule
 \end{tabular}
 \end{table}

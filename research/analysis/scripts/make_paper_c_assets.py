@@ -411,20 +411,43 @@ def tex_escape(s: str) -> str:
 
 def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b):
     M = lambda n: A.macros[n]["text"]  # noqa: E731
-    A.t("tab_T1", tab(
-        "Decoders, arms and evidence classes used in this paper. \\Dtwo{}, \\awqpeext{} and \\awqpebl{} are not \\awqpe{}.",
-        "tab:T1", "p{0.22\\linewidth}p{0.48\\linewidth}p{0.2\\linewidth}", "Name & Definition & Role",
-        ["Faithful \\awqpe{} & Algorithms 1+2 of Shukla \\& Vedula (arXiv v3), at $\\varepsilon=0.9$ and $\\epssafe$ & baseline decoder",
-         "\\Dtwo{} & grid maximum-a-posteriori likelihood decoder over all blocks & reference decoder",
-         "\\awqpeext{} & \\awqpe{} extended with overlap blocks (whole-lower-part rule) & P6 extended decoder",
-         "\\awqpebl{} & boundary-local certified substitution using one overlap block & BLAO decoder",
-         "F-ext / G-ext & frozen global-EIG overlap trajectory, ungated / gated trigger & overlap arms",
-         "Shots-only & frozen P5 information-gain allocation without overlap & equal-U comparator",
+    A.t("tab_T1", (lambda s: s.replace("\\centering\\small", "\\centering\\footnotesize\\linespread{1}\\selectfont", 1))(tab(
+        "Glossary of the decoders, measurement arms, metrics and evidence classes used in this paper (definitions "
+        "only; no data). Only faithful \\awqpe{} is the algorithm of Ref.~\\cite{wqpe2025}; the other decoders, "
+        "including \\Dtwo{}, \\awqpeext{} and \\awqpebl{}, are not \\awqpe{}.",
+        "tab:T1", "p{0.2\\linewidth}p{0.55\\linewidth}>{\\raggedright\\arraybackslash}p{0.17\\linewidth}",
+        "Name & Definition & Used in",
+        ["\\multicolumn{3}{l}{\\emph{Decoders}}",
+         "Faithful \\awqpe{} & Algorithms 1+2 of Shukla \\& Vedula (arXiv v3); $\\varepsilon=0.9$ or $\\epssafe$ & all tests",
+         "\\Dtwo{} & grid MAP likelihood decoder over all blocks & P5--P9",
+         "\\awqpeext{} & \\awqpe{} plus overlap blocks (whole-lower-part rule) & P6, C-B",
+         "\\awqpebl{} & boundary-local certified use of one overlap block & C-B to D-064",
+         "Carry-aware stitch & top-two readings checked on shared bits, ties by likelihood & D-063",
+         "SV stitching & our reimplementation of the stitching of Ref.~\\cite{modularshor2025} & D-063",
+         "SMC posterior & Liu--West particle filter with exact kernel likelihoods & D-064",
+         "Trellis & exact cell-MAP of the truncated model ($D=16$); linear in $n$ & D-060 to D-064",
          "\\midrule",
-         "\\CONF{} & held-out confirmatory test, frozen before a single run & P5, P6, P8, P9, C-B, E1",
-         "\\VALID{} & validation of the model or implementation & P1--P3, P10, V0--V7",
-         "\\DEVONLY{} & development or dev-stage stop & BLAO Track A, dev runs",
-         "\\EXPLOR{} & exploratory or descriptive & \\Dtwo{} vs \\awqpebl{}, D4/D6, V7 bands"]), [], "mixed")
+         "\\multicolumn{3}{l}{\\emph{Overlap blocks and arms}}",
+         "O-ext / O-bridge & chunk $j$ plus one bit downward / width $m_j$ at offset $K_j-1$ & P6 onward",
+         "F-ext / G-ext & frozen global-EIG overlap trajectory, ungated / gated & P6, C-B, E1",
+         "Shots-only & frozen P5 information-gain allocation, no overlap & P6, E1",
+         "EXT & one O-ext batch at every boundary (fixed overlap) & D-060 to D-064",
+         "SI & next chunk batch by expected digit information per U-query & D-060, D-064",
+         "RR & round-robin chunk batches & ES1 to D-064",
+         "INF & informed allocator that may also choose overlap windows & D-060",
+         "SV / EXTx & shifted tiling of Ref.~\\cite{modularshor2025} / EXT at $U\\le U(\\text{SV})$ & D-063",
+         "Brackets & last / first comparator point with $U\\le$ / $U\\ge$ the overlap arm's & cost matching",
+         "\\midrule",
+         "\\multicolumn{3}{l}{\\emph{Metrics (never compared with each other)}}",
+         "Tolerance & $|\\hat\\varphi-\\varphi|_{\\circ}\\le\\tau$; stopping coverage uses the same criterion & P5--P9",
+         "Exact-numerator & rounded estimate equals the best $n$-bit numerator $N^\\ast$ & C-B, E1, ES1, D-060 to D-064",
+         "\\midrule",
+         "\\multicolumn{3}{l}{\\emph{Evidence classes}}",
+         "\\CONF{} & held-out test frozen before a single run (P5--P9, C-B, E1, ES1, D-061, D-063, D-064) & carries claims",
+         "\\VALID{} & model or implementation check (P1--P3, P10, V0--V7, trellis toolkit) & supports claims",
+         "\\DEVONLY{} & development run or dev-stage stop (Track A, D-060) & no claim",
+         "\\EXPLOR{} & exploratory or descriptive (secondary quantities) & no claim"])),
+        [], "mixed")
     dn = {"awqpe": "\\awqpe{} ($\\varepsilon=0.9$)", "awqpe_eps_safe": "\\awqpe{} ($\\epssafe$)", "likelihood": "\\Dtwo{}"}
     kk = {"awqpe": "Nine", "awqpe_eps_safe": "Safe", "likelihood": "Dtwo"}
     rows = []
@@ -468,7 +491,8 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
     p8rows = [f"{r.widths} & $2^{{-{int(r.tau_exp)}}}$ & {r.arm_shots:.1f} & {r.ref_shots:.1f} & {f_pts(r.d_shots)} & "
               f"{r.arm_coverage:.3f} / {r.ref_coverage:.3f} & ${f_p(r.holm_corr)}$ & {'yes' if r.positive else 'no'}" for _, r in p8d.iterrows()]
     A.t("tab_T5", tab(
-        f"Posterior-credible stopping, held-out primary cells \\CONF{{}}. Mean shots for the stopping rule and the dev-tuned "
+        f"Posterior-credible stopping, held-out primary cells \\CONF{{}}. Metrics: mean shots, and coverage, the share of "
+        f"trials whose estimate lies within the cell's tolerance $\\tau$ (the tolerance criterion). Mean shots for the stopping rule and the dev-tuned "
         f"fixed budget, saving, coverage (stop / fixed), Holm $p$ over the {M('PeightPrimaryCells')} cells, $p=(b+1)/(N+1)$. "
         f"Across all {M('PeightStopCells')} stopping cells the minimum coverage is {M('PeightMinCoverage')}.",
         "tab:T5", "llrrrlll", "Partition & $\\tau$ & Stop & Fixed & Saving & Coverage & Holm $p$ & Saves", p8rows),
@@ -485,14 +509,16 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
                f"with $p<0.05$; jitter max $|z|={M('PtenbJitterMaxZ')}$; global depolarization leaves "
                f"{M('PtenbDepolUnexplainedMin')}--{M('PtenbDepolUnexplainedMax')}\\% of the circuit deviation unexplained.}} \\\\"]
     A.t("tab_T6", tab(
-        "Noise (analytic channels) \\CONF{} and circuit-level validation \\VALID{}. Upper block: noise-aware \\Dtwo{} vs "
+        "Noise (analytic channels; held-out test) \\CONF{} and circuit-level validation \\VALID{}. Upper block: noise-aware \\Dtwo{} vs "
         "faithful \\awqpe{} ($\\epssafe$) success at fixed shots (\\tolmetric{}), and stopping coverage noise-aware / ideal-model "
-        "posterior at $\\tau=2^{-n}$. Holm within each family, $p=(b+1)/(N+1)$. Lower block: Aer validation from frozen summaries only.",
+        "posterior at $\\tau=2^{-n}$. Holm within each family, $p=(b+1)/(N+1)$. Lower block \\VALID{}: Aer validation from frozen "
+        "summaries only (total-variation distance and goodness-of-fit; no success metric).",
         "tab:T6", "llllll", "Noise & Partition & Success aware / \\awqpe{} (\\%) & $\\Delta$ & Holm $p$ & Coverage aware / ideal",
         p9rows, wide=True), ["p9_test_primary.csv", "p9_test_coverage.csv", "p10a_distribution.csv", "p10a_replication_summary_FROZEN.json", "p10b_summary_FROZEN.json"], "mixed")
     # ---------------- supplementary
     A.t("tab_S_Pseven", tab(
-        "Unified controller, held-out primary cells \\CONF{}: shots saved against the same controller without overlap. "
+        "Unified controller, held-out primary cells \\CONF{}: shots saved against the same controller without overlap "
+        "(metric: mean shots at the cell's tolerance $\\tau$). "
         "Holm over the 12 cells, $p=(b+1)/(N+1)$; cells significant at 0.05 but not at 0.01 are borderline.",
         "tab:SP7", "llllrll", "Partition & $\\tau$ & Arm & Saved shots & 95\\% CI & Holm $p$ & Positive",
         [f"{r.widths} & $2^{{-{int(r.tau_exp)}}}$ & {tex_escape(r.arm)} & {f_pts(r.d_shots, 3)} & [{f_pts(r.d_shots_lo, 3)}, {f_pts(r.d_shots_hi, 3)}] & "
@@ -508,18 +534,22 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
         ["blao_dev_summary_v2_D040.json"], "DEVONLY")
     d4 = src("blao_dev_D4_overlap_budget.csv")
     A.t("tab_S_Dfour", tab(
-        "BLAO development diagnostic D4 \\EXPLOR{}: overlap budget exhaustion and overlap share of U-queries.",
+        "BLAO development diagnostic D4 \\EXPLOR{}: overlap budget exhaustion and overlap share of U-queries (resource "
+        "quantities; no success metric).",
         "tab:SD4", "llrrr", "Cell & Arm & Exhausted & Mean batches & Overlap U share",
         [f"{r.cell} & {r.arm} & {r.budget_exhausted_rate:.3f} & {r.mean_overlap_batches:.3f} & {r.overlap_u_share:.4f}" for _, r in d4.iterrows()]),
         ["blao_dev_D4_overlap_budget.csv"], "EXPLOR")
     A.t("tab_S_Vseven", tab(
-        f"V7 exact finite-shot rescue $R$ and harm $H$ per cell \\VALID{{}} ({M('VsevenCellsRgeH')}/{M('VsevenCells')} cells with $R\\ge H$).",
+        f"V7 exact finite-shot rescue $R$ and harm $H$ per cell, a deterministic validation \\VALID{{}} ({M('VsevenCellsRgeH')}/{M('VsevenCells')} cells with $R\\ge H$). "
+        "Outcome: the corrected chunk $j$ against the chunk of the best $n$-bit answer (boundary-local, computed exactly "
+        "from the kernel).",
         "tab:SV7", "lllrrr", "Lower chain $L$ & $S$ & $\\varepsilon$ & $R$ & $H$ & $R-H$",
         [f"{c['lower_chain_L']} & {c['S']} & {c['eps']} & {c['R']:.4f} & {c['H']:.4f} & {c['net_R_minus_H']:.4f}" for c in v7]),
         ["blao_validation_v7.json"], "VALID")
     status = {**{f"P10a {k}": v for k, v in rep["status"].items()}, **{f"P10b {k}": v for k, v in b["status"].items()}}
     A.t("tab_S_Pten", tab(
-        "P10 reproducibility from frozen artifacts (provenance addendum, 2026-10-07). Only reproducible quantities are cited.",
+        "P10 reproducibility from frozen artifacts, a validation \\VALID{} (provenance addendum, 2026-10-07; no success metric). Only "
+        "reproducible quantities are cited.",
         "tab:SP10", "p{0.4\\linewidth}p{0.5\\linewidth}", "Quantity & Status",
         [f"{tex_escape(k)} & {tex_escape(v)}" for k, v in status.items()] +
         [f"{tex_escape(k)} & excluded: {tex_escape(v)}" for k, v in EXCLUDED.items()]),

@@ -178,7 +178,8 @@ def figure(rt, out: Path):
     fig.subplots_adjust(bottom=0.36)
     save(fig, out / "F10_runtime.pdf")
     plt.close(fig)
-    cap = ("Decode time per trial on one laptop core against register size (descriptive): the trellis decoder at "
+    cap = ("Decode time per trial on one laptop core against register size (descriptive \\EXPLOR{}; wall-clock time, "
+           "no success metric): the trellis decoder at "
            "$D=12$ and $16$ after its kernel tables are built, the SMC posterior, our reimplementation of the "
            "overlapping-block stitching of Ref.~\\cite{modularshor2025}, carry-aware stitching and faithful \\awqpe{}. "
            "Log--log axes; table construction is reported in the text.")

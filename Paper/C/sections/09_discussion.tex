@@ -125,3 +125,49 @@ history shows why these choices matter:
 \end{itemize}
 The last point is the lesson we would carry to other modular estimators: fix the decoder before comparing
 measurements. We report development-stage stops, such as Track A, as stops rather than as equivalence results.
+
+\subsection{When to use what}\label{sec:guide}
+
+Table~\ref{tab:guide} collects the practical choices that the evidence supports, each with the test behind it, its
+evidence class and metric, and the scope in which it was tested. It adds no result. A row says only what its test
+showed in that scope, and rows in different metrics are not comparable. Decode times (Figure~\ref{fig:F10}) are
+descriptive and are not used for guidance.
+
+\begin{widetable}
+\centering\footnotesize\linespread{1}\selectfont
+\caption{When to use what: practical choices and the evidence behind them (a summary of results reported above; no
+new data). Class: confirmatory (held-out test), validation, development or exploratory (descriptive). Metric:
+tolerance, exact-numerator, or coverage and shots.}\label{tab:guide}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}%
+>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\toprule
+Situation & Choice supported & Evidence (class; metric) & Tested scope \\
+\midrule
+Decoding a fixed measurement record & trellis cell-MAP decoder ($D=16$) rather than a stitching decoder & D-061,
+Section~\ref{sec:d061} (confirmatory; exact-numerator) & $[4]^B$, ideal model, $n=12$--$40$ \\
+Running faithful \awqpe{} & threshold $\epssafe$, not $\varepsilon=0.9$ & Section~\ref{sec:floor} (validation;
+infinite-shot failure floor) & infinite-shot limit, swept partitions \\
+Many shots per window, overlap at every boundary & \awqpebl{} is close to the trellis: the gain falls below the
+one-point margin from 16 shots per window & D-064 family S, Section~\ref{sec:d064} (confirmatory; exact-numerator) &
+$[4]^B$, $n=24$ only \\
+Wide windows, one overlap batch per boundary & carry-aware stitching comes close to the trellis with 6-bit windows,
+not with 2-bit windows & D-063 family W, Section~\ref{sec:d063} (confirmatory; exact-numerator) & $[2]^{20}$
+($n=40$), $[6]^6$ ($n=36$) \\
+Readout, jitter or depolarizing noise & noise-aware trellis & D-063 family N, D-064 family P (confirmatory;
+exact-numerator) & stated settings, $n=12$ and $24$ \\
+Distributing a fixed shot budget & expected-information allocation; not Fisher information &
+P5, Section~\ref{sec:allocation} (confirmatory; tolerance) & P5 partitions and budgets \\
+Overlap or informed shots, near-Bayes decoding & either: equivalent within $\pm1$ point at matched cost & D-064
+family E, Section~\ref{sec:d064} (confirmatory; exact-numerator) & $[4]^B$, ideal model, 8 base shots,
+$n=12$--$40$ \\
+Overlap or extra shots, stitching decoders only & overlap read by \awqpebl{} rather than extra shots read by faithful
+\awqpe{} & E1, ES1, Section~\ref{sec:blao} (confirmatory; exact-numerator) & 4-bit windows, $n\le32$ \\
+Overlap or round-robin shots & overlap was ahead (descriptive only, no claim) & D-061 and D-064 secondary quantities
+(exploratory; exact-numerator) & as D-061 and D-064 \\
+Where to place overlap & global information-gain placement; no evidence for a boundary-local criterion &
+Track A, Section~\ref{sec:tracka} (development-stage stop) & BLAO development runs \\
+Reaching a target precision with calibrated confidence & posterior-credible stopping, with a likelihood that models
+the noise & P8, P9, Sections~\ref{sec:p8} and~\ref{sec:p9} (confirmatory; coverage and shots) & P8 and P9 cells \\
+\bottomrule
+\end{tabular}
+\end{widetable}

@@ -79,7 +79,7 @@ def f1():
         ax[1].plot(th, K, label=f"$M={M}$")
     ax[1].set_xlabel("$\\theta$ (cycles)"), ax[1].set_ylabel("$K_M(\\theta)$"), ax[1].set_ylim(0, 1.3)
     ax[1].set_title("squared Dirichlet (Fej\u00e9r) kernel"), ax[1].legend(frameon=False, loc="upper center", ncol=2)
-    return fig, [], snippet("F1_model", "Model (analytic). Left: non-overlapping windows (chunks) of the phase register and "
+    return fig, [], snippet("F1_model", "Model (analytic schematic; no data, so no metric or evidence class). Left: non-overlapping windows (chunks) of the phase register and "
                             "an overlap block straddling a chunk boundary. Right: the squared Dirichlet kernel "
                             "$K_M(\\theta)=\\sin^2(M\\pi\\theta)/(M^2\\sin^2\\pi\\theta)$ that gives each window's outcome "
                             "distribution.", "fig:F1")
@@ -98,7 +98,8 @@ def f2():
     ax.set_xlabel("$\\varepsilon$"), ax.set_ylabel("infinite-shot failure rate"), ax.legend(frameon=False, ncol=2)
     ax.set_title(f"lower-bits rule over all partitions: TP {tp}, FP {fp}, FN {fn}")
     return fig, ["verify_epsilon_sweep.csv", "verify_safe_epsilon.csv"], snippet(
-        "F2_failure_floor", "Faithful \\awqpe{} in the infinite-shot limit \\VALID{}: failure rate against the ambiguity "
+        "F2_failure_floor", "Faithful \\awqpe{} in the infinite-shot limit (deterministic validation) \\VALID{}: failure rate (one minus "
+        "\\exactmetric{}) against the ambiguity "
         "threshold $\\varepsilon$ on a generic phase grid (four of the swept partitions shown; the $[4,4]$ and "
         "$[4,4,4]$ curves nearly coincide); dotted lines mark $\\epssafe$ per partition. The counts in the title are over all swept partitions and $\\varepsilon$ values.", "fig:F2")
 
@@ -149,7 +150,8 @@ def f4():
     ax[1].legend(frameon=False, fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.28), ncol=4)
     return fig, ["p6_test_primary_family.csv", "p6_test_rescue.csv"], snippet(
         "F4_overlap_vs_shots", "Adaptive overlap versus additional shots, held-out. Left \\CONF{}: difference in "
-        "\\tolmetric{} at equal U-queries (upper bracket) with 95\\% CIs. Right (descriptive): P5-policy failures rescued "
+        "\\tolmetric{} at equal U-queries (upper bracket) with 95\\% CIs. Right (descriptive \\EXPLOR{}; counts, "
+        "not a success rate): P5-policy failures rescued "
         "only by overlap, by both, only by extra shots, or by neither.", "fig:F4")
 
 
@@ -163,8 +165,8 @@ def f5():
         ax[i].set_title(f"$S={S}$ shots per block"), ax[i].set_xlabel("boundary remainder $r_j$")
     ax[0].set_ylabel("probability"), ax[0].legend(frameon=False)
     return fig, ["blao_validation_v7_curves.csv"], snippet(
-        "F5_v7", "Exact finite-shot rescue and harm of the boundary-local decoder \\VALID{} (V7; $\\varepsilon=0.9$, one lower "
-        "chunk). Integrated $R\\ge H$ holds in \\VsevenCellsRgeH{} of \\VsevenCells{} cells. The local bands where $H>R$ "
+        "F5_v7", "Exact finite-shot rescue and harm of the boundary-local decoder, a deterministic validation \\VALID{} (V7; $\\varepsilon=0.9$, one lower "
+        "chunk). Outcome: the corrected chunk $j$ against the chunk of the best $n$-bit answer. Integrated $R\\ge H$ holds in \\VsevenCellsRgeH{} of \\VsevenCells{} cells. The local bands where $H>R$ "
         "are a boundary-level diagnostic \\EXPLOR{}, not an account of all harms: in \\CBname{} at $\\varepsilon=0.9$, "
         "\\CBHarmOutsideNine{} of \\CBHarmNine{} harms fall outside both bands.", "fig:F5")
 
@@ -214,7 +216,8 @@ def f7():
     ax.set_xlabel("shots saved vs dev-tuned fixed budget (%)"), ax.set_ylabel("coverage of stopping rule"), ax.legend(frameon=False)
     return fig, ["p8_test_comparisons.csv"], snippet(
         "F7_stopping", "Posterior-credible stopping, held-out primary cells \\CONF{}: coverage against shot saving relative "
-        "to the dev-tuned fixed budget (green: significant saving after Holm). Dashed line: target coverage 0.95.", "fig:F7")
+        "to the dev-tuned fixed budget (green: significant saving after Holm). Coverage is the share of trials whose estimate "
+        "lies within the cell's tolerance $\\tau$ (the tolerance criterion). Dashed line: target coverage 0.95.", "fig:F7")
 
 
 def f8():
@@ -244,9 +247,9 @@ def f8():
     ax[2].set_xticklabels([f"{int(w)},{int(o)}" for w, o in zip(dist.width, dist.offset)], rotation=90, fontsize=5)
     ax[2].set_xlabel("block (width, offset)"), ax[2].set_ylabel("mean TV, Aer vs kernel")
     return fig, ["p9_test_primary.csv", "p9_test_coverage.csv", "p10a_distribution.csv"], snippet(
-        "F8_noise_validation", "Noise and circuit validation. Left \\CONF{}: success at fixed shots, faithful \\awqpe{} "
-        "($\\epssafe$) versus noise-aware \\Dtwo{}, per analytic noise setting and $n$. Center \\CONF{}: stopping coverage "
-        "at $\\tau=2^{-n}$, noise-aware versus ideal-model posterior (dashed: 0.95). Right \\VALID{}: mean total-variation "
+        "F8_noise_validation", "Noise and circuit validation. Left (held-out) \\CONF{}: \\tolmetric{} at fixed shots, faithful \\awqpe{} "
+        "($\\epssafe$) versus noise-aware \\Dtwo{}, per analytic noise setting and $n$. Center (held-out) \\CONF{}: stopping coverage "
+        "at $\\tau=2^{-n}$, noise-aware versus ideal-model posterior (dashed: 0.95). Right (validation) \\VALID{}: mean total-variation "
         "distance between Aer-sampled and kernel distributions per block type.", "fig:F8")
 
 

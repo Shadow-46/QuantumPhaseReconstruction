@@ -49,9 +49,9 @@ A decoder then maps the final counts to an estimate. The true phase is used only
 leakage firewall enforces this: the allocation, overlap, stopping and controller modules are forbidden from importing
 the evaluator or the simulator's truth accessors, and an abstract-syntax-tree test checks the rule.
 
-Four decoders of the original program appear in Table~1 of the main text; Section~7 of the main text adds the
-trellis decoder, a carry-aware stitching rule and our reimplementation of an overlapping-block decoder. Only faithful
-\awqpe{} is \awqpe{}.
+Table~1 of the main text is a glossary of every decoder. Four belong to the original program, listed below;
+Section~7 of the main text adds the trellis decoder, a carry-aware stitching rule, our reimplementation of an
+overlapping-block decoder and a particle-filter baseline. Only faithful \awqpe{} is \awqpe{}.
 \begin{itemize}
   \item \emph{Faithful \awqpe{}} (Section~2.2 of the main text), at $\varepsilon=0.9$ and at $\epssafe$.
   \item \emph{\Dtwo{}}, a grid likelihood decoder. It forms the posterior over $\varphi$ on a fine uniform grid from the

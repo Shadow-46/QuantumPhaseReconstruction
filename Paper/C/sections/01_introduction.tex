@@ -24,6 +24,15 @@ not obvious which of these decisions repay their complexity. The resources also 
 costs exponentially more applications of controlled-$U$ than a shot of a high-order one, so a gain measured in shots
 can vanish when measured in quantum work.
 
+\paragraph{Three bottlenecks}
+Three properties of windowed estimators shape the answer. First, the bits are joined at chunk boundaries, and
+faithful \awqpe{} at its suggested ambiguity threshold $\varepsilon=0.9$ resolves a half-way boundary with the wrong
+carry even with infinitely many shots (Section~\ref{sec:floor}). Second, the textbook allocation signal, Fisher
+information, does not depend on the phase in the ideal model (Equation~\eqref{eq:fisher}), so it cannot tell which
+boundary is hard. Third, a stitching decoder commits to a reading at every boundary, so its chances of error add up as
+the register grows. Each bottleneck suggests an adaptive remedy: a safe threshold, information-guided allocation and
+overlap, and a decoder that weighs all counts jointly.
+
 \paragraph{The question and how we answer it}
 This paper asks where adaptivity actually pays in windowed quantum phase estimation, and which form of it gives a
 measurable benefit at controlled cost. We answer with a sequence of pre-declared, held-out experiments in an
@@ -37,14 +46,27 @@ analytically exact simulation model, validated against circuit-level simulation.
 Every result falls into one of four evidence classes (confirmatory, validation, development stage, exploratory), and
 only confirmatory results carry claims.
 
-\paragraph{The answer in brief}
-The program began with overlap, windows that straddle chunk boundaries, as its main candidate for a practical gain,
-and several held-out tests found one. Those tests compared overlap with extra shots that were decoded by faithful
-\awqpe{} or allocated round-robin, or, in the one test with a likelihood decoder, found only a small gain. A later
-development study and a held-out test that decode every arm with a near-Bayes decoder change the picture. Against
-shots placed by information gain, overlap gains nothing measurable at matched cost: a held-out test finds the two
-equivalent within a pre-declared one-point margin in the tested configurations. On identical measurement records, the decoder
-alone gains a great deal. The paper is organized around that finding.
+\paragraph{How the tests fit together}
+The confirmatory tests ask three kinds of question, and Table~\ref{tab:T1} defines every decoder, arm, metric and
+evidence class they use.
+\begin{itemize}
+  \item \emph{Decoder comparisons} fix the measurement record and change only the decoder (C-B, D-061, and families N,
+  W, S, B and P of D-063 and D-064).
+  \item \emph{Resource comparisons} spend matched quantum cost in two ways (P5, P6, E1, ES1 and family E of D-064).
+  P5, family E and the \Dtwo{} variants of P6 decode both arms with the same decoder. In E1, ES1 and the
+  \awqpeext{} variants of P6, overlap is read by a stitching decoder that can use overlap blocks and the extra shots
+  by faithful \awqpe{}.
+  \item \emph{Design and protocol comparisons} set one complete design against another (family H of D-063) or an
+  adaptive stopping rule against a tuned fixed budget (P8).
+\end{itemize}
+The order of the tests matters for reading them. Overlap, windows that straddle chunk boundaries, was the first
+candidate for a practical gain, and several held-out tests found one. Those tests compared overlap with extra shots
+that were decoded by faithful \awqpe{} or allocated round-robin, or, in the one test with a likelihood decoder, found
+only a small gain. The later tests decode every arm with a near-Bayes decoder. Against shots placed by information
+gain, overlap then gains nothing measurable at matched cost: a held-out test finds the two equivalent within a
+pre-declared one-point margin in the tested configurations. On identical measurement records, the decoder alone gains
+a great deal. The paper is organized around that finding. Differences are given in percentage points (pts) of the
+stated metric throughout.
 
 \paragraph{Contributions}
 \begin{enumerate}
@@ -117,4 +139,4 @@ actions, decoders and protocol. The results follow in the order allocation (Sect
 (Section~\ref{sec:overlap}), boundary-local decoding (Section~\ref{sec:blao}), near-Bayes decoding and the
 overlap-versus-shots question under it (Section~\ref{sec:trellis}), stopping (Section~\ref{sec:stopping}), and noise
 and circuit validation (Section~\ref{sec:noise}). Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss,
-qualify and summarize them.
+qualify and summarize them; Table~\ref{tab:guide} in the Discussion maps each practical choice to its evidence.

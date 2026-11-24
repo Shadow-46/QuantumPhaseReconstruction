@@ -1,6 +1,6 @@
 {
  "generator": "research/analysis/scripts/make_paper_c_assets_ext.py",
- "generator_sha256": "e9adff3e6de9936becce4d1a9cb4b80f6b00b34eff6c6a78435f53acb7b36a7b",
+ "generator_sha256": "b873222740282970fe2633fa09d08549a54f29b8f3017e096c5301e71c6a5084",
  "p_value_convention": "(b+1)/(N+1), N = 20000",
  "sources_sha256": {
   "blao_e1_confirmatory_D044.json": "99e6d24745dc55620d99e15aa6a59a132b61ce0474957643daab10ce3162cea9",

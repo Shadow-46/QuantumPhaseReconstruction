@@ -13,7 +13,8 @@ block, a batch on an overlap block (Section~\ref{sec:overlapmech}) or to stop (S
 decoder then maps the counts to an estimate. The true phase is used only to score it, and a static import test
 enforces this firewall.
 
-Table~\ref{tab:T1} lists four decoders. Faithful \awqpe{} (Section~\ref{sec:awqpe}) is run at $\varepsilon=0.9$ and
+Table~\ref{tab:T1} is a glossary of every decoder, measurement arm, metric and evidence class used in this paper.
+Four decoders are used from the start. Faithful \awqpe{} (Section~\ref{sec:awqpe}) is run at $\varepsilon=0.9$ and
 at $\epssafe$. \Dtwo{} is a grid likelihood decoder that reports the rounded maximum a posteriori (MAP) point.
 \awqpeext{} and \awqpebl{} are stitching decoders that can read one kind of overlap block
 (Sections~\ref{sec:overlapmech} and~\ref{sec:blmethod}). Section~\ref{sec:trellis} adds the trellis cell-MAP decoder.
@@ -22,9 +23,9 @@ within a single decoder, so that a decoding gain is never attributed to adaptivi
 
 \PCwide{C/generated/tab_T1}
 
-Table~\ref{tab:T1} predates the decoder tests. Section~\ref{sec:trellis} adds the trellis decoder, the carry-aware
-stitching rule and our reimplementation of the stitching of Ref.~\cite{modularshor2025}, and the later confirmatory
-tests (P7, ES1 and the decoder tests) are listed with their runs in the \SI{}.
+Section~\ref{sec:trellis} introduces the other decoders of Table~\ref{tab:T1}: the trellis decoder, the carry-aware
+stitching rule, our reimplementation of the stitching of Ref.~\cite{modularshor2025} and a particle-filter baseline.
+Every run is listed with its provenance in the \SI{}.
 
 \paragraph{A decoder-independent yardstick}
 Decision theory gives a measure of the information in a record that does not depend on any one decoder.
