@@ -12,6 +12,8 @@
 \usepackage[hidelinks]{hyperref}
 % Allow line breaks after explicit hyphens in compounds such as "development-stage".
 \newcommand{\hyp}{-\penalty0\hskip0pt\relax}
+% D-069: sorted, compressed numeric citations ([1, 8-10, 21] rather than [1, 9, 8, 10, 21]).
+\biboptions{sort&compress}
 \usepackage{etoolbox}
 % Compact lists: the text uses many short itemised lists; default spacing wastes
 % two-column space. Font size is unchanged.

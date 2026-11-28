@@ -78,7 +78,9 @@ We consider a unitary $U$ with eigenstate $|u\rangle$, $U|u\rangle=e^{2\pi i\var
 estimating the $n$-bit numerator $N^\ast=\lfloor 2^n\varphi+\tfrac12\rfloor \bmod 2^n$ of the phase $\varphi\in[0,1)$.
 Windowed phase estimation partitions the $n$ bits, most significant first, into $B$ chunks of widths
 $m_0,\dots,m_{B-1}$ ($\sum_i m_i=n$) with offsets $k_i=\sum_{l<i}m_l$ and $M_i=2^{m_i}$ (Figure~\ref{fig:F1}). We write
-$[m]^B$ for $B$ chunks of equal width $m$. Chunk $i$ is measured by an $m_i$-qubit block: controlled powers
+$[m]^B$ for $B$ chunks of equal width $m$. Throughout, a \emph{window} is a set of consecutive bit positions measured
+together, a \emph{chunk} is a window of the non-overlapping tiling, and a \emph{block} is the circuit that measures a
+window. Chunk $i$ is measured by an $m_i$-qubit block: controlled powers
 $U^{2^{k_i+p}}$, $p=0,\dots,m_i-1$, followed by an inverse quantum Fourier transform on the controls. For an
 eigenstate input, one shot of the block returns $y\in\{0,\dots,M_i-1\}$ with probability
 \begin{equation}

@@ -1,10 +1,10 @@
 %% GENERATED (tab_T5); sources: p8_test_comparisons.csv, p8_test_cells.csv; evidence: CONF
 \begin{table}
 \centering\small
-\caption{Posterior-credible stopping, held-out primary cells \CONF{}. Metrics: mean shots, and coverage, the share of trials whose estimate lies within the cell's tolerance $\tau$ (the tolerance criterion). Mean shots for the stopping rule and the dev-tuned fixed budget, saving, coverage (stop / fixed), Holm $p$ over the 9 cells, $p=(b+1)/(N+1)$. Across all 96 stopping cells the minimum coverage is 0.958.}\label{tab:T5}
+\caption{Posterior-credible stopping, held-out primary cells \CONF{}. Metrics: mean shots, and coverage, the share of trials whose estimate lies within the cell's tolerance $\tau$ (the tolerance criterion). Mean shots for the stopping rule and the dev-tuned fixed budget, saving (fixed minus stop, in mean shots per trial; negative when stopping costs more), coverage (stop / fixed), Holm $p$ over the 9 cells, $p=(b+1)/(N+1)$. Across all 96 stopping cells the minimum coverage is 0.958.}\label{tab:T5}
 \begin{tabular}{llrrrlll}
 \toprule
-Partition & $\tau$ & Stop & Fixed & Saving & Coverage & Holm $p$ & Saves \\
+Partition & $\tau$ & Stop (shots) & Fixed (shots) & Saving (shots) & Coverage & Holm $p$ & Saves \\
 \midrule
 4-4 & $2^{-3}$ & 4.1 & 4.0 & $-$0.10 & 1.000 / 1.000 & $0.089$ & no \\
 4-4 & $2^{-4}$ & 4.2 & 4.0 & $-$0.25 & 0.983 / 0.983 & $4.5\times10^{-4}$ & no \\

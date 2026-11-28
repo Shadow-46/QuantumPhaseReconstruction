@@ -493,9 +493,10 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
     A.t("tab_T5", tab(
         f"Posterior-credible stopping, held-out primary cells \\CONF{{}}. Metrics: mean shots, and coverage, the share of "
         f"trials whose estimate lies within the cell's tolerance $\\tau$ (the tolerance criterion). Mean shots for the stopping rule and the dev-tuned "
-        f"fixed budget, saving, coverage (stop / fixed), Holm $p$ over the {M('PeightPrimaryCells')} cells, $p=(b+1)/(N+1)$. "
+        f"fixed budget, saving (fixed minus stop, in mean shots per trial; negative when stopping costs more), coverage "
+        f"(stop / fixed), Holm $p$ over the {M('PeightPrimaryCells')} cells, $p=(b+1)/(N+1)$. "
         f"Across all {M('PeightStopCells')} stopping cells the minimum coverage is {M('PeightMinCoverage')}.",
-        "tab:T5", "llrrrlll", "Partition & $\\tau$ & Stop & Fixed & Saving & Coverage & Holm $p$ & Saves", p8rows),
+        "tab:T5", "llrrrlll", "Partition & $\\tau$ & Stop (shots) & Fixed (shots) & Saving (shots) & Coverage & Holm $p$ & Saves", p8rows),
         ["p8_test_comparisons.csv", "p8_test_cells.csv"], "CONF")
     cov = p9prim.set_index(["noise_id", "widths", "decoder"]).coverage
     p9rows = [f"{r.noise_id} & {r.widths} & {100 * r.p_tol:.1f} / {100 * r.ref_p_tol:.1f} & {r.diff_pts:.1f} & ${f_p(r.holm_corr)}$ & "
