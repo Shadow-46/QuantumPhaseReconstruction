@@ -1,9 +1,9 @@
 \begin{frontmatter}
 
-\title{Decoding, Not Overlap, Carries the Gain in Windowed Quantum Phase Estimation:\\
-Held-Out Tests of Allocation, Overlap, Decoding, and Stopping}
+%% D-069 (28 Nov 2026): title and abstract revised after the internal review (decoder-led; SMC parity, 6-bit result and
+%% equal-cost baselines stated). Two authors since D-067; Dr Alok Shukla is acknowledged (back matter).
+\title{Near-Bayes Decoding, Not Overlap, Drives Accuracy in Windowed Quantum Phase Estimation}
 
-%% D-067 (21 Nov 2026): two authors. Dr Alok Shukla preferred an acknowledgement to co-authorship (back matter).
 \author[inst1]{Sanjay Lakshmanan R}
 \ead{rajasanjay21@gmail.com}
 \ead[url]{https://orcid.org/0009-0006-9042-254X}
@@ -17,26 +17,26 @@ Held-Out Tests of Allocation, Overlap, Decoding, and Stopping}
 \address[inst1]{Department of Computer Science and Engineering,
 Amrita Vishwa Vidyapeetham, Chennai, India}
 
-%% Abstract written last, from the stable Results/Discussion wording; every number is a generated macro.
-%% AQT: at most 200 words, present tense, impersonal, no references (checked 24 Oct 2026).
+%% AQT: at most 200 words, no references. Every number is a generated macro.
 \begin{abstract}
-Windowed quantum phase estimation reads a phase in short blocks of controlled powers. Pre-declared tests on held-out
-phases, in an exact model validated against circuit simulation, ask which classical choices pay at controlled quantum
-cost. Because the windowed likelihood factorizes as an exact chain, a finite-state trellis decoder computes the most
-probable answer cell of a truncated model in time linear in the register size for fixed state depth and window
-widths. On identical measurement records within each comparison (12- to 40-bit registers, 8 base shots per window),
-it improves exact-numerator success over boundary-local stitching by \SthreeGblTwelve{} to \SthreeGblForty{} and over
-faithful \awqpe{} by \SthreeGfSafeTwelve{} to \SthreeGfNineForty{} percentage points. Separate held-out tests extend
-this to readout and jitter noise, 2- and 6-bit windows, a published overlapping-block design, 4 to 64 shots per window
-and the tested depolarizing noise; over boundary-local stitching the advantage falls below one point from 16 shots
-per window. A sequential Monte Carlo posterior comes within one percentage point of the trellis, suggesting that the
-gain is primarily due to near-Bayes decoding. At matched quantum cost, fixed overlap and information-guided shot
-allocation are equivalent within a pre-declared one-point margin in the tested configurations.
+Windowed quantum phase estimation estimates a phase using short blocks of controlled powers of a unitary, whose
+readings must then be combined into one answer. The windowed likelihood is shown to factorize exactly as a chain, so a
+finite-state trellis decoder computes the most probable answer cell of a truncated model deterministically and in
+time linear in the register size. Using pre-declared tests on held-out phases, in an exact model validated against
+circuit simulation, the study asks which classical choices pay off at controlled quantum cost. On identical
+measurement records, the trellis raises exact success over faithful adaptive windowed phase estimation by
+\SthreeGfSafeTwelve{} to \SthreeGfNineForty{} percentage points for 12- to 40-bit registers. Over a boundary-local
+stitching decoder the gain is smaller and falls below one point at 16 or more shots per window, and with 6-bit windows
+a carry-aware stitching rule comes equally close. A particle-filter posterior comes within one point of the trellis,
+so the gain belongs to near-Bayes decoding in general; the trellis delivers it without sampling and at lower measured
+cost. Under such decoding, overlapping windows and information-guided shot allocation are equivalent within a
+pre-declared one-point margin at equal cost. At equal cost, windowed estimation beats robust phase estimation but
+trails iterative phase estimation with feed-forward.
 \end{abstract}
 
 \begin{keyword}
-quantum phase estimation \sep windowed QPE \sep decoding \sep trellis \sep adaptive measurement
-\sep Bayesian experimental design \sep held-out evaluation
+quantum phase estimation \sep windowed QPE \sep decoding \sep trellis \sep Bayesian experimental design
+\sep held-out evaluation
 \end{keyword}
 
 \end{frontmatter}

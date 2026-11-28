@@ -1,0 +1,24 @@
+% GENERATED (tab_decoder_summary); sources: overlap_stage3, d063_{N,W,H}, d064_{S,B,P}_CONFIRMATORY.json; evidence: CONF
+\begin{widetable}
+\centering\footnotesize\linespread{1}\selectfont
+\caption{The three held-out decoder tests (confirmatory). Each row is one family of pre-declared comparisons of two decoders on identical measurement records, except the last two rows of Test~2, which compare complete designs; 3{,}000 phase clusters per cell, single look. Metric: exact-numerator success; $\Delta$ in percentage points (range over the cells of the row). A test passes if its Holm-adjusted $p<0.05$ (Holm within each family) and $\Delta\ge1$ point. Every cell, with its 95\% confidence interval and adjusted $p$, is listed in the \SI{}.}\label{tab:decsummary}
+\begin{tabular}{c>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}lr}
+\toprule
+Test & Family & Comparison & Cells & $\Delta$ (pts) & Passed \\
+\midrule
+1 & ideal model & trellis $-$ \awqpebl{}, overlap data & $[4]^B$; $n=12,24,40$ & $+$1.97 to $+$8.80 & 3/3 \\
+1 & ideal model & trellis $-$ faithful \awqpe{}, shots data & $[4]^B$; $n=12,24,40$; both $\varepsilon$ & $+$11.50 to $+$33.90 & 6/6 \\
+2 & readout, jitter & noise-aware trellis $-$ \awqpebl{} & $[4]^B$; $n=12,24$; 3 settings & $+$5.77 to $+$36.70 & 6/6 \\
+2 & readout, jitter & noise-aware trellis $-$ faithful \awqpe{} & $[4]^B$; $n=12,24$; 3 settings & $+$13.20 to $+$35.17 & 12/12 \\
+2 & window width & trellis $-$ faithful \awqpe{} & $[2]^{20}$, $[6]^{6}$ & $+$24.33 to $+$52.90 & 4/4 \\
+2 & window width & trellis $-$ carry-aware stitching & $[2]^{20}$, $[6]^{6}$ & $+$0.17 to $+$1.47 & 1/2 \\
+2 & other design & trellis $-$ SV stitching, SV data & $n=12,24$ & $+$1.37 to $+$2.53 & 2/2 \\
+2 & other design & O-ext + trellis $-$ SV design & $n=12,24$ & $+$1.63 to $+$2.73 & 2/2 \\
+2 & other design & SV design $-$ faithful \awqpe{} & $n=12,24$; both $\varepsilon$ & $+$10.50 to $+$22.27 & 4/4 \\
+3 & shot budget & trellis $-$ \awqpebl{}, overlap data & $n=24$; $S_0=4$--$64$ & $+$0.13 to $+$16.60 & 2/5 \\
+3 & shot budget & trellis $-$ faithful \awqpe{} ($\epssafe$) & $n=24$; $S_0=4$--$64$ & $+$4.03 to $+$19.33 & 5/5 \\
+3 & Bayesian baseline & trellis $-$ SMC posterior, overlap data & $[4]^B$; $n=12,24,40$ & $+$0.27 to $+$0.63 & 0/3 \\
+3 & depolarizing & noise-aware trellis $-$ \awqpebl{} or faithful \awqpe{} & $[4]^B$; $n=12,24$ & $+$2.03 to $+$17.60 & 4/4 \\
+\bottomrule
+\end{tabular}
+\end{widetable}

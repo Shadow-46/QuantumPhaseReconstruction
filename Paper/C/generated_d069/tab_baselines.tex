@@ -1,0 +1,20 @@
+% GENERATED (tab_baselines); sources: d069q_Q_CONFIRMATORY.json; evidence: CONF
+\begin{widetable}
+\centering\footnotesize\linespread{1}\selectfont
+\caption{Windowed QPE against windowless estimators at equal quantum cost (held-out test, single look, confirmatory; 3{,}000 phase clusters per register size, 9{,}000 trials, 0 exclusions). Every arm costs $U=8\,(2^n-1)$ controlled-$U$ applications per trial. Windowed: $[4]^B$ chunks, 8 shots per chunk, trellis decoder ($D=16$); 4 control qubits, no feed-forward. IQPE: one control qubit with feed-forward. Textbook QPE: $n$ control qubits, or one with feed-forward. RPE: one control qubit, no feed-forward. Columns 3 and 4: exact-numerator success; $\Delta$ = windowed minus baseline, in percentage points, with 95\% cluster-bootstrap CI. Two-sided sign-flip tests, Holm over the nine; a direction is declared when the adjusted $p<0.05$ and $|\Delta|\ge1$ point.}\label{tab:baselines}
+\begin{tabular}{r>{\raggedright\arraybackslash}p{0.27\linewidth}rrrlll}
+\toprule
+$n$ & Baseline & Windowed & Baseline & $\Delta$ (pts) & 95\% CI & Adjusted $p$ & Decision \\
+\midrule
+$12$ & IQPE, 8 shots per bit, majority vote & 0.759 & 0.795 & $-$3.53 & [-5.47, -1.63] & $1.2\times10^{-3}$ & baseline better \\
+$12$ & textbook QPE, mode of 8 runs & 0.759 & 0.813 & $-$5.33 & [-7.17, -3.47] & $9.0\times10^{-4}$ & baseline better \\
+$12$ & RPE, 4 + 4 shots per power & 0.759 & 0.714 & $+$4.50 & [2.50, 6.50] & $9.0\times10^{-4}$ & windowed better \\
+$24$ & IQPE, 8 shots per bit, majority vote & 0.737 & 0.804 & $-$6.70 & [-8.67, -4.70] & $9.0\times10^{-4}$ & baseline better \\
+$24$ & textbook QPE, mode of 8 runs & 0.737 & 0.803 & $-$6.53 & [-8.40, -4.60] & $9.0\times10^{-4}$ & baseline better \\
+$24$ & RPE, 4 + 4 shots per power & 0.737 & 0.702 & $+$3.57 & [1.40, 5.67] & $1.2\times10^{-3}$ & windowed better \\
+$40$ & IQPE, 8 shots per bit, majority vote & 0.690 & 0.787 & $-$9.70 & [-11.70, -7.70] & $9.0\times10^{-4}$ & baseline better \\
+$40$ & textbook QPE, mode of 8 runs & 0.690 & 0.811 & $-$12.13 & [-14.17, -10.17] & $9.0\times10^{-4}$ & baseline better \\
+$40$ & RPE, 4 + 4 shots per power & 0.690 & 0.629 & $+$6.03 & [3.80, 8.30] & $9.0\times10^{-4}$ & windowed better \\
+\bottomrule
+\end{tabular}
+\end{widetable}
