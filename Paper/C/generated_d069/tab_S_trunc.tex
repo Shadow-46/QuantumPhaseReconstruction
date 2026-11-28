@@ -1,0 +1,17 @@
+% GENERATED (tab_S_trunc); sources: d069_trunc_VALID.json; evidence: VALID
+\begin{table}
+\centering\footnotesize
+\caption{Truncation check of the trellis decoder (validation): $D=16$ against $D=20$ on 1{,}000 phase clusters per register size, regenerated bit for bit from the held-out pool of the first decoder test (every third 50-phase shard, all three strata). Agreement: fraction of trials with the same decoded cell. Success: exact-numerator success. Difference in percentage points.}\label{tab:Strunc}
+\begin{tabular}{rlrrrrr}
+\toprule
+$n$ & Arm & Agreement & Disagreeing trials & Success, $D=16$ & Success, $D=20$ & $D_{20}-D_{16}$ (pts) \\
+\midrule
+$12$ & overlap (EXT) & 1.0000 & 0 & 0.797 & 0.797 & $+$0.00 \\
+$12$ & informed shots & 1.0000 & 0 & 0.808 & 0.808 & $+$0.00 \\
+$24$ & overlap (EXT) & 0.9990 & 1 & 0.804 & 0.805 & $+$0.11 \\
+$24$ & informed shots & 0.9990 & 1 & 0.818 & 0.817 & $-$0.11 \\
+$40$ & overlap (EXT) & 1.0000 & 0 & 0.821 & 0.821 & $+$0.00 \\
+$40$ & informed shots & 0.9980 & 2 & 0.852 & 0.852 & $+$0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
