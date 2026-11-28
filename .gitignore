@@ -26,3 +26,6 @@ Paper/C/build/
 
 # local-only release build (release/make_release.py)
 release/build/
+
+# Internal meeting material (kept locally, not published)
+docs/ALOK_MEETING_*
