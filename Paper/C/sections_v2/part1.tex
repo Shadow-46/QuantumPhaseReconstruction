@@ -1,0 +1,418 @@
+%% Paper C, main text Part 1 (D-069 restructure after the internal review of 28 Nov 2026): introduction, model,
+%% trellis decoder, protocol. Numbers only via generated macros. Run codes appear only in the SI mapping table.
+\section{Introduction}\label{sec:intro}
+
+Quantum phase estimation (QPE) \cite{kitaev1995,cleve1998,nielsenchuang} underlies quantum algorithms from factoring
+\cite{shor1997} to the estimation of energies \cite{abrams1999,aspuru2005} and system parameters. On devices with few
+qubits and limited coherence, it is attractive to measure the phase not with one large register but in
+\emph{windows}: short blocks of controlled powers of $U$, each resolving a few bits, whose readings are combined into
+the full answer. Semiclassical and single-control-qubit readouts \cite{griffiths1996,parker2000,dobsicek2007} are the
+limiting case of one bit per window. The adaptive windowed QPE algorithm (\awqpe{}) of Shukla and Vedula
+\cite{wqpe2025} is a recent example with several bits per window, and its modular structure has also been used for
+factoring \cite{modularshor2025}.
+
+A windowed estimator leaves four classical decisions open: how to distribute shots among the windows, whether to add
+a window that straddles a boundary between two chunks of bits (\emph{overlap}), how to decode the counts, and when to
+stop. Adaptive and Bayesian phase estimation has a rich literature
+\cite{dobsicek2007,higgins2007,svore2014,kimmel2015,granade2012,wiebe2016,paesani2017}, yet for windowed estimators
+it is not known which of these decisions repay their complexity. The question matters because a shot of a low-order
+window costs exponentially more applications of controlled-$U$ than a shot of a high-order one, so a gain measured in
+shots can vanish when measured in quantum work.
+
+We answer it with pre-declared experiments on held-out phases, in an analytically exact model validated against
+circuit simulation. The answer is that decoding dominates (Figure~\ref{fig:F9}). Our contributions are:
+\begin{enumerate}
+  \item \emph{A linear-time near-Bayes decoder.} We show that the windowed likelihood factorizes exactly as a chain in
+  the partial phases, for any window widths and overlaps. A finite-state trellis decoder uses this to compute the most
+  probable answer cell of a truncated model deterministically, in time linear in the register size $n$ for fixed state
+  depth and window widths (Section~\ref{sec:trellis}). Its contribution is computational: a particle-filter posterior
+  reaches nearly the same accuracy, but needs sampling, a particle count fixed in advance and more measured time.
+  \item \emph{Held-out evidence that decoding is the main lever.} On identical measurement records, the trellis raises
+  exact success over faithful \awqpe{} by $+$\SthreeGfSafeTwelve{} to $+$\SthreeGfNineForty{} points for $n=12$--$40$
+  in a first held-out test, and the gain survives readout and jitter noise, 2- and 6-bit windows, another overlap
+  design, budgets of 4 to 64 shots per window and depolarizing noise in two further tests. We also report where it
+  does not hold: over a boundary-local stitching decoder the gain falls below one point at 16 or more shots per window,
+  and with 6-bit windows a carry-aware stitching rule comes equally close (Section~\ref{sec:decoding}).
+  \item \emph{What overlap is worth.} With near-Bayes decoding on every arm, fixed overlap and information-guided shot
+  allocation are equivalent within a pre-declared one-point margin at equal quantum cost. Two propositions explain why:
+  one shared bit makes hard stitching carry-correct, and an overlap window is the more efficient measurement per
+  U-query only for phases close to a boundary tie (Section~\ref{sec:overlapvalue}). Earlier overlap gains, measured
+  against weaker decoders, are therefore largely gains of decoding.
+  \item \emph{A failure floor and a safe threshold.} Faithful \awqpe{} at its suggested ambiguity threshold
+  $\varepsilon=0.9$ has an infinite-shot failure floor, which we give in closed form, and an a priori safe threshold
+  removes it (Section~\ref{sec:floor}).
+\end{enumerate}
+Three secondary results complete the picture (Sections~\ref{sec:baselines}--\ref{sec:noise}). At equal quantum cost,
+windowed QPE with the trellis beats robust phase estimation \cite{kimmel2015} but trails iterative QPE with
+feed-forward. Allocating shots by expected information about the answer cell beats uniform allocation, while
+Fisher-information allocation is harmful. Posterior-credible stopping keeps its coverage out of sample.
+
+\paragraph{Scope}
+Table~\ref{tab:scope} states once the conditions under which every result holds, and later sections refer to it
+instead of repeating it. Differences are given in percentage points (pts) of the stated success metric.
+
+\input{C/figures_s3/F9_decoder_gain}
+
+\begin{table}[t]
+\centering\footnotesize\linespread{1}\selectfont
+\caption{Scope of the evidence. Every claim in this paper is limited to these conditions.}\label{tab:scope}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.65\linewidth}}
+\toprule
+Aspect & Tested \\
+\midrule
+Measurement model & analytic kernel, Equation~\eqref{eq:kernel}, exact eigenstate input; agreement with Qiskit Aer circuits checked; no hardware \\
+Noise & stylized analytic readout error, control-phase jitter and global depolarization; circuit-level noise only as a check \\
+Window widths & 4-bit windows throughout; 2- and 6-bit windows in Test~2 \\
+Register sizes & $n\le40$ for decoding; $n\le32$ for stitching-decoder comparisons; $n\le16$ for allocation and stopping \\
+Shot budgets & 8 base shots per window, except 4 to 64 in Test~3 and the allocation and stopping budgets \\
+Phases & equal-weight strata that over-represent hard phases; uniform phases reported descriptively \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model and faithful AWQPE}\label{sec:background}
+
+\subsection{Phase model, windows and cost}\label{sec:model}
+
+We consider a unitary $U$ with eigenstate $|u\rangle$, $U|u\rangle=e^{2\pi i\varphi}|u\rangle$, and the task of
+estimating the $n$-bit numerator $N^\ast=\lfloor 2^n\varphi+\tfrac12\rfloor \bmod 2^n$ of the phase $\varphi\in[0,1)$.
+Windowed phase estimation partitions the $n$ bits, most significant first, into $B$ chunks of widths
+$m_0,\dots,m_{B-1}$ ($\sum_i m_i=n$) with offsets $k_i=\sum_{l<i}m_l$ and $M_i=2^{m_i}$ (Figure~\ref{fig:F1}). We write
+$[m]^B$ for $B$ chunks of equal width $m$. Chunk $i$ is measured by an $m_i$-qubit block: controlled powers
+$U^{2^{k_i+p}}$, $p=0,\dots,m_i-1$, followed by an inverse quantum Fourier transform on the controls. For an
+eigenstate input, one shot of the block returns $y\in\{0,\dots,M_i-1\}$ with probability
+\begin{equation}
+  \begin{gathered}
+  P_i(y\mid\varphi)=K_{M_i}\!\Bigl(\delta_i-\frac{y}{M_i}\Bigr),\\
+  K_M(\theta)=\frac{\sin^2(M\pi\theta)}{M^2\sin^2(\pi\theta)}
+            =\frac{1}{M^2}\sum_{|d|<M}(M-|d|)\cos(2\pi d\theta),
+  \end{gathered}
+  \label{eq:kernel}
+\end{equation}
+where $\delta_i=\mathrm{frac}(2^{k_i}\varphi)$. $K_M$ is the squared Dirichlet (Fej\'er) kernel. We evaluate it in the
+cosine-sum form, which has no removable singularity. All experiments sample from Equation~\eqref{eq:kernel}, and its
+agreement with circuit-level simulation is checked in Section~\ref{sec:noise}.
+
+Two resources are accounted for separately. A \emph{shot} is one execution of one block. A \emph{U-query} is one
+application of controlled-$U$, so one shot of a block at offset $k$ and width $m$ costs
+\begin{equation}
+  q(k,m)=2^{k}\,(2^{m}-1)
+  \label{eq:ucost}
+\end{equation}
+U-queries. Low-order blocks (large $k$) are exponentially more expensive, so a comparison at equal shots and one at
+equal U-queries can disagree. Every comparison of two different measurement designs in this paper is made at matched
+U-queries. Table~\ref{tab:notation} collects the notation.
+
+\begin{table}[t]
+\centering\footnotesize\linespread{1}\selectfont
+\caption{Notation. Each symbol has one meaning throughout.}\label{tab:notation}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.76\linewidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n$, $N^\ast$ & register size in bits; target numerator $\lfloor 2^n\varphi+\tfrac12\rfloor\bmod 2^n$ \\
+$B$, $m$, $M$ & number of chunks; window width in bits; $M=2^m$ outcomes \\
+$k$, $K$ & window offset (bits above the window); number of bits above a chunk boundary \\
+$q(k,m)$, $U$ & U-queries per shot, Equation~\eqref{eq:ucost}; total U-queries of a design \\
+$S_0$, $\Delta S$, $\eta$ & base shots per block; batch size; total budget as a multiple of $S_0B$ \\
+$\varepsilon$, $\epssafe$ & \awqpe{} ambiguity threshold; safe threshold, Equation~\eqref{eq:epssafe} \\
+$t_i$ & overlap (shared bits) of consecutive windows, Equation~\eqref{eq:overlap} \\
+$r_l$, $D$ & partial phase at the $l$-th distinct offset; state bits of the trellis \\
+$\beta$ & boundary remainder $\mathrm{frac}(2^K\varphi)$ \\
+$C_W$, $\rho_W$ & Chernoff information of window $W$; its exponent per U-query $C_W/q(W)$ \\
+$\tau$, $\alpha$ & tolerance; credible-set error level \\
+S0--S4 & phase strata: dyadic, near a last-bit tie, near a chunk boundary, near the $n$-bit grid, uniform \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Faithful AWQPE}\label{sec:awqpe}
+
+\awqpe{} \cite{wqpe2025} reconstructs $N^\ast$ from the block counts in two steps. We implemented it independently from
+the description in \AWQPEarxiv{} and checked it against the published version \cite{wqpe2025}: Algorithms~1 and~2,
+the modular minimum and the ambiguity and special-chunk rules are unchanged, and our implementation reproduces every
+worked example of the published version bit for bit. We call this implementation \emph{faithful} \awqpe{}.
+\begin{enumerate}
+  \item \emph{Per block (Algorithm~1).} Let $t_1$ and $t_2$ be the most and second-most frequent outcomes, with counts
+  $C(t_1)\ge C(t_2)$. The block is flagged ambiguous if $C(t_2)/C(t_1)>\varepsilon$. A flagged non-final block reports
+  $\min(t_1,t_2)$ under a modular rule, and an unflagged block reports $t_1$.
+  \item \emph{Stitching (Algorithm~2).} Chunks are corrected from least to most significant. A borrow from the next
+  chunk's most significant bit is applied, suppressed when that chunk is ambiguous or is the ``special'' chunk (the
+  rightmost non-zero chunk equal to $10\cdots0$).
+\end{enumerate}
+Points where the pseudocode admits more than one reading were fixed before any experiment; they are listed in the
+\SI{}. Faithful \awqpe{} is evaluated at the suggested $\varepsilon=0.9$ and at a geometry-dependent $\epssafe$, fixed a
+priori by the rule derived below and never tuned on data.
+
+\subsection{An infinite-shot failure floor at $\varepsilon=0.9$}\label{sec:floor}
+
+In the infinite-shot limit the counts equal the probabilities in Equation~\eqref{eq:kernel}, so any remaining error is
+a property of the decoder. Consider a boundary between chunk $j$ and chunk $j+1$ with $\ell$ bits below it, and let the
+lower bits round, or tie, to exactly $10\cdots0$. The two leading outcomes of the upper block then have the
+probability ratio
+\begin{equation}
+  \varepsilon^\ast(\ell,m)=\frac{K_M\!\bigl((\tfrac12+2^{-(\ell+1)})/M\bigr)}{K_M\!\bigl((\tfrac12-2^{-(\ell+1)})/M\bigr)} .
+  \label{eq:epsstar}
+\end{equation}
+If $\varepsilon\ge\varepsilon^\ast$ the upper block is not flagged, and the borrow logic resolves the half-way case
+with the wrong carry. This is the case $\hat\delta=\tfrac12$ that the error analysis of the original algorithm excludes
+by assumption. The resulting failures are chunk-level errors, not last-bit rounding errors.
+
+We verified this mechanism exhaustively in the infinite-shot limit (Figure~\ref{fig:F2}). An independent
+implementation agrees with the primary decoder on every decode. On a generic phase grid, the predicate ``some boundary
+has lower part $10\cdots0$ and an unflagged upper block'' predicts every failure, with no false positives or
+negatives, over 13 partitions and a dense $\varepsilon$ sweep. The floor persists under all 216 combinations of the
+readings of six ambiguous pseudocode steps, which admit 2, 3, 2, 2, 3 and 3 readings respectively (\SI{}).
+
+\begin{proposition}[Infinite-shot failure measure]\label{prop:floor}
+Let $\varphi$ be uniform on $[0,1)$. For boundary $j$, let $\ell_j$ bits lie below it and let the upper block have width
+$m_j$. Let $\rho_m(\delta)=K_M\bigl(\max(\delta,1-\delta)/M\bigr)/K_M\bigl(\min(\delta,1-\delta)/M\bigr)$ be the
+top-two probability ratio of an $m$-bit block, and let $w_j(\varepsilon)\ge0$ be the smallest solution of
+$\rho_{m_j}(\tfrac12+w)\le\varepsilon$. In the infinite-shot limit, faithful \awqpe{} fails with probability
+\begin{equation}
+  F(\varepsilon)=\sum_{j}\max\Bigl\{0,\;2^{-(\ell_j+1)}-w_j(\varepsilon)\Bigr\},
+  \label{eq:floor}
+\end{equation}
+and $F(\varepsilon)=0$ if and only if $\varepsilon\le\min_j\varepsilon^\ast(\ell_j,m_j)$.
+\end{proposition}
+
+\noindent\emph{Proof sketch.} Boundary $j$ causes a failure exactly when the lower bits round to $10\cdots0$, the upper
+block is unflagged, and $\delta_j=\mathrm{frac}(2^{n-\ell_j}\varphi)>\tfrac12$, the side on which the special-chunk rule
+suppresses the needed borrow. Because $\rho_m$ decreases strictly in $|\delta-\tfrac12|$ on that band, these conditions
+select an interval of length $\max\{0,2^{-(\ell_j+1)}-w_j\}$, and the bands of different boundaries are disjoint. The
+full proof is in the \SI{}. \hfill$\square$
+
+A Monte Carlo of the predicate over $4\times10^6$ uniform phases matches Equation~\eqref{eq:floor} within $1.5$
+standard errors for 14 partitions and 11 thresholds. At $\varepsilon=0.9$, $F=\FailNineFourFour\%$ for every
+all-4-bit partition, since only the last boundary contributes, and $F=\FailNineTwoTwoTwoTwo\%$ for $[2,2,2,2]$. The
+floor is a property of the algorithm as specified at $\varepsilon=0.9$, in the half-way case that its correctness
+analysis excludes \cite{wqpe2025}; it is not an error in that analysis, but it makes the threshold
+correctness-critical. Proposition~\ref{prop:floor} motivates the conservative threshold
+\begin{equation}
+  \epssafe=\Bigl\lfloor 100\,\min_j \varepsilon^\ast(\ell_j,m_j)\Bigr\rfloor\big/100-0.02 ,
+  \label{eq:epssafe}
+\end{equation}
+that is, $\min_j\varepsilon^\ast$ rounded down to the nearest $0.01$, less $0.02$. Since $\epssafe<\min_j\varepsilon^\ast$,
+$F(\epssafe)=0$ for every partition, as confirmed on all 13 swept partitions. $\epssafe=0.75$ for 4-bit partitions and
+$0.91$ for 6-bit partitions. At finite shots, $\epssafe$ flags more blocks through sampling noise alone; that cost is
+measured, not assumed.
+
+\PCwide{C/figures/F1_model}
+\input{C/figures/F2_failure_floor}
+
+\paragraph{Fisher information is the wrong allocation signal}
+Differentiating Equation~\eqref{eq:kernel} shows that, for the ideal kernel, the per-shot classical Fisher information
+of a block equals the quantum Fisher information of its control register for every $\varphi$, including grid points,
+where it is the limit of a $0/0$ form:
+\begin{equation}
+  I_{k,m}(\varphi)=4^{k}\,\frac{4\pi^2}{3}\,(M^2-1).
+  \label{eq:fisher}
+\end{equation}
+It does not depend on $\varphi$, the windowed instance of a known property of periodic likelihoods \cite{ferrie2013}.
+A Fisher-driven allocator therefore cannot tell an ambiguous block from an unambiguous one and reduces to a fixed
+schedule that favors the least-significant block. In phase metrology, ambiguity is resolved by spending more
+repetitions on the coarse measurements \cite{berry2009,higgins2009}, the opposite of what Fisher information rewards.
+Recent Bayesian phase-estimation work nevertheless chooses designs by expected Fisher information
+\cite{akoramurthy2026}, so we used Fisher-information allocation as a pre-declared negative control
+(Section~\ref{sec:allocation}).
+
+\section{The trellis decoder}\label{sec:trellis}
+
+\subsection{A decoder-independent yardstick}
+
+\begin{proposition}[Bayes-optimal decoding]\label{prop:bayes}
+Let the record $D$ be generated from $\varphi\sim p$ under the correct likelihood, and let $\pi(c\mid D)$ be the
+posterior probability of the $n$-bit answer cell $c$. For any decoder $d$,
+\begin{equation}
+  P\bigl(d(D)=N^\ast\bigr)=\mathbb{E}\bigl[\pi(d(D)\mid D)\bigr]\le\mathbb{E}\Bigl[\max_c\pi(c\mid D)\Bigr],
+  \label{eq:ceiling}
+\end{equation}
+with equality for the cell-MAP decoder $d^\ast(D)=\arg\max_c\pi(c\mid D)$.
+\end{proposition}
+
+\noindent\emph{Proof.} The equality is the tower property, conditioning on $D$; the inequality holds pointwise in $D$.
+\hfill$\square$
+
+Under a uniform prior, the best decoder for exact-numerator success is therefore cell-MAP: return the cell that
+maximizes the likelihood integrated over the cell. The difficulty is computational. A grid or quadrature over
+candidate cells costs a number of evaluations that grows as $2^n$.
+
+\subsection{General windows and the chain structure}\label{sec:chain}
+
+A \emph{window} $W=(k,m)$ applies the controlled powers $U^{2^{k+p}}$, $p=0,\dots,m-1$, and returns
+$y\in\{0,\dots,2^m-1\}$ with probability $p_W(y\mid\varphi)=K_{2^m}\bigl(\mathrm{frac}(2^k\varphi)-y/2^m\bigr)$; one
+shot costs $q(W)=2^k(2^m-1)$ U-queries. A \emph{design} is a list of windows $W_i=(k_i,m_i)$ with $S_i$ shots each, and
+it costs $U=\sum_i S_i\,q(W_i)$. For windows ordered by offset, the \emph{overlap} of consecutive windows is the number
+of bit positions both measure,
+\begin{equation}
+  t_i=k_i+m_i-k_{i+1}.
+  \label{eq:overlap}
+\end{equation}
+\awqpe{}'s chunks form a tiling with every $t_i=0$. The overlapping-block design of Ref.~\cite{modularshor2025} is a
+shifted tiling with $t_i\ge1$ ($t_i=2$ in its examples). An \emph{O-ext} window is a second window $(k_j,m_j+1)$ at
+chunk $j$'s offset, sharing $m_j$ bits with chunk $j$ and one bit with chunk $j+1$; it needs one more control qubit.
+Every shot is an independent draw given $\varphi$, so the likelihood of all counts $n_i(y)$ is
+\begin{equation}
+  L(\varphi)=\prod_i\prod_y p_{W_i}(y\mid\varphi)^{\,n_i(y)} .
+  \label{eq:likelihood}
+\end{equation}
+
+Shift the phase by half a cell, $\psi=\varphi+2^{-(n+1)} \bmod 1$, so that the answer $N^\ast$ is the floor cell
+$c=\lfloor 2^n\psi\rfloor$, and write $v=\mathrm{frac}(2^n\psi)$ for the position inside the cell. Let
+$\kappa_1<\dots<\kappa_L$ be the distinct window offsets, with $\kappa_{L+1}=n$, and define the \emph{partial phase}
+$r_l=\mathrm{frac}(2^{\kappa_l}\psi)$, the value of the bits below position $\kappa_l$. With $b_l$ the bits of $c$
+between consecutive offsets, exactly,
+\begin{equation}
+  \begin{gathered}
+  r_L=\frac{b_L+v}{2^{\,n-\kappa_L}},\qquad r_l=\frac{b_l+r_{l+1}}{2^{\,\kappa_{l+1}-\kappa_l}},\\
+  \mathrm{frac}(2^{\kappa_l}\varphi)=r_l-2^{\,\kappa_l-n-1}\pmod 1 .
+  \end{gathered}
+  \label{eq:chain}
+\end{equation}
+A window at offset $\kappa_l$ sees the phase only through $r_l$, so the likelihood factorizes into a chain
+$L(c,v)=\prod_l E_l(r_l)$, where $E_l$ is the product of the kernel terms of every window at offset $\kappa_l$. For
+$[m]^B$ chunks the offsets are the chunk offsets and $b_l$ is the digit of chunk $l$.
+
+A consequence is that carries need no separate logic. Every carry produced by rounding $\varphi$ to $n$ bits is already
+inside the map $\psi\mapsto(r_l)_l$, so a decoder that maximizes the likelihood integrated over cells of $\psi$ cannot
+make a carry error that is not also a likelihood error. Carries matter only to decoders that read the most frequent
+outcome of each window (Section~\ref{sec:overlapvalue}).
+
+\subsection{Recursion, cost and validation}\label{sec:trellismethod}
+
+The decoder carries the state $s_l=\lfloor 2^D r_l\rfloor$ with $D$ bits. The transition from one offset to the next
+is exact: prepend the new digit bits $b_l$ and drop the lowest bits. Two approximations remain, and they define the
+\emph{truncated model}: each emission $E_l$ is evaluated at the midpoint of its state bin, an error of at most
+$2^{-(D+1)}$ in $r_l$, and the within-cell position $v$ is integrated by a $2^{D-(n-\kappa_L)}$-bin rule. In the state,
+the low bits always hold $v$ and the high bits hold digits. The bits dropped at each transition are either position
+bits, which are summed, or digits, which are maximized with a backpointer, and all position bits leave the state before
+any digit does. Every summation therefore happens inside every maximization, the valid elimination order for
+marginal MAP \cite{park2004}. The recursion returns the exact cell-MAP of the truncated model,
+$\arg\max_c \sum_v L_D(c,v)$, rather than the joint maximum over $c$ and $v$ that a Viterbi recursion
+\cite{forney1973,rabiner1989} would give. For windows of different widths a step is split into at most two sub-steps,
+position bits first. Algorithm~\ref{alg:trellis} lists the recursion as implemented.
+
+\begin{algorithm}[t]
+\caption{Trellis cell-MAP decoder for one trial, on the truncated model with $D$ state bits.}\label{alg:trellis}
+\footnotesize
+\begin{algorithmic}[1]
+\Require counts $n_i(y)$ of windows $W_i=(k_i,m_i)$; register size $n$; state bits $D\ge n-\kappa_L$
+\State distinct offsets $\kappa_1<\dots<\kappa_L$; $R\gets D-(n-\kappa_L)$ low state bits hold the position $v$
+\State \emph{tables}, once per window shape: $\ell_i(y,s)\gets\log p_{W_i}\bigl(y\mid\hat r_s-2^{k_i-n-1}\bigr)$,
+\Statex \hspace{\algorithmicindent}with bin midpoints $\hat r_s=(s+\tfrac12)\,2^{-D}$, $s=0,\dots,2^D-1$
+\State \emph{emissions}: $E_l(s)\gets\sum_{i:\,k_i=\kappa_l}\sum_y n_i(y)\,\ell_i(y,s)$ for each level $l$
+\State $\alpha\gets E_L$ \Comment{finest level: lowest digits and $v$}
+\For{$l=L-1$ \textbf{down to} $1$}
+  \State $b\gets\kappa_{l+1}-\kappa_l$ \Comment{bits leaving the state}
+  \State drop the lowest $z=\min(b,R)$ bits by log-sum-exp (position $v$); $R\gets R-z$
+  \State drop the other $b-z$ bits by max (digits); store the argmax as a backpointer
+  \State prepend $b$ new digit bits: $\alpha(d\,2^{D-b}+u)\gets\alpha(u)$ for every digit group $d$
+  \State $\alpha\gets\alpha+E_l$
+\EndFor
+\State log-sum-exp over any position bits still in the state; $\hat s\gets\arg\max_s\alpha(s)$
+\State read the top digits from $\hat s$ and the lower digits from the backpointers, last stored first
+\State \Return the cell $\hat c=\arg\max_c\sum_v L_D(c,v)$ of the truncated model
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Cost}
+Per trial the decoder takes $O(B\,2^D\bar M)$ time, where $\bar M$ is the mean number of outcomes per window, and
+$O(B\,2^D)$ memory, plus kernel tables of size $2^D\times M$ computed once per window shape. With $D$ and the window
+widths fixed, the cost is linear in $n$. We use $D=16$ throughout.
+
+\paragraph{Validation}
+Before any experiment, the decoder equaled brute-force enumeration of the truncated model in all \SoneExactCases{}
+test cases (window widths 2--6, shifted and O-ext overlaps, several $D$, ideal and noisy kernels). At $D=16$ its cell
+agreed with exhaustive 128-node Gauss--Legendre cell-MAP on the exact model in a fraction \SoneGLAgree{} of synthetic
+trials, in every geometry tested. To check the truncation at the register sizes of the held-out tests, we re-decoded
+\TruncPerN{} phase clusters per register size of the first decoder test at $n=12$, $24$ and $40$ with $D=16$ and
+$D=20$, on both the overlap arm and the informed-shots arm (\TruncTrials{} trials per arm). The two depths chose
+different cells in at most \TruncDisagreeMax{} trials of any cell (agreement at least \TruncAgreeMin{}), and their
+success rates differ by at most \TruncDiffMaxAbs{} pts (\SI{}). The truncation is thus checked numerically, not
+certified. We call the decoder \emph{near-Bayes}: it is exact for the truncated model. It is not \awqpe{} and not a
+modification of it.
+
+\section{Experimental protocol}\label{sec:methods}
+
+\paragraph{Closed loop and firewall}
+Every experiment runs the same loop on one trial (one phase and one replicate). A controller sees only the counts of
+the blocks measured so far and the shot and U-query ledger, and chooses a batch on a chunk block, a batch on an
+overlap block, or to stop. A decoder maps the counts to an estimate. The true phase is used only for scoring, and a
+static import test enforces this firewall. Table~\ref{tab:T1} defines every decoder and measurement arm.
+
+\begin{widetable}
+\centering\footnotesize\linespread{1}\selectfont
+\caption{Glossary of decoders and measurement arms (definitions only; no data). Only faithful \awqpe{} is the algorithm
+of Ref.~\cite{wqpe2025}; the other decoders are not \awqpe{}.}\label{tab:T1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.55\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\toprule
+Name & Definition & Used in \\
+\midrule
+\multicolumn{3}{l}{\emph{Decoders}} \\
+Faithful \awqpe{} & Algorithms 1 and 2 of Ref.~\cite{wqpe2025}, at $\varepsilon=0.9$ or $\epssafe$ & all tests \\
+Grid decoder & maximum a posteriori point of a grid likelihood over all blocks & allocation, stopping, noise \\
+\awqpebl{} & boundary-local stitching that reads one O-ext window per boundary (\SI{}) & Tests 1--3 \\
+Carry-aware stitching & top two readings of each window checked on the shared bit, ties by likelihood & Test 2 \\
+SV stitching & our reimplementation of the stitching of Ref.~\cite{modularshor2025} & Test 2 \\
+SMC posterior & Liu--West particle filter with exact kernel likelihoods & Test 3 \\
+Trellis & exact cell-MAP of the truncated model ($D=16$), Algorithm~\ref{alg:trellis} & Tests 1--5 \\
+\midrule
+\multicolumn{3}{l}{\emph{Measurement arms}} \\
+EXT & base chunk shots plus one O-ext batch at every boundary (fixed overlap) & Tests 1, 3, 4 \\
+SI & informed shots: next chunk batch to the window with most expected digit information per U-query & Test 4 \\
+RR & round-robin chunk batches & Tests 1--4 \\
+SV & shifted tiling of Ref.~\cite{modularshor2025} with two shared bits & Test 2 \\
+Brackets & last (lower) or first (upper) comparator point with $U\le$ or $U\ge$ the overlap arm's & cost matching \\
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+\paragraph{Splits, freezing and strata}
+Phases come from disjoint seed domains for development and held-out data, in the pre-declared strata of
+Table~\ref{tab:notation}: S0 dyadic, S1 near a last-bit tie, S2 near a chunk boundary, S3 near the $n$-bit grid, and S4
+uniform. Design constants were tuned on development data only. Each confirmatory test was fixed before its single run
+on a fresh held-out pool by a decision record stating the estimand, family, decision rule and sample size, together
+with the configuration hash and code commit. Nothing was rerun. The decoder, overlap and baseline tests use strata S1,
+S2 and S4 with 1{,}000 phase clusters each and one replicate per cluster.
+
+\paragraph{Inference}
+Competing arms share phases, replicates and random streams, so every comparison is paired per trial. The unit of
+inference is the phase cluster. Estimates weight the strata equally. Confidence intervals are percentile
+phase-cluster bootstraps with 5{,}000 resamples \cite{efron1993,davison1997,field2007}. p-values come from sign-flip
+permutation tests within strata with $N=20{,}000$ flips, reported as $p=(b+1)/(N+1)$ and never as zero
+\cite{phipson2010}. Multiplicity is controlled by Holm's procedure \cite{holm1979} within each pre-declared family. A
+superiority test passes if its Holm-adjusted $p<0.05$ and the effect is at least one point. An equivalence test passes
+if the 90\% interval lies within $\pm1$ point, which is two one-sided tests at 5\% \cite{schuirmann1987}. A test that
+does not reject is reported as not rejecting, not as agreement.
+
+\paragraph{Metrics and evidence classes}
+The decoder, overlap and baseline tests score exact-numerator success, $\lfloor2^n\hat\varphi+\tfrac12\rfloor\bmod
+2^n=N^\ast$. The allocation, stopping and noise tests score tolerance success, $|\hat\varphi-\varphi|_\circ\le\tau$,
+which also accepts the neighbor of a near-tie. The two metrics are never compared. Every result is confirmatory (a
+held-out test), validation (a check of model or code), development (no claim) or exploratory (descriptive, no claim),
+and only confirmatory results carry claims; the class is stated with each result.
+
+\paragraph{The confirmatory tests}
+Table~\ref{tab:tests} lists the tests that carry the claims of this paper. The \SI{} gives each test's decision-record
+identifier, run identifier and data fingerprint, and reports the earlier overlap tests that were run against stitching
+decoders.
+
+\begin{widetable}
+\centering\footnotesize\linespread{1}\selectfont
+\caption{The confirmatory tests of this paper. Each was fixed before its single run on a fresh held-out pool. Metric:
+exact-numerator success (E) or tolerance success and coverage (T).}\label{tab:tests}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}c>{\raggedright\arraybackslash}p{0.06\linewidth}}
+\toprule
+Test & Question & Cells & Metric & Section \\
+\midrule
+Test 1: decoder gain & trellis against stitching decoders on identical records, ideal model & $[4]^B$, $n=12,24,40$ & E & \ref{sec:decoding} \\
+Test 2: decoder robustness & the same under readout and jitter noise, 2- and 6-bit windows and another overlap design & $n\le40$ & E & \ref{sec:decoding} \\
+Test 3: budget and baselines & the same across 4--64 shots per window, against a particle filter, under depolarization & $[4]^B$, $n\le40$ & E & \ref{sec:decoding} \\
+Test 4: overlap or shots & fixed overlap against informed shots at equal cost, both decoded by the trellis (equivalence) & $[4]^B$, $n=12,24,40$ & E & \ref{sec:overlapvalue} \\
+Test 5: windowless baselines & windowed QPE against IQPE, textbook QPE and RPE at equal cost & $[4]^B$, $n=12,24,40$ & E & \ref{sec:baselines} \\
+Allocation test & information-gain against uniform shot allocation, three decoders & $n=8$--$16$ & T & \ref{sec:allocation} \\
+Stopping tests & credible stopping against a tuned fixed budget; a unified controller with and without overlap & $n=8$--$16$ & T & \ref{sec:stopping} \\
+Noise test & noise-aware and ideal posteriors under analytic noise & $n=8$--$16$ & T & \ref{sec:noise} \\
+\bottomrule
+\end{tabular}
+\end{widetable}

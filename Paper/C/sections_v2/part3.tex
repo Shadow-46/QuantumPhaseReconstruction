@@ -1,0 +1,123 @@
+%% Paper C, main text Part 3 (D-069 restructure): discussion, limitations, conclusion. No new numbers.
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Where adaptivity pays}
+The same counts decoded two ways differ by more than any change of measurement we tested. Stitching decoders commit
+to a reading at every boundary, so their errors accumulate with $n$; a near-Bayes decoder weighs every window's counts
+jointly. Because the windowed likelihood is an exact chain (Equation~\eqref{eq:chain}), near-Bayes decoding of the
+truncated model no longer costs $2^n$ classical work, and a particle filter confirms that the accuracy is a property of
+near-Bayes decoding rather than of our particular algorithm. The size of the decoding gain depends on the comparator:
+it is large against faithful \awqpe{} at every budget tested, and small against a good stitching rule once windows are
+wide or shots are plentiful. Among the measurement choices, information-guided allocation is the most robust lever. It
+helped under every decoder, at no extra quantum cost, while Fisher information, the textbook measure of
+informativeness about a continuous parameter, was harmful, because the decisions that matter are discrete bit
+decisions at chunk boundaries. Overlap is worth having against a weak decoder or naive allocation, and the exponent
+analysis says why: an overlap window is the more efficient measurement only for phases near a boundary tie, and an
+informed allocator already spends its budget on the most efficient chunk window. Credible stopping is valuable mainly
+for calibration: it keeps its coverage out of sample, provided the likelihood models the noise.
+
+\paragraph{Relation to Bayesian and adaptive phase estimation}
+Adaptive phase estimation has adapted continuous settings to a posterior over the phase: iterative single-ancilla
+schemes \cite{kitaev1995,dobsicek2007}, Heisenberg-limited protocols \cite{higgins2007}, better classical processing
+\cite{svore2014}, robust phase estimation \cite{kimmel2015} and Bayesian and particle methods
+\cite{granade2012,wiebe2016}, demonstrated experimentally \cite{paesani2017,yamamoto2024}. Classical post-processing of
+phase-estimation records has also been developed for several eigenvalues with few control qubits
+\cite{obrien2019,dutkiewicz2022}, for low-depth and early-fault-tolerant settings \cite{ni2023,dutkiewicz2025}, and for
+the outputs of Shor-type algorithms \cite{ekera2020}. To our knowledge these approaches keep or sample a posterior over
+the continuous phase, or post-process unwindowed outputs; none uses the exact chain structure of windowed outcomes to
+make the cell-MAP decision exact for a truncated model in time linear in $n$. The trellis is a forward recursion with a
+mixed sum--max elimination order, of the kind used for marginal MAP in graphical models \cite{park2004} and familiar
+from hidden Markov models \cite{rabiner1989,forney1973}. What is specific to windowed QPE is that the partial phases
+form an exact chain, so only the emissions, not the transitions, are approximated.
+
+\paragraph{Practical guidance}
+Table~\ref{tab:guide} maps each practical choice to the test behind it. Faithful \awqpe{} remains attractive as a
+simple, local and interpretable decoder, and it is best used as a fast first pass or a cross-check; where accuracy
+matters, the counts should be decoded near-optimally. The equal-cost comparison with windowless estimators places the
+windowed design among methods without mid-circuit feed-forward: it beats robust phase estimation, and hardware that
+supports feed-forward can do better with iterative QPE.
+
+\begin{widetable}
+\centering\footnotesize\linespread{1}\selectfont
+\caption{When to use what: practical choices and the confirmatory evidence behind them (a summary; no new data).
+Rows in different metrics are not comparable. Scope as in Table~\ref{tab:scope} unless stated.}\label{tab:guide}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}}
+\toprule
+Situation & Choice supported & Evidence \\
+\midrule
+Decoding a fixed record & trellis cell-MAP decoder rather than a stitching decoder & Tests 1--3, Section~\ref{sec:decoding} \\
+Running faithful \awqpe{} & threshold $\epssafe$, not $\varepsilon=0.9$ & Proposition~\ref{prop:floor} (validation) \\
+Many shots per window, overlap at every boundary & \awqpebl{} is within one point of the trellis from 16 shots per window & Test 3, $n=24$ \\
+Wide (6-bit) windows & carry-aware stitching comes within one point of the trellis & Test 2 \\
+Readout, jitter or depolarizing noise & noise-aware trellis & Tests 2 and 3, $n\le24$ \\
+Distributing a fixed shot budget & expected-information allocation; not Fisher information & allocation test \\
+Overlap or informed shots, near-Bayes decoding & either: equivalent within $\pm1$ point at matched cost & Test 4 \\
+Hardware without feed-forward & windowed QPE with the trellis rather than RPE & Test 5 \\
+Hardware with feed-forward & iterative QPE was more accurate at equal cost & Test 5 \\
+Reaching a target precision & posterior-credible stopping, with a likelihood that models the noise & stopping and noise tests \\
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+\paragraph{A methodological lesson}
+Each earlier overlap result was correct for its own comparator, yet together they looked like a resource advantage
+until every arm was decoded near-optimally. For modular estimators we would fix the decoder before comparing
+measurements. Pre-declared single-look tests also mattered: a post hoc pattern in the circuit comparison did not
+replicate (Section~\ref{sec:noise}), and the \SI{} lists two analysis defects that were found and corrected without
+changing any held-out decision.
+
+\section{Limitations}\label{sec:limitations}
+
+\paragraph{Model, noise and hardware}
+All results hold in the scope of Table~\ref{tab:scope}. No experiment ran on quantum hardware, inputs are exact
+eigenstates, and the noise channels are stylized. Global depolarization only approximates gate-level depolarization,
+and its decoder test used one strength.
+
+\paragraph{Decoder}
+The trellis is exact for a truncated model with $D=16$ state bits; its agreement with exact cell-MAP is checked
+numerically up to $n=40$, not certified, and a larger $D$ could matter for larger registers. The particle-filter
+baseline uses one particle count and one resampling scheme, so a differently configured particle filter could close
+or reverse the sub-point gap. The informed allocator is greedy with a one-step look-ahead; a stronger allocator could
+change the overlap comparison in either direction. Equivalence of overlap and informed shots holds at the declared
+$\pm1$-point margin and does not exclude smaller differences.
+
+\paragraph{Reference algorithms}
+Faithful \awqpe{} was implemented independently from its published description; no code from its authors was used.
+It reproduces every worked example of the published version, and where the text admits several readings, readings were
+fixed in advance; the $\varepsilon=0.9$ floor holds under all of them. The overlapping-block design of
+Ref.~\cite{modularshor2025} was likewise tested with our own reimplementation of its stitching, using the reading most
+favorable to it. Its factoring-specific candidate check has no counterpart in phase estimation, so its first surviving
+candidate was scored.
+
+\paragraph{Comparators and metrics}
+The allocation and overlap tests decode with faithful \awqpe{}, the boundary-local rule or the grid decoder, and those
+comparisons are confirmatory. The post hoc replays of the earlier overlap records with an approximate Bayes decoder are
+exploratory (\SI{}). The earlier overlap tests matched the shots arm at the first point with at least the overlap arm's
+cost, so they favor the comparator; Test~4 matched at the last point with at most that cost, and the \SI{} reports both
+brackets. The windowless baselines are compared at equal U-queries, not at equal control qubits or circuit depth.
+Tolerance and exact-numerator success are never compared.
+
+\paragraph{Phases and small effects}
+Estimates weight strata equally, which over-represents boundary-hard and near-tie phases; effects on uniformly drawn
+phases are given descriptively in the \SI{} and are smaller for the boundary-local comparisons. Of the positive
+unified-controller cells, \PsevenBorderline{} are borderline, and the non-replication in Section~\ref{sec:noise} shows
+that single-run intervals for small effects can be optimistic.
+
+\paragraph{Classical cost}
+Decode times were measured on one laptop core and depend on the implementation. The allocation and stopping rules need
+a grid posterior whose cost grows as $2^n$; the trellis and the stitching decoders do not.
+
+\section{Conclusion}\label{sec:conclusion}
+
+In windowed quantum phase estimation, the largest gain we could confirm comes from how the counts are decoded, not
+from which windows are measured. The windowed likelihood factorizes as an exact chain, and the resulting trellis
+decoder computes the cell-MAP decision of a truncated model deterministically in time linear in $n$. On identical
+records it raises exact success over faithful \awqpe{} by \SthreeGfSafeTwelve{} to \SthreeGfNineForty{} points for
+$n=12$--$40$, a gain that survives noise, other window widths, another overlap design and budgets up to 64 shots per
+window. Its advantage over good stitching rules is smaller and disappears with wide windows or many shots, and a
+particle filter reaches nearly the same accuracy, so the lever is near-Bayes decoding and the trellis is a fast,
+deterministic way to apply it. Under such decoding, overlap and informed shot allocation are equivalent at equal cost,
+allocation by expected information beats uniform and Fisher-information allocation, and credible stopping keeps its
+coverage out of sample. At equal quantum cost, windowed QPE beats robust phase estimation but not iterative QPE with
+feed-forward. An adaptive windowed estimator should therefore spend its classical effort on near-Bayes decoding, its
+quantum budget on information-guided allocation, and its stopping decision on a calibrated posterior.

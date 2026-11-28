@@ -1,0 +1,149 @@
+%% SI material added in the D-069 revision (internal review of 28 Nov 2026). Numbers only via generated macros.
+\section{Test names and run identifiers}\label{si:names}
+
+The main text names its tests descriptively. Table~\ref{tab:Snames} gives, for each, the decision record that fixed it
+before any data (docs/DECISIONS.md in the repository) and the run directory under \texttt{research/results/}. The
+provenance table at the end of this document lists commits, configuration hashes and data fingerprints.
+
+\begin{table}[h]
+\centering\footnotesize\linespread{1}\selectfont
+\caption{Descriptive test names of the main text and their internal identifiers.}\label{tab:Snames}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}}
+\toprule
+Main-text name & Decision record & Run \\
+\midrule
+Test 1: decoder gain & D-061 & \texttt{overlap\_stage3/20261022T173613Z} \\
+Test 2: decoder robustness & D-063 (families N, W, H) & \texttt{d063/20261025T065202Z} \\
+Test 3: budget and baselines & D-064 (families S, B, P) & \texttt{d064/20261025T162552Z} \\
+Test 4: overlap or shots & D-064 (family E) & \texttt{d064/20261025T162552Z} \\
+Test 5: windowless baselines & D-069 Part Q & \texttt{d069q/20261128T073719Z} \\
+Truncation check & D-069 Part V & \texttt{d069\_trunc/20261128T073031Z} \\
+Exponent evaluation & D-069 Part X & analytic; \texttt{d069x\_exponents.json} \\
+Development study & D-060 & \texttt{overlap\_stage2\_dev/20261022\_full} \\
+Allocation test & P5 & see provenance table \\
+Stopping tests & P8 (stopping), P7 (unified) & see provenance table \\
+Noise test; circuit checks & P9; P10a, P10b & see provenance table \\
+Earlier overlap tests & P6, C-B, E1, ES1 & Section~\ref{si:history}; provenance table \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each cluster in Tests 1--5 is one phase with one replicate, so a cell of 3{,}000 phase clusters has 3{,}000 trials.
+Test~1 has nine primary cells over three register sizes that share their phase clusters (\SthreePrimaryTrials{}
+trials) and two descriptive cells with 2- and 6-bit windows (\SthreeSecondaryPerCell{} trials each,
+\SthreeSecondaryTrials{} in all), which gives the 11{,}004 trials recorded for that run. Each family of Test~2 has
+3{,}000 trials per cell; the head-to-head family, for example, has two cells and 6{,}000 trials.
+
+\paragraph{Identical values for 6-bit windows}
+In Test~2 the gain over faithful \awqpe{} with 6-bit windows ($n=36$) is the same at $\varepsilon=0.9$ and at
+$\epssafe$. This is not a copying error. For 6-bit windows $\epssafe=0.91$, and in all 3{,}000 trials of that cell the
+two thresholds give bit-identical decodes: no block had a top-two count ratio in $(0.90,0.91]$. In Test~5 the two
+thresholds also coincide, for a different reason: with 8 shots per window no count ratio lies in $(0.75,0.90]$.
+
+\section{Full proof of Proposition 1}\label{si:floorproof}
+
+We use the notation of main-text Section~2.3. Let $\varphi$ be uniform on $[0,1)$ and work in the infinite-shot limit,
+in which every block's counts equal its outcome probabilities, Equation~(1) of the main text.
+
+\paragraph{Step 1: the upper block at a boundary}
+Fix boundary $j$, between chunk $j$ (width $m=m_j$, $M=2^m$) and the $\ell=\ell_j$ bits below it, and let
+$\delta=\mathrm{frac}(2^{n-\ell}\varphi)$ be the value of those lower bits as a fraction. Relative to its own outcome
+grid, block $j$ sees the phase at position $\delta/M$ inside one bin, so its two most probable outcomes are the two
+neighbors $a$ and $a+1$ of that position, with probabilities proportional to $K_M(\delta/M)$ and $K_M((1-\delta)/M)$.
+Since $K_M$ decreases on $[0,1/M]$, the top outcome is $a+1$ if $\delta>\tfrac12$ and $a$ if $\delta<\tfrac12$, and the
+ratio of the second to the first probability is $\rho_m(\delta)$ as defined in the proposition. The block is flagged if
+and only if $\rho_m(\delta)>\varepsilon$.
+
+\paragraph{Step 2: when the boundary fails}
+The target $N^\ast$ rounds $\varphi$ to $n$ bits. Its lower $\ell$ bits equal $10\cdots0$ exactly when
+$|\delta-\tfrac12|\le2^{-(\ell+1)}$ (the band of boundary $j$); in the band the chunk digit of $N^\ast$ is $a$, because
+the rounding of the lower bits produces no carry into chunk $j$. Suppose $\delta$ lies in the band.
+\begin{itemize}
+  \item If $\delta<\tfrac12$, the top outcome is $a$, which is correct; no borrow is needed.
+  \item If $\delta>\tfrac12$ and the block is flagged, Algorithm~1 reports the modular minimum $a$, which is correct.
+  \item If $\delta>\tfrac12$ and the block is unflagged, it reports $a+1$, and the correct digit needs a borrow from the
+  next chunk. In the band the lower part is $10\cdots0$ with all lower chunks zero, so the next chunk is the rightmost
+  non-zero chunk equal to $10\cdots0$, the special chunk of Algorithm~2, whose rule suppresses the borrow. The decode
+  of chunk $j$ is then $a+1\neq a$, a failure.
+\end{itemize}
+Outside the band the lower bits do not round to $10\cdots0$, and no failure arises at boundary $j$ in the limit. This
+case analysis is the predicate that was verified exhaustively against the implementation (main-text Section~2.3): it
+predicts every failure with no false positives or false negatives over 13 partitions and a dense $\varepsilon$ sweep,
+and under all 216 combinations of pseudocode readings. Boundary $j$ therefore fails exactly on
+$\{\delta:\tfrac12<\delta\le\tfrac12+2^{-(\ell+1)},\ \rho_m(\delta)\le\varepsilon\}$.
+
+\paragraph{Step 3: the measure of the failing set}
+Write $\delta=\tfrac12+w$ with $0<w\le2^{-(\ell+1)}$. On this range $\rho_m(\tfrac12+w)$ decreases strictly in $w$
+(verified numerically for $m=2,\dots,6$) from $\rho_m(\tfrac12)=1>\varepsilon$, so the block is unflagged exactly for
+$w\ge w_j(\varepsilon)$, the smallest solution of $\rho_m(\tfrac12+w)\le\varepsilon$. The failing set is the interval
+$[\tfrac12+w_j,\ \tfrac12+2^{-(\ell+1)}]$, of length $\max\{0,2^{-(\ell+1)}-w_j\}$. Because $\varphi$ is uniform, so is
+$\delta$, and this length is the failure probability at boundary $j$.
+
+\paragraph{Step 4: summing over boundaries}
+On the band of boundary $j$, all bits below the next lower boundary $j'$ are zero after rounding, so
+$\delta_{j'}=\mathrm{frac}(2^{n-\ell_{j'}}\varphi)$ lies within $2^{-(\ell_{j'}+1)}$ of $0$ or $1$ and outside the band of
+$j'$. The failing sets of different boundaries are therefore disjoint, and the total failure probability is the sum
+in Equation~(4) of the main text.
+
+\paragraph{Step 5: the condition $F=0$}
+$F(\varepsilon)=0$ if and only if $w_j(\varepsilon)\ge2^{-(\ell_j+1)}$ for every $j$, that is, if and only if
+$\rho_{m_j}(\tfrac12+2^{-(\ell_j+1)})\ge\varepsilon$ for every $j$. By definition this value is
+$\varepsilon^\ast(\ell_j,m_j)$, Equation~(3) of the main text, so $F(\varepsilon)=0$ if and only if
+$\varepsilon\le\min_j\varepsilon^\ast(\ell_j,m_j)$. \hfill$\square$
+
+\section{The window confidence statistic $C_w$}\label{si:cw}
+
+The allocation test uses $C_w$ of the companion manuscript \cite{paperA} only as one of five comparator signals. For
+completeness it is defined here, so that no result depends on the unpublished manuscript. Let $n_1\ge n_2$ be the
+counts of the two most frequent outcomes of window $w$ after $S_w$ shots. Treat each as a binomial count with an
+independent Jeffreys prior $\mathrm{Beta}(\tfrac12,\tfrac12)$, so that the posteriors are
+$X_i\sim\mathrm{Beta}(\tfrac12+n_i,\ \tfrac12+S_w-n_i)$, $i\in\{1,2\}$. Then
+\[
+  C_w=\Pr[X_1>X_2]=\int_0^1 f_{X_1}(x)\,F_{X_2}(x)\,\mathrm{d}x ,
+\]
+evaluated by quadrature. $C_w$ is a ranking statistic, not a calibrated probability: the independence of $X_1$ and
+$X_2$ is a working assumption, since the two counts are coordinates of one multinomial. Unlike a ratio or entropy of
+the counts, it depends on the number of shots: a 3--1 split of 4 shots and a 750--250 split of 1{,}000 shots give
+$C_w=0.922$ and $1.000$. The implementation used is the frozen code of Ref.~\cite{paperA}, imported unchanged.
+
+\section{Windowless baselines (Test 5): design}\label{si:baselines}
+
+All arms use $U=8(2^n-1)$ controlled-$U$ applications per trial in the ideal analytic model, with exact integer phases.
+The windowed arm is $[4]^B$ with 8 shots per chunk, decoded by the trellis ($D=16$). Iterative QPE measures the bits
+from the least significant upward with one control qubit: bit $x_j$ uses the power $2^{j-1}$ and a feedback rotation
+by $\omega_j=0.0x_{j+1}x_{j+2}\cdots x_n$ turns, so that one shot returns 1 with probability
+$\sin^2\!\bigl(\pi(\mathrm{frac}(2^{j-1}\varphi)-\omega_j)\bigr)$; 8 shots at the same rotation are decided by majority,
+ties by a fair coin. One single-shot run of this procedure reproduces the textbook QPE outcome distribution $K_{2^n}$
+exactly (checked by enumeration in the unit tests), so the textbook-QPE arm takes 8 such runs and reports the most
+frequent outcome, ties broken uniformly. RPE uses the powers $2^k$, $k=0,\dots,n-1$, each with 4 shots in the cosine
+basis and 4 in the sine basis; the angle $\mathrm{atan2}(2p_s-1,2p_c-1)/2\pi$ estimates $\mathrm{frac}(2^k\varphi)$, and the
+estimate is refined from coarse to fine by choosing at each power the branch nearest to the previous estimate, in
+exact integer arithmetic. The pool was fresh, with 1{,}000 phase clusters in each of strata S1, S2 and S4 per register
+size. The nine two-sided sign-flip tests were Holm-corrected together. A 150-trial development pilot checked the
+pipeline and timing only, and no design change followed. Single-shot textbook QPE succeeded in a fraction
+\QRateQpeSingleTwelve{}, \QRateQpeSingleTwentyFour{} and \QRateQpeSingleForty{} of trials at $n=12$, $24$ and $40$
+(descriptive), consistent with the known value of about $0.405$ at half-way phases and $1$ at grid phases.
+
+\section{The decoder tests cell by cell}\label{si:cells}
+
+Tables~\ref{tab:T8}, \ref{tab:T9} and~\ref{tab:T10} list every cell of Tests 1, 2 and 3--4, with confidence intervals
+and adjusted p-values; the main text summarizes them in one table. Table~\ref{tab:Strunc} gives the truncation check of
+main-text Section~3.3. In Test~2 the SV design is our reimplementation of Ref.~\cite{modularshor2025}; the reading of
+its stitching pseudocode used is the one most favorable to it, which recovers the answer in the infinite-shot limit and
+reproduces both of its worked examples, while the literal reading can reject the true combination even with infinitely
+many shots and is reported only descriptively (Section~\ref{si:d063}).
+
+\PCwide{C/generated_s3/tab_T8_decoder_gain}
+\PCwide{C/generated_d063/tab_T9_d063}
+\PCwide{C/generated_d064/tab_T10_d064}
+\InputIfFileExists{C/generated_d069/tab_S_trunc}{}{}
+
+\section{Earlier overlap tests against stitching decoders}\label{si:history}
+
+This section reports, as it stood before the decoder tests, the line of work in which overlap was decoded by stitching
+decoders: the overlap-versus-shots test (P6), the boundary-local decoder and its placement study, and the confirmatory
+tests C-B, E1 and ES1. Every result here is unchanged. Its interpretation is the one given in main-text Section~6:
+these gains were measured against faithful \awqpe{} or an earlier extended stitcher on the shots arm, and with
+near-Bayes decoding on every arm overlap and informed shots are equivalent.
+
+\input{C/si_history}

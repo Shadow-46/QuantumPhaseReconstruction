@@ -16,23 +16,18 @@
 % D-063 assets (noise, widths, arXiv:2509.05010 head-to-head, Aer end to end); make_paper_c_assets_d063.py.
 \InputIfFileExists{C/generated_d063/numbers_d063}{}{}
 \InputIfFileExists{C/generated_d064/numbers_d064}{}{}
+% D-069 assets (internal-review revision: equal-cost baselines, truncation check, exponents, merged decoder table).
+\InputIfFileExists{C/generated_d069/numbers_d069}{}{}
+\InputIfFileExists{C/generated_d069/numbers_d069x}{}{}
 
 \begin{document}
 
 \input{C/frontmatter}
 
-\input{C/sections/01_introduction}
-\input{C/sections/02_background_model}
-\input{C/sections/03_methods_protocol}
-\input{C/sections/04_shot_allocation}
-\input{C/sections/05_overlap_vs_shots}
-\input{C/sections/06_boundary_local_decoding}
-\input{C/sections/06b_trellis_decoding}
-\input{C/sections/07_stopping_unified}
-\input{C/sections/08_noise_circuit_validation}
-\input{C/sections/09_discussion}
-\input{C/sections/10_limitations}
-\input{C/sections/11_conclusion}
+% D-069 restructure (28 Nov 2026): decoder-led main text; the project history (old Sections 5-6) is in the SI.
+\input{C/sections_v2/part1}
+\input{C/sections_v2/part2}
+\input{C/sections_v2/part3}
 
 \input{C/backmatter}
 

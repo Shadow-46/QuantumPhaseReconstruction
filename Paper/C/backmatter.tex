@@ -18,7 +18,11 @@ number, table and figure is produced by the deterministic simulation and analysi
 Availability Statement.
 
 \section*{Conflict of Interest}
-The authors declare no conflict of interest.
+The authors declare no financial conflict of interest. For transparency, we note that Dr Alok Shukla, a co-author of
+the \awqpe{} algorithm \cite{wqpe2025} that serves as the main baseline and of the overlapping-block design of
+Ref.~\cite{modularshor2025}, gave technical advice on this study (Acknowledgements). He is not an author, did not run
+the experiments or analyses, and supplied no code: faithful \awqpe{} was implemented independently from the published
+description, and every comparison with it, including the failure floor at $\varepsilon=0.9$, is reported as found.
 
 \section*{Author Contributions}
 \noindent
@@ -28,14 +32,13 @@ S. Sountharrajan: Supervision.
 
 \section*{Data Availability Statement}
 \begin{sloppypar}
-The frozen analysis outputs from which every reported number, table and figure is generated, the raw per-trial run
-records and the freeze manifest that fingerprints them will be deposited in a persistent repository together with
-the code, and the DOI will be supplied at acceptance. The implementation will be released under the Apache-2.0 license
-in the public repository {\urlstyle{same}\url{https://github.com/Shadow-46/QuantumPhaseReconstruction}}. At the time of
-writing that repository holds only an early development snapshot of part of the code; the implementation used in this
-paper has not yet been released there. The release will include the simulator, the decoders, the adaptive
-controllers, every experiment configuration and decision record, the analysis scripts and the generators of every
-table and figure. No data were obtained from third parties.
+The code (simulator, decoders, adaptive controllers, every experiment configuration and decision record, the analysis
+scripts and the generators of every table and figure) is available under the Apache-2.0 license in the public
+repository {\urlstyle{same}\url{https://github.com/Shadow-46/QuantumPhaseReconstruction}}, branch
+\texttt{research/awqpe-unified-adaptive}. The frozen analysis summaries from which every number, table and figure is
+generated are in the same repository. The raw per-trial run records and the freeze manifest that fingerprints them will
+be deposited in a persistent archive, whose DOI will be supplied at acceptance. No data were obtained from third
+parties.
 \end{sloppypar}
 
 \section*{Relation to Companion Manuscripts}
@@ -47,16 +50,17 @@ estimation from different angles.
   \item \emph{Paper B} \cite{paperB} is a controlled study of where a windowed Shor pipeline fails under classical
   budgets, noise and compilation, using circuit-level simulation.
 \end{itemize}
-The present paper shares no data, experiments or results with either. Its simulator, decoders, adaptive controllers
+This paper shares no data, experiments or results with either. Its simulator, decoders, adaptive controllers
 and held-out experiments are new. The only reused component is the implementation of $C_w$, which is imported
-unchanged from Paper A's frozen code as one comparator signal in the allocation experiment. The present paper uses its
+unchanged from Paper A's frozen code as one comparator signal in the allocation experiment; it is defined in full in
+the \SI{}, so no result here depends on the unpublished manuscript. This paper uses its
 own statistical procedures: phase-cluster bootstraps, sign-flip tests and $(b+1)/(N+1)$ p-values. It shares only the
 general conventions of paired comparisons and Holm correction.
 
 \section*{Reproducibility and Provenance}
 Every number, table and figure is typeset from a generated file produced by a script that reads only frozen analysis
 summaries, never raw data, and records each source file and its hash. The experimental record was frozen before writing
-(tag \FreezeTag); later runs, among them the held-out decoder tests D-061, D-063 and D-064, were declared in their own
-decision records and enter through separate generated layers. Each confirmatory test was frozen before its single run
+(tag \FreezeTag); later runs, among them Tests 1--5 and the truncation check, were declared in their own decision
+records and enter through separate generated layers. Each confirmatory test was frozen before its single run
 on a fresh held-out pool. The list of runs with their launch commits, configuration hashes and data fingerprints, and
 the quantities excluded because they cannot be reproduced from the frozen artifacts, are given in the \SI{}.

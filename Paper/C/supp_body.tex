@@ -7,32 +7,38 @@
 \InputIfFileExists{C/generated_s3/numbers_s3}{}{}
 \InputIfFileExists{C/generated_d063/numbers_d063}{}{}
 \InputIfFileExists{C/generated_d064/numbers_d064}{}{}
+\InputIfFileExists{C/generated_d069/numbers_d069}{}{}
+\InputIfFileExists{C/generated_d069/numbers_d069x}{}{}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
 \begin{document}
 \begin{frontmatter}
-\title{Supporting Information: Decoding, Not Overlap, Carries the Gain in Windowed Quantum Phase Estimation}
+\title{Supporting Information: Near-Bayes Decoding, Not Overlap, Drives Accuracy in Windowed Quantum Phase Estimation}
 \author[inst1]{Sanjay Lakshmanan R}
 \author[inst1]{S. Sountharrajan}
 \address[inst1]{Department of Computer Science and Engineering,
 Amrita Vishwa Vidyapeetham, Chennai, India}
 \begin{abstract}
-This supplement documents the implementation choices for faithful \awqpe{}, the development-stage and validation
-phases, the cell-level unified-controller results, the BLAO pilot, development run and V7 map, the P10 provenance
-status, the full methods, the proofs for the overlap model, the trellis toolkit validation, the overlap development
-study, the secondary quantities of the held-out decoder test D-061, the noise family of D-063 and our reimplementation
-of the overlapping-block decoder, the particle-filter baseline of D-064, the errata and analysis corrections, and the frozen runs with their hashes. Evidence classes are labeled as in
-the main text.
+This supplement maps the descriptive test names of the main text to their decision records and runs; gives the full
+proof of Proposition~1, the definition of the comparator statistic $C_w$, the design of the windowless baseline test,
+every cell of the decoder tests and the truncation check; reports the earlier overlap tests against stitching decoders
+(P6, C-B, E1, ES1) and the boundary-local track; and documents the full methods, the implementation of faithful
+\awqpe{}, the validation and development phases, the proofs for the overlap model, the trellis toolkit validation,
+the overlap development study, the noise and circuit checks, the particle-filter baseline, the errata and analysis
+corrections, and the frozen runs with their hashes. Evidence classes are labeled as in the main text.
 \end{abstract}
 \end{frontmatter}
 
+\input{C/si_d069}
+
+
 %% D-062 trim: the full methods, moved verbatim from main-text Section 3 (a compact version with every label
 %% remains there). References outside Section 3 are rewritten as main-text numbers.
-\section{Detailed methods (main text, Section~3)}\label{si:methods}
+\section{Detailed methods (main text, Sections~4 and 8--10)}\label{si:methods}
 
-This section gives the full methods summarized in Section~3 of the main text, with every design constant. Its
+This section gives the full methods summarized in Sections~4 and 8--10 of the main text, with every design constant. Its
 subsections follow the main-text order.
 
 \subsection{Experimental architecture}\label{sec:architecture}
@@ -50,7 +56,7 @@ leakage firewall enforces this: the allocation, overlap, stopping and controller
 the evaluator or the simulator's truth accessors, and an abstract-syntax-tree test checks the rule.
 
 Table~1 of the main text is a glossary of every decoder. Four belong to the original program, listed below;
-Section~7 of the main text adds the trellis decoder, a carry-aware stitching rule, our reimplementation of an
+Section~3 of the main text adds the trellis decoder, a carry-aware stitching rule, our reimplementation of an
 overlapping-block decoder and a particle-filter baseline. Only faithful \awqpe{} is \awqpe{}.
 \begin{itemize}
   \item \emph{Faithful \awqpe{}} (Section~2.2 of the main text), at $\varepsilon=0.9$ and at $\epssafe$.
@@ -90,9 +96,9 @@ We use cell-MAP as an exploratory yardstick in Sections~\ref{si:ladder} and~\ref
 \subsection{Information-guided shot allocation}\label{sec:eigmethod}
 
 \paragraph{Budget}
-Each trial first receives $S_0$ shots per block. It then receives $(r-1)\,S_0\,B$ further shots in batches of
-$\Delta S$, each batch going to one block chosen by the policy. The total $r\,S_0\,B$ is identical for every policy.
-The uniform baseline is round-robin and ends with exactly $r\,S_0$ shots per block. Every block owns a pre-generated
+Each trial first receives $S_0$ shots per block. It then receives $(\eta-1)\,S_0\,B$ further shots in batches of
+$\Delta S$, each batch going to one block chosen by the policy. The total $\eta\,S_0\,B$ is identical for every policy.
+The uniform baseline is round-robin and ends with exactly $\eta\,S_0$ shots per block. Every block owns a pre-generated
 outcome stream (common random numbers, CRN), so all policies are paired shot for shot: the $i$-th shot of a given
 block is the same in every arm.
 
@@ -122,7 +128,7 @@ The same allocation loop is run with five other signals, each fixed a priori:
   \item the window confidence score $C_w$ of our companion work on windowed reconstruction \cite{paperA}, imported
   unchanged;
   \item uniformly random block choice;
-  \item Fisher information (Section~2.4 of the main text), the pre-declared negative control.
+  \item Fisher information (Section~2.3 of the main text), the pre-declared negative control.
 \end{itemize}
 A myopic one-step oracle that uses realized counterfactual outcomes is computed as a reference only, and is tagged as
 such.
@@ -261,9 +267,9 @@ CRN. If they agree almost always, the comparison has no content. A practical thr
 points was fixed before data, and a 90\% upper bound below it stops the track at the development stage.
 
 \paragraph{Terminology}
-Our records call this whole line of work BLAO, for boundary-local adaptive overlap. Only half of that name survived
+We refer to this line of work as boundary-local adaptive overlap (BLAO). Only half of that name survived
 testing. The adaptive-placement component (Track A) was stopped at the development stage
-(Section~6.2 of the main text). The contribution that held up is the boundary-local \emph{decoder} \awqpebl{}, applied to
+(Section~\ref{sec:tracka}). The contribution that held up is the boundary-local \emph{decoder} \awqpebl{}, applied to
 overlap placed by the global rule (C-B, E1) or by no rule at all (ES1, Section~\ref{sec:esmethod}). The label BLAO
 appears only in the provenance tables.
 
@@ -283,7 +289,7 @@ Proposition~3 of the main text states this result and its proof.
 The guarantee is a statement of prior calibration \cite{deheide2021,hendriksen2021}, and it has four limits:
 \begin{itemize}
   \item it averages over the prior, so it holds for uniformly drawn phases but not stratum by stratum;
-  \item it assumes the correct likelihood, so a misspecified noise model voids it (Section~9.1 of the main text);
+  \item it assumes the correct likelihood, so a misspecified noise model voids it (Section~10 of the main text);
   \item trials capped before reaching the credible mass are not covered by the bound;
   \item the credible mass is computed on a finite grid.
 \end{itemize}
@@ -304,7 +310,7 @@ least $0.95$.
 \paragraph{Unified controller (P7)}
 At each step the unified controller either stops (by the rule above) or takes one batch of 4 shots on the eligible
 block with the largest expected information about the $\tau$-resolution cell. Eligible blocks are the chunks plus the
-overlap candidates, with at most $A=2$ overlap batches. The overlap mechanisms are the two P6 \Dtwo{} selections,
+overlap candidates, with at most $A=2$ overlap batches per trial. The overlap mechanisms are the two P6 \Dtwo{} selections,
 frozen beforehand. With no overlap candidate the controller is bit-identical to the P8 stopping arm. The primary
 family is 12 cells (three partitions, $\tau\in\{2^{-n/2},2^{-n}\}$, two mechanisms), each comparing shots used against
 the same controller without overlap.
@@ -327,7 +333,7 @@ We account four resources. Using the vocabulary of early-fault-tolerant phase es
 The two families of components differ by an exponential factor.
 \begin{itemize}
   \item \emph{Grid-based.} The grid posterior used by \Dtwo{}, the information-gain signal and the credible-stopping
-  rule costs $\Theta(G\sum_b M_b)$ per update, with $G=2^{n+r}$ grid points.
+  rule costs $\Theta(G\sum_b M_b)$ per update, with $G=2^{n+g}$ grid points, where $g$ is the grid refinement in bits.
   \item \emph{Stitching decoders.} Faithful \awqpe{}, \awqpeext{} and \awqpebl{} cost $O(\sum_b M_b)$ per decode, that is
   linear in $n$ for fixed window width.
 \end{itemize}
@@ -435,7 +441,7 @@ mean of per-cluster mean differences.
 \paragraph{Scope}
 \begin{itemize}
   \item cells $n=12$ $[4,4,4]$ and $n=16$ $[4,4,4,4]$;
-  \item $S_0=\Delta S=4$, $r=2$, $A=2$;
+  \item $S_0=\Delta S=4$, $\eta=2$, and at most $A=2$ overlap batches per trial;
   \item $\varepsilon\in\{0.9,\epssafe\}$, both primary, with Holm over the two.
 \end{itemize}
 
@@ -569,7 +575,7 @@ carry no claims.
 \begin{itemize}
   \item \emph{P1, model validation} \VALID{}. The cosine-sum kernel agrees with the ratio form and with Qiskit
   statevector simulation to machine precision, and analytic Fisher information agrees with finite differences. This
-  phase established the phase independence of the ideal Fisher information (main text, Section~2.4).
+  phase established the phase independence of the ideal Fisher information (main text, Section~2.3).
   \item \emph{P2, infinite-shot and finite-shot baselines} (validation and development) \VALID{}. Faithful \awqpe{} has a non-zero failure
   floor at $\varepsilon=0.9$ that no number of shots removes, whereas the likelihood decoder \Dtwo{} nearly eliminates
   decoder-induced errors on the same counts.
@@ -663,7 +669,7 @@ the exact integer phase reduction of the overlap toolkit (Section~\ref{si:stage1
 \end{itemize}
 
 %% D-062 trim: moved verbatim from main-text Section 6.5 (summary and label remain there).
-\section{Where the E1 gain comes from (detail of main text, Section~6.5)}\label{si:ladder}
+\section{Where the E1 gain comes from (detail of Section~\ref{sec:blao})}\label{si:ladder}
 
 \PCwide{C/figures/F6_ladder}
 
@@ -679,7 +685,7 @@ C-B run. Three patterns stand out \EXPLOR{}.
   \item With \Dtwo{} decoding, the F-ext overlap and the shots-only comparator gave nearly equal exact success
   (\EonePdtwoFNine{} and \EonePdtwoShotsNine{}).
 \end{itemize}
-The last point fits the small \Dtwo{} overlap effect of main text, Section~5. A likelihood decoder already extracts
+The last point fits the small \Dtwo{} overlap effect of Section~\ref{sec:overlap}. A likelihood decoder already extracts
 most of the available information from either resource.
 
 The E1 gain is therefore an interaction between the overlap measurement and the decoder that reads it. Neither
@@ -723,14 +729,13 @@ All intervals are post hoc phase-cluster bootstrap intervals, without multiplici
 not reflect a measurable advantage of the overlap in exact-success probability. It reflects information that faithful
 \awqpe{} leaves unused on the shots path and that \awqpebl{}, reading the overlap, recovers in large part but not in
 full. E1's controller already holds a grid posterior, and on this evidence decoding the shots with it would do better. This analysis
-once suggested that the practical case for \awqpebl{} lay where no grid posterior is affordable (main text,
-Section~6.6). The trellis decoder of main text, Section~7 also needs no grid posterior, runs in time linear in $n$
-and exceeds \awqpebl{} on identical data in every held-out D-061 test, so that case does not survive. An earlier analysis that used the frozen grid
+once suggested that the practical case for \awqpebl{} lay where no grid posterior is affordable (ES1, Section~\ref{sec:es1}). The trellis decoder of main text, Section~3 also needs no grid posterior, runs in time linear in $n$
+and exceeds \awqpebl{} on identical data in every comparison of the first held-out decoder test (Test~1), so that case does not survive. An earlier analysis that used the frozen grid
 alone suggested that \awqpebl{} was close to the Bayes decoder at $n=12$. That reading is withdrawn (Section~\ref{si:d1}).
-The decoder tests of main text, Section~7 replace this post hoc comparison.
+The decoder tests of main text, Section~5 replace this post hoc comparison.
 
 %% D-062 trim: moved verbatim from main-text Section 8.2.
-\section{Unified controller (detail of main text, Section~8.2)}\label{si:p7detail}
+\section{Unified controller (detail of main text, Section~9)}\label{si:p7detail}
 
 The unified controller chooses, at each step, among stopping, a chunk shot batch and an overlap batch (P6 \Dtwo{}
 mechanisms, frozen). It is compared with the identical controller without overlap, so overlap is the only difference.
@@ -741,7 +746,7 @@ Overlap saved shots, with coverage of at least $0.95$, in \PsevenPositive{} of \
 largest at the finest tolerance.
 
 Of the positive cells, \PsevenBorderline{} are borderline: significant at $0.05$ but not at $0.01$ after Holm
-correction. We report them as such. The replication study of main text, Section~9.2 shows that single-run
+correction. We report them as such. The replication study of main text, Section~10 shows that single-run
 phase-cluster intervals for small effects can be optimistic.
 
 \paragraph{Cost and decomposition}
@@ -753,12 +758,12 @@ smaller, consistent increment on top.
 
 \paragraph{Reading}
 Composed with allocation and stopping, and decoded by \Dtwo{}, overlap remains positive but secondary in magnitude.
-That matches the small \Dtwo{} effect of main text, Section~5.
+That matches the small \Dtwo{} effect of Section~\ref{sec:overlap}.
 
 %% D-062 trim: moved verbatim from main-text Section 9.1.
-\section{Analytic noise channels (detail of main text, Section~9.1)}\label{si:p9}
+\section{Analytic noise channels (detail of main text, Section~10)}\label{si:p9}
 
-The four primary noise settings (main text, Section~3.7) are stylized analytic channels. The results below
+The four primary noise settings (main text, Section~10) are stylized analytic channels. The results below
 concern decoders and stopping under those channels.
 
 \paragraph{F1: noise-aware decoding against faithful AWQPE}
@@ -790,7 +795,7 @@ that models the noise, even where point accuracy hardly depends on it.
 \PCwide{C/figures/F8_noise_validation}
 
 %% D-062 trim: moved verbatim from main-text Section 9.2.
-\section{Circuit-level validation (detail of main text, Section~9.2)}\label{si:p10detail}
+\section{Circuit-level validation (detail of main text, Section~10)}\label{si:p10detail}
 
 \paragraph{Ideal sampling (P10a)}
 The kernel model of Equation~(1) of the main text agrees with circuit-level sampling at the tested sample sizes \VALID{}; this
@@ -828,7 +833,7 @@ total U-cost. For example, the blocks $(k,m)=(3,2)$ and $(1,4)$ share the larges
 and they have nearly equal weights (\PtenbLambdaThreeTwo{} and \PtenbLambdaOneFour{}) \VALID{}.
 
 \paragraph{Overlap and shifted windows}
-The trellis study of main text, Section~7 uses windows of widths $2$--$6$, including O-ext and shifted overlap
+The trellis study of main text, Sections~3 and~6 uses windows of widths $2$--$6$, including O-ext and shifted overlap
 windows, so the readout and jitter laws were checked on those shapes as well \VALID{}. None of \AerTwoTests{}
 goodness-of-fit tests on chunk, O-ext and shifted windows was rejected after Holm correction at level $0.01$
 (\AerTwoRejected{} rejections; smallest raw $p=\AerTwoMinP$). Under gate-level depolarization the global form fitted
@@ -898,7 +903,7 @@ replication analysis is reported on the 144 clusters the frozen runs contain.
 \PCwide{C/generated/tab_S_Pten}
 
 %% D-062 (25 Oct 2026): proofs of the two propositions of main-text Section 7.2. Theory only; no data.
-\section{Proofs for the overlap model (main text, Section~7)}\label{si:proofs}
+\section{Proofs for the overlap model (main text, Section~6)}\label{si:proofs}
 
 \paragraph{Notation}
 Write $2^n\varphi=A+e$ with $A=\lfloor2^n\varphi+\tfrac12\rfloor\in\{0,\dots,2^n\}$ and $e\in[-\tfrac12,\tfrac12)$, so that
@@ -1012,7 +1017,7 @@ record D-059) \VALID{}. All \SonePass{} passed:
 \section{Overlap development study (D-060)}\label{si:stage2}
 
 Table~\ref{tab:SStageTwo} gives the noiseless cells of the development study described in
-main text, Section~7.3 \DEVONLY{}. Noise cells (readout, depolarizing and jitter) are in the
+main text, Section~6.2 \DEVONLY{}. Noise cells (readout, depolarizing and jitter) are in the
 repository summary. The informed allocator makes a fixed maximum number of decisions per trial and then continues
 round-robin; the summary records how often this fallback was used. Development data, one sample per cell and many
 estimands mean that single intervals excluding zero are expected by chance.
@@ -1030,7 +1035,7 @@ declared as secondary and descriptive before the run and are not tested.
 \section{Held-out test D-063: noise family and the overlapping-block decoder}\label{si:d063}
 
 \paragraph{Noise family}
-Table~\ref{tab:SDsixNoise} gives the 18 tests of family N (main text, Section~7.5) \CONF{}.
+Table~\ref{tab:SDsixNoise} gives the 18 tests of family N (main text, Section~5, Test~2) \CONF{}.
 
 \PCwide{C/generated_d063/tab_S_d063_noise}
 
@@ -1052,7 +1057,7 @@ published description, not the authors' code.
 %% D-064 (25 Oct 2026): the particle-filter baseline.
 \section{Held-out test D-064: the particle-filter baseline}\label{si:d064}
 
-The sequential Monte Carlo decoder of family B (main text, Section~7.6) sees only the counts. It starts from
+The sequential Monte Carlo decoder of family B (main text, Section~5, Test~3) sees only the counts. It starts from
 \DsfSmcParticles{} particles drawn uniformly on $[0,1)$ with equal weights. It processes the windows in increasing
 order of their offset, coarse to fine, and multiplies each particle's weight by the exact kernel likelihood of that
 window's counts. After each window, if the effective sample size falls below half the particle count, it resamples

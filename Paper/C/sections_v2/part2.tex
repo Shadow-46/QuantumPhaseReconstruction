@@ -1,0 +1,264 @@
+%% Paper C, main text Part 2 (D-069 restructure): results. Numbers only via generated macros.
+\section{Decoding is the largest lever}\label{sec:decoding}
+
+Three held-out tests compare the trellis with the stitching decoders on identical measurement records, so any
+difference is a difference of decoding alone. Table~\ref{tab:decsummary} summarizes all three; every cell is listed in
+the \SI{}.
+
+\PCwide{C/generated_d069/tab_decoder_summary}
+
+\paragraph{Test 1: the ideal model}
+At $n=12$, $24$ and $40$ with $[4]^B$ windows and 3{,}000 phase clusters per register size, the trellis was compared
+with \awqpebl{}, a boundary-local stitching decoder that can read one overlap window per boundary (\SI{}), on records
+with one O-ext batch per boundary, and with faithful \awqpe{} on records of round-robin chunk shots. All
+\SthreePass{} of \SthreeTests{} comparisons passed, each with Holm-adjusted $p=\SthreeHolm$ and no exclusions
+(confirmatory; Figure~\ref{fig:F9}). Over \awqpebl{} the gain is $+$\SthreeGblTwelve{} pts
+[\SthreeGblTwelveCILo, \SthreeGblTwelveCIHi] at $n=12$, $+$\SthreeGblTwentyFour{} pts at $n=24$ and $+$\SthreeGblForty{}
+pts [\SthreeGblFortyCILo, \SthreeGblFortyCIHi] at $n=40$. Over faithful \awqpe{} it is $+$\SthreeGfSafeTwelve{} to
+$+$\SthreeGfNineForty{} pts across both thresholds. The gain grows with $n$ in every family. Each boundary is one more
+place where a stitching decoder commits to a reading, while the trellis weighs every window's counts jointly and
+commits once. The test used \SthreePrimaryTrials{} trials in its nine primary cells (one trial per phase cluster) and
+\SthreeSecondaryTrials{} trials in two descriptive cells with 2- and 6-bit windows (\SthreeSecondaryPerCell{} each).
+
+\paragraph{Test 2: noise, window width and another overlap design}
+Under readout error, control-phase jitter and both combined, at $n=12$ and $24$, the noise-aware trellis exceeded
+\awqpebl{} by $+$\DsxNGblMin{} to $+$\DsxNGblMax{} pts and faithful \awqpe{} by $+$\DsxNGfSafeMin{} to
+$+$\DsxNGfNineMax{} pts, and all \DsxNPass{} of \DsxNTests{} tests passed (confirmatory). With 2-bit ($n=40$) and 6-bit
+($n=36$) windows it exceeded faithful \awqpe{} by $+$\DsxWFMin{} to $+$\DsxWFMax{} pts. Against a carry-aware stitching
+rule, which keeps the two most frequent readings of each window and checks them against the shared bit, the result
+depends on the width: $+$\DsxWSTwo{} pts [\DsxWSTwoLo, \DsxWSTwoHi] with 2-bit windows, which passes, but only
+$+$\DsxWSSix{} pts [\DsxWSSixLo, \DsxWSSixHi] with 6-bit windows, which fails. With wide windows and one overlap batch
+per boundary, a carry-aware stitch of the top two readings is already close to the near-Bayes decision. For the
+overlapping-block design of Ref.~\cite{modularshor2025}, a shifted tiling with two shared bits (SV), the trellis
+exceeded our reimplementation of its consistency-check stitching on the same records by $+$\DsxHaTwelve{} and
+$+$\DsxHaTwentyFour{} pts at $n=12$ and $24$; that reimplementation uses the reading of its pseudocode most favorable
+to it (\SI{}). Decoded by the trellis, the O-ext design and the SV tiling differ by less than half a point
+(equivalent within $\pm1$ point at $n=24$; not established at $n=12$, where the upper end of the 90\% interval is
+\DsxHdTwelveHi{}).
+
+\paragraph{Test 3: budget, a Bayesian baseline and depolarization}
+At $n=24$ with base budgets of $S_0=4$ to $64$ shots per window, the gain over faithful \awqpe{} at $\epssafe$
+passed at every budget, falling from $+$\DsfSGfFour{} to $+$\DsfSGfSixtyFour{} pts. The gain over \awqpebl{} on
+overlap records passed at $S_0=4$ ($+$\DsfSGblFour{}) and $8$ ($+$\DsfSGblEight{}) and failed from $S_0=16$
+($+$\DsfSGblSixteen{}, $+$\DsfSGblThirtyTwo{} and $+$\DsfSGblSixtyFour{} pts): with 16 or more shots per window and an
+overlap batch at every boundary, the boundary-local rule rarely misreads a boundary. Under per-query global
+depolarization of weight $0.05$ at the largest controlled power, all \DsfPPass{} of \DsfPTests{} tests passed.
+
+The Bayesian baseline was a sequential Monte Carlo (SMC) posterior, a Liu--West particle filter
+\cite{liu2001,granade2012} with exact kernel likelihoods and \DsfSmcParticles{} particles. The particle count was not
+tuned on test data: it was fixed on a development pilot by a declared rule, the highest success among counts whose
+decode time is at most 50 times the trellis's. On identical records the trellis exceeded it by $+$\DsfBTwelve{},
+$+$\DsfBTwentyFour{} and $+$\DsfBForty{} pts at $n=12$, $24$ and $40$; none of the three passed the one-point margin,
+although the difference at $n=40$ is significant. The test does not establish a practical accuracy advantage over this
+particle posterior. It does show that the gain belongs to near-Bayes decoding in general and not to the trellis as
+such. What the trellis adds is computational: its decision is exact for its truncated model, deterministic, and free
+of a particle count.
+
+\paragraph{Runtime}
+On one laptop core (descriptive; Figure~\ref{fig:F10}) the trellis at $D=16$ takes \DsfRtTrellisTwelve{},
+\DsfRtTrellisTwentyFour{} and \DsfRtTrellisForty{} ms per trial at $n=12$, $24$ and $40$, with a log--log slope of
+\DsfRtTrellisSlope{} in $n$ up to $n=40$, the largest register tested. Its kernel tables are built once per window
+shape, in \DsfRtTrellisTablesForty{} s at $n=40$. The SMC posterior takes \DsfRtSmcTwelve{}, \DsfRtSmcTwentyFour{} and
+\DsfRtSmcForty{} ms per trial. Including the table build, the trellis costs \AmortTrellisFortyThreeK{} ms per trial
+over the 3{,}000 trials of one cell at $n=40$, and it is cheaper than the particle filter once a window shape is reused
+for more than \AmortBreakEvenForty{} trials. Faithful \awqpe{} and the stitching decoders take under a millisecond.
+
+\input{C/generated_d064/F10_runtime}
+
+\section{What overlap is worth under near-Bayes decoding}\label{sec:overlapvalue}
+
+Overlap adds a window that straddles a chunk boundary. Earlier held-out tests in this study found it better than extra
+shots, but always with a stitching decoder on the shots arm (\SI{}): read by the boundary-local rule \awqpebl{},
+overlap beat equal-or-greater-cost extra shots decoded by faithful \awqpe{} by $+$\EoneDeltaNine{} pts at $n=12$--$16$,
+and posterior-free overlap beat round-robin shots decoded by faithful \awqpe{} by $+$\EsDeltaNthirtytwoNine{} pts at
+$n=32$. Test~1 shows that faithful \awqpe{} leaves between \SthreeGfSafeTwelve{} and \SthreeGfNineForty{} points unused
+on such records, so these comparisons measured decoding as much as measurement. This section asks what overlap is worth
+when every arm is decoded near-optimally.
+
+\subsection{Two results from the model}\label{sec:stage0}
+
+\paragraph{Carries under hard stitching}
+Consider a tiling design whose windows $W_0,\dots,W_{B-1}$, ordered from the most significant, have overlaps
+$0\le t_i<m_{i+1}$ and cover all $n$ bits, and let $s_i=n-k_i-m_i$ be the number of bits of $N^\ast$ below window $i$.
+With infinitely many shots, the most frequent outcome of window $i$ is $u_i=\mathrm{round}(2^{k_i+m_i}\varphi)\bmod
+2^{m_i}$ for almost every $\varphi$. \emph{Carry-aware stitching} reads the windows from the least significant upward.
+At window $i$ it sets the carry from below to $c_i=1$ if the bits already reconstructed below window $i$ exceed
+$10\cdots0$ and to $c_i=0$ if they are smaller. On the tie $10\cdots0$ it chooses the $c_i\in\{0,1\}$ for which
+$u_i-c_i$ agrees with the $t_i$ shared bits already reconstructed, or $c_i=1$ if $t_i=0$. It then sets window $i$'s
+bits to $u_i-c_i$.
+
+\begin{proposition}[Overlap and carries under hard stitching]\label{prop:carry}
+In the infinite-shot limit:
+\begin{enumerate}
+  \item if every $t_i\ge1$, carry-aware stitching returns $N^\ast$ for almost every $\varphi$;
+  \item in general it fails exactly when, at some boundary with $t_i=0$, the bits below window $i$ are the tie
+  $10\cdots0$ and $\varphi$ lies in the lower half of its rounding cell; for uniform $\varphi$ its failure probability
+  is $\sum_{i\le B-2:\ t_i=0}2^{-(s_i+1)}$.
+\end{enumerate}
+\end{proposition}
+
+On a tie the carry is not determined by $N^\ast$; it depends on bits beyond precision $n$. One shared bit settles it,
+because the two candidate readings $u_i$ and $u_i-1$ differ in their lowest bit. This is the tie mechanism behind the
+$\varepsilon=0.9$ floor of Proposition~\ref{prop:floor}. Overlap therefore matters most to a decoder that reads only
+the top outcome of each window; under the likelihood, carries need no help (Section~\ref{sec:chain}).
+
+\paragraph{The exponent per U-query}
+Take a chunk boundary with $K$ bits above it and the error that overlap targets: confusing $\varphi$ with
+$\varphi'=\varphi\pm2^{-K}$, a wrong digit just above the boundary. For a window $W$ let
+$\mu_W(s)=-\log\sum_y p_W(y\mid\varphi)^s\,p_W(y\mid\varphi')^{1-s}$, let $C_W=\max_{s\in[0,1]}\mu_W(s)$ be its Chernoff
+information \cite{chernoff1952,coverthomas2006}, $B_W=\mu_W(\tfrac12)$ its Bhattacharyya exponent, and
+$\rho_W=C_W/q(W)$ its exponent per U-query.
+
+\begin{proposition}[Allocating an extra budget to one decision]\label{prop:alloc}
+Let $\varphi$ and $\varphi'$ have equal prior weight, and let a fixed base design be extended by an extra budget $\Delta U$
+spent as $S_W=a_W\Delta U/q(W)$ shots on windows $W$ of a finite candidate set, with $a_W\ge0$ and $\sum_W a_W=1$.
+\begin{enumerate}
+  \item Windows with offset $k\ge K$ carry no information about this decision: $\mu_W\equiv0$.
+  \item The likelihood-ratio test errs with probability at most $\tfrac12\exp\bigl(-\sum_W S_W B_W\bigr)$, and as
+  $\Delta U\to\infty$ every test errs with probability at least $\exp\bigl(-\Delta U\,E(a)\,(1+o(1))\bigr)$, where
+  $E(a)=\max_{s}\sum_W a_W\,\mu_W(s)/q(W)$.
+  \item $E(a)\le\max_W\rho_W$, with equality when the whole extra budget goes to a window that maximizes $\rho_W$.
+\end{enumerate}
+\end{proposition}
+
+Both propositions are proved in the \SI{}. For this one decision, an overlap window beats more shots on the best chunk
+window if and only if its exponent per U-query is larger. The statement is limited: it concerns one pair of competing
+cells and is asymptotic in the extra budget. Figure~\ref{fig:Fexp} evaluates $\rho_W$ from the kernel (validation;
+analytic, no data). An overlap window has the larger exponent only when the boundary remainder $\beta$ lies within
+\XestarExtMin{}--\XestarExtMax{} of one half for O-ext windows (\XestarShOneMin{}--\XestarShOneMax{} for windows
+shifted by one bit), that is, for \XovlBetterFracMin--\XovlBetterFracMax\% of uniformly distributed remainders, across
+$m=2$--$6$. A one-bit shift is at least as efficient as a two-bit shift for \XtOneBeatsTwoMin--\XtOneBeatsTwoMax\% of
+remainders. Against round-robin shots, which do not seek the best window, overlap should therefore gain; against an
+allocator that already places shots on the most informative chunk window, it should gain little.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{C/figures_d069/F_exponents.pdf}
+\caption{Exponent per U-query of overlap windows at a chunk boundary (validation; analytic, no data). Left: ratio
+$\rho_W/\rho_{\mathrm{chunk}}$ against the boundary remainder $\beta$ for the O-ext window (one extra bit) and for
+windows shifted by $t=1$ and $t=2$ shared bits, for 4-bit windows and $K=12$; above the gray line, the overlap window
+is the more efficient measurement. Right: the half-width $|\beta-\tfrac12|$ of the region in which the O-ext and $t=1$
+windows beat the chunk, for window widths $m=2$--$6$.}\label{fig:Fexp}
+\end{figure}
+
+\subsection{Test 4: overlap against informed shots}\label{sec:d064}
+
+A development study first decoded every arm by the trellis at window widths 2--6 and $n\le40$ (development;
+\StwoTrials{} trials). Fixed overlap and informed shots, a greedy allocator that gives the next chunk batch to the
+window with the largest expected digit information per U-query, were within \StwoEqCostMin{} to $+$\StwoEqCostMax{}
+pts at equal or lower cost, with every 95\% interval including zero, and letting the allocator also buy overlap
+windows did not help (\SI{}). The prediction that boundary-hard phases gain most from overlap was not borne out.
+
+Test~4 then tested equivalence on held-out data. At $n=12$, $24$ and $40$, with $[4]^B$ windows and 8 base shots, the
+overlap arm (one O-ext batch per boundary) was compared with informed shots at the last point costing no more
+U-queries, both decoded by the trellis. All \DsfEEquivalent{} of \DsfECells{} decisions were equivalent within the
+pre-declared $\pm1$-point margin (confirmatory): overlap minus informed shots is \DsfETwelve{} pts (90\% interval
+[\DsfETwelveLo, \DsfETwelveHi]), \DsfETwentyFour{} pts ([\DsfETwentyFourLo, \DsfETwentyFourHi]) and \DsfEForty{} pts
+([\DsfEFortyLo, \DsfEFortyHi]), with informed shots at about \DsfETwentyFourURatio{} of the overlap arm's U-queries.
+Overlap was ahead of round-robin shots at equal or lower cost by $+$\DsfETwelveRR{} to $+$\DsfEFortyRR{} pts
+(exploratory). With near-Bayes decoding, overlap is therefore an alternative to informed allocation, not an addition
+to it. Equivalence within one point does not exclude smaller differences or other settings.
+
+\section{Windowed against windowless estimators}\label{sec:baselines}
+
+Test~5 asks how windowed QPE, decoded by the trellis, compares with standard estimators that do not use windows, at
+exactly equal quantum cost: every arm uses $U=8\,(2^n-1)$ controlled-$U$ applications per trial. The windowed arm is
+the $[4]^B$ design with 8 shots per chunk. The baselines are iterative QPE \cite{kitaev1995,dobsicek2007} with one
+control qubit, feed-forward of the measured bits and 8 shots per bit decided by majority vote; textbook QPE, whose
+outcome distribution we sample as 8 independent single-shot semiclassical runs \cite{griffiths1996} and decode by the
+most frequent outcome; and robust phase estimation (RPE) \cite{kimmel2015}, which uses one control qubit without
+feed-forward and 4 cosine- and 4 sine-basis shots per power. The test was declared before any of its data, piloted on
+development phases for timing only, and run once on 9{,}000 fresh held-out trials (\SI{}).
+
+\PCwide{C/generated_d069/tab_baselines}
+
+The result is two-sided (Table~\ref{tab:baselines}; confirmatory). Windowed QPE beat RPE at every register size, by
+$+$\QRPETwelve{}, $+$\QRPETwentyFour{} and $+$\QRPEForty{} pts at $n=12$, $24$ and $40$. It trailed iterative QPE by
+\QIQPEAbsMin{} to \QIQPEAbsMax{} pts and textbook QPE by \QQPEAbsMin{} to \QQPEAbsMax{} pts, and both gaps grew with
+$n$; every adjusted $p\le$ \QHolmMax{}. The ordering follows the resources. Iterative and textbook QPE spend the same
+U-queries but use feed-forward or $n$ control qubits, which the windowed design avoids: its blocks are independent
+circuits of 4 control qubits. RPE, like the windowed design, has no feed-forward, and it is less accurate. On the same
+windowed records faithful \awqpe{} reached exact success \QRateWinFaithTwelve{}, \QRateWinFaithTwentyFour{} and
+\QRateWinFaithForty{}, against \QRateWinTwelve{}, \QRateWinTwentyFour{} and \QRateWinForty{} for the trellis
+(descriptive). Windowed QPE is therefore a design for hardware without mid-circuit feed-forward, and within that
+class the decoder decides how close it comes to the feed-forward estimators.
+
+\section{Information-guided shot allocation}\label{sec:allocation}
+
+If the total number of shots is fixed, does it help to decide where they go? The allocation test gave each trial
+$S_0$ shots per block and then a further $(\eta-1)S_0B$ shots in batches, each batch going to one block chosen by the
+policy, so the total is the same for every policy. The primary signal is the mutual information between the answer
+cell $C_n$ and one more shot $Y_b$ of block $b$ under the current posterior $\pi_t$ of a grid likelihood decoder,
+\begin{equation}
+  \begin{split}
+  I_b={}&H\Bigl(\sum_g \pi_t(g)\,p_b(\cdot\mid g)\Bigr)\\
+     &-\sum_c \pi_t(C_n=c)\,H\Bigl(\sum_{g:\,C_n(g)=c}\pi_t(g\mid c)\,p_b(\cdot\mid g)\Bigr),
+  \end{split}
+  \label{eq:eig}
+\end{equation}
+a goal-oriented expected information gain \cite{lindley1956,chaloner1995,attia2018,zhong2024} whose quantity of
+interest is the answer cell rather than $\varphi$. Each comparison is made within one decoder, so an allocation effect
+is never confused with a decoding effect.
+
+On held-out data (\PfiveClusters{} phase clusters, tolerance success), information-guided allocation beat uniform
+allocation under every decoder (Table~\ref{tab:T2}, Figure~\ref{fig:F3}; confirmatory): by $+$\PfiveEigDeltaNine{} pts
+[\PfiveEigCILoNine, \PfiveEigCIHiNine] for faithful \awqpe{} at $\varepsilon=0.9$, $+$\PfiveEigDeltaSafe{} pts at
+$\epssafe$ and $+$\PfiveEigDeltaDtwo{} pts for the grid decoder, each with Holm-adjusted $p=\PfiveEigHolmNine$. The
+pre-declared negative control, Fisher-information allocation, was harmful under every decoder (\PfiveFisherDeltaNine{}
+to \PfiveFisherDeltaDtwo{} pts), as Equation~\eqref{eq:fisher} predicts: it feeds the least-significant block and
+starves the boundaries where the discrete decisions are made. The gain is largest where shots are scarce,
+$+$\PfiveRegimeSzeroTwoDtwo{} pts for the grid decoder at $S_0=2$ against $+$\PfiveRegimeSzeroEightDtwo{} at $S_0=8$
+(exploratory), and similar on uniformly drawn phases (\SI{}).
+
+\PCwide{C/generated/tab_T2}
+\input{C/figures/F3_allocation}
+
+\section{Credible stopping}\label{sec:stopping}
+
+For a tolerance $\tau$ and $\alpha=0.05$, a credible-stopping trial stops when the posterior mass within $\tau$ of the
+MAP reaches $1-\alpha$. The rule was fixed, not tuned.
+
+\begin{proposition}[Prior-averaged coverage]\label{prop:stop}
+Let $\varphi\sim p$, let the likelihood be correct, and let the stopping time $\sigma$ depend on the data only. If every
+trial stops with a credible set $C_\sigma$ of posterior mass $\pi(C_\sigma\mid D_\sigma)\ge1-\alpha$, then
+$P(\varphi\in C_\sigma)=\mathbb{E}[\pi(C_\sigma\mid D_\sigma)]\ge1-\alpha$.
+\end{proposition}
+
+\noindent\emph{Proof.} The posterior at $\sigma$ is the ordinary posterior given $D_\sigma$, because the stopping rule
+depends on the data only; the tower property gives the equality. \hfill$\square$
+
+The guarantee averages over the prior and assumes the correct likelihood \cite{deheide2021,hendriksen2021}. The
+comparator is the smallest fixed budget per block whose development coverage reached $0.95$. On held-out data, credible
+stopping saved shots in \PeightPositive{} of \PeightPrimaryCells{} primary cells, all at fine tolerance, where it used
+\PeightSavingMin--\PeightSavingMax\% fewer shots (Table~\ref{tab:T5}, Figure~\ref{fig:F7}; confirmatory). Coverage
+mattered more: all \PeightStopCells{} stopping cells reached held-out coverage of at least $0.95$ (minimum
+\PeightMinCoverage{}), whereas in one primary cell the development-tuned fixed budget under-covered, the cell in which
+it appears to use fewer shots. A unified controller that also chooses overlap batches saved
+\PsevenSavingMin--\PsevenSavingMax\% of shots against the same controller without overlap in \PsevenPositive{} of
+\PsevenCells{} cells, \PsevenBorderline{} of them borderline after Holm correction (\SI{}).
+
+\PCwide{C/generated/tab_T5}
+\input{C/figures/F7_stopping}
+
+\section{Noise and circuit-level validation}\label{sec:noise}
+
+Under four stylized analytic channels (symmetric readout error, global depolarization with weight $1-e^{-\gamma q}$
+per block, Gaussian control-phase jitter, and a combination), a noise-aware grid decoder beat faithful \awqpe{} at
+$\epssafe$ in \PnineFoneSig{} of \PnineCells{} cells, by \PnineFoneMin{} to \PnineFoneMax{} pts (confirmatory).
+Modeling the noise changed point accuracy significantly in only \PnineFtwoSig{} of 12 cells but mattered for
+stopping: the ideal-model posterior under-covered in \PnineIdealBelow{} of \PninePrimaryStopCells{} primary cells and
+the noise-aware posterior in \PnineAwareBelow{}. A misspecified posterior is overconfident and stops early.
+
+Qiskit Aer circuit simulation \cite{qiskit2024} is consistent with Equation~\eqref{eq:kernel} at the tested sample
+sizes: over \PtenaBlocks{} blocks the mean total-variation distance was \PtenaMeanTV{}, the size expected from sampling
+noise (validation). A post hoc analysis of the first circuit run suggested that Aer counts decoded slightly better
+than kernel counts; a replication declared before it was run did not reproduce this (\PtenaReplicationDelta{} pts,
+$p=\PtenaReplicationP$). For readout error and control-phase jitter on chunk, O-ext and shifted windows, \AerTwoRejected{}
+of \AerTwoTests{} goodness-of-fit tests (4{,}000 shots per window) rejected at Holm level $0.01$. Non-rejection shows
+only that any deviation is below what these tests can detect at this sample size, not that the models agree; the
+largest observed total-variation distances are in the \SI{}. End to end at $n=16$ and $24$, counts sampled through Aer
+circuits and from the kernel, both decoded by the noise-aware trellis, gave success rates within \DsxAerMin{} to
+$+$\DsxAerMax{} pts, with all \DsxAerComparisons{} intervals including zero; with \DsxAerTrials{} trials per comparison
+this excludes large discrepancies only. Gate-level depolarization is only approximately global: the best global
+white-noise fit leaves \PtenbDepolUnexplainedMin--\PtenbDepolUnexplainedMax\% of the circuit's deviation unexplained,
+so the depolarization numbers are not circuit-level predictions (\SI{}).
