@@ -1,0 +1,241 @@
+{
+ "label": "CONFIRMATORY (D-069 Part Q)",
+ "design": "docs/DECISIONS.md D-069 Part Q",
+ "date": "2026-11-28",
+ "run_id": "20261128T073719Z",
+ "split": "test",
+ "config_hash": "1be6b909c3027fd8",
+ "trials": 9000,
+ "primary": [
+  {
+   "family": "Q",
+   "test": "Q_IQPE",
+   "n": 12,
+   "clusters": 3000,
+   "est_pts": -3.5333333333333337,
+   "ci95_pts": [
+    -5.466666666666666,
+    -1.633333333333333
+   ],
+   "ci90_pts": [
+    -5.133333333333334,
+    -1.9333333333333333
+   ],
+   "p_two_sided": 0.000599970001499925,
+   "p_holm": 0.00119994000299985,
+   "decision": "BASELINE BETTER"
+  },
+  {
+   "family": "Q",
+   "test": "Q_QPE",
+   "n": 12,
+   "clusters": 3000,
+   "est_pts": -5.333333333333334,
+   "ci95_pts": [
+    -7.166666666666667,
+    -3.4666666666666663
+   ],
+   "ci90_pts": [
+    -6.866666666666667,
+    -3.7666666666666666
+   ],
+   "p_two_sided": 9.99950002499875e-05,
+   "p_holm": 0.0008999550022498875,
+   "decision": "BASELINE BETTER"
+  },
+  {
+   "family": "Q",
+   "test": "Q_RPE",
+   "n": 12,
+   "clusters": 3000,
+   "est_pts": 4.500000000000001,
+   "ci95_pts": [
+    2.5,
+    6.5
+   ],
+   "ci90_pts": [
+    2.8000000000000003,
+    6.2
+   ],
+   "p_two_sided": 9.99950002499875e-05,
+   "p_holm": 0.0008999550022498875,
+   "decision": "WINDOWED BETTER"
+  },
+  {
+   "family": "Q",
+   "test": "Q_IQPE",
+   "n": 24,
+   "clusters": 3000,
+   "est_pts": -6.7,
+   "ci95_pts": [
+    -8.666666666666668,
+    -4.699999999999999
+   ],
+   "ci90_pts": [
+    -8.3,
+    -5.031666666666661
+   ],
+   "p_two_sided": 9.99950002499875e-05,
+   "p_holm": 0.0008999550022498875,
+   "decision": "BASELINE BETTER"
+  },
+  {
+   "family": "Q",
+   "test": "Q_QPE",
+   "n": 24,
+   "clusters": 3000,
+   "est_pts": -6.533333333333334,
+   "ci95_pts": [
+    -8.4,
+    -4.6000000000000005
+   ],
+   "ci90_pts": [
+    -8.1,
+    -4.933333333333334
+   ],
+   "p_two_sided": 9.99950002499875e-05,
+   "p_holm": 0.0008999550022498875,
+   "decision": "BASELINE BETTER"
+  },
+  {
+   "family": "Q",
+   "test": "Q_RPE",
+   "n": 24,
+   "clusters": 3000,
+   "est_pts": 3.5666666666666673,
+   "ci95_pts": [
+    1.4,
+    5.666666666666666
+   ],
+   "ci90_pts": [
+    1.8316666666666668,
+    5.333333333333334
+   ],
+   "p_two_sided": 0.0008999550022498875,
+   "p_holm": 0.00119994000299985,
+   "decision": "WINDOWED BETTER"
+  },
+  {
+   "family": "Q",
+   "test": "Q_IQPE",
+   "n": 40,
+   "clusters": 3000,
+   "est_pts": -9.7,
+   "ci95_pts": [
+    -11.700833333333334,
+    -7.7
+   ],
+   "ci90_pts": [
+    -11.366666666666667,
+    -8.033333333333333
+   ],
+   "p_two_sided": 9.99950002499875e-05,
+   "p_holm": 0.0008999550022498875,
+   "decision": "BASELINE BETTER"
+  },
+  {
+   "family": "Q",
+   "test": "Q_QPE",
+   "n": 40,
+   "clusters": 3000,
+   "est_pts": -12.133333333333333,
+   "ci95_pts": [
+    -14.166666666666666,
+    -10.165833333333346
+   ],
+   "ci90_pts": [
+    -13.799999999999999,
+    -10.433333333333334
+   ],
+   "p_two_sided": 9.99950002499875e-05,
+   "p_holm": 0.0008999550022498875,
+   "decision": "BASELINE BETTER"
+  },
+  {
+   "family": "Q",
+   "test": "Q_RPE",
+   "n": 40,
+   "clusters": 3000,
+   "est_pts": 6.033333333333333,
+   "ci95_pts": [
+    3.799166666666667,
+    8.3
+   ],
+   "ci90_pts": [
+    4.165000000000001,
+    7.9
+   ],
+   "p_two_sided": 9.99950002499875e-05,
+   "p_holm": 0.0008999550022498875,
+   "decision": "WINDOWED BETTER"
+  }
+ ],
+ "descriptive": {
+  "n12": {
+   "trials": 3000,
+   "success_equal_weight": {
+    "ok_WIN_trellis": 0.7593333333333334,
+    "ok_IQPE_mv": 0.7946666666666666,
+    "ok_QPE_mode": 0.8126666666666668,
+    "ok_QPE_single": 0.6576666666666668,
+    "ok_RPE": 0.7143333333333334,
+    "ok_WIN_faith_0.9": 0.604,
+    "ok_WIN_faith_eps_safe": 0.604
+   },
+   "success_uniform_stratum": {
+    "ok_WIN_trellis": 0.894,
+    "ok_IQPE_mv": 0.91,
+    "ok_QPE_mode": 0.926,
+    "ok_QPE_single": 0.772,
+    "ok_RPE": 0.826,
+    "ok_WIN_faith_0.9": 0.794,
+    "ok_WIN_faith_eps_safe": 0.794
+   },
+   "median_sec_WIN_per_trial": 0.015163996999617665
+  },
+  "n24": {
+   "trials": 3000,
+   "success_equal_weight": {
+    "ok_WIN_trellis": 0.7373333333333334,
+    "ok_IQPE_mv": 0.8043333333333336,
+    "ok_QPE_mode": 0.8026666666666666,
+    "ok_QPE_single": 0.6556666666666667,
+    "ok_RPE": 0.7016666666666667,
+    "ok_WIN_faith_0.9": 0.5163333333333333,
+    "ok_WIN_faith_eps_safe": 0.5163333333333333
+   },
+   "success_uniform_stratum": {
+    "ok_WIN_trellis": 0.86,
+    "ok_IQPE_mv": 0.907,
+    "ok_QPE_mode": 0.919,
+    "ok_QPE_single": 0.762,
+    "ok_RPE": 0.791,
+    "ok_WIN_faith_0.9": 0.668,
+    "ok_WIN_faith_eps_safe": 0.668
+   },
+   "median_sec_WIN_per_trial": 0.024960067000356502
+  },
+  "n40": {
+   "trials": 3000,
+   "success_equal_weight": {
+    "ok_WIN_trellis": 0.6896666666666667,
+    "ok_IQPE_mv": 0.7866666666666666,
+    "ok_QPE_mode": 0.8109999999999999,
+    "ok_QPE_single": 0.6596666666666667,
+    "ok_RPE": 0.6293333333333333,
+    "ok_WIN_faith_0.9": 0.4053333333333334,
+    "ok_WIN_faith_eps_safe": 0.4053333333333334
+   },
+   "success_uniform_stratum": {
+    "ok_WIN_trellis": 0.801,
+    "ok_IQPE_mv": 0.894,
+    "ok_QPE_mode": 0.903,
+    "ok_QPE_single": 0.756,
+    "ok_RPE": 0.716,
+    "ok_WIN_faith_0.9": 0.519,
+    "ok_WIN_faith_eps_safe": 0.519
+   },
+   "median_sec_WIN_per_trial": 0.034191463000024666
+  }
+ }
+}

@@ -866,3 +866,6 @@ Committed summaries now exist (see the docs/FREEZE_MANIFEST.md addendum). Correc
 
 ## 2026-10-23: Stage 3 confirmatory test (D-061). CONFIRMATORY
 - Trellis cell-MAP beats awqpe_bl (identical overlap data) by +1.97 / +5.10 / +8.80 pts and faithful AWQPE (identical shots data) by +16.1 / +24.2 / +33.9 (eps 0.9) and +11.5 / +16.7 / +23.7 (eps_safe) pts at n = 12 / 24 / 40 ([4]^B, 3,000 clusters per cell). 9/9 tests PASS (Holm). Overlap vs shots (secondary, descriptive): no advantage at equal cost against informed allocation; advantage only against round-robin. docs/STAGE3_REPORT.md.
+
+## 2026-11-28: D-069 (response to the internal review). CONFIRMATORY (Part Q) and VALIDATION (Parts V, X)
+- Part Q, equal-U windowless baselines, single look (seed 20261201): windowed + trellis beats RPE by +3.6 to +6.0 pts (3/3), and trails IQPE (8-shot majority, feedback) by 3.5 to 9.7 pts and textbook QPE (mode of 8 runs) by 5.3 to 12.1 pts (3/3 each), n = 12-40.
