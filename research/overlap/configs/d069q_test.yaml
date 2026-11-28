@@ -1,0 +1,21 @@
+experiment_id: d069q_baselines_test
+status: CONFIRMATORY (DECISIONS D-069 Part Q). Single look on a fresh held-out pool; no tuning; no interim analysis.
+design: docs/DECISIONS.md D-069 Part Q
+master_seed: 20261201            # held-out test pool (fresh)
+pilot_master_seed: 20261202      # development pilot (pipeline and timing only)
+strata: [S1_final_half, S2_boundary, S4_uniform]
+replicates: 1
+phases_per_shard: 50
+cells:
+  - {m: 4, n: 12, per_stratum: 1000}
+  - {m: 4, n: 24, per_stratum: 1000}
+  - {m: 4, n: 40, per_stratum: 1000}
+pilot_per_stratum: 50
+shots: 8                          # per window (WIN), per bit (IQPE), runs (QPE); 4 + 4 per power (RPE)
+D_decode: 16
+analysis:
+  flips: 20000
+  boot: 5000
+  alpha: 0.05
+  margin_pp: 1.0
+  primary: ["Q_IQPE(n) = WIN - IQPE", "Q_QPE(n) = WIN - QPE(mode of 8)", "Q_RPE(n) = WIN - RPE"]
