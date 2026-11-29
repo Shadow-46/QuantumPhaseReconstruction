@@ -74,7 +74,8 @@ def main():
     es = [out["m"][str(m)]["e_star_ext"] for m in MS]
     e1 = [out["m"][str(m)]["e_star_sh1"] for m in MS]
     t12 = [out["m"][str(m)]["fraction_of_r_t1_at_least_t2"] for m in MS if out["m"][str(m)]["fraction_of_r_t1_at_least_t2"] is not None]
-    fr = [v for m in MS for v in out["m"][str(m)]["fraction_of_r_overlap_better"].values()]
+    # the main text states this range for the O-ext and one-bit-shifted windows only (not t = 2)
+    fr = [out["m"][str(m)]["fraction_of_r_overlap_better"][k] for m in MS for k in ("ext", "sh1")]
     mac = {"XestarExtMin": f(min(es)), "XestarExtMax": f(max(es)), "XestarShOneMin": f(min(e1)), "XestarShOneMax": f(max(e1)),
            "XtOneBeatsTwoMin": f"{100 * min(t12):.0f}", "XtOneBeatsTwoMax": f"{100 * max(t12):.0f}",
            "XovlBetterFracMin": f"{100 * min(fr):.0f}", "XovlBetterFracMax": f"{100 * max(fr):.0f}"}

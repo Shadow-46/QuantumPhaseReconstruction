@@ -131,15 +131,7 @@ $m=2$--$6$. A one-bit shift is at least as efficient as a two-bit shift for \XtO
 remainders. Against round-robin shots, which do not seek the best window, overlap should therefore gain; against an
 allocator that already places shots on the most informative chunk window, it should gain little.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{C/figures_d069/F_exponents.pdf}
-\caption{Exponent per U-query of overlap windows at a chunk boundary (validation; analytic, no data). Left: ratio
-$\rho_W/\rho_{\mathrm{chunk}}$ against the boundary remainder $\beta$ for the O-ext window (one extra bit) and for
-windows shifted by $t=1$ and $t=2$ shared bits, for 4-bit windows and $K=12$; above the gray line, the overlap window
-is the more efficient measurement. Right: the half-width $|\beta-\tfrac12|$ of the region in which the O-ext and $t=1$
-windows beat the chunk, for window widths $m=2$--$6$.}\label{fig:Fexp}
-\end{figure}
+\PCwide{C/figures_d069/F_exponents}
 
 \subsection{Test 4: overlap against informed shots}\label{sec:d064}
 
@@ -156,8 +148,10 @@ pre-declared $\pm1$-point margin (confirmatory): overlap minus informed shots is
 [\DsfETwelveLo, \DsfETwelveHi]), \DsfETwentyFour{} pts ([\DsfETwentyFourLo, \DsfETwentyFourHi]) and \DsfEForty{} pts
 ([\DsfEFortyLo, \DsfEFortyHi]), with informed shots at about \DsfETwentyFourURatio{} of the overlap arm's U-queries.
 Overlap was ahead of round-robin shots at equal or lower cost by $+$\DsfETwelveRR{} to $+$\DsfEFortyRR{} pts
-(exploratory). With near-Bayes decoding, overlap is therefore an alternative to informed allocation, not an addition
-to it. Equivalence within one point does not exclude smaller differences or other settings.
+(exploratory). With near-Bayes decoding and in the tested configurations, fixed overlap therefore gave no measurable
+advantage over this informed allocator within the pre-declared margin; it is an alternative to informed allocation,
+not an addition to it. Equivalence within one point does not exclude smaller differences, other allocators or other
+settings.
 
 \section{Windowed against windowless estimators}\label{sec:baselines}
 

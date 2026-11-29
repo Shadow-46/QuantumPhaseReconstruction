@@ -34,7 +34,8 @@ circuit simulation. The answer is that decoding dominates (Figure~\ref{fig:F9}).
   does not hold: over a boundary-local stitching decoder the gain falls below one point at 16 or more shots per window,
   and with 6-bit windows a carry-aware stitching rule comes equally close (Section~\ref{sec:decoding}).
   \item \emph{What overlap is worth.} With near-Bayes decoding on every arm, fixed overlap and information-guided shot
-  allocation are equivalent within a pre-declared one-point margin at equal quantum cost. Two propositions explain why:
+  allocation are equivalent within a pre-declared one-point margin, with the informed-shots arm using no more
+  U-queries than the overlap arm. Two propositions explain why:
   one shared bit makes hard stitching carry-correct, and an overlap window is the more efficient measurement per
   U-query only for phases close to a boundary tie (Section~\ref{sec:overlapvalue}). Earlier overlap gains, measured
   against weaker decoders, are therefore largely gains of decoding.
@@ -102,8 +103,9 @@ application of controlled-$U$, so one shot of a block at offset $k$ and width $m
   \label{eq:ucost}
 \end{equation}
 U-queries. Low-order blocks (large $k$) are exponentially more expensive, so a comparison at equal shots and one at
-equal U-queries can disagree. Every comparison of two different measurement designs in this paper is made at matched
-U-queries. Table~\ref{tab:notation} collects the notation.
+equal U-queries can disagree. Every comparison of two different measurement designs in this paper is matched in U-queries: exactly (Test~5),
+with the comparator at no more U-queries than the overlap arm (Test~4), or with the comparator at no fewer (the
+earlier overlap tests in the \SI{}). Table~\ref{tab:notation} collects the notation.
 
 \begin{table}[t]
 \centering\footnotesize\linespread{1}\selectfont
@@ -119,7 +121,8 @@ $q(k,m)$, $U$ & U-queries per shot, Equation~\eqref{eq:ucost}; total U-queries o
 $S_0$, $\Delta S$, $\eta$ & base shots per block; batch size; total budget as a multiple of $S_0B$ \\
 $\varepsilon$, $\epssafe$ & \awqpe{} ambiguity threshold; safe threshold, Equation~\eqref{eq:epssafe} \\
 $t_i$ & overlap (shared bits) of consecutive windows, Equation~\eqref{eq:overlap} \\
-$r_l$, $D$ & partial phase at the $l$-th distinct offset; state bits of the trellis \\
+$\kappa_l$, $r_l$ & $l$-th distinct window offset; partial phase $\mathrm{frac}(2^{\kappa_l}\psi)$ \\
+$D$ & state bits of the trellis \\
 $\beta$ & boundary remainder $\mathrm{frac}(2^K\varphi)$ \\
 $C_W$, $\rho_W$ & Chernoff information of window $W$; its exponent per U-query $C_W/q(W)$ \\
 $\tau$, $\alpha$ & tolerance; credible-set error level \\
@@ -352,7 +355,7 @@ Name & Definition & Used in \\
 \midrule
 \multicolumn{3}{l}{\emph{Decoders}} \\
 Faithful \awqpe{} & Algorithms 1 and 2 of Ref.~\cite{wqpe2025}, at $\varepsilon=0.9$ or $\epssafe$ & all tests \\
-Grid decoder & maximum a posteriori point of a grid likelihood over all blocks & allocation, stopping, noise \\
+Grid decoder & maximum a posteriori point of a grid likelihood over all blocks (labeled D2 in tables and figures) & allocation, stopping, noise \\
 \awqpebl{} & boundary-local stitching that reads one O-ext window per boundary (\SI{}) & Tests 1--3 \\
 Carry-aware stitching & top two readings of each window checked on the shared bit, ties by likelihood & Test 2 \\
 SV stitching & our reimplementation of the stitching of Ref.~\cite{modularshor2025} & Test 2 \\
@@ -403,14 +406,14 @@ decoders.
 \centering\footnotesize\linespread{1}\selectfont
 \caption{The confirmatory tests of this paper. Each was fixed before its single run on a fresh held-out pool. Metric:
 exact-numerator success (E) or tolerance success and coverage (T).}\label{tab:tests}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}c>{\raggedright\arraybackslash}p{0.06\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}cc}
 \toprule
 Test & Question & Cells & Metric & Section \\
 \midrule
 Test 1: decoder gain & trellis against stitching decoders on identical records, ideal model & $[4]^B$, $n=12,24,40$ & E & \ref{sec:decoding} \\
 Test 2: decoder robustness & the same under readout and jitter noise, 2- and 6-bit windows and another overlap design & $n\le40$ & E & \ref{sec:decoding} \\
 Test 3: budget and baselines & the same across 4--64 shots per window, against a particle filter, under depolarization & $[4]^B$, $n\le40$ & E & \ref{sec:decoding} \\
-Test 4: overlap or shots & fixed overlap against informed shots at equal cost, both decoded by the trellis (equivalence) & $[4]^B$, $n=12,24,40$ & E & \ref{sec:overlapvalue} \\
+Test 4: overlap or shots & fixed overlap against informed shots at no more U-queries, both decoded by the trellis (equivalence) & $[4]^B$, $n=12,24,40$ & E & \ref{sec:overlapvalue} \\
 Test 5: windowless baselines & windowed QPE against IQPE, textbook QPE and RPE at equal cost & $[4]^B$, $n=12,24,40$ & E & \ref{sec:baselines} \\
 Allocation test & information-gain against uniform shot allocation, three decoders & $n=8$--$16$ & T & \ref{sec:allocation} \\
 Stopping tests & credible stopping against a tuned fixed budget; a unified controller with and without overlap & $n=8$--$16$ & T & \ref{sec:stopping} \\

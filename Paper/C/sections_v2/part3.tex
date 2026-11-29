@@ -51,7 +51,7 @@ Many shots per window, overlap at every boundary & \awqpebl{} is within one poin
 Wide (6-bit) windows & carry-aware stitching comes within one point of the trellis & Test 2 \\
 Readout, jitter or depolarizing noise & noise-aware trellis & Tests 2 and 3, $n\le24$ \\
 Distributing a fixed shot budget & expected-information allocation; not Fisher information & allocation test \\
-Overlap or informed shots, near-Bayes decoding & either: equivalent within $\pm1$ point at matched cost & Test 4 \\
+Overlap or informed shots, near-Bayes decoding & either: equivalent within $\pm1$ point, informed shots at no more U-queries & Test 4 \\
 Hardware without feed-forward & windowed QPE with the trellis rather than RPE & Test 5 \\
 Hardware with feed-forward & iterative QPE was more accurate at equal cost & Test 5 \\
 Reaching a target precision & posterior-credible stopping, with a likelihood that models the noise & stopping and noise tests \\
@@ -116,7 +116,8 @@ records it raises exact success over faithful \awqpe{} by \SthreeGfSafeTwelve{} 
 $n=12$--$40$, a gain that survives noise, other window widths, another overlap design and budgets up to 64 shots per
 window. Its advantage over good stitching rules is smaller and disappears with wide windows or many shots, and a
 particle filter reaches nearly the same accuracy, so the lever is near-Bayes decoding and the trellis is a fast,
-deterministic way to apply it. Under such decoding, overlap and informed shot allocation are equivalent at equal cost,
+deterministic way to apply it. Under such decoding, overlap and informed shot allocation are equivalent within one point, with informed shots at no
+more U-queries,
 allocation by expected information beats uniform and Fisher-information allocation, and credible stopping keeps its
 coverage out of sample. At equal quantum cost, windowed QPE beats robust phase estimation but not iterative QPE with
 feed-forward. An adaptive windowed estimator should therefore spend its classical effort on near-Bayes decoding, its

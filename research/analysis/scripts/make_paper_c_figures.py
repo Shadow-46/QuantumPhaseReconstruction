@@ -119,7 +119,7 @@ def f3():
     ax.invert_yaxis(), ax.set_xlabel("success difference vs uniform (pts)")
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=3, fontsize=6)
     return fig, ["p5_test_primary.csv"], snippet(
-        "F3_allocation", "Information-guided shot allocation, held-out test (primary: EIG \\CONF{}; other policies "
+        "F3_allocation", "Information-guided shot allocation, held-out test, confirmatory (primary: EIG \\CONF{}; other policies "
         "secondary). Difference in \\tolmetric{} against budget-matched uniform allocation with 95\\% phase-cluster CIs, "
         "by decoder. Fisher-information allocation is the pre-declared negative control.", "fig:F3")
 
@@ -215,7 +215,7 @@ def f7():
     ax.axhline(0.95, color=C["neg"], lw=0.8, ls="--"), ax.axvline(0, color="k", lw=0.6)
     ax.set_xlabel("shots saved vs dev-tuned fixed budget (%)"), ax.set_ylabel("coverage of stopping rule"), ax.legend(frameon=False)
     return fig, ["p8_test_comparisons.csv"], snippet(
-        "F7_stopping", "Posterior-credible stopping, held-out primary cells \\CONF{}: coverage against shot saving relative "
+        "F7_stopping", "Posterior-credible stopping, held-out primary cells, confirmatory \\CONF{}: coverage against shot saving relative "
         "to the dev-tuned fixed budget (green: significant saving after Holm). Coverage is the share of trials whose estimate "
         "lies within the cell's tolerance $\\tau$ (the tolerance criterion). Dashed line: target coverage 0.95.", "fig:F7")
 

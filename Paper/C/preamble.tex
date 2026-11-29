@@ -14,6 +14,11 @@
 \newcommand{\hyp}{-\penalty0\hskip0pt\relax}
 % D-069: sorted, compressed numeric citations ([1, 8-10, 21] rather than [1, 9, 8, 10, 21]).
 \biboptions{sort&compress}
+% D-069 cleanup: in the two-column build, stack floats from the top of a float page instead of spreading them.
+\makeatletter\if@twocolumn
+  \setlength{\@fptop}{0pt}\setlength{\@fpsep}{16pt plus 4pt}\setlength{\@fpbot}{0pt plus 1fil}
+  \setlength{\@dblfptop}{0pt}\setlength{\@dblfpsep}{16pt plus 4pt}\setlength{\@dblfpbot}{0pt plus 1fil}
+\fi\makeatother
 \usepackage{etoolbox}
 % Compact lists: the text uses many short itemised lists; default spacing wastes
 % two-column space. Font size is unchanged.

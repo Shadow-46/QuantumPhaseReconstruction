@@ -456,7 +456,7 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
         rows.append(f"{dn[r.decoder]} & {M('PfiveEigDelta' + k)} & {ci(M('PfiveEigCILo' + k), M('PfiveEigCIHi' + k))} & "
                     f"${M('PfiveEigHolm' + k)}$ & {M('PfiveFisherDelta' + k)} {ci(M('PfiveFisherCILo' + k), M('PfiveFisherCIHi' + k))}")
     A.t("tab_T2", tab(
-        f"Information-guided shot allocation, held-out test \\CONF{{}} ({M('PfiveClusters')} phase clusters). Metric: \\tolmetric{{}}. "
+        f"Information-guided shot allocation, held-out test, confirmatory \\CONF{{}} ({M('PfiveClusters')} phase clusters). Metric: \\tolmetric{{}}. "
         "Differences in percentage points against budget-matched uniform allocation; 95\\% phase-cluster bootstrap CIs; "
         "Holm over the three decoders, $p=(b+1)/(N+1)$. Fisher-information allocation is a pre-declared negative control.",
         "tab:T2", "lllll", "Decoder & EIG $-$ uniform & 95\\% CI & Holm $p$ & Fisher $-$ uniform [95\\% CI]", rows), ["p5_test_primary.csv"], "CONF")
@@ -491,7 +491,7 @@ def build_tables(A: Assets, p5prim, p6d, p7d, p8d, p9f1, p9prim, dev, v7, rep, b
     p8rows = [f"{r.widths} & $2^{{-{int(r.tau_exp)}}}$ & {r.arm_shots:.1f} & {r.ref_shots:.1f} & {f_pts(r.d_shots)} & "
               f"{r.arm_coverage:.3f} / {r.ref_coverage:.3f} & ${f_p(r.holm_corr)}$ & {'yes' if r.positive else 'no'}" for _, r in p8d.iterrows()]
     A.t("tab_T5", tab(
-        f"Posterior-credible stopping, held-out primary cells \\CONF{{}}. Metrics: mean shots, and coverage, the share of "
+        f"Posterior-credible stopping, held-out primary cells, confirmatory \\CONF{{}}. Metrics: mean shots, and coverage, the share of "
         f"trials whose estimate lies within the cell's tolerance $\\tau$ (the tolerance criterion). Mean shots for the stopping rule and the dev-tuned "
         f"fixed budget, saving (fixed minus stop, in mean shots per trial; negative when stopping costs more), coverage "
         f"(stop / fixed), Holm $p$ over the {M('PeightPrimaryCells')} cells, $p=(b+1)/(N+1)$. "

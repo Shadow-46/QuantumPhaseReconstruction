@@ -1,6 +1,6 @@
 {
  "generator": "research/analysis/scripts/make_paper_c_assets.py",
- "generator_sha256": "b28e7c9a766f8683c92ff60d98aafe01a4aa6256668ac94f1c288eb8e13198fa",
+ "generator_sha256": "bd69e5d23ba8e6e9e0088b92eff5aabce33fc375a0bf901d2f532ecc8dad33e7",
  "p_value_convention": "(b+1)/(N+1), N = 20000 (D-043); Holm recomputed within each frozen family",
  "sources_sha256": {
   "blao_dev_D4_overlap_budget.csv": "e808f4d6cddedcf1a2702aa916e53a119f148907111b96ee9a2080765e0617c0",

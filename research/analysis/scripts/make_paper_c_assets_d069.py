@@ -33,6 +33,11 @@ def sgn(x):
     return ("$+$" if x >= 0 else "$-$") + f"{abs(x):.2f}"
 
 
+def neg(x):
+    """Unsigned positive, typeset minus for negatives (no leading plus), two decimals."""
+    return ("$-$" if x < 0 else "") + f"{abs(x):.2f}"
+
+
 def rng(vals):
     lo, hi = min(vals), max(vals)
     return f"{sgn(lo)} to {sgn(hi)}" if abs(hi - lo) > 1e-9 else sgn(lo)
@@ -76,7 +81,7 @@ def baselines(mac):
             r = rows[(t, n)]
             dec = {"WINDOWED BETTER": "windowed better", "BASELINE BETTER": "baseline better"}.get(r["decision"], r["decision"].lower())
             lines.append(f"${n}$ & {labs[t]} & {sr['ok_WIN_trellis']:.3f} & {sr[cols[t]]:.3f} & {sgn(r['est_pts'])} & "
-                         f"[{f2(r['ci95_pts'][0])}, {f2(r['ci95_pts'][1])}] & {p_tex(r['p_holm'])} & {dec} \\\\")
+                         f"[{neg(r['ci95_pts'][0])}, {neg(r['ci95_pts'][1])}] & {p_tex(r['p_holm'])} & {dec} \\\\")
     head = ("% GENERATED (tab_baselines); sources: d069q_Q_CONFIRMATORY.json; evidence: CONF\n"
             "\\begin{widetable}\n\\centering\\footnotesize\\linespread{1}\\selectfont\n"
             "\\caption{Windowed QPE against windowless estimators at equal quantum cost (held-out test, single look, "
@@ -127,7 +132,7 @@ def decoder_summary():
             "points (range over the cells of the row). A test passes if its Holm-adjusted $p<0.05$ (Holm within each "
             "family) and $\\Delta\\ge1$ point. Every cell, with its 95\\% confidence interval and adjusted $p$, is listed "
             "in the \\SI{}.}\\label{tab:decsummary}\n"
-            "\\begin{tabular}{c>{\\raggedright\\arraybackslash}p{0.12\\linewidth}>{\\raggedright\\arraybackslash}p{0.31\\linewidth}"
+            "\\begin{tabular}{c>{\\raggedright\\arraybackslash}p{0.15\\linewidth}>{\\raggedright\\arraybackslash}p{0.28\\linewidth}"
             ">{\\raggedright\\arraybackslash}p{0.19\\linewidth}lr}\n\\toprule\n"
             "Test & Family & Comparison & Cells & $\\Delta$ (pts) & Passed \\\\\n\\midrule\n")
     (OUT / "tab_decoder_summary.tex").write_text(head + "\n".join(fam) + "\n\\bottomrule\n\\end{tabular}\n\\end{widetable}\n",
