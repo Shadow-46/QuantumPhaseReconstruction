@@ -4,7 +4,8 @@
 \caption{Windowed QPE against windowless estimators at equal quantum cost (held-out test, single look, confirmatory; 3{,}000 phase clusters per register size, 9{,}000 trials, 0 exclusions). Every arm costs $U=8\,(2^n-1)$ controlled-$U$ applications per trial. Windowed: $[4]^B$ chunks, 8 shots per chunk, trellis decoder ($D=16$); 4 control qubits, no feed-forward. IQPE: one control qubit with feed-forward. Textbook QPE: $n$ control qubits, or one with feed-forward. RPE: one control qubit, no feed-forward. Columns 3 and 4: exact-numerator success; $\Delta$ = windowed minus baseline, in percentage points, with 95\% cluster-bootstrap CI. Two-sided sign-flip tests, Holm over the nine; a direction is declared when the adjusted $p<0.05$ and $|\Delta|\ge1$ point.}\label{tab:baselines}
 \begin{tabular}{r>{\raggedright\arraybackslash}p{0.27\linewidth}rrrlll}
 \toprule
-$n$ & Baseline & Windowed & Baseline & $\Delta$ (pts) & 95\% CI & Adjusted $p$ & Decision \\
+ & & Windowed & Baseline & Difference & 95\% CI & Adjusted & \\
+$n$ & Baseline method & success & success & $\Delta$ (pts) & of $\Delta$ & $p$ & Decision \\
 \midrule
 $12$ & IQPE, 8 shots per bit, majority vote & 0.759 & 0.795 & $-$3.53 & [$-$5.47, $-$1.63] & $1.2\times10^{-3}$ & baseline better \\
 $12$ & textbook QPE, mode of 8 runs & 0.759 & 0.813 & $-$5.33 & [$-$7.17, $-$3.47] & $9.0\times10^{-4}$ & baseline better \\

@@ -93,7 +93,8 @@ def baselines(mac):
             "CI. Two-sided sign-flip tests, Holm over the nine; a direction is declared when the adjusted $p<0.05$ and "
             "$|\\Delta|\\ge1$ point.}\\label{tab:baselines}\n"
             "\\begin{tabular}{r>{\\raggedright\\arraybackslash}p{0.27\\linewidth}rrrlll}\n\\toprule\n"
-            "$n$ & Baseline & Windowed & Baseline & $\\Delta$ (pts) & 95\\% CI & Adjusted $p$ & Decision \\\\\n\\midrule\n")
+            " & & Windowed & Baseline & Difference & 95\\% CI & Adjusted & \\\\\n"
+            "$n$ & Baseline method & success & success & $\\Delta$ (pts) & of $\\Delta$ & $p$ & Decision \\\\\n\\midrule\n")
     (OUT / "tab_baselines.tex").write_text(head + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n\\end{widetable}\n",
                                            encoding="utf-8")
 
