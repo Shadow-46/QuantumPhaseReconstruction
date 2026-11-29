@@ -57,7 +57,7 @@ def main():
     ax[0].set_yscale("log")
     ax[0].set_xlabel(r"boundary remainder $\beta=\mathrm{frac}(2^K\varphi)$")
     ax[0].set_ylabel(r"$\rho_W/\rho_{\mathrm{chunk}}$  ($m=4$)")
-    ax[0].legend(frameon=False, fontsize=7, loc="lower center", ncol=1, bbox_to_anchor=(0.5, 0.55))
+    ax[0].legend(frameon=False, fontsize=7, loc="upper left")
     ms = np.array(MS)
     ax[1].plot(ms, [out["m"][str(m)]["e_star_ext"] for m in MS], "o-", color="#1b7837", label=NAMES["ext"])
     ax[1].plot(ms, [out["m"][str(m)]["e_star_sh1"] for m in MS], "s--", color="#2166ac", label=NAMES["sh1"])
