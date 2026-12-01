@@ -45,7 +45,7 @@ circuit simulation. The answer is that decoding dominates (Figure~\ref{fig:F9}).
 \end{enumerate}
 Three secondary results complete the picture (Sections~\ref{sec:baselines}--\ref{sec:noise}). At equal quantum cost,
 windowed QPE with the trellis beats robust phase estimation \cite{kimmel2015} but trails iterative QPE with
-feed-forward. Allocating shots by expected information about the answer cell beats uniform allocation, while
+feed-forward and textbook QPE. Allocating shots by expected information about the answer cell beats uniform allocation, while
 Fisher-information allocation is harmful. Posterior-credible stopping keeps its coverage out of sample.
 
 \paragraph{Scope}
@@ -109,7 +109,7 @@ earlier overlap tests in the \SI{}). Table~\ref{tab:notation} collects the notat
 
 \begin{table}[t]
 \centering\footnotesize\linespread{1}\selectfont
-\caption{Notation. Each symbol has one meaning throughout.}\label{tab:notation}
+\caption{Notation of the main text.}\label{tab:notation}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.76\linewidth}}
 \toprule
 Symbol & Meaning \\
@@ -226,20 +226,22 @@ Recent Bayesian phase-estimation work nevertheless chooses designs by expected F
 \subsection{A decoder-independent yardstick}
 
 \begin{proposition}[Bayes-optimal decoding]\label{prop:bayes}
-Let the record $D$ be generated from $\varphi\sim p$ under the correct likelihood, and let $\pi(c\mid D)$ be the
+Let the record $\mathcal{D}$ be generated from $\varphi\sim p$ under the correct likelihood, and let $\pi(c\mid\mathcal{D})$ be the
 posterior probability of the $n$-bit answer cell $c$. For any decoder $d$,
 \begin{equation}
-  P\bigl(d(D)=N^\ast\bigr)=\mathbb{E}\bigl[\pi(d(D)\mid D)\bigr]\le\mathbb{E}\Bigl[\max_c\pi(c\mid D)\Bigr],
+  P\bigl(d(\mathcal{D})=N^\ast\bigr)=\mathbb{E}\bigl[\pi(d(\mathcal{D})\mid\mathcal{D})\bigr]\le\mathbb{E}\Bigl[\max_c\pi(c\mid\mathcal{D})\Bigr],
   \label{eq:ceiling}
 \end{equation}
-with equality for the cell-MAP decoder $d^\ast(D)=\arg\max_c\pi(c\mid D)$.
+with equality for the cell-MAP decoder $d^\ast(\mathcal{D})=\arg\max_c\pi(c\mid\mathcal{D})$.
 \end{proposition}
 
-\noindent\emph{Proof.} The equality is the tower property, conditioning on $D$; the inequality holds pointwise in $D$.
+\noindent\emph{Proof.} The equality is the tower property, conditioning on $\mathcal{D}$; the inequality holds pointwise in $\mathcal{D}$.
 \hfill$\square$
 
 Under a uniform prior, the best decoder for exact-numerator success is therefore cell-MAP: return the cell that
-maximizes the likelihood integrated over the cell. The difficulty is computational. A grid or quadrature over
+maximizes the likelihood integrated over the cell. Every decoder in this paper uses the uniform prior, whereas the
+test pools weight the strata of Section~\ref{sec:methods} equally and so over-represent hard phases; optimality
+refers to the uniform prior. The difficulty is computational. A grid or quadrature over
 candidate cells costs a number of evaluations that grows as $2^n$.
 
 \subsection{General windows and the chain structure}\label{sec:chain}
@@ -321,8 +323,8 @@ position bits first. Algorithm~\ref{alg:trellis} lists the recursion as implemen
 \end{algorithm}
 
 \paragraph{Cost}
-Per trial the decoder takes $O(B\,2^D\bar M)$ time, where $\bar M$ is the mean number of outcomes per window, and
-$O(B\,2^D)$ memory, plus kernel tables of size $2^D\times M$ computed once per window shape. With $D$ and the window
+Per trial the decoder takes $O(N_W\,2^D\bar M)$ time, where $N_W$ is the number of windows ($N_W=B$ without
+overlap) and $\bar M$ the mean number of outcomes per window, and $O(L\,2^D)$ memory for the $L$ distinct offsets, plus kernel tables of size $2^D\times M$ computed once per window shape. With $D$ and the window
 widths fixed, the cost is linear in $n$. We use $D=16$ throughout.
 
 \paragraph{Validation}
@@ -388,7 +390,7 @@ inference is the phase cluster. Estimates weight the strata equally. Confidence 
 phase-cluster bootstraps with 5{,}000 resamples \cite{efron1993,davison1997,field2007}. p-values come from sign-flip
 permutation tests within strata with $N=20{,}000$ flips, reported as $p=(b+1)/(N+1)$ and never as zero
 \cite{phipson2010}. Multiplicity is controlled by Holm's procedure \cite{holm1979} within each pre-declared family. A
-superiority test passes if its Holm-adjusted $p<0.05$ and the effect is at least one point. An equivalence test passes
+superiority test passes if its Holm-adjusted $p<0.05$ and the point estimate of the effect is at least one point. An equivalence test passes
 if the 90\% interval lies within $\pm1$ point, which is two one-sided tests at 5\% \cite{schuirmann1987}. A test that
 does not reject is reported as not rejecting, not as agreement.
 

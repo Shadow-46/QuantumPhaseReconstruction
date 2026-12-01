@@ -17,7 +17,7 @@ with one O-ext batch per boundary, and with faithful \awqpe{} on records of roun
 pts [\SthreeGblFortyCILo, \SthreeGblFortyCIHi] at $n=40$. Over faithful \awqpe{} it is $+$\SthreeGfSafeTwelve{} to
 $+$\SthreeGfNineForty{} pts across both thresholds. The gain grows with $n$ in every family. Each boundary is one more
 place where a stitching decoder commits to a reading, while the trellis weighs every window's counts jointly and
-commits once. The test used \SthreePrimaryTrials{} trials in its nine primary cells (one trial per phase cluster) and
+commits once. The test used \SthreePrimaryTrials{} trials in its primary pool (3 register sizes $\times$ 3 strata, one trial per phase cluster) and
 \SthreeSecondaryTrials{} trials in two descriptive cells with 2- and 6-bit windows (\SthreeSecondaryPerCell{} each).
 
 \paragraph{Test 2: noise, window width and another overlap design}
@@ -61,7 +61,7 @@ On one laptop core (descriptive; Figure~\ref{fig:F10}) the trellis at $D=16$ tak
 shape, in \DsfRtTrellisTablesForty{} s at $n=40$. The SMC posterior takes \DsfRtSmcTwelve{}, \DsfRtSmcTwentyFour{} and
 \DsfRtSmcForty{} ms per trial. Including the table build, the trellis costs \AmortTrellisFortyThreeK{} ms per trial
 over the 3{,}000 trials of one cell at $n=40$, and it is cheaper than the particle filter once a window shape is reused
-for more than \AmortBreakEvenForty{} trials. Faithful \awqpe{} and the stitching decoders take under a millisecond.
+for \AmortBreakEvenForty{} or more trials. Faithful \awqpe{} and the stitching decoders take under a millisecond.
 
 \input{C/generated_d064/F10_runtime}
 
@@ -146,10 +146,13 @@ overlap arm (one O-ext batch per boundary) was compared with informed shots at t
 U-queries, both decoded by the trellis. All \DsfEEquivalent{} of \DsfECells{} decisions were equivalent within the
 pre-declared $\pm1$-point margin (confirmatory): overlap minus informed shots is \DsfETwelve{} pts (90\% interval
 [\DsfETwelveLo, \DsfETwelveHi]), \DsfETwentyFour{} pts ([\DsfETwentyFourLo, \DsfETwentyFourHi]) and \DsfEForty{} pts
-([\DsfEFortyLo, \DsfEFortyHi]), with informed shots at about \DsfETwentyFourURatio{} of the overlap arm's U-queries.
+([\DsfEFortyLo, \DsfEFortyHi]), with informed shots at about \DsfETwentyFourURatio{} of the overlap arm's U-queries. At the first point costing at
+least as much (about \DsfETwentyFourURatioUp{} of the overlap arm's U-queries), overlap minus informed shots was
+\DsfETwelveUp{}, \DsfETwentyFourUp{} and \DsfEFortyUp{} pts, in favor of the shots (descriptive; \SI{}).
 Overlap was ahead of round-robin shots at equal or lower cost by $+$\DsfETwelveRR{} to $+$\DsfEFortyRR{} pts
-(exploratory). With near-Bayes decoding and in the tested configurations, fixed overlap therefore gave no measurable
-advantage over this informed allocator within the pre-declared margin; it is an alternative to informed allocation,
+(exploratory). With near-Bayes decoding and in the tested configurations, fixed overlap therefore gave no advantage over
+this informed allocator as large as the pre-declared one-point margin (at $n=40$ a sub-point difference was
+resolved); it is an alternative to informed allocation,
 not an addition to it. Equivalence within one point does not exclude smaller differences, other allocators or other
 settings.
 
@@ -171,7 +174,13 @@ $+$\QRPETwelve{}, $+$\QRPETwentyFour{} and $+$\QRPEForty{} pts at $n=12$, $24$ a
 \QIQPEAbsMin{} to \QIQPEAbsMax{} pts and textbook QPE by \QQPEAbsMin{} to \QQPEAbsMax{} pts, and both gaps grew with
 $n$; every adjusted $p\le$ \QHolmMax{}. The ordering follows the resources. Iterative and textbook QPE spend the same
 U-queries but use feed-forward or $n$ control qubits, which the windowed design avoids: its blocks are independent
-circuits of 4 control qubits. RPE, like the windowed design, has no feed-forward, and it is less accurate. On the same
+circuits of 4 control qubits. RPE, like the windowed design, has no feed-forward, and in this configuration (4 + 4 shots per power, nearest-branch
+estimator) it is less accurate. On uniformly drawn phases (stratum S4, descriptive) the ordering is the same: at
+$n=12$ and $40$ the windowed design reached \QUniWinTwelve{} and \QUniWinForty{}, iterative QPE \QUniIqpeTwelve{}
+and \QUniIqpeForty{}, textbook QPE \QUniQpeTwelve{} and \QUniQpeForty{}, and RPE \QUniRpeTwelve{} and
+\QUniRpeForty{}. Each baseline was decoded by its standard estimator while the windowed arm used the trellis;
+likelihood decoding of the windowless records could narrow the margin over RPE and widen the margins of iterative
+and textbook QPE. On the same
 windowed records faithful \awqpe{} reached exact success \QRateWinFaithTwelve{}, \QRateWinFaithTwentyFour{} and
 \QRateWinFaithForty{}, against \QRateWinTwelve{}, \QRateWinTwentyFour{} and \QRateWinForty{} for the trellis
 (descriptive). Windowed QPE is therefore a design for hardware without mid-circuit feed-forward, and within that
@@ -214,8 +223,8 @@ MAP reaches $1-\alpha$. The rule was fixed, not tuned.
 
 \begin{proposition}[Prior-averaged coverage]\label{prop:stop}
 Let $\varphi\sim p$, let the likelihood be correct, and let the stopping time $\sigma$ depend on the data only. If every
-trial stops with a credible set $C_\sigma$ of posterior mass $\pi(C_\sigma\mid D_\sigma)\ge1-\alpha$, then
-$P(\varphi\in C_\sigma)=\mathbb{E}[\pi(C_\sigma\mid D_\sigma)]\ge1-\alpha$.
+trial stops with a credible set $C_\sigma$ of posterior mass $\pi(C_\sigma\mid\mathcal{D}_\sigma)\ge1-\alpha$, then
+$P(\varphi\in C_\sigma)=\mathbb{E}[\pi(C_\sigma\mid\mathcal{D}_\sigma)]\ge1-\alpha$.
 \end{proposition}
 
 \noindent\emph{Proof.} The posterior at $\sigma$ is the ordinary posterior given $D_\sigma$, because the stopping rule

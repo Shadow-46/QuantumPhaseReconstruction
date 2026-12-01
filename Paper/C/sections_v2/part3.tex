@@ -35,7 +35,7 @@ Table~\ref{tab:guide} maps each practical choice to the test behind it. Faithful
 simple, local and interpretable decoder, and it is best used as a fast first pass or a cross-check; where accuracy
 matters, the counts should be decoded near-optimally. The equal-cost comparison with windowless estimators places the
 windowed design among methods without mid-circuit feed-forward: it beats robust phase estimation, and hardware that
-supports feed-forward can do better with iterative QPE.
+supports feed-forward or more control qubits can do better with iterative or textbook QPE.
 
 \begin{widetable}
 \centering\footnotesize\linespread{1}\selectfont
@@ -120,5 +120,5 @@ deterministic way to apply it. Under such decoding, overlap and informed shot al
 more U-queries,
 allocation by expected information beats uniform and Fisher-information allocation, and credible stopping keeps its
 coverage out of sample. At equal quantum cost, windowed QPE beats robust phase estimation but not iterative QPE with
-feed-forward. An adaptive windowed estimator should therefore spend its classical effort on near-Bayes decoding, its
+feed-forward or textbook QPE. An adaptive windowed estimator should therefore spend its classical effort on near-Bayes decoding, its
 quantum budget on information-guided allocation, and its stopping decision on a calibrated posterior.

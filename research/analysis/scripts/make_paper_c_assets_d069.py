@@ -71,7 +71,11 @@ def baselines(mac):
         for col, key in (("ok_WIN_trellis", "Win"), ("ok_IQPE_mv", "Iqpe"), ("ok_QPE_mode", "Qpe"), ("ok_RPE", "Rpe"),
                          ("ok_QPE_single", "QpeSingle"), ("ok_WIN_faith_eps_safe", "WinFaith")):
             mac[f"QRate{key}{WORDS[n]}"] = f"{sr[col]:.3f}"
-    cols = {"Q_IQPE": "ok_IQPE_mv", "Q_QPE": "ok_QPE_mode", "Q_RPE": "ok_RPE"}
+        # uniform stratum S4 (descriptive; 1 Dec 2026 audit): same arms, uniformly drawn phases only
+        su = q["descriptive"][f"n{n}"]["success_uniform_stratum"]
+        for col, key in (("ok_WIN_trellis", "Win"), ("ok_IQPE_mv", "Iqpe"), ("ok_QPE_mode", "Qpe"), ("ok_RPE", "Rpe")):
+            mac[f"QUni{key}{WORDS[n]}"] = f"{su[col]:.3f}"
+    cols ={"Q_IQPE": "ok_IQPE_mv", "Q_QPE": "ok_QPE_mode", "Q_RPE": "ok_RPE"}
     labs = {"Q_IQPE": "IQPE, 8 shots per bit, majority vote", "Q_QPE": "textbook QPE, mode of 8 runs",
             "Q_RPE": "RPE, 4 + 4 shots per power"}
     lines = []
@@ -129,9 +133,10 @@ def decoder_summary():
             "\\begin{widetable}\n\\centering\\footnotesize\\linespread{1}\\selectfont\n"
             "\\caption{The three held-out decoder tests (confirmatory). Each row is one family of pre-declared comparisons "
             "of two decoders on identical measurement records, except the last two rows of Test~2, which compare complete "
-            "designs; 3{,}000 phase clusters per cell, single look. Metric: exact-numerator success; $\\Delta$ in percentage "
+            "designs (SV design: the SV tiling decoded by SV stitching); 3{,}000 phase clusters per register size and "
+            "comparison, single look. Metric: exact-numerator success; $\\Delta$ in percentage "
             "points (range over the cells of the row). A test passes if its Holm-adjusted $p<0.05$ (Holm within each "
-            "family) and $\\Delta\\ge1$ point. Every cell, with its 95\\% confidence interval and adjusted $p$, is listed "
+            "family) and the point estimate $\\Delta\\ge1$ point. Every cell, with its 95\\% confidence interval and adjusted $p$, is listed "
             "in the \\SI{}.}\\label{tab:decsummary}\n"
             "\\begin{tabular}{c>{\\raggedright\\arraybackslash}p{0.15\\linewidth}>{\\raggedright\\arraybackslash}p{0.28\\linewidth}"
             ">{\\raggedright\\arraybackslash}p{0.19\\linewidth}lr}\n\\toprule\n"

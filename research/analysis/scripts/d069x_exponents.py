@@ -22,6 +22,8 @@ from research.overlap.geometry import window
 REPO = Path(__file__).resolve().parents[3]
 K, MS = 12, (2, 3, 4, 5, 6)
 R = np.round(np.linspace(0.02, 0.98, 97), 4)
+NF = 20000
+RF = (np.arange(NF) + 0.5) / NF  # midpoint grid over [0, 1) for fractions of uniformly distributed remainders
 NAMES = {"ext": "O-ext (one extra bit)", "sh1": "shifted, t = 1", "sh2": "shifted, t = 2"}
 
 
@@ -41,8 +43,16 @@ def main():
         win = {k: float(np.mean(np.array(v) > 1.0)) for k, v in ratio.items()}
         e_ext, e_sh1 = e_star(m, "ext", None, K), e_star(m, "shifted1", None, K)
         sh_cmp = (float(np.mean(np.array(rows["sh1"]) >= np.array(rows["sh2"]))) if "sh2" in rows else None)
+        # Fractions of uniformly distributed remainders (1 Dec 2026 audit): the coarse grid R covers only [0.02, 0.98]
+        # in steps of 0.01, so fractions on it are k/97 counts. Use a fine midpoint grid over [0, 1) instead.
+        fine = {k: np.array([rho(w, K, float(r)) for r in RF]) for k, w in ws.items()}
+        win_f = {k: float(np.mean(v > fine["chunk"])) for k, v in fine.items() if k != "chunk"}
+        sh_f = float(np.mean(fine["sh1"] >= fine["sh2"])) if "sh2" in fine else None
+        # the overlap-better region is the single interval |beta - 1/2| < e*, so its measure is 2 e*
+        assert abs(win_f["ext"] - 2 * e_ext) < 2e-3 and abs(win_f["sh1"] - 2 * e_sh1) < 2e-3, (m, win_f, e_ext, e_sh1)
         out["m"][str(m)] = {"rho": rows, "ratio_to_chunk": ratio, "fraction_of_r_overlap_better": win,
-                            "e_star_ext": e_ext, "e_star_sh1": e_sh1, "fraction_of_r_t1_at_least_t2": sh_cmp}
+                            "e_star_ext": e_ext, "e_star_sh1": e_sh1, "fraction_of_r_t1_at_least_t2": sh_cmp,
+                            "fine_grid_fraction_overlap_better": win_f, "fine_grid_fraction_t1_at_least_t2": sh_f}
     (REPO / "research/analysis/tables/d069x_exponents.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 
     import matplotlib
@@ -73,9 +83,9 @@ def main():
     f = lambda x: f"{x:.3f}"  # noqa: E731
     es = [out["m"][str(m)]["e_star_ext"] for m in MS]
     e1 = [out["m"][str(m)]["e_star_sh1"] for m in MS]
-    t12 = [out["m"][str(m)]["fraction_of_r_t1_at_least_t2"] for m in MS if out["m"][str(m)]["fraction_of_r_t1_at_least_t2"] is not None]
-    # the main text states this range for the O-ext and one-bit-shifted windows only (not t = 2)
-    fr = [out["m"][str(m)]["fraction_of_r_overlap_better"][k] for m in MS for k in ("ext", "sh1")]
+    t12 = [out["m"][str(m)]["fine_grid_fraction_t1_at_least_t2"] for m in MS if out["m"][str(m)]["fine_grid_fraction_t1_at_least_t2"] is not None]
+    # the main text states this range for the O-ext and one-bit-shifted windows only (not t = 2); exact measure 2 e*
+    fr = [2 * x for x in es + e1]
     mac = {"XestarExtMin": f(min(es)), "XestarExtMax": f(max(es)), "XestarShOneMin": f(min(e1)), "XestarShOneMax": f(max(e1)),
            "XtOneBeatsTwoMin": f"{100 * min(t12):.0f}", "XtOneBeatsTwoMax": f"{100 * max(t12):.0f}",
            "XovlBetterFracMin": f"{100 * min(fr):.0f}", "XovlBetterFracMax": f"{100 * max(fr):.0f}"}

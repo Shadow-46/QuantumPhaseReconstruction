@@ -15,8 +15,8 @@
 | Typical length 3,000–8,000 words with 3–8 display items; any length accepted, "but the scientific contents should justify the length" | After two trims (24–25 Oct): about 15,300 words of PDF text including references and table text; 7 figures and 7 tables; 19 pages | **Long but allowed.** E1 ladder, P7, P9/P10 detail and the full methods are in the SI; further trimming is an author decision |
 | Abstract at most 200 words, present tense, impersonal (no "we"), no references, abbreviations defined | Rewritten 24 Oct: 200 words, no "we", no citations | OK; recount if any number changes |
 | 3–7 keywords | 7 | OK |
-| Title in title case; descriptive; no formulae or references | "Decoding, Not Overlap, Carries the Gain in Windowed Quantum Phase Estimation: Held-Out Tests of Allocation, Overlap, Decoding, and Stopping" | OK |
-| Every author with affiliation and e-mail; corresponding author marked with an institutional e-mail | Three authors; S. Sountharrajan is corresponding (`s_sountharrajan@ch.amrita.edu`) | **Dr Shukla's e-mail is missing. His consent is pending.** |
+| Title in title case; descriptive; no formulae or references | "Near-Bayes Decoding, Not Overlap, Drives Accuracy in Windowed Quantum Phase Estimation" (title since D-069, 28 Nov; confirmed 1 Dec) | OK |
+| Every author with affiliation and e-mail; corresponding author marked with an institutional e-mail | Two authors since D-067 (Dr Shukla is acknowledged, not an author); S. Sountharrajan is corresponding (`s_sountharrajan@ch.amrita.edu`) | OK |
 | ORCID iD (submitting author) | Two ORCIDs in the front matter | OK |
 | Senior scientist holds a permanent position | S. Sountharrajan (faculty) | OK, to be confirmed by him |
 | Corresponding author ensures that all authors have seen and approved the manuscript | Not yet | **Open:** both co-authors must read and approve |

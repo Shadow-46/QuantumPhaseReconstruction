@@ -20,18 +20,18 @@ Amrita Vishwa Vidyapeetham, Chennai, India}
 %% AQT: at most 200 words, no references. Every number is a generated macro.
 \begin{abstract}
 Windowed quantum phase estimation estimates a phase from short blocks of controlled powers of a unitary whose
-readings are combined into one answer. The windowed likelihood is shown to factorize exactly as a chain, so a
+readings are combined. The windowed likelihood is shown to factorize exactly as a chain, so a
 finite-state trellis decoder computes the most probable answer cell of a truncated model deterministically and in
-time linear in the register size. Using pre-declared tests on held-out phases, in an exact model validated against
+time linear in the register size for fixed window widths. Using pre-declared tests on held-out phases, in an exact model validated against
 circuit simulation, the study asks which classical choices pay off at controlled quantum cost. On identical
 measurement records, the trellis raises exact success over faithful adaptive windowed phase estimation by
 \SthreeGfSafeTwelve{} to \SthreeGfNineForty{} percentage points for 12- to 40-bit registers. Over good stitching
 rules the gain is smaller and falls below one point at 16 or more shots per window or with 6-bit windows. A
 particle-filter posterior comes within one point of the trellis, so the gain belongs to near-Bayes decoding; the
-trellis delivers it without sampling, at lower measured cost. Under such decoding, overlapping windows and
+trellis delivers it without sampling, at lower measured decode time. Under such decoding, overlapping windows and
 information-guided shot allocation are equivalent within a pre-declared one-point margin at no greater quantum cost.
-At equal cost, windowed estimation beats robust phase estimation but trails iterative phase estimation with
-feed-forward.
+At equal cost, windowed estimation beats robust phase estimation but trails iterative and textbook phase
+estimation.
 \end{abstract}
 
 \begin{keyword}

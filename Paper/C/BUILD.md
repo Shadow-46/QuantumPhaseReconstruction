@@ -2,7 +2,8 @@
 
 Paper C is downstream of the experiment freeze (D-046, tag `experiments-frozen-2026-10-07`). Building never touches experiment code, configs or results.
 
-**The two-column build is the primary submission target.** The single-column builds are secondary validation targets.
+**The AQT builds (`C_AQT_main.tex`, `C_AQT_SI.tex`) are the submission files (D-067).** The two-column builds are reading
+copies; the single-column `C_master_1col`/`C_supplementary_1col` builds are validation targets.
 
 ```
 cd Paper

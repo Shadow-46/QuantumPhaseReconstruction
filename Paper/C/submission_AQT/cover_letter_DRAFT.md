@@ -23,11 +23,12 @@ of such an estimator pay off at controlled quantum cost, and so addresses this j
   point of the trellis, so the contribution of the trellis is computational: the same accuracy deterministically and
   at lower measured cost.
 - **What overlap is worth.** Under near-Bayes decoding, a pre-declared equivalence test finds overlapping windows and
-  information-guided shot allocation equivalent within one percentage point at matched quantum cost; two propositions
-  explain why.
+  information-guided shot allocation equivalent within one percentage point, with informed shots at no greater quantum
+  cost; two propositions explain why.
 - **Position among standard estimators.** At exactly equal quantum cost, windowed estimation with the trellis beats
-  robust phase estimation but trails iterative phase estimation with feed-forward, which places windowed estimators
-  among designs for hardware without mid-circuit feed-forward.
+  robust phase estimation (in the tested configuration) but trails iterative and textbook phase estimation, which use
+  feed-forward or more control qubits; this places windowed estimators among designs for hardware without mid-circuit
+  feed-forward.
 - **Other results.** An infinite-shot failure floor of AWQPE at its suggested threshold, given in closed form and
   removed by an a priori safe threshold; information-guided shot allocation; and calibrated posterior-credible
   stopping.
@@ -47,7 +48,8 @@ been submitted elsewhere.
 Apache-2.0 license (https://github.com/Shadow-46/QuantumPhaseReconstruction, branch research/awqpe-unified-adaptive);
 the raw per-trial records will be archived with a DOI before publication.
 
-**Declarations.** Both authors have read and approved the manuscript. The use of a generative AI assistant in preparing
+**Declarations.** [Keep this sentence only after both authors have approved the final files:] Both authors have read
+and approved the manuscript. The use of a generative AI assistant in preparing
 the code and text is disclosed in the manuscript ("Use of Generative AI"); no research data or results were generated
 or altered by AI.
 

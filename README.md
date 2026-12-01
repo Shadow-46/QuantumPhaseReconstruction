@@ -108,6 +108,24 @@ and `Paper/` for the two manuscripts built on this data — `A_method.tex`
 `B_master.tex` (the failure characterisation and end-to-end evaluation,
 journal-neutral). See `Paper/BUILD.md` for how to build them.
 
+## Paper C (AWQPE track)
+
+Paper C ("Near-Bayes Decoding, Not Overlap, Drives Accuracy in Windowed Quantum Phase Estimation") lives on the
+branch `research/awqpe-unified-adaptive`. Its code is under `research/overlap/`, decision records in
+`docs/DECISIONS.md`, run fingerprints in `docs/FREEZE_MANIFEST.md`, and the LaTeX sources under `Paper/C/`.
+
+- **Environment.** `pip install -r requirements.txt` (exact pins). The Paper C runs and timings used Python 3.14
+  (`research/analysis/tables/d064_runtime_DESCR.json`).
+- **Chain.** Raw shards (`research/results/<run>/shards/`, not in git) -> `research/analysis/scripts/summarize_*.py`
+  -> committed summaries `research/analysis/tables/*.json` -> `make_paper_c_assets*.py`, `make_paper_c_figures.py`,
+  `d069x_exponents.py` -> generated macros, tables and figures under `Paper/C/generated*/` and `Paper/C/figures*/`.
+- **Check.** `python -m pytest -k "paper_c or d069q or overlap"` regenerates every generated layer from the committed
+  summaries and requires byte-identical output.
+- **Build.** `cd Paper` then `latexmk -r C/latexmkrc C_AQT_main.tex` and `C_AQT_SI.tex` (submission) or `C_master.tex`
+  and `C_supplementary.tex` (two-column reading copies). See `Paper/C/BUILD.md`.
+- **Raw data.** The per-trial records and run manifests are deposited separately in a persistent archive (see the Data
+  Availability Statement).
+
 ## Licence
 
 Apache-2.0. See `LICENSE`.

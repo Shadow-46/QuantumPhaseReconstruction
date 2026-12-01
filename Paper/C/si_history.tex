@@ -27,8 +27,8 @@ All four frozen comparisons favored overlap on the held-out test (Table~\ref{tab
   [\PsixExtSafeCILo, \PsixExtSafeCIHi] at $\epssafe$, both at Holm $p=\PsixExtNineHolm$. These are effects of a new
   decoder fed with overlap. They are not an improvement of \awqpe{} itself, which cannot read overlap blocks.
   \item \emph{Claim C, resource allocation.} In every frozen configuration overlap is the better use of U-queries than
-  more shots on the same windows. The margin is small for \Dtwo{} and substantial for the extended decoder, whose
-  shots comparator is decoded by faithful \awqpe{}. main text, Section~6 revisits this comparison with a
+  more shots on the same windows, against the shots arms decoded as in these tests. The margin is small for \Dtwo{} and substantial for the extended decoder, whose
+  shots comparator is decoded by faithful \awqpe{}. Section~6 of the main text revisits this comparison with a
   near-Bayes decoder on every arm, where the margin over informed shots largely disappears.
 \end{itemize}
 
@@ -61,7 +61,7 @@ How much of this benefit is realized depends on the decoder. Two observations sh
   or harmful against equal-U shots on the development split \DEVONLY{}, so it was not taken to the test. Only the gated
   trigger, which places overlap exactly where \awqpeext{}'s substitution rule can use it, carried a benefit.
   \item That shared predicate, a corrected lower part equal to $10\cdots0$, couples a boundary to every chunk below
-  it. It rarely holds at upper boundaries of long registers. A post hoc analysis of the held-out data (\SI{}) found
+  it. It rarely holds at upper boundaries of long registers. A post hoc analysis of the held-out data (Section~\ref{si:p6follow}) found
   the gated trigger almost never placing overlap at the upper boundaries of $[4,4,4,4]$ \EXPLOR{}.
 \end{itemize}
 The obstacle is therefore not the information in overlap, since \Dtwo{} uses it at every $n$. It is a decoding rule
@@ -260,7 +260,7 @@ The advantage is larger at $n=32$ than at $n=12$. That is consistent with each b
 stitcher to fail and for the certified substitution to repair it, although two cells do not establish a trend. ES1 does not replace E1, which tests overlap placed by the information-gain
 controller. It shows that a classically cheap version of the same pairing beats faithful decoding of round-robin
 shots at $n=32$. It does not show that the pairing beats the best posterior-free option: the trellis decoder of
-main text, Section~6 also needs no grid posterior, its cost is linear in $n$, and on identical data it exceeds
+main text, Section~3 also needs no grid posterior, its cost is linear in $n$, and on identical data it exceeds
 \awqpebl{} at every register size tested.
 
 The scope is narrow:

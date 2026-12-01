@@ -144,3 +144,24 @@ The 20 runs listed above are unchanged. The d20/ parquets are deliberately left 
 |---|---|---|---|---|---|---|
 | D-064 dev pilot | d064/20261025T161327Z_pilot | 5d59e12 | 64dc5f2e6fd1268e | 78 | 9b973098c3be39be56e20da501d5d807bd83f4479add27a6a4d08234983262ee | development (pilot) |
 | D-064 confirmatory | d064/20261025T162552Z | 136ee03 | b59a7a635c12958f | 780 (no d20) | 7c33d87c22bd9a2024ced9788e1b2ed6db0bf970b77579f82122f048b117b9f8 | confirmatory (held-out, single look) |
+
+## Addendum (2026-12-01): D-069 runs and public launch commits
+
+Fingerprints use the repository-root convention (`find research/results/<run> -type f | sort | xargs sha256sum | sha256sum`), recomputed on 1 Dec 2026. The D-069 Part Q entry in `docs/DECISIONS.md` records a different convention (sha256 of the sorted per-shard sha256sum lines); both are kept.
+
+| Run | Path (`research/results/...`) | Launch commit (public) | Config hash | Shards | Raw fingerprint (prefix) | Evidence class |
+|---|---|---|---|---|---|---|
+| D-069 Part Q confirmatory (Test 5) | d069q/20261128T073719Z | a00f634 (orig. 826a0c8) | 1be6b909c3027fd8 | 180 | 69195685a6245fd2 | confirmatory (held-out, single look) |
+| D-069 Part V (truncation, D-061 pool) | d069_trunc/20261128T073031Z | ef03b6a (orig. 27ae902) | 6114e1b863a61687 | 60 | d5c05112f22d66fb | validation |
+| D-069 Part W (truncation, D-063 widths) | d069_trunc_w/20261130T194521Z | 737d832 | e1cefdae025b7acf | 40 | 98f30fcfdea3bcff | validation |
+
+**Public equivalents of rewritten launch commits.** The 28 Nov 2026 history rewrite removed internal meeting notes (`docs/ALOK_MEETING_*`) and changed every commit hash from 13 Oct 2026 onward. The original hashes above and in earlier addenda resolve only through the local branch `backup/pre-purge-2026-11-28`. Each public commit below has the same message and author date, and `git diff --name-only <orig> <public>` lists only the removed meeting notes: no code, configuration or data differs.
+
+| Original | Public | Run |
+|---|---|---|
+| 2535ce6 | b6556b0 | Stage 2 full (D-060) |
+| 67b90a5 | e21cade | Stage 3 confirmatory (D-061) |
+| 751173f | 4a547ac | D-063 confirmatory |
+| 136ee03 | f02a51d | D-064 confirmatory |
+| 826a0c8 | a00f634 | D-069 Part Q |
+| 27ae902 | ef03b6a | D-069 Part V |

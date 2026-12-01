@@ -55,7 +55,7 @@ A decoder then maps the final counts to an estimate. The true phase is used only
 leakage firewall enforces this: the allocation, overlap, stopping and controller modules are forbidden from importing
 the evaluator or the simulator's truth accessors, and an abstract-syntax-tree test checks the rule.
 
-Table~1 of the main text is a glossary of every decoder. Four belong to the original program, listed below;
+Table~3 of the main text is a glossary of every decoder. Four belong to the original program, listed below;
 Section~3 of the main text adds the trellis decoder, a carry-aware stitching rule, our reimplementation of an
 overlapping-block decoder and a particle-filter baseline. Only faithful \awqpe{} is \awqpe{}.
 \begin{itemize}
@@ -255,7 +255,7 @@ Before any stochastic run, the decoder passed seven exhaustive checks \VALID{}:
 In the infinite-shot limit both decoders are always correct on the validated sets, so any benefit of \awqpebl{} is a
 finite-shot effect. V7 computes that effect exactly from the kernel. It gives the probability of rescue,
 $R(r_j,S)=P(\text{\awqpeext{} wrong},\ \text{\awqpebl{} right})$, and of harm, $H(r_j,S)$, the reverse, for
-$S\in\{4,8,16\}$ shots per block (Figure~5 of the main text). The pre-declared gate was integrated $R\ge H$ over uniform
+$S\in\{4,8,16\}$ shots per block (Figure~\ref{fig:F5}). The pre-declared gate was integrated $R\ge H$ over uniform
 $r_j$. It holds in \VsevenCellsRgeH{} of \VsevenCells{} cells \VALID{}, with smallest margin \VsevenMinMargin{}.
 
 \paragraph{Placement (Track A)}
@@ -284,7 +284,7 @@ $\lceil\log_2(1/\tau)\rceil-1$ bits. It is capped at 128 shots per block. Trials
 \paragraph{Why credible stopping is calibrated}
 A posterior-credible rule inherits its coverage from Bayes' rule, whatever the stopping time.
 
-Proposition~3 of the main text states this result and its proof.
+Proposition~5 of the main text states this result and its proof.
 
 The guarantee is a statement of prior calibration \cite{deheide2021,hendriksen2021}, and it has four limits:
 \begin{itemize}
@@ -425,7 +425,7 @@ Every result belongs to one of four classes:
   \item \emph{exploratory or descriptive}.
 \end{itemize}
 Only confirmatory results support claims. Results of the other classes are identified as such where they are
-reported (Table~1 of the main text).
+reported (Section~4 of the main text, \emph{Metrics and evidence classes}).
 
 \subsection{Confirmatory protocol C-B: a decoder comparison}\label{sec:cbmethod}
 
@@ -500,7 +500,7 @@ bit-identical. This applied to the F-ext and G-ext trajectories and to the shots
 replacing the evaluation truth leaves every trajectory and match unchanged. C-B used the same verification.
 
 C-B and E1 are different estimands with different comparators. They are reported in separate panels of
-Table~4 of the main text and are never combined.
+Table~\ref{tab:T4} and are never combined.
 
 \subsection{Confirmatory protocol ES1: posterior-free overlap at larger registers}\label{sec:esmethod}
 
@@ -943,7 +943,7 @@ and $e\in[-\tfrac12,\tfrac12)$, the indicator is $1$ when $R_i\ge2^{s_i-1}+1$, $
 $\mathbb{1}[e\ge0]$ when $R_i=2^{s_i-1}$. Because $2^{s_i+m_i}$ divides $2^n$, replacing $A$ by $N^\ast=A\bmod2^n$
 changes neither $R_i$ nor $Q_i\bmod2^{m_i}$. For $s_i=0$, $x_i=A+e$ rounds to $A$. \hfill$\square$
 
-\paragraph{Proof of Proposition~4 of the main text}
+\paragraph{Proof of Proposition~3 of the main text}
 We show by induction from $i=B-1$ upward that, unless a failure event of part~2 has occurred, the algorithm holds
 $N^\ast\bmod2^{s_i+m_i}$ after reading window $i$. For $i=B-1$, $s_{B-1}=0$ and $u_{B-1}=N^\ast\bmod2^{m_{B-1}}$ by
 Lemma~B. Suppose the algorithm holds $N^\ast\bmod2^{s_{i+1}+m_{i+1}}$, which by Equation~\eqref{eq:si:shift} is
@@ -968,7 +968,7 @@ $P(F_i)=2^{-s_i}\cdot\tfrac12$, and the failure probability is $\sum_{i\le B-2:\
 
 The toolkit check of Section~\ref{si:stage1} reproduces both parts by simulation for window widths $2$--$6$.
 
-\paragraph{Proof of Proposition~5 of the main text}
+\paragraph{Proof of Proposition~4 of the main text}
 \emph{Part 1.} For $\varphi'=\varphi\pm2^{-K}$ and $k\ge K$, $2^k\varphi'=2^k\varphi\pm2^{k-K}$ differs from $2^k\varphi$ by an
 integer, so $p_W(\cdot\mid\varphi')=p_W(\cdot\mid\varphi)$ and $\mu_W(s)=-\log\sum_yp_W(y\mid\varphi)=0$.
 
@@ -1104,7 +1104,11 @@ sha256 of its source.
 \begin{widetable}
 \centering\small
 \caption{Frozen runs used in this paper. Rows below the second rule were added after the freeze tag under decision
-records D-047 to D-054, and rows below the third rule under D-060, D-061, D-063 and D-064. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
+records D-047 to D-054, rows below the third rule under D-060, D-061, D-063 and D-064, and rows below the fourth rule under D-069
+(Test~5 and the two truncation checks; the truncation runs reuse the configuration of the test they re-decode).
+Commits from 13 October 2026 onward are given as they appear on the public branch: on 28 November 2026 the history
+was rewritten to remove internal meeting notes under \texttt{docs/}, and each listed commit differs from the original
+launch commit only in those notes, not in code, configuration or data. The ES development pilot ran from an uncommitted working tree on c6aa863, and its code was committed in 87d9128 before
 the ES1 freeze. The D1 replay re-executes the frozen E1 configuration, whose hash it shows.}\label{tab:Sfreeze}
 \begin{tabular}{llllll}
 \toprule
@@ -1127,10 +1131,14 @@ ES1 & \texttt{es\_confirm/20261009T194024Z} & c6b7672 & b33d6b4c224cc407 & ed771
 D1 replay & \texttt{d1\_replay\_e1/20261009T193140Z} & 87d9128 & 0ae998392538c646 & b45dd2fe5360e4fa & \EXPLOR{} \\
 D1 refined & \texttt{d1r\_refine\_e1/20261011T131217Z} & a63ffcd & 0ae998392538c646 & 880278731d322629 & \EXPLOR{} \\
 \midrule
-Stage 2 & \texttt{overlap\_stage2\_dev/20261022\_full} & 2535ce6 & 1fc2f3f08a1eb2ad & f010230902cc4ce4 & \DEVONLY{} \\
-D-061 & \texttt{overlap\_stage3/20261022T173613Z} & 67b90a5 & 6114e1b863a61687 & 1da8f785ec608fd2 & \CONF{} \\
-D-063 & \texttt{d063/20261025T065202Z} & 751173f & e1cefdae025b7acf & 9faba89b4f81a797 & \CONF{} \\
-D-064 & \texttt{d064/20261025T162552Z} & 136ee03 & b59a7a635c12958f & 7c33d87c22bd9a20 & \CONF{} \\
+Stage 2 & \texttt{overlap\_stage2\_dev/20261022\_full} & b6556b0 & 1fc2f3f08a1eb2ad & f010230902cc4ce4 & \DEVONLY{} \\
+D-061 & \texttt{overlap\_stage3/20261022T173613Z} & e21cade & 6114e1b863a61687 & 1da8f785ec608fd2 & \CONF{} \\
+D-063 & \texttt{d063/20261025T065202Z} & 4a547ac & e1cefdae025b7acf & 9faba89b4f81a797 & \CONF{} \\
+D-064 & \texttt{d064/20261025T162552Z} & f02a51d & b59a7a635c12958f & 7c33d87c22bd9a20 & \CONF{} \\
+\midrule
+D-069 Q & \texttt{d069q/20261128T073719Z} & a00f634 & 1be6b909c3027fd8 & 69195685a6245fd2 & \CONF{} \\
+D-069 V & \texttt{d069\_trunc/20261128T073031Z} & ef03b6a & 6114e1b863a61687 & d5c05112f22d66fb & \VALID{} \\
+D-069 W & \texttt{d069\_trunc\_w/20261130T194521Z} & 737d832 & e1cefdae025b7acf & 98f30fcfdea3bcff & \VALID{} \\
 \bottomrule
 \end{tabular}
 \end{widetable}
