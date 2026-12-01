@@ -869,3 +869,6 @@ Committed summaries now exist (see the docs/FREEZE_MANIFEST.md addendum). Correc
 
 ## 2026-11-28: D-069 (response to the internal review). CONFIRMATORY (Part Q) and VALIDATION (Parts V, X)
 - Part Q, equal-U windowless baselines, single look (seed 20261201): windowed + trellis beats RPE by +3.6 to +6.0 pts (3/3), and trails IQPE (8-shot majority, feedback) by 3.5 to 9.7 pts and textbook QPE (mode of 8 runs) by 5.3 to 12.1 pts (3/3 each), n = 12-40.
+
+## 2026-12-01: D-069 Part W, truncation check on Test 2's width cells (VALIDATION)
+Run research/results/d069_trunc_w/20261130T194521Z (40/40 shards; replay gate passed against D-063 run 20261025T065202Z; fingerprint 98f30fcf...5eea58). D = 16 vs D = 20 on 1,000 held-out clusters per cell: [2]^20 (n = 40) 0 of 2,000 decodes differ; [6]^6 (n = 36) 4 of 2,000 differ (all on EXT), success +0.19 pts [-0.19, 0.57] at D = 20. Test 2 decisions unaffected. Summary research/analysis/tables/d069_trunc_w_VALID.json.

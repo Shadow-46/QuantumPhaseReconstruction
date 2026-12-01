@@ -333,7 +333,9 @@ trials, in every geometry tested. To check the truncation at the register sizes 
 \TruncPerN{} phase clusters per register size of the first decoder test at $n=12$, $24$ and $40$ with $D=16$ and
 $D=20$, on both the overlap arm and the informed-shots arm (\TruncTrials{} trials per arm). The two depths chose
 different cells in at most \TruncDisagreeMax{} trials of any cell (agreement at least \TruncAgreeMin{}), and their
-success rates differ by at most \TruncDiffMaxAbs{} pts (\SI{}). The truncation is thus checked numerically, not
+success rates differ by at most \TruncDiffMaxAbs{} pts. The same check on the 2- and 6-bit window cells of Test~2
+(\TruncWPerCell{} phase clusters per cell, overlap and round-robin arms) found \TruncWDisagreeTotal{} disagreements in
+\TruncWDecodes{} decodes, with success rates differing by at most \TruncWDiffMaxAbs{} pts (\SI{}). The truncation is thus checked numerically, not
 certified. We call the decoder \emph{near-Bayes}: it is exact for the truncated model. It is not \awqpe{} and not a
 modification of it.
 

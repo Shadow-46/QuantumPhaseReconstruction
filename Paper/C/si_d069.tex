@@ -18,6 +18,7 @@ Test 3: budget and baselines & D-064 (families S, B, P) & \texttt{d064/\allowbre
 Test 4: overlap or shots & D-064 (family E) & \texttt{d064/\allowbreak 20261025T162552Z} \\
 Test 5: windowless baselines & D-069 Part Q & \texttt{d069q/\allowbreak 20261128T073719Z} \\
 Truncation check & D-069 Part V & \texttt{d069\_trunc/\allowbreak 20261128T073031Z} \\
+Truncation check, Test 2 widths & D-069 Part W & \texttt{d069\_trunc\_w/\allowbreak 20261130T194521Z} \\
 Exponent evaluation & D-069 Part X & analytic; \texttt{d069x\_exponents.json} \\
 Development study & D-060 & \texttt{overlap\_stage2\_dev/\allowbreak 20261022\_full} \\
 Allocation test & P5 & see provenance table \\
@@ -127,8 +128,8 @@ pipeline and timing only, and no design change followed. Single-shot textbook QP
 \section{The decoder tests cell by cell}\label{si:cells}
 
 Tables~\ref{tab:T8}, \ref{tab:T9} and~\ref{tab:T10} list every cell of Tests 1, 2 and 3--4, with confidence intervals
-and adjusted p-values; the main text summarizes them in one table. Table~\ref{tab:Strunc} gives the truncation check of
-main-text Section~3.3. In Test~2 the SV design is our reimplementation of Ref.~\cite{modularshor2025}; the reading of
+and adjusted p-values; the main text summarizes them in one table. Tables~\ref{tab:Strunc} and~\ref{tab:StruncW} give the truncation
+check of main-text Section~3.3, for the first decoder test and for the window-width cells of Test~2. In Test~2 the SV design is our reimplementation of Ref.~\cite{modularshor2025}; the reading of
 its stitching pseudocode used is the one most favorable to it, which recovers the answer in the infinite-shot limit and
 reproduces both of its worked examples, while the literal reading can reject the true combination even with infinitely
 many shots and is reported only descriptively (Section~\ref{si:d063}).
@@ -137,6 +138,7 @@ many shots and is reported only descriptively (Section~\ref{si:d063}).
 \PCwide{C/generated_d063/tab_T9_d063}
 \PCwide{C/generated_d064/tab_T10_d064}
 \InputIfFileExists{C/generated_d069/tab_S_trunc}{}{}
+\InputIfFileExists{C/generated_d069/tab_S_trunc_w}{}{}
 
 \section{Earlier overlap tests against stitching decoders}\label{si:history}
 

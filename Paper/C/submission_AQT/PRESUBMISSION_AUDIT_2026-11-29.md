@@ -88,7 +88,7 @@ Documented in §3.3 and SI Table S-trunc:
 
 ## 7. Open items (need new results or author action; nothing here was changed)
 
-1. **Scientific follow-up.** The D = 16 vs D = 20 check on test-pool data covers 4-bit windows only. For the 2- and 6-bit cells of Test 2, the truncation rests on the synthetic Gauss–Legendre check. A held-out re-decode like Part V would close this.
+1. **Closed (1 Dec 2026, D-069 Part W).** The 2- and 6-bit cells of Test 2 were re-decoded on held-out data, 1,000 clusters per cell, with every regenerated record identical to the Test 2 run at D = 16. D = 16 and D = 20 differ in 4 of 4,000 decodes, all on the 6-bit overlap arm; success there differs by +0.19 pts, 95% CI [−0.19, 0.57]. The results are in §3.3 and SI Table S6. Still not covered: the 2- and 6-bit descriptive cells of Test 1.
 2. **Scientific follow-up.** No hardware run; the noise channels are stylized. These are stated limitations.
 3. **Author action.** Dr Sountharrajan should approve the conflict-of-interest wording.
 4. **Author action.** Post Papers A and B to arXiv, or drop Paper B from the companion-manuscripts note.

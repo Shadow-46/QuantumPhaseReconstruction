@@ -1,0 +1,15 @@
+% GENERATED (tab_S_trunc_w); sources: d069_trunc_w_VALID.json; evidence: VALID
+\begin{table}
+\centering\footnotesize
+\caption{Truncation check on the window-width cells of Test 2 (validation): $D=16$ against $D=20$ on 1{,}000 phase clusters per cell, regenerated bit for bit from the held-out pool of Test 2 (every third 50-phase shard, all three strata); at $D=16$ every regenerated record reproduces the original decisions trial by trial. Arms as in Test 2: the overlap arm and round-robin chunk shots at the upper cost match. Agreement: fraction of trials with the same decoded cell. Success: exact-numerator success, equal-weight strata. Difference in percentage points with 95\% cluster-bootstrap CI.}\label{tab:StruncW}
+\begin{tabular}{llrrrrl}
+\toprule
+Cell & Arm & Agreement & Disagreeing trials & Success, $D=16$ & Success, $D=20$ & $D_{20}-D_{16}$ (pts) \\
+\midrule
+$[2]^{20}$, $n=40$ & overlap (EXT) & 1.0000 & 0 & 0.829 & 0.829 & $+$0.00 [0.00, 0.00] \\
+$[2]^{20}$, $n=40$ & round-robin shots & 1.0000 & 0 & 0.757 & 0.757 & $+$0.00 [0.00, 0.00] \\
+$[6]^{6}$, $n=36$ & overlap (EXT) & 0.9960 & 4 & 0.808 & 0.810 & $+$0.19 [$-$0.19, 0.57] \\
+$[6]^{6}$, $n=36$ & round-robin shots & 1.0000 & 0 & 0.823 & 0.823 & $+$0.00 [0.00, 0.00] \\
+\bottomrule
+\end{tabular}
+\end{table}
