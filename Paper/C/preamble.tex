@@ -10,6 +10,8 @@
 \usepackage[protrusion=true,expansion=false]{microtype}
 \makeatletter\if@twocolumn\microtypesetup{expansion=true}\fi\makeatother
 \usepackage[hidelinks]{hyperref}
+% Scalable typewriter font (Latin Modern, metrically identical to cmtt) instead of bitmap EC fonts.
+\renewcommand{\ttdefault}{lmtt}
 % Allow line breaks after explicit hyphens in compounds such as "development-stage".
 \newcommand{\hyp}{-\penalty0\hskip0pt\relax}
 % D-069: sorted, compressed numeric citations ([1, 8-10, 21] rather than [1, 9, 8, 10, 21]).
