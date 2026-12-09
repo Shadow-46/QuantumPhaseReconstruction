@@ -13,6 +13,8 @@ latexmk -r C/latexmkrc C_master_1col.tex           # check: single-column prepri
 latexmk -r C/latexmkrc C_supplementary_1col.tex    # check: single-column preprint
 ```
 
+**Two-column line-numbered AQT upload (9 Dec 2026).** `latexmk -r C/latexmkrc C_AQT2col_main.tex` and `C_AQT2col_SI.tex`: the two-column layout of C_master/C_supplementary with line numbers (profile `C/config/aqt2col.tex`); these are the files chosen for upload.
+
 **Advanced Quantum Technologies submission (D-067).** `latexmk -r C/latexmkrc C_AQT_main.tex` and `C_AQT_SI.tex`: single-column, 12 pt, line-numbered review manuscript and Supporting Information (journal profile `C/config/aqt.tex`). AQT accepts a free-format first submission; Wiley typesets the final article.
 
 ## Layout
