@@ -40,8 +40,8 @@ circuit simulation. The answer is that decoding dominates (Figure~\ref{fig:F9}).
   U-query only for phases close to a boundary tie (Section~\ref{sec:overlapvalue}). Earlier overlap gains, measured
   against weaker decoders, are therefore largely gains of decoding.
   \item \emph{A failure floor and a safe threshold.} Faithful \awqpe{} at its suggested ambiguity threshold
-  $\varepsilon=0.9$ has an infinite-shot failure floor, which we give in closed form, and an a priori safe threshold
-  removes it (Section~\ref{sec:floor}).
+  $\varepsilon=0.9$ has an infinite-shot failure floor for the 2- to 4-bit windows tested, which we give in closed
+  form, and an a priori safe threshold removes it (Section~\ref{sec:floor}).
 \end{enumerate}
 Three secondary results complete the picture (Sections~\ref{sec:baselines}--\ref{sec:noise}). At equal quantum cost,
 windowed QPE with the trellis beats robust phase estimation \cite{kimmel2015} but trails iterative QPE with
@@ -64,7 +64,7 @@ Aspect & Tested \\
 Measurement model & analytic kernel, Equation~\eqref{eq:kernel}, exact eigenstate input; agreement with Qiskit Aer circuits checked; no hardware \\
 Noise & stylized analytic readout error, control-phase jitter and global depolarization; circuit-level noise only as a check \\
 Window widths & 4-bit windows throughout; 2- and 6-bit windows in Test~2 \\
-Register sizes & $n\le40$ for decoding; $n\le32$ for stitching-decoder comparisons; $n\le16$ for allocation and stopping \\
+Register sizes & $n\le40$ for decoding; $n\le32$ for the earlier overlap tests (\SI{}); $n\le16$ for allocation and stopping \\
 Shot budgets & 8 base shots per window, except 4 to 64 in Test~3 and the allocation and stopping budgets \\
 Phases & equal-weight strata that over-represent hard phases; uniform phases reported descriptively \\
 \bottomrule
@@ -105,7 +105,8 @@ application of controlled-$U$, so one shot of a block at offset $k$ and width $m
 U-queries. Low-order blocks (large $k$) are exponentially more expensive, so a comparison at equal shots and one at
 equal U-queries can disagree. Every comparison of two different measurement designs in this paper is matched in U-queries: exactly (Test~5),
 with the comparator at no more U-queries than the overlap arm (Test~4), or with the comparator at no fewer (the
-earlier overlap tests in the \SI{}). Table~\ref{tab:notation} collects the notation.
+earlier overlap tests in the \SI{}). The allocation test is the exception: it compares policies at an equal number of
+shots (Section~\ref{sec:allocation}). Table~\ref{tab:notation} collects the notation.
 
 \begin{table}[t]
 \centering\footnotesize\linespread{1}\selectfont

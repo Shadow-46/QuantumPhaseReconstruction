@@ -9,7 +9,7 @@ truncated model no longer costs $2^n$ classical work, and a particle filter conf
 near-Bayes decoding rather than of our particular algorithm. The size of the decoding gain depends on the comparator:
 it is large against faithful \awqpe{} at every budget tested, and small against a good stitching rule once windows are
 wide or shots are plentiful. Among the measurement choices, information-guided allocation is the most robust lever. It
-helped under every decoder, at no extra quantum cost, while Fisher information, the textbook measure of
+helped under every decoder at an equal number of shots, while Fisher information, the textbook measure of
 informativeness about a continuous parameter, was harmful, because the decisions that matter are discrete bit
 decisions at chunk boundaries. Overlap is worth having against a weak decoder or naive allocation, and the exponent
 analysis says why: an overlap window is the more efficient measurement only for phases near a boundary tie, and an
@@ -90,7 +90,8 @@ favorable to it. Its factoring-specific candidate check has no counterpart in ph
 candidate was scored.
 
 \paragraph{Comparators and metrics}
-The allocation and overlap tests decode with faithful \awqpe{}, the boundary-local rule or the grid decoder, and those
+The allocation test and the earlier overlap tests decode with faithful \awqpe{}, the boundary-local rule or the grid
+decoder, and those
 comparisons are confirmatory. The post hoc replays of the earlier overlap records with an approximate Bayes decoder are
 exploratory (\SI{}). The earlier overlap tests matched the shots arm at the first point with at least the overlap arm's
 cost, so they favor the comparator; Test~4 matched at the last point with at most that cost, and the \SI{} reports both
@@ -114,11 +115,11 @@ from which windows are measured. The windowed likelihood factorizes as an exact 
 decoder computes the cell-MAP decision of a truncated model deterministically in time linear in $n$. On identical
 records it raises exact success over faithful \awqpe{} by \SthreeGfSafeTwelve{} to \SthreeGfNineForty{} points for
 $n=12$--$40$, a gain that survives noise, other window widths, another overlap design and budgets up to 64 shots per
-window. Its advantage over good stitching rules is smaller and disappears with wide windows or many shots, and a
+window. Its advantage over good stitching rules is smaller and falls below one point with wide windows or many shots, and a
 particle filter reaches nearly the same accuracy, so the lever is near-Bayes decoding and the trellis is a fast,
 deterministic way to apply it. Under such decoding, overlap and informed shot allocation are equivalent within one point, with informed shots at no
 more U-queries,
 allocation by expected information beats uniform and Fisher-information allocation, and credible stopping keeps its
 coverage out of sample. At equal quantum cost, windowed QPE beats robust phase estimation but not iterative QPE with
 feed-forward or textbook QPE. An adaptive windowed estimator should therefore spend its classical effort on near-Bayes decoding, its
-quantum budget on information-guided allocation, and its stopping decision on a calibrated posterior.
+shot budget on information-guided allocation, and its stopping decision on a calibrated posterior.

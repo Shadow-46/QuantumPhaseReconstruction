@@ -190,7 +190,8 @@ class the decoder decides how close it comes to the feed-forward estimators.
 
 If the total number of shots is fixed, does it help to decide where they go? The allocation test gave each trial
 $S_0$ shots per block and then a further $(\eta-1)S_0B$ shots in batches, each batch going to one block chosen by the
-policy, so the total is the same for every policy. The primary signal is the mutual information between the answer
+policy, so the total is the same for every policy. The comparison is at equal shots, not equal U-queries: a policy
+that sends more shots to low-order blocks also spends more quantum work. The primary signal is the mutual information between the answer
 cell $C_n$ and one more shot $Y_b$ of block $b$ under the current posterior $\pi_t$ of a grid likelihood decoder,
 \begin{equation}
   \begin{split}
