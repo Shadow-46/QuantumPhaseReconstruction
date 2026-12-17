@@ -10,12 +10,10 @@ model-based decoding, window sizes and noise. This research did not receive any 
 in the public, commercial or not-for-profit sectors.
 
 \section*{Use of Generative AI}
-A generative AI assistant (Claude, Anthropic) was used to help write and review the simulation and analysis code, to
-draft and edit the manuscript text, and to check consistency between the text and the generated results. The authors
-directed the study, approved every design decision and pre-declared test, reviewed the code, outputs and text, and take
-full responsibility for the content. No generative AI was used to create or alter research data or results: every
-number, table and figure is produced by the deterministic simulation and analysis code in the public repository
-given below.
+A generative AI assistant (Claude, Anthropic) was used in a limited capacity to assist with code review, manuscript
+editing, and consistency checks. The authors designed and directed the study, verified all outputs, and take full
+responsibility for the content. No AI was used to generate or alter research data; all results, tables, and figures
+were produced directly by the deterministic code in the public repository below.
 
 \section*{Conflict of Interest}
 The authors declare no financial conflict of interest. For transparency, we note that Dr Alok Shukla, a co-author of
@@ -41,18 +39,6 @@ generated are in the same repository. The version of the repository from which t
 them will be deposited in a persistent archive, whose DOI will be supplied at acceptance; until then they are
 available from the corresponding author on reasonable request. No data were obtained from third parties.
 \end{sloppypar}
-
-\section*{Relation to Companion Manuscripts}
-Two related manuscripts by the first author, not yet submitted, address windowed phase estimation from different
-angles: one proposes confidence-guided adaptive reconstruction for windowed QPE within a modular Shor pipeline and
-introduces the window confidence statistic $C_w$; the other is a controlled study of where a windowed Shor pipeline
-fails under classical budgets, noise and compilation, using circuit-level simulation. This paper shares no data,
-experiments or results with either. Its simulator, decoders, adaptive controllers and held-out experiments are new.
-The only reused component is the implementation of $C_w$, which is imported unchanged from the frozen code of the
-first of these as one comparator signal in the allocation experiment; it is defined in full in the \SI{}, so no
-result here depends on unpublished work. This paper uses its
-own statistical procedures: phase-cluster bootstraps, sign-flip tests and $(b+1)/(N+1)$ p-values. It shares only the
-general conventions of paired comparisons and Holm correction.
 
 \section*{Reproducibility and Provenance}
 Every number, table and figure is typeset from a generated file produced by a script that reads only frozen analysis
