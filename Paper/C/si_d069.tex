@@ -94,7 +94,8 @@ $\varepsilon\le\min_j\varepsilon^\ast(\ell_j,m_j)$. \hfill$\square$
 
 \section{The window confidence statistic $C_w$}\label{si:cw}
 
-The allocation test uses $C_w$ of the companion manuscript \cite{paperA} only as one of five comparator signals. For
+The allocation test uses $C_w$, from unpublished work by the first author on windowed reconstruction, only as one of
+five comparator signals. For
 completeness it is defined here, so that no result depends on the unpublished manuscript. Let $n_1\ge n_2$ be the
 counts of the two most frequent outcomes of window $w$ after $S_w$ shots. Treat each as a binomial count with an
 independent Jeffreys prior $\mathrm{Beta}(\tfrac12,\tfrac12)$, so that the posteriors are
@@ -105,7 +106,7 @@ $X_i\sim\mathrm{Beta}(\tfrac12+n_i,\ \tfrac12+S_w-n_i)$, $i\in\{1,2\}$. Then
 evaluated by quadrature. $C_w$ is a ranking statistic, not a calibrated probability: the independence of $X_1$ and
 $X_2$ is a working assumption, since the two counts are coordinates of one multinomial. Unlike a ratio or entropy of
 the counts, it depends on the number of shots: a 3--1 split of 4 shots and a 750--250 split of 1{,}000 shots give
-$C_w=0.922$ and $1.000$. The implementation used is the frozen code of Ref.~\cite{paperA}, imported unchanged.
+$C_w=0.922$ and $1.000$. The implementation used is the frozen code of that work, imported unchanged.
 
 \section{Windowless baselines (Test 5): design}\label{si:baselines}
 

@@ -43,18 +43,14 @@ available from the corresponding author on reasonable request. No data were obta
 \end{sloppypar}
 
 \section*{Relation to Companion Manuscripts}
-Two companion manuscripts by the first author, both in preparation and not yet submitted, address windowed phase
-estimation from different angles.
-\begin{itemize}
-  \item \emph{Paper A} \cite{paperA} proposes confidence-guided adaptive reconstruction for windowed QPE within a
-  modular Shor pipeline. It introduces the window confidence statistic $C_w$.
-  \item \emph{Paper B} \cite{paperB} is a controlled study of where a windowed Shor pipeline fails under classical
-  budgets, noise and compilation, using circuit-level simulation.
-\end{itemize}
-This paper shares no data, experiments or results with either. Its simulator, decoders, adaptive controllers
-and held-out experiments are new. The only reused component is the implementation of $C_w$, which is imported
-unchanged from Paper A's frozen code as one comparator signal in the allocation experiment; it is defined in full in
-the \SI{}, so no result here depends on the unpublished manuscript. This paper uses its
+Two related manuscripts by the first author, not yet submitted, address windowed phase estimation from different
+angles: one proposes confidence-guided adaptive reconstruction for windowed QPE within a modular Shor pipeline and
+introduces the window confidence statistic $C_w$; the other is a controlled study of where a windowed Shor pipeline
+fails under classical budgets, noise and compilation, using circuit-level simulation. This paper shares no data,
+experiments or results with either. Its simulator, decoders, adaptive controllers and held-out experiments are new.
+The only reused component is the implementation of $C_w$, which is imported unchanged from the frozen code of the
+first of these as one comparator signal in the allocation experiment; it is defined in full in the \SI{}, so no
+result here depends on unpublished work. This paper uses its
 own statistical procedures: phase-cluster bootstraps, sign-flip tests and $(b+1)/(N+1)$ p-values. It shares only the
 general conventions of paired comparisons and Holm correction.
 
