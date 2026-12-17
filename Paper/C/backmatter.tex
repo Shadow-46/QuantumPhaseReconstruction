@@ -28,7 +28,7 @@ description, and every comparison with it, including the failure floor at $\vare
 \noindent
 Sanjay Lakshmanan R: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data
 curation, Writing -- original draft, Writing -- review \& editing, Visualization.\\
-S. Sountharrajan: Supervision.
+Sountharrajan S: Methodology, Investigation, Visualization, Supervision.
 
 \section*{Data Availability Statement}
 \begin{sloppypar}
@@ -36,9 +36,10 @@ The code (simulator, decoders, adaptive controllers, every experiment configurat
 scripts and the generators of every table and figure) is available under the Apache-2.0 license in the public
 repository {\urlstyle{same}\href{https://github.com/Shadow-46/QuantumPhaseReconstruction}{\mbox{\nolinkurl{https://github.com/}}\allowbreak\nolinkurl{Shadow-46/QuantumPhaseReconstruction}}}, branch
 \texttt{research/awqpe-unified-adaptive}. The frozen analysis summaries from which every number, table and figure is
-generated are in the same repository. The raw per-trial run records and the freeze manifest that fingerprints them will
-be deposited in a persistent archive, whose DOI will be supplied at acceptance. No data were obtained from third
-parties.
+generated are in the same repository. The version of the repository from which this manuscript was built is tagged
+\texttt{paper-c-aqt-submission-2026-12-17}. The raw per-trial run records and the freeze manifest that fingerprints
+them will be deposited in a persistent archive, whose DOI will be supplied at acceptance; until then they are
+available from the corresponding author on reasonable request. No data were obtained from third parties.
 \end{sloppypar}
 
 \section*{Relation to Companion Manuscripts}
@@ -60,7 +61,7 @@ general conventions of paired comparisons and Holm correction.
 \section*{Reproducibility and Provenance}
 Every number, table and figure is typeset from a generated file produced by a script that reads only frozen analysis
 summaries, never raw data, and records each source file and its hash. The experimental record was frozen before writing
-(tag \FreezeTag); later runs, among them Tests 1--5 and the truncation check, were declared in their own decision
+(tag \FreezeTag); later runs, among them Tests 1--5 and the two truncation checks, were declared in their own decision
 records and enter through separate generated layers. Each confirmatory test was frozen before its single run
 on a fresh held-out pool. The list of runs with their launch commits, configuration hashes and data fingerprints, and
 the quantities excluded because they cannot be reproduced from the frozen artifacts, are given in the \SI{}.
